@@ -12,7 +12,7 @@
     "readme-assets": "node scripts/readme-assets.mjs"
   },
   "devDependencies": {
-    "@astrojs/starlight": "0.43.2",
+    "@astrojs/starlight": "0.43.3",
     "astro": "7.4.14",
     "likec4": "1.61.1",
     "mermaid": "12.3.0",
