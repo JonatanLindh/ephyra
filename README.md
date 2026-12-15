@@ -52,6 +52,14 @@ a [beta](https://midasvo.nl/ephyra/guide/beta/) that installs next to the stable
 from Findroid CE, the update installs over it and
 [keeps everything](https://midasvo.nl/ephyra/guide/findroid/#moving-over).
 
+### Google Play closed test
+
+[![Join the Google Play test group](https://img.shields.io/badge/Google%20Play-Join%20the%20test%20group-34A853?logo=googleplay&logoColor=white)](https://groups.google.com/g/ephyra-play-alpha)
+
+Join the Google Group, then [opt in to the closed test on Google Play](https://play.google.com/apps/testing/nl.midasvo.findroid.ce)
+using the same Google account. Once Play confirms that you are a tester, follow the link there
+to install Ephyra. If the opt-in page is unavailable, the test may still be awaiting rollout.
+
 ## What you get
 
 ### [Downloads](https://midasvo.nl/ephyra/guide/downloads/)
