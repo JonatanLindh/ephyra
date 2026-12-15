@@ -13,6 +13,34 @@ following the Findroid version they were based on.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v2.11.0] — 2026-12-15
+
+While casting, dragging the seek bar now shows a preview image of the spot you would land on. The
+rest is fixes, most of them for the mpv player: it no longer freezes for good when the video
+decoder runs out of buffers, as reported on a TV after a pause. Nothing needs doing after the
+update.
+
+### Added
+- Cast: a preview image above the seek bar while you drag it, when the server has trickplay images
+  for the item. On phone and tablet, in the proprietary variant (#852).
+
+### Fixed
+- Player (mpv): no more endless freeze, with the video decoder kept from other apps, when the
+  decoder runs out of buffers. mpv gives up on it after a few seconds and goes on in software
+  (#1174).
+- Player (mpv): no longer keeps a CPU core busy while the audio has run dry (#1174).
+- Player (mpv): Previous starts the earlier episode at the beginning, instead of where it was
+  opened (#1146).
+- Player: pressing Play on a remote or headset while you pick a quality no longer gets lost and
+  leaves playback paused (#1132).
+- Player and Cast: the queue stays right when you skip through items quickly (#1141).
+- Downloads: Smart Downloads no longer deletes an episode the player has queued (#1143).
+- Offline: marking a downloaded item as watched takes it out of Continue Watching (#1169).
+
+### Maintenance
+- libmpv 1.5.1.
+- Startup profiles recorded again for the phone and TV apps (#1005).
+
 ## [v2.10.0] — 2026-12-03
 
 Home videos and music videos can be downloaded now, each with a section of its own. When the
@@ -1328,6 +1356,7 @@ Initial CE fork off findroid `1.0.2`. These rapid early iterations established t
 `nl.midasvo.findroid.ce` application ID, downloads and SD-card storage improvements, and ongoing
 tracking of upstream. See the git history between the corresponding tags for commit-level detail.
 
+[v2.11.0]: https://github.com/midasvo/ephyra/releases/tag/v2.11.0
 [v2.10.0]: https://github.com/midasvo/ephyra/releases/tag/v2.10.0
 [v2.9.2]: https://github.com/midasvo/ephyra/releases/tag/v2.9.2
 [v2.9.1]: https://github.com/midasvo/ephyra/releases/tag/v2.9.1
