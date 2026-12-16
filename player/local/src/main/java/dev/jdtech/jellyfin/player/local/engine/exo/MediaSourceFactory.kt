@@ -12,6 +12,7 @@ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.MergingMediaSource
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.text.SubtitleParser
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
@@ -32,11 +33,15 @@ private const val HTTP_READ_TIMEOUT_MS = 60_000L
  *
  * CE (#711): a subtitle loaded as a file of its own does not hold up the video, see
  * [SubtitleFilesMediaSourceFactory].
+ *
+ * A Dolby Vision profile 7 track plays its HDR10 base layer unless [playsDolbyVisionProfile7], see
+ * [DolbyVisionBaseLayer].
  */
 @OptIn(UnstableApi::class)
 internal fun buildMediaSourceFactory(
     context: Context,
     apiClient: OkHttpClient,
+    playsDolbyVisionProfile7: () -> Boolean,
 ): MediaSource.Factory {
     val client =
         apiClient
@@ -53,7 +58,10 @@ internal fun buildMediaSourceFactory(
         )
     val subtitleParserFactory = ImageSubtitleParserFactory()
     return SubtitleFilesMediaSourceFactory(
-        DefaultMediaSourceFactory(dataSourceFactory)
+        DefaultMediaSourceFactory(
+                dataSourceFactory,
+                DolbyVisionBaseLayer.Factory(DefaultExtractorsFactory(), playsDolbyVisionProfile7),
+            )
             .setSubtitleParserFactory(subtitleParserFactory),
         dataSourceFactory,
         subtitleParserFactory,
