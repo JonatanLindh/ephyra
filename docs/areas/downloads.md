@@ -1,6 +1,6 @@
 # Downloads
 
-Status: built and in use on phones; the TV app has no downloads. The queue decides through the state machine of ADR 0003 since its step 3, and takes its clocks, dispatcher and scope from its constructor since step 4. Since step 5 the `Downloader` port is in `application` and answers in our own types, since step 6 the queue itself is a service of `application`, and since step 8 the rules `DownloaderImpl` held (the sweep, the paths, the finalize's steps) are in `domain` ([#970](https://github.com/midasvo/ephyra/issues/970)). As of 2026-12-02.
+Status: built and in use on phones; the TV app has no downloads. The queue decides through the state machine of ADR 0003 since its step 3, and takes its clocks, dispatcher and scope from its constructor since step 4. Since step 5 the `Downloader` port is in `application` and answers in our own types, since step 6 the queue itself is a service of `application`, and since step 8 the rules `DownloaderImpl` held (the sweep, the paths, the finalize's steps) are in `domain` ([#970](https://github.com/midasvo/ephyra/issues/970)).
 
 ## Start here
 

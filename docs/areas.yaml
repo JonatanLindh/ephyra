@@ -151,7 +151,7 @@ areas:
       - core/src/main/java/dev/jdtech/jellyfin/core/server/
       - core/src/main/java/dev/jdtech/jellyfin/core/reachability/
       - app/phone/src/main/java/dev/jdtech/jellyfin/presentation/setup/
-    docs: [docs/dev-environment.md, docs/open-decisions.md]
+    docs: [docs/dev-environment.md]
     rules: [R16, R1, R2, R3, R4, R9, R10, R11, R28]
     tests:
       - ./gradlew :setup:testDebugUnitTest :core:testLibreDebugUnitTest
@@ -261,10 +261,10 @@ areas:
       - app/phone/src/main/java/dev/jdtech/jellyfin/presentation/film/ShowWideLayout.kt
       - app/phone/src/main/java/dev/jdtech/jellyfin/presentation/film/SeasonWideLayout.kt
       - settings/src/main/java/dev/jdtech/jellyfin/settings/domain/WideWindow.kt
-      - scripts/tablet-avds.sh
+      - scripts/avds.sh
     docs: [docs/tablet/4-design.md, docs/tablet/6-test-matrix.md, docs/tablet/README.md]
     tests:
-      - ./gradlew :app:phone:testLibreDebugUnitTest --tests '*Layout*'
+      - ./gradlew :app:phone:testLibreDebugUnitTest --tests '*Layout*' --tests '*Width*' --tests '*Docked*' --tests '*HomeSection*' --tests '*Carousel*'
 
   - id: performance
     title: Performance

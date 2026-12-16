@@ -1,6 +1,6 @@
 # Playback reporting
 
-Status: works on phone, TV and Cast; no open bugs known. As of 2026-11-23 (`main` at `26e62f27a`).
+Status: works on phone, TV and Cast; no open bugs known.
 
 ## Start here
 

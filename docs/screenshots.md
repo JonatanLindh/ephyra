@@ -3,9 +3,12 @@
 Every screenshot in the README, on the website and in the Play listing comes from the
 **Jellyfin demo server** (`https://demo.jellyfin.org/stable`, user `demo`, empty password): a
 public-domain library (Sahara, King Lear, Pioneer One, Caminandes…), so there is no third-party
-artwork and no personal server name in the repo. The one exception is the download screens
-(§Phone): the demo account can't download (`EnableContentDownloading` is off in its policy), so
-those come from the maintainer's own server.
+artwork and no personal server name in the repo. The download screens (§Phone) are an exception:
+the demo account can't download (`EnableContentDownloading` is off in its policy), so those come
+from the maintainer's own server. The four Cast shots (`cast-devices`, `cast-mini`, `cast-player`
+and `tablet-cast`) are the other: an emulator finds no receivers, so they are taken on a debug
+build of the `proprietary` flavor with the stand-in receivers (`adb shell setprop debug.ephyra.cast
+fake`, which gives "Living room TV" and "Bedroom").
 
 Where they live:
 
@@ -151,7 +154,8 @@ The foldable has two displays: pass `screencap -d <id>` (from `dumpsys SurfaceFl
 A `tv_1080p` AVD. `adb shell input tap` doesn't reach the TV app: drive it with
 `scripts/tv-dpad.sh <serial> up|down|left|right|ok|back`, a few keys at a time with a screenshot
 before the next, because focus restore can put you somewhere unexpected. `input text` works in
-the server address field once the on-screen keyboard is closed (Back).
+the server address field once the on-screen keyboard is closed (Back); send a long address in
+short pieces ([dev-environment.md](dev-environment.md) says why).
 
 ExoPlayer shows a solid green picture on this emulator. Play with mpv for the two player shots:
 with the app stopped, add `<string name="pref_player_backend">mpv</string>` to

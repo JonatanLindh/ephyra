@@ -1,6 +1,6 @@
 # Architecture
 
-Status: built (ADR 0001 and ADR 0002); Jellyfin is the only server adapter. As of 2026-11-25 (`main` at `07d28476c`, with the catalog port split by role in #967).
+Status: built (ADR 0001 and ADR 0002); Jellyfin is the only server adapter.
 
 ## Start here
 

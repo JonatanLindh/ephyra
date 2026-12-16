@@ -1,6 +1,6 @@
 # Home and library
 
-Status: built across phone/tablet and Android TV (shared ViewModels in `modes/film`, separate layouts in `app/phone` and `app/tv`), including customisable Home rows, cold-start Home cache, indexed A–Z library paging, Room download fallbacks on phone (Home included since #1054), detail extras/related rows, and optional MDBList external ratings. As of 2026-11-29 (`main` at `ac5326010` plus the pull request of #1054).
+Status: built across phone/tablet and Android TV (shared ViewModels in `modes/film`, separate layouts in `app/phone` and `app/tv`), including customisable Home rows, cold-start Home cache, indexed A–Z library paging, Room download fallbacks on phone (Home included since #1054), detail extras/related rows, and optional MDBList external ratings.
 
 ## Start here
 

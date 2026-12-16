@@ -8,17 +8,17 @@ The `player-verify` skill (`.claude/skills/player-verify/SKILL.md`, plain Markdo
 
 ### Every PR
 
-- [ ] **Resume.** Play an item from Continue Watching. No spinner after the first frame, the quality, speed, audio and subtitle buttons enabled, trickplay on the seek bar, Next enabled on an episode. Log: `Changed player state to ExoPlayer.STATE_READY` within a few seconds of `file-loaded`.
+- [ ] **Resume.** Play an item from Continue Watching. No spinner after the first frame, the quality, speed, audio and subtitle buttons enabled, trickplay on the seek bar, Next enabled on an episode. Log: `Changed player state to ExoPlayer.STATE_BUFFERING`, then `…STATE_READY` within a few seconds, and `Sending start <id> at <ticks>`.
 - [ ] **From 0.** Play an episode from its page. Same checks.
 - [ ] **Seek.** Seek bar, the 5 s and 15 s buttons, a double tap. Position lands where it was dropped, the spinner goes away, no second seek on the way back.
 - [ ] **Media session.** `adb shell dumpsys media_session` while playing: state `PLAYING`, a position, the right title.
 - [ ] **Display refresh rate.** While playing a 24fps item, `adb shell dumpsys SurfaceFlinger | grep -A1 '^ SurfaceView\[nl.midasvo'` (the leading space picks the "HWC layers" table; without it the grep also matches layer lines that carry no vote): the player's SurfaceView row must end in a vote such as `23.98 Hz ExactOrMultiple OnlySeamless`, on both backends. An empty "Frame Rate (Explicit)" column means no hint was sent and a 120Hz phone stays at 120Hz for the whole playback (#338). The log line `Video 23.976fps, display ...Hz of [...]` shows what the display settled on five seconds in. `PlayerInvariantsTest` pins the code side of this. On a TV that tunnels (the layer's composition is `SIDEBAND`), ExoPlayer's direct play of an mkv must vote too (#1024): logcat `Video stream: tunneling=true, format frame rate=[-1.0], server's=23.976…` says the server's rate was handed over.
-- [ ] **Back out.** During loading and while playing. No crash in `adb logcat -b events | grep am_crash`, a `reportStopped` with the right position.
+- [ ] **Back out.** During loading and while playing. No crash in `adb logcat -b events | grep am_crash`, a `Sending playback stop for <id> at <position> / <duration> ms` line in the log with the right position.
 
 ### When the PR touches the playlist, segments or the end of an item
 
 - [ ] **Next and previous** buttons on an episode, and the outro's "Up next" card into the next episode (fake segments in a debug build: `files/fake_segments.txt`, see `DebugSegments.kt`).
-- [ ] **Autoplay at the end** once, and `NavigateBack` once in the log, not twice.
+- [ ] **Autoplay at the end** once: `STATE_ENDED` once in the log, and the player closed once, not twice (`adb logcat -b events | grep wm_finish_activity` has one `PlayerActivity` line).
 
 ### When the PR touches loading, the profile or the quality switch
 

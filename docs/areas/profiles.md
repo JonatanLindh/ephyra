@@ -1,6 +1,6 @@
 # Profiles and PIN
 
-Status: saved users on a server as profiles with avatars (#245) and an optional local PIN (#299) or phone unlock pattern (#330); built on phone and TV. As of 2026-11-25 (`main`).
+Status: saved users on a server as profiles with avatars (#245) and an optional local PIN (#299) or phone unlock pattern (#330); built on phone and TV.
 
 ## Start here
 

@@ -1,6 +1,6 @@
 # Cast
 
-Status: Google Cast in the `proprietary` flavour of the phone app (#626); `libre` and `app/tv` have no Cast SDK. As of 2026-11-25 (`main`).
+Status: Google Cast in the `proprietary` flavour of the phone app (#626); `libre` and `app/tv` have no Cast SDK.
 
 ## Start here
 

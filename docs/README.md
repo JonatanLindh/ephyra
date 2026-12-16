@@ -52,14 +52,19 @@ Kept current. Follow these when you work on the matching part of the app.
 | [amazon-appstore.md](amazon-appstore.md) | The plan for the Amazon Appstore: which Fire devices, signing and the release checks |
 | [amazon-appstore-submission.md](amazon-appstore-submission.md) | The listing text and the fields for the first Amazon submission |
 
+## Open questions
+
+| Doc | For |
+|---|---|
+| [open-decisions.md](open-decisions.md) | The two product questions from the code audit of 2026-07-23 that nobody has decided yet. Kept current: a decided one is removed |
+
 ## Records
 
-Written at one moment and not updated since. Where one differs from the code, the code is right.
+Written at one moment and not kept up to date. Where one differs from the code, the code is right.
 
 | Doc | What it records |
 |---|---|
-| [audit/](audit/README.md) | The quality audit of November 2026 on v2.4.0: a checklist of 423 feature rows per form factor, the static checks, the Android versions and the upgrade path, with the ranked list of issues it filed |
-| [open-decisions.md](open-decisions.md) | Product questions from the code audit of 2026-07-23 that nobody has decided yet |
+| [audit/](audit/README.md) | The quality audit of November 2026 on v2.4.0: a checklist of 423 feature rows per form factor, the static checks, the Android versions and the upgrade path, with the ranked list of issues it filed. All of those are closed |
 
 Research from before the work was done. Each folder's README says what came of it.
 

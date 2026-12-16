@@ -1,6 +1,6 @@
 # User data and sync
 
-Status: works on phone and TV; no open bugs known. As of 2026-11-23 (`main` at `26e62f27a`).
+Status: works on phone and TV; no open bugs known.
 
 ## Start here
 
@@ -8,13 +8,13 @@ Status: works on phone and TV; no open bugs known. As of 2026-11-23 (`main` at `
 - The writes are in `MediaRepositoryImpl` (`markAsPlayed`, `markAsUnplayed`, `markAsFavorite` of the role `UserDataUpdates`; `postPlaybackProgress`, `postPlaybackStop` of the role `PlaybackReports`, #967), through `reportUserData` and `writeAndReport` (`UserDataReport.kt` in `application`, over the store role `DownloadUserData` since #966): write the row, mark it `toBeSynced`, ask the server, unmark when it answered.
 - What is owed to the server is `PendingUserDataStore` (port in `application`, Room in `data`). `UserDataSync` and `SyncWorker` in `core` send it, through `UserDataSyncPort` (`JellyfinUserDataSync`). The current user's marks go through `UserDataPort` (`JellyfinUserData`).
 - Only downloads have a row; for any other item a write is the server call alone. State is per user: `AccountKey(serverId, userId)`.
-- Test fast: `./gradlew :domain:test :data:testDebugUnitTest`, and `./gradlew :core:testLibreDebugUnitTest --tests '*Sync*'`.
+- Test fast: `./gradlew :domain:test :application:test :data:testDebugUnitTest`, and `./gradlew :core:testLibreDebugUnitTest --tests '*Sync*'`.
 
 ## What it does
 
 Played, favourite, resume position and last played date belong to a user and an item. The server keeps them. For a download the app keeps a copy in Room (`UserDataEntity`, table `userdata`), so the item can be watched and marked without the server.
 
-A change goes to the row first and is marked `toBeSynced` in the same transaction. Then the request goes out. If it reaches the server, the mark is taken off. If not, the mark stays and `UserDataSync.request` asks WorkManager for a `SyncWorker` run. The worker visits each saved server and user with marked rows, reads what the server has, lets `PlayState.mergeWithServer` decide and sends. If another device played the item later, the server's progress replaces the local one (`SyncMerge.TakeServer`); otherwise the local state is sent, with its date only when newer (`SyncMerge.SendLocal`). The worker then refreshes the rows of downloads from the server, except the item open in the player.
+A change goes to the row first and is marked `toBeSynced` in the same transaction. Then the request goes out. If it reaches the server, the mark is taken off. If not, the mark stays and `UserDataSync.request` asks WorkManager for a `SyncWorker` run. The worker visits each saved server and user with marked rows, reads what the server has, lets `PlayState.mergeWithServer` decide and sends. If another device played the item later, the server's progress replaces the local one (`SyncMerge.TakeServer`); otherwise the local state is sent, with its date only when newer (`SyncMerge.SendLocal`). The worker then refreshes the rows of downloads from the server, but not while the player has an item open (`refreshesDownloads`): the run after the stop does it.
 
 Marking a download played clears its resume position in the same write as the played flag. A later partial rewatch can create a new resume position while the item stays marked played. [#1169](https://github.com/midasvo/ephyra/issues/1169)
 
@@ -123,6 +123,6 @@ A new rule in `PlayState` comes with a test in `PlayStateTest` or `SyncMergeTest
 - **A request is pinned to its server, the user id is not.** `JellyfinUserData` keeps the `ActiveServer` it was made for; the id used for the local row is a separate read.
 - **An unplayed mark keeps the last-played date until the server has it** (`markedUnplayed`, `afterUnplayedReport`): the sync needs it to see the mark is not older than the play.
 - **The server's date is a local date-time**; `toPlayState` and `epochMillisOf` in `SyncWorker.kt` convert it.
-- **The refresh leaves marked rows and the open item alone**; overwriting them would lose offline progress (#635).
+- **The refresh leaves marked rows alone and does not run while the player has an item open**; overwriting them would lose offline progress (#635).
 - **A write for a streamed item is the server call only.** If it fails, it is lost.
 - **A sync asked during a run does nothing** (unique work, `KEEP`); `needsAnotherRun` covers a row marked meanwhile. A refused login (401) leaves the row marked for the next sync.

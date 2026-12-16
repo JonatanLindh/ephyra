@@ -47,7 +47,7 @@ Android 10 or newer (Android 9 on TV).
 
 Phones and tablets take a `-libre-` file, or `-proprietary-` for Google Cast; Android TV takes a
 `-libre-tv-` file. The [install guide](https://midasvo.nl/ephyra/guide/install/) has the
-Obtainium filter per device, the two variants and the stores. Every change is also published as
+Obtainium filter per device, the two variants and the stores. Every change to the app is also published as
 a [beta](https://midasvo.nl/ephyra/guide/beta/) that installs next to the stable app. Coming
 from Findroid CE, the update installs over it and
 [keeps everything](https://midasvo.nl/ephyra/guide/findroid/#moving-over).
@@ -56,8 +56,8 @@ from Findroid CE, the update installs over it and
 
 ### [Downloads](https://midasvo.nl/ephyra/guide/downloads/)
 
-A quality per download, from the original down to 360p. Whole seasons or only the unwatched
-episodes, to internal storage or an SD card, and home videos and music videos too. Smart
+A quality per download: the original, or a bitrate limit from 120 Mbps down to 720 kbps. Whole
+seasons or only the unwatched episodes, to internal storage or an SD card, and home videos and music videos too. Smart
 Downloads keeps the next episodes ready. There is no offline mode to switch on: downloads just
 play, Home shows them while the server is away, and what you watched is sent to the server when
 it is back.

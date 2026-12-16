@@ -64,7 +64,9 @@ allowlists with a reason per entry, not a way past a rule.
 ## After you open it
 
 - CI checks the formatting, the translations, a debug build of every app and the unit tests. A
-  change to docs only runs the docs checks.
+  change to docs only runs the docs checks and builds the site (`pages.yml`; the same locally is
+  `npm ci && npm run check-model && npm run readme-assets -- --check && npm run build` in
+  `devsite/`).
 - A review bot, CodeRabbit, comments within a few minutes, and again after each push. Its
   check is green whatever it finds, so read the comments. It is often right and sometimes
   wrong: fix what holds, and answer the rest in the thread with the reason.

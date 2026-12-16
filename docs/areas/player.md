@@ -1,6 +1,6 @@
 # Player
 
-Status: works on both engines, phone and TV. As of 2026-11-29. Trickplay previews: the player part of [#860](https://github.com/midasvo/ephyra/issues/860) is done; the original report (no previews on ExoPlayer on one phone) was never reproduced.
+Status: works on both engines, phone and TV. Trickplay previews: the player part of [#860](https://github.com/midasvo/ephyra/issues/860) is done; the original report (no previews on ExoPlayer on one phone) was never reproduced.
 
 ## Start here
 

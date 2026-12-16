@@ -1,6 +1,6 @@
 # Translations
 
-Status: 458 CE-only keys (449 strings, 9 plurals) translated across 36 languages in six modules; verified by `check-translations.py` in CI. As of 2026-11-25 (`main` at `cbb5abb7f`).
+Status: 474 CE-only keys (465 strings, 9 plurals) translated across 36 languages in six modules; verified by `check-translations.py` in CI.
 
 ## Start here
 

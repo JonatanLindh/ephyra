@@ -13,7 +13,7 @@ environment", "start the test server", "give me a TV emulator"): the `test-serve
 ## What you need
 
 [get-started.md](get-started.md) lists what to install per system and the order of the steps;
-`scripts/doctor.sh` checks a machine against it. The server needs about 1.5 GB of disk, each
+`scripts/doctor.sh` checks a machine against it. The server's data needs about 1.5 GB of disk on top of the 2.5 GB Jellyfin image, each
 system image over 1 GB, each AVD a few GB once used.
 
 ## The test server
@@ -25,10 +25,10 @@ tools/test-server/setup.sh
 On Windows, from Git Bash or PowerShell:
 
 ```bash
-wsl -d Ubuntu -- bash tools/test-server/setup.sh
+wsl.exe -- bash tools/test-server/setup.sh
 ```
 
-The first run takes about two minutes plus the image download: it pulls the Jellyfin image,
+The first run takes about two and a half minutes plus the image download: it pulls the Jellyfin image,
 generates the media with the ffmpeg inside that image, starts the container, runs the setup
 wizard through the API, adds the libraries and users, and waits for the library scan. Run it
 again any time: it skips what exists and starts the container if it was stopped. It ends with a
@@ -56,7 +56,7 @@ tools/test-server/setup.sh https stop    # close it again
 ### Over https
 
 The server itself speaks http. `setup.sh https` puts a Cloudflare quick tunnel in front of it (a
-second container, `cloudflared`, no account needed) and prints an address such as
+second container, `ephyra-test-jellyfin-https`, running `cloudflared`; no account needed) and prints an address such as
 `https://some-random-words.trycloudflare.com`. Add that address in the app like any server. Use
 it when a change touches how a player loads a stream: mpv reads https through its own TLS
 library, not through the app's HTTP client, so a test over http says nothing about it (#960).
@@ -76,8 +76,8 @@ library, not through the app's HTTP client, so a test over http says nothing abo
 `tools/test-server/caddy-tls.sh` (in WSL on Windows, like `setup.sh`) puts Caddy in front of the
 running server, with a certificate from a throwaway CA, on six ports from 8443: client certificate
 asked for but optional (`client_auth` mode `verify_if_given`, the case of #960), no client
-certificate (the control), the same two with TLS 1.2 or TLS 1.3 only, and one that requires a
-certificate (#993). `caddy-tls.sh status` shows what each port speaks, `caddy-tls.sh stop`
+certificate (the control), `verify_if_given` on TLS 1.2 only and on TLS 1.3 only, the control on
+TLS 1.2 only, and one that requires a certificate (#993). `caddy-tls.sh status` shows what each port speaks, `caddy-tls.sh stop`
 removes it. The CA and a client certificate signed by it are in `caddy-tls/` in the server's
 folder.
 
@@ -432,8 +432,8 @@ Keep app commands tied to `$serial`. Root can read or replace files under that e
 non-debuggable flag. To finish, check that `& $adb -s $serial emu avd name` still reports `$name`
 before stopping it with `& $adb -s $serial emu kill`. Once the emulator has exited and you have
 saved any logs or test data you need, remove the task directory printed by `$testRoot`. It is the
-specific `ephyra-tv28-<id>` directory created above under `$env:TEMP`. Do not use the existing
-`ce_tv_api28` AVD as the test data directory, and always qualify ADB app and emulator commands
+specific `ephyra-tv28-<id>` directory created above under `$env:TEMP`. Do not point this recipe at an AVD
+you already have, and always qualify ADB app and emulator commands
 with the serial.
 
 `sdkmanager` now prints that it is deprecated in favour of `android sdk` (the `android` binary in
