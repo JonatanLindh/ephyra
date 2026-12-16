@@ -23,7 +23,7 @@ Ephyra collects nothing. It talks to the Jellyfin servers the user adds, and to 
 - [Developing Ephyra](https://midasvo.nl/ephyra/dev/): the architecture, the areas of the code and the decision records
 - [Source code](https://github.com/midasvo/ephyra)
 - [Releases](https://github.com/midasvo/ephyra/releases): APK downloads for phone, tablet and Android TV
-- [Beta](https://midasvo.nl/ephyra/guide/beta/): a prerelease of every change, installed next to the stable app
+- [Beta](https://midasvo.nl/ephyra/guide/beta/): a prerelease of each change to the app, installed next to the stable app
 - [Changelog](https://github.com/midasvo/ephyra/blob/main/CHANGELOG.md)
 - [Issues](https://github.com/midasvo/ephyra/issues): bug reports and requests
 - [Privacy policy](https://midasvo.nl/ephyra/privacy.html)
