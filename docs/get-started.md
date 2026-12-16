@@ -89,7 +89,7 @@ ok    npm            11.6.2
 # server
 ok    docker         29.9.0 in WSL
 ok    python3-server 3.14.4 in WSL
-ok    test-server    answers on localhost:8096, Jellyfin 12.4.0
+ok    test-server    Jellyfin 12.4.0 answers on 127.0.0.1:8096
 # devices
 ok    emulator       37.2.13.0
 ok    acceleration   WHPX(10.0.26300) is installed and usable.
@@ -148,6 +148,7 @@ not paste it anywhere.
 ## 5. An emulator with the app
 
 ```bash
+export ANDROID_HOME="<path to the Android SDK>"   # avds.sh reads this or ANDROID_SDK_ROOT, not local.properties
 scripts/avds.sh images        # the two system images; install a missing one with sdkmanager
 scripts/avds.sh up ce_phone   # Pixel 6, Android 14: create, start, install the debug APK
 ```

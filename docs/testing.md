@@ -56,13 +56,14 @@ see [What the unit tests do not cover](#what-the-unit-tests-do-not-cover).
   next `runTest` in the module fails with "uncaught exceptions before the test started" although
   that test did nothing wrong ([#809](https://github.com/midasvo/ephyra/issues/809)).
 - Robolectric where a test needs Android classes: `data`, `core`, `downloads`, `setup`,
-  `server/jellyfin`, `player/local` and both apps.
+  `server/jellyfin`, `player/local`, `player/cast` and both apps.
 - Room tests use `inMemoryDatabaseBuilder`; the migration test uses `MigrationTestHelper`.
   `SyncWorkerRunTest` in `core` uses WorkManager's test artifact.
 - Konsist only in `architecture`.
 
 There is no mocking library and no Turbine. A test double is a fake written by hand:
-`FakeMediaServer`, `FakeServerConnector` and `FakeResumeThresholdsStore` in `testing`, and small
+the ones in `testing` (`FakeMediaServer`, `FakeServerConnector`, `FakeDownloader`, `FakeDevice`,
+`FakeResumeThresholdsStore` and the fakes of the stores and roles), and small
 ones next to the tests that use them (`FakeServerSession`, `FakeConnection`, `FakeMdbList`). A
 fake built with `java.lang.reflect.Proxy` uses the helpers in `ProxyCalls.kt`, which handle the
 id value classes.
@@ -92,7 +93,7 @@ suites against the latest Jellyfin image, and a failure opens or updates an issu
 Each rule is a test named after its number, such as `R8 the testing module is only a test
 dependency`. When one fails, fix the code. `architecture/baseline/` holds allowlists read by
 `Baseline`: the check is exact, so a new violation fails and a listed entry that no longer
-violates fails too. There are five files today, and none has an entry.
+violates fails too. There are six files today, and one has an entry: `player-media3.txt` lists `PlaybackService.kt`, with its reason.
 
 A new module, a module dependency or a rule changes the generated docs. Write them again and
 commit the result:
@@ -114,20 +115,22 @@ EPHYRA_WRITE_GENERATED=1 ./gradlew :architecture:test --rerun --tests '*Generate
 
 ### Rough numbers
 
-Counted as `@Test` annotations in tracked files: about 2,850 in total. A contract suite runs
-once per subclass, so more tests run than are written.
+Counted as `@Test` annotations in tracked files: about 3,250 tests. A contract suite runs once
+per subclass, so more tests run than are written. `check-docs.py` counts them again on every
+pull request. It fails when the total is more than a tenth off, or a row of the table by more than
+a fifth and more than 15 tests.
 
 | Module | About | Module | About |
 |---|---:|---|---:|
-| `player/local` | 560 | `core` | 180 |
-| `app/tv` | 310 | `data` | 145 |
-| `app/phone` | 305 | `player/cast` | 135 |
-| `server/jellyfin` | 290 | `setup` | 130 |
-| `modes/film` | 245 | `domain` | 100 |
-| `downloads` | 180 | `application` | 85 |
-| `testing` (mostly the suites) | 70 | `architecture` | 55 |
-| `settings` | 25 | `ratings/mdblist` | 20 |
-| `device` | 5 | | |
+| `player/local` | 430 | `core` | 185 |
+| `domain` | 355 | `player/cast` | 180 |
+| `application` | 345 | `data` | 150 |
+| `app/tv` | 320 | `setup` | 130 |
+| `app/phone` | 310 | `downloads` | 110 |
+| `server/jellyfin` | 290 | `testing` (mostly the suites) | 75 |
+| `modes/film` | 245 | `architecture` | 75 |
+| `settings` | 30 | `ratings/mdblist` | 20 |
+| `device` | 7 | | |
 
 ## Which test for which change
 
@@ -197,7 +200,12 @@ flavour. The pure Kotlin modules have `test`, and `testDebugUnitTest` as a secon
 the one command at the end reaches them.
 
 The translation check compares with upstream's strings: it needs a git remote named `upstream`
-that has been fetched.
+that has been fetched. Without it the check reports thousands of problems and does not say why:
+
+```bash
+git remote add upstream https://github.com/jarnedemeulemeester/findroid.git
+git fetch upstream main --depth=1
+```
 
 ## What CI runs
 
@@ -206,6 +214,7 @@ that has been fetched.
 | `build.yaml` | Pull requests and pushes to `main`, unless only docs-like paths changed | `check-translations.py`; a debug build of every app variant; `./gradlew testDebugUnitTest --continue`, with a table of the test counts per module in the run's summary and the reports uploaded when a test fails |
 | `format.yaml` | When a Kotlin file or `gradle/libs.versions.toml` changes | `./gradlew ktfmtCheck` |
 | `docs.yml` | Every pull request and every push to `main` | `check-docs.py`; on a pull request also `check-guides-follow.py`, and `GeneratedDocsTest` when the pull request changes a generated file |
+| `pages.yml` | A pull request or a push to `main` that touches `docs/`, `devsite/`, `site/`, the screenshots, `images/readme/` or `CLAUDE.md`, and a run started by hand | Validates the LikeC4 model, checks the README's radar against `docs/features.yaml` and builds the site. A pull request only builds; a push to `main` and a run by hand also publish |
 
 The build jobs do not compile the test sources, so a test that stops compiling shows up only in
 the unit test job. A pull request that changes only docs runs no unit tests. `main` has no

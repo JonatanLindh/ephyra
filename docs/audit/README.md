@@ -1,5 +1,12 @@
 # Quality audit, November 2026
 
+> A record of v2.4.0, kept as it was written. The ranked list is closed: the
+> [changelog](../../CHANGELOG.md) names the fix of every issue in it except #406 (closed without a
+> changelog line) and #432 (accepted as it is), and #359, the real devices, is closed too. "How to
+> work through the list", "CI recommendation" and "Still to do" are the plan of that moment: CI runs
+> the unit tests now and the migration tests exist (#380). Some cells of the checklist were set to
+> `works` as fixes landed and others were not, so a `broken` cell is no evidence of a bug today.
+
 One pass over the whole app (epic #361): what works, what is unpolished and what is broken, on
 phone, tablet and Android TV. The audit reported and did not fix. This file is the summary, the
 ranked list of what was found, and the order to fix it in.

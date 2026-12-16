@@ -1,6 +1,6 @@
 # Releases, stores and upstream sync
 
-Status: betas and releases are published by workflows, and a release tag also builds the Google Play bundles and uploads them (#1058); the F-Droid merge request is done by hand after each release. The latest release is v2.9.2. As of 2026-11-30 (`main` at `3759cd82b`).
+Status: betas and releases are published by workflows, and a release tag also builds the Google Play bundles and uploads them (#1058); the F-Droid merge request is done by hand after each release.
 
 ## Start here
 

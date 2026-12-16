@@ -7,12 +7,12 @@ What Ephyra adds:
 - Redesigned downloads screen, bulk downloads, and Smart Downloads
 - Downloads that play without a connection, with no offline mode to switch on
 - Dolby Vision direct play and improved audio codec handling (Atmos, ffmpeg fallback)
-- Video quality selector and version picker during playback
+- Version picker before playing and video quality selector during playback
 - Subtitle styling (colors, size, fonts) and wide format support (PGS, VobSub, SSA/ASS)
 - Per-series audio and subtitle track memory
 - Chapter list and media segment skipping (intro/outro)
 - Background audio playback
-- Google Cast (Chromecast) on phones and tablets, with a remote control player
+- Google Cast (Chromecast) on phones and tablets, with a remote control player (in the variant with Google Play services)
 - Library enhancements including hide-watched filter
 
 Based on Findroid by Jarne Demeulemeester.

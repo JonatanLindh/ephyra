@@ -89,7 +89,10 @@ For a `scrub` screenshot, give Windows Python a Windows path such as `C:/Temp/tr
 Run them in this order on one backend, `PV backend $S mpv` (it stops the app), and again on the
 other. Every PR runs 1 to 6; 7 to 9 when the PR touches the playlist, segments or the end of an
 item; 10 to 12 when it touches loading, the profile or the quality switch. Ids come from
-`item-ids.sh`; the items are in the media table of `docs/dev-environment.md`.
+`item-ids.sh`; the items are in the media table of `docs/dev-environment.md`, except the three
+q837 clips: `tools/test-server/setup.sh` does not generate them yet, so a server set up from
+scratch has none. There, run 10 and 11 on an item the table gives a bitrate for (Tracks Show and
+Image Subs Movie are about 2 Mbps, so a cap of 1.5 Mbps transcodes them).
 
 | # | Item | Test item |
 |---|---|---|

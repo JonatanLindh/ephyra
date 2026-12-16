@@ -47,7 +47,7 @@ Android 10 or newer (Android 9 on TV).
 
 Phones and tablets take a `-libre-` file, or `-proprietary-` for Google Cast; Android TV takes a
 `-libre-tv-` file. The [install guide](https://midasvo.nl/ephyra/guide/install/) has the
-Obtainium filter per device, the two variants and the stores. Every change is also published as
+Obtainium filter per device, the two variants and the stores. A change to the app is also published as
 a [beta](https://midasvo.nl/ephyra/guide/beta/) that installs next to the stable app. Coming
 from Findroid CE, the update installs over it and
 [keeps everything](https://midasvo.nl/ephyra/guide/findroid/#moving-over).
@@ -56,8 +56,8 @@ from Findroid CE, the update installs over it and
 
 ### [Downloads](https://midasvo.nl/ephyra/guide/downloads/)
 
-A quality per download, from the original down to 360p. Whole seasons or only the unwatched
-episodes, to internal storage or an SD card, and home videos and music videos too. Smart
+A quality per download: the original, or a bitrate limit from 120 Mbps down to 720 kbps. Whole
+seasons or only the unwatched episodes, to internal storage or an SD card, and home videos and music videos too. Smart
 Downloads keeps the next episodes ready. There is no offline mode to switch on: downloads just
 play, Home shows them while the server is away, and what you watched is sent to the server when
 it is back.
@@ -167,9 +167,9 @@ Kotlin and Jetpack Compose, with Hilt, Room, Navigation 3, Coil, Media3 (ExoPlay
 the versions are in [gradle/libs.versions.toml](gradle/libs.versions.toml), and
 [every module](docs/architecture/modules.md) is listed with what it depends on.
 
-- Ports and adapters, enforced by the build: [24 architecture rules](docs/architecture/rules.md)
+- Ports and adapters, enforced by the build: [29 architecture rules](docs/architecture/rules.md)
   run with the unit tests, so a screen cannot reach the Jellyfin SDK or the database around a port.
-- [About 2,800 unit tests](docs/testing.md), run on every pull request that changes code, with
+- [About 3,250 unit tests](docs/testing.md), run on every pull request that changes code, with
   contract suites that a server adapter has to pass.
 - Two player engines, ExoPlayer and mpv, behind one interface.
 - Translations in 36 languages, checked on every pull request

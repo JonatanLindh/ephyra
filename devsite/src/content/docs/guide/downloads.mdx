@@ -28,9 +28,17 @@ none.
 ## Choosing a quality
 
 Each download asks for a quality. **Original** copies the file as it is on the server: the best
-picture, the largest file, and no work for the server. Every other choice is a copy the server
-converts while you download, from 4K down to 360p: smaller, and it plays on a device that can't
-play the original. Your account on the server needs permission to download.
+picture, the largest file, and no work for the server. Every other choice is a bitrate limit,
+from 120 Mbps down to 720 kbps: the server converts a file above the limit while you download,
+and a file below it downloads as it is. Your account on the server needs permission to download.
+
+A Dolby Vision file is the exception, at Original and below a limit alike: it downloads as a
+converted copy that plays on any device, until you switch off Settings → Downloads → Transcode
+Dolby Vision downloads.
+
+Downloads wait for a network that is not metered, which for most people is Wi-Fi: a Wi-Fi network
+marked as metered, such as a phone's hotspot, pauses them too. Settings → Downloads has a switch
+for mobile data and one for roaming, both off at first.
 
 ## Without the server
 

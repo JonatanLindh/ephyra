@@ -1,6 +1,6 @@
 # Settings
 
-Status: `AppPreferences` (over `SharedPreferences`), a view model per settings page over one shared `SettingsTree` (#969), and the phone and TV screens; adapters and `downloads` read preferences through ports (rule R17), and so do the view models outside `settings` (rule R23, #969). As of 2026-12-01 (`main`).
+Status: `AppPreferences` (over `SharedPreferences`), a view model per settings page over one shared `SettingsTree` (#969), and the phone and TV screens; adapters and `downloads` read preferences through ports (rule R17), and so do the view models outside `settings` (rule R23, #969).
 
 ## Start here
 
@@ -57,7 +57,7 @@ Dedicated sub-screens in `settings/` and the apps handle custom flows: `External
 - **R23** ([`ViewModelSettingsTest.kt`](../../architecture/src/test/kotlin/dev/jdtech/jellyfin/architecture/ViewModelSettingsTest.kt)): no view model outside `settings` names `AppPreferences`, `Context`, `Application`, `@ApplicationContext` or `AndroidViewModel`. Add the setting to the port of its area in `application/.../application/settings/port/` (a new port if the area has none) and implement it in `AppPreferencesPorts.kt`; keep the key, the default and whether it is read live or once (#969).
 - **R18** ([`AdapterDependencyTest.kt`](../../architecture/src/test/kotlin/dev/jdtech/jellyfin/architecture/AdapterDependencyTest.kt)): no adapter module (`data`, `server/jellyfin`, `ratings/mdblist`, `device`) may depend on a feature module such as `settings` in production.
 - **R1, R2, R10**: `settings` stays free of Jellyfin SDK types/`JellyfinApi`, and uses typed IDs (`ServerId`) rather than bare `String` IDs outside the adapter.
-- **Translations and `AppVariant`**: every user-visible CE string or plural must use a `ce_` key in `strings.xml` and be translated into all 36 languages (`check-translations.py`), never editing upstream translation files. Variant-only UI decisions use `AppVariant` (ADR 0008), not `FEATURE_LEANBACK`.
+- **Translations and `AppVariant`**: every user-visible CE string or plural is translated into all 36 languages in `strings_ce.xml` (`check-translations.py`), never editing upstream translation files. A key that replaces an upstream string is named `ce_<name>`; other CE keys need no prefix. Variant-only UI decisions use `AppVariant` (ADR 0008), not `FEATURE_LEANBACK`.
 
 ## How to test it
 
@@ -71,8 +71,8 @@ Fastest unit test commands:
 Also relevant when touching ports, backup rules, or phone licenses:
 
 ```bash
-./gradlew :core:testLibreDebugUnitTest --tests '*SharedPreferencesResumeThresholdsStoreTest*'
-./gradlew :app:phone:testLibreDebugUnitTest --tests '*LicenseDialogTextTest*' --tests '*DeviceTransferRulesTest*'
+./gradlew :core:testLibreDebugUnitTest --tests '*AppPreferences*' --tests '*SharedPreferencesResumeThresholdsStoreTest*'
+./gradlew :app:phone:testLibreDebugUnitTest --tests '*SettingTest*' --tests '*LicenseDialogTextTest*' --tests '*DeviceTransferRulesTest*'
 ./gradlew :architecture:test --tests '*AdapterSettingsTest*'
 ```
 
@@ -92,8 +92,8 @@ Unit tests in `settings/src/test/` and `app/tv/src/test/.../settings/`:
 ./gradlew ktfmtCheck
 ./gradlew :settings:testDebugUnitTest
 ./gradlew :app:tv:testLibreDebugUnitTest --tests '*Settings*'
-./gradlew :app:phone:testLibreDebugUnitTest --tests '*LicenseDialogTextTest*' --tests '*DeviceTransferRulesTest*'
-./gradlew :core:testLibreDebugUnitTest --tests '*SharedPreferencesResumeThresholdsStoreTest*'
+./gradlew :app:phone:testLibreDebugUnitTest --tests '*SettingTest*' --tests '*LicenseDialogTextTest*' --tests '*DeviceTransferRulesTest*'
+./gradlew :core:testLibreDebugUnitTest --tests '*AppPreferences*' --tests '*SharedPreferencesResumeThresholdsStoreTest*'
 ./gradlew :architecture:test
 ./gradlew :app:phone:compileLibreDebugKotlin :app:tv:compileLibreDebugKotlin
 python3 .claude/skills/translate-strings/scripts/check-translations.py   # when strings changed
@@ -118,5 +118,5 @@ python3 .claude/skills/translate-strings/scripts/check-translations.py   # when 
 - **TV has no `PreferenceIntInput`/`PreferenceLongInput` text dialog or file editor.** `TvSettingsLayout` edits number settings in the right details pane with `+1`/`-1`/`+10`/`-10` steps (scaled by `1000L` when `suffixRes == R.string.ms`, #420) and clamps at `>= 0`. Phone-only features like `PreferenceFileEdit` (`mpv.conf`/`input.conf`) and `PreferenceIntSelect` streaming quality selectors must declare `supportedDeviceTypes = listOf(DeviceType.PHONE)` so TV does not show an uneditable or broken row (#421).
 - **Adding a bounded `Int` preference needs `AppPreferences.bounded()` on both load and save.** Without clamping in `IntPreferenceBounds.kt`, the UI saves and displays raw out-of-range numbers such as `0 s` even if the consumer treats `0` as a minimum like `5 s` (#559).
 - **Sensitive keys live in the same `SharedPreferences` file.** `sessionAccessToken` and `mdbListApiKey` are stored in `AppPreferences` alongside UI toggles; keep `sharedpref` excluded in both `backup_rules.xml` and `data_extraction_rules.xml` (`DeviceTransferRulesTest`, #731).
-- **Adding a new `Preference` subclass requires updating both UI renderers.** `SettingsGroupCard.kt` (phone) and `TvSettingsPreference` / `TvSettingsDetails` in `TvSettingsLayout.kt` (TV) switch exhaustively over `Preference` subtypes (note TV currently omits `PreferenceDynamicSelect`, `PreferenceIntSelect`, `PreferenceAppLanguage`, and `PreferenceFileEdit`, relying on `supportedDeviceTypes = listOf(DeviceType.PHONE)`, because `TvSettingsPreference`'s `when` does not handle them if shown on TV).
+- **Adding a new `Preference` subclass requires updating both UI renderers.** `SettingsGroupCard.kt` (phone) and `TvSettingsPreference` / `TvSettingsDetails` in `TvSettingsLayout.kt` (TV) each have a `when` over the `Preference` subtypes. Neither is exhaustive: `Preference` is not sealed, so a new subclass compiles and shows no row until both get a branch. TV has no branch for `PreferenceDynamicSelect`, `PreferenceIntSelect`, `PreferenceAppLanguage` and `PreferenceFileEdit`: those rely on `supportedDeviceTypes = listOf(DeviceType.PHONE)` to stay off TV.
 - **`SharedPreferences` listeners and migrations.** `AppPreferences.observe` uses `OnSharedPreferenceChangeListener` inside `callbackFlow` (`SharedPreferences` holds weak references to listeners, so keep the flow collected). Startup migrations that flip a default (`migrateMpvAudioOutput`, `migrateMediaSegmentActions`) must keep a one-shot guard flag so a user's deliberate choice afterwards is not overwritten on the next launch.

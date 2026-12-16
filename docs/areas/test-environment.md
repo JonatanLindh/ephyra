@@ -1,6 +1,6 @@
 # Test server and emulators
 
-Status: machine check script (`scripts/doctor.sh`), throwaway Docker Jellyfin test server with generated edge-case media and TLS/tunnel helpers (`tools/test-server/`), and seven API 34 AVDs with TV D-pad and track-series scripts (`scripts/`). No app or Gradle module lives in this area. As of 2026-11-25 (`main`).
+Status: machine check script (`scripts/doctor.sh`), throwaway Docker Jellyfin test server with generated edge-case media and TLS/tunnel helpers (`tools/test-server/`), and seven API 34 AVDs with TV D-pad and track-series scripts (`scripts/`). No app or Gradle module lives in this area.
 
 ## Start here
 

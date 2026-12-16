@@ -108,7 +108,7 @@
           <h3>Downloads</h3>
           <ul>
             <li><strong>Resumable, with SD card support.</strong> Built on OkHttp, not Android's DownloadManager.</li>
-            <li><strong>A quality per download:</strong> the original, or a server conversion from 4K down to 360p.</li>
+            <li><strong>A quality per download:</strong> the original, or a bitrate limit from 120 Mbps down to 720 kbps that the server converts to.</li>
             <li>Whole seasons or series at once, or only their unwatched episodes, with a limit on concurrent downloads. Home videos and music videos too.</li>
             <li>A Downloads screen with progress per episode and per show, a storage breakdown, multi-select and undo.</li>
             <li><strong>Smart Downloads</strong> (opt-in) keeps the next episodes of what you're watching and removes them once watched.</li>
@@ -137,7 +137,7 @@
             <li>Version picker before playing, quality switch during playback, and a default quality for Wi-Fi and one for mobile data.</li>
             <li>Audio and subtitle choice remembered per series and per user.</li>
             <li><strong>Intros and credits:</strong> skip, ask or ignore per kind of segment, with the segments marked on the seek bar.</li>
-            <li>Plays on into the next season. Shuffle a show or a season. Chapter list. "Still watching?" after a run of autoplayed episodes.</li>
+            <li>Plays on into the next season. Shuffle a show or a season. Chapter list. "Still watching?" after a run of autoplayed episodes (opt-in).</li>
             <li><strong>"Up next"</strong> card with a countdown at the end of an episode. Sleep timer.</li>
             <li>Background audio with lock screen controls (opt-in).</li>
           </ul>
@@ -259,7 +259,7 @@
         <li>Library grid with an A to Z jump bar, a counter and the hide-watched filter.</li>
         <li>Episodes open in their season, details first. Cast rows and person pages.</li>
         <li>Player: D-pad seeking, media keys, trickplay thumbnails, an overlay with the series, end time, previous, next and the queue. Subtitle sync.</li>
-        <li>Refresh rate switching to match the video.</li>
+        <li>Optional refresh rate switching to match the video.</li>
         <li>Continue Watching and Next Up in the Android TV home screen's Watch Next row.</li>
         <li>Screensaver with your library's artwork. Optional theme music on show pages.</li>
         <li>Sleep timer, "Up next" card and profile PIN, as on the phone.</li>
@@ -301,7 +301,7 @@
         </div>
         <div class="card">
           <h3>Beta</h3>
-          <p>Every push to <code>main</code> publishes a prerelease. It installs as a separate app, <strong>Ephyra Beta</strong>, with its own data. Untested; expect bugs.</p>
+          <p>A change to the app that lands on <code>main</code> publishes a prerelease; one no user can notice waits for the next. It installs as a separate app, <strong>Ephyra Beta</strong>, with its own data. Untested; expect bugs.</p>
           <p>In Obtainium, add the repository again with <strong>Include prereleases</strong> on, filter release titles by <code>^Beta</code> and APKs by <code>-beta\.\d+-libre-arm64-v8a\.apk$</code>, or <code>-beta\.\d+-proprietary-arm64-v8a\.apk$</code> for Cast. <a href="guide/beta/">More about the beta</a>.</p>
         </div>
       </div>

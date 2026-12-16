@@ -21,7 +21,7 @@ All use `system-images;android-34;google_apis;x86_64` and `hw.keyboard = yes`. T
 ```bash
 export ANDROID_HOME="<path to the Android SDK>"
 
-scripts/avds.sh create [name|all]    # default: all four
+scripts/avds.sh create [name|all]    # default: all seven (the tablets, the phones and the TVs)
 scripts/avds.sh start ce_tablet_10   # cold boot, returns when booted
 scripts/avds.sh portrait ce_tablet_10
 scripts/avds.sh landscape ce_tablet_10
