@@ -114,19 +114,20 @@ EPHYRA_WRITE_GENERATED=1 ./gradlew :architecture:test --rerun --tests '*Generate
 
 ### Rough numbers
 
-Counted as `@Test` annotations in tracked files: about 2,850 in total. A contract suite runs
-once per subclass, so more tests run than are written.
+Counted as `@Test` annotations in tracked files: about 3,250 tests. A contract suite runs once
+per subclass, so more tests run than are written. `check-docs.py` counts them again on every
+pull request and fails when a number here is more than a fifth off.
 
 | Module | About | Module | About |
 |---|---:|---|---:|
-| `player/local` | 560 | `core` | 180 |
-| `app/tv` | 310 | `data` | 145 |
-| `app/phone` | 305 | `player/cast` | 135 |
-| `server/jellyfin` | 290 | `setup` | 130 |
-| `modes/film` | 245 | `domain` | 100 |
-| `downloads` | 180 | `application` | 85 |
-| `testing` (mostly the suites) | 70 | `architecture` | 55 |
-| `settings` | 25 | `ratings/mdblist` | 20 |
+| `player/local` | 430 | `core` | 185 |
+| `domain` | 355 | `player/cast` | 180 |
+| `application` | 345 | `data` | 150 |
+| `app/tv` | 320 | `setup` | 130 |
+| `app/phone` | 310 | `downloads` | 110 |
+| `server/jellyfin` | 290 | `testing` (mostly the suites) | 75 |
+| `modes/film` | 245 | `architecture` | 75 |
+| `settings` | 30 | `ratings/mdblist` | 20 |
 | `device` | 5 | | |
 
 ## Which test for which change

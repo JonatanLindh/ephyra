@@ -167,9 +167,9 @@ Kotlin and Jetpack Compose, with Hilt, Room, Navigation 3, Coil, Media3 (ExoPlay
 the versions are in [gradle/libs.versions.toml](gradle/libs.versions.toml), and
 [every module](docs/architecture/modules.md) is listed with what it depends on.
 
-- Ports and adapters, enforced by the build: [24 architecture rules](docs/architecture/rules.md)
+- Ports and adapters, enforced by the build: [29 architecture rules](docs/architecture/rules.md)
   run with the unit tests, so a screen cannot reach the Jellyfin SDK or the database around a port.
-- [About 2,800 unit tests](docs/testing.md), run on every pull request that changes code, with
+- [About 3,250 unit tests](docs/testing.md), run on every pull request that changes code, with
   contract suites that a server adapter has to pass.
 - Two player engines, ExoPlayer and mpv, behind one interface.
 - Translations in 36 languages, checked on every pull request
