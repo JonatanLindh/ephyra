@@ -7,8 +7,9 @@ called Findroid CE.
 
 The two below were checked against `main` on 2026-12-16 and are still as described. Neither has an
 issue yet; when one is decided, open an issue for the work and remove it here. A third, setup-02
-(the active user can delete themselves), was decided in code: the delete ends the session on the
-server and clears the current user and the token (#334).
+(the active user can delete themselves), was decided in code: the delete asks the server to end
+the session, which fails silently when the server does not answer, and clears the current user and
+the token (#334).
 
 ## data-02 — `OnConflictStrategy.IGNORE` on the download inserts
 

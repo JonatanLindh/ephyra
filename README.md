@@ -47,7 +47,7 @@ Android 10 or newer (Android 9 on TV).
 
 Phones and tablets take a `-libre-` file, or `-proprietary-` for Google Cast; Android TV takes a
 `-libre-tv-` file. The [install guide](https://midasvo.nl/ephyra/guide/install/) has the
-Obtainium filter per device, the two variants and the stores. Every change to the app is also published as
+Obtainium filter per device, the two variants and the stores. A change to the app is also published as
 a [beta](https://midasvo.nl/ephyra/guide/beta/) that installs next to the stable app. Coming
 from Findroid CE, the update installs over it and
 [keeps everything](https://midasvo.nl/ephyra/guide/findroid/#moving-over).

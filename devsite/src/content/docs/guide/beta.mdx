@@ -5,7 +5,8 @@ description: The beta of Ephyra, a build of every change, installed next to the 
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 
-Every change to the app that lands on `main` publishes a prerelease, `v<next version>-beta.<n>`. It
+A change to the app that lands on `main` publishes a prerelease, `v<next version>-beta.<n>`. A
+change no user can notice, such as a refactoring or new tests, waits for the next one. It
 installs as a separate app, **Ephyra Beta**, with its own login, settings and downloads, so it
 does not touch the stable app.
 

@@ -2,7 +2,7 @@
 
 What is in this folder, and whether it is still kept up to date. The
 [development site](https://midasvo.nl/ephyra/dev/) shows the pages under "Start here" and
-"Architecture" and the decision records; the rest is read here.
+"Architecture", the decision records and the visual identity; the rest is read here.
 
 ## Start here
 

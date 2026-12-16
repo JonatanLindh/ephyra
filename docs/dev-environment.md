@@ -28,6 +28,9 @@ On Windows, from Git Bash or PowerShell:
 wsl.exe -- bash tools/test-server/setup.sh
 ```
 
+That runs in WSL's default distribution. When Docker is in another one, name it in every `wsl.exe`
+command here: `wsl.exe -d <name> -- …` (`scripts/doctor.sh` takes it from `EPHYRA_WSL_DISTRO`).
+
 The first run takes about two and a half minutes plus the image download: it pulls the Jellyfin image,
 generates the media with the ffmpeg inside that image, starts the container, runs the setup
 wizard through the API, adds the libraries and users, and waits for the library scan. Run it
@@ -64,7 +67,7 @@ library, not through the app's HTTP client, so a test over http says nothing abo
 - The address is public while the tunnel runs, and the user `nopass` has no password. Close it
   with `setup.sh https stop` when the test is done. It is a new address every time.
 - On Windows the tunnel dies when WSL shuts down for being idle. Keep WSL awake for as long as
-  the test takes, for example with `wsl -d Ubuntu -- sleep 3600` in a second terminal.
+  the test takes, for example with `wsl.exe -- sleep 3600` in a second terminal.
 - The tunnel belongs to the server it was started for: `setup.sh stop` and `wipe` close it, and
   after the server has restarted for another reason (a reboot, WSL waking up) run `setup.sh https`
   again. `setup.sh status` shows whether one is up.

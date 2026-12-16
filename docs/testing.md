@@ -117,7 +117,8 @@ EPHYRA_WRITE_GENERATED=1 ./gradlew :architecture:test --rerun --tests '*Generate
 
 Counted as `@Test` annotations in tracked files: about 3,250 tests. A contract suite runs once
 per subclass, so more tests run than are written. `check-docs.py` counts them again on every
-pull request and fails when a number here is more than a fifth off.
+pull request. It fails when the total is more than a tenth off, or a row of the table by more than
+a fifth and more than 15 tests.
 
 | Module | About | Module | About |
 |---|---:|---|---:|
@@ -213,7 +214,7 @@ git fetch upstream main --depth=1
 | `build.yaml` | Pull requests and pushes to `main`, unless only docs-like paths changed | `check-translations.py`; a debug build of every app variant; `./gradlew testDebugUnitTest --continue`, with a table of the test counts per module in the run's summary and the reports uploaded when a test fails |
 | `format.yaml` | When a Kotlin file or `gradle/libs.versions.toml` changes | `./gradlew ktfmtCheck` |
 | `docs.yml` | Every pull request and every push to `main` | `check-docs.py`; on a pull request also `check-guides-follow.py`, and `GeneratedDocsTest` when the pull request changes a generated file |
-| `pages.yml` | A pull request or a push to `main` that touches `docs/`, `devsite/`, `site/`, the screenshots, `images/readme/` or `CLAUDE.md` | Validates the LikeC4 model, checks the README's radar against `docs/features.yaml` and builds the site. Only a push to `main` publishes it |
+| `pages.yml` | A pull request or a push to `main` that touches `docs/`, `devsite/`, `site/`, the screenshots, `images/readme/` or `CLAUDE.md`, and a run started by hand | Validates the LikeC4 model, checks the README's radar against `docs/features.yaml` and builds the site. A pull request only builds; a push to `main` and a run by hand also publish |
 
 The build jobs do not compile the test sources, so a test that stops compiling shows up only in
 the unit test job. A pull request that changes only docs runs no unit tests. `main` has no

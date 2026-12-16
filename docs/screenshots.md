@@ -8,7 +8,7 @@ the demo account can't download (`EnableContentDownloading` is off in its policy
 from the maintainer's own server. The four Cast shots (`cast-devices`, `cast-mini`, `cast-player`
 and `tablet-cast`) are the other: an emulator finds no receivers, so they are taken on a debug
 build of the `proprietary` flavor with the stand-in receivers (`adb shell setprop debug.ephyra.cast
-fake`, which gives "Living room TV" and "Bedroom").
+fake`, then start the app again; it gives "Living room TV" and "Bedroom").
 
 Where they live:
 

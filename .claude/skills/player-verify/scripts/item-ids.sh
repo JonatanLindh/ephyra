@@ -12,5 +12,5 @@ set -eu
 cd "$(dirname "$0")/../../../.."
 python3 tools/test-server/api.py --as "$1" --pick Id,Type,Name \
   '/Users/{userId}/Items?Recursive=true&IncludeItemTypes=Movie,Episode&SortBy=SortName' |
-  grep -E "	(Plain Movie|Short Movie|Long Movie|Broken Movie|q837 (Low|Mid|High) Movie|Versions Movie|Tracks Movie|Hdr Ten Movie|Hevc Movie|Av1 Movie|Resume Show|Test Show - S0[12]|Chapters Show|Tracks Show)" ||
+  grep -E "	(Plain Movie|Short Movie|Long Movie|Broken Movie|q837 (Low|Mid|High) Movie|Versions Movie|Tracks Movie|Image Subs Movie|Hdr Ten Movie|Hevc Movie|Av1 Movie|Resume Show|Test Show - S0[12]|Chapters Show|Tracks Show)" ||
   echo "none of the player items: is this the test server (tools/test-server/setup.sh status)?"

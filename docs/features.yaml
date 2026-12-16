@@ -91,7 +91,7 @@ features:
   - id: downloads-dolby-vision
     area: downloads
     title: Dolby Vision downloads that play on any device
-    text: A Dolby Vision file downloads as a converted, compatible copy. Switch it off to keep the original.
+    text: A Dolby Vision file downloads as a converted, compatible copy. To keep the original, switch this off and pick Original.
     setting: Settings → Downloads → Transcode Dolby Vision downloads
     on: [phone, tablet]
   - id: downloads-videos
@@ -118,7 +118,7 @@ features:
   - id: quality-switch
     area: playback
     title: Change the video quality while playing
-    text: The player says what plays now, the original or a copy the server converts, with its resolution and bitrate.
+    text: The player says what plays now, the original or a copy the server converts, with its resolution and, when it knows one, the bitrate or the limit the copy stays under.
     on: [phone, tablet]
   - id: quality-default
     area: playback

@@ -81,8 +81,9 @@ app/phone, app/tv   (composition root, screens)
   Since #969 also `StorageVolumesImpl` (behind `StorageVolumes`: the storage the downloads are
   on, and its free space, for the Downloads screen).
 - `http` (#964): `MediaHttpClient`, the API's OkHttp client, which `server/jellyfin` provides and
-  `player/local` streams over. It is a module of its own because no port may name a library type
-  (R19).
+  `player/local` takes. ExoPlayer streams the media over it. mpv gets the media's address and
+  opens it with its own network code, so a problem with an mpv stream is not in this client. It is
+  a module of its own because no port may name a library type (R19).
 - `downloads`: the download engine and queue, out of `core` and only linked by `app/phone` (`core` and `modes/film` use `DownloadQueuePort`, `DownloadDeleter`, and `SmartDownloadChecker` in `application`; `app/tv` binds no-ops, #1048).
 - `player/local`: ExoPlayer and mpv behind `PlayerEngine`; playback logic in
   `player/local/.../domain/` (`PlaylistManager`, …). The playback reports are a service of
