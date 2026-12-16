@@ -17,8 +17,8 @@ For each file in CHECKED it reports:
 and for docs/README.md: a file or folder directly under docs/ that it does not name;
 and for docs/areas.yaml: unknown or missing fields, 3 to 8 `paths` that exist and are not a whole
 module (unless the module is the area, such as `downloads/`), `docs` that exist, `rules` that are
-R-numbers rules.md lists, `tests` that are Gradle commands passing the checks above, and a guide in
-docs/areas/ without an entry.
+R-numbers rules.md lists and include every rule the area's guide explains under "## Rules", `tests`
+that are Gradle commands passing the checks above, and a guide in docs/areas/ without an entry.
 
 Run from anywhere: `python3 .claude/skills/start-work/scripts/check-docs.py`. It reads only files git tracks, needs no
 packages, and takes about a second. CI runs it on every pull request (.github/workflows/docs.yml).
@@ -473,6 +473,14 @@ def check_areas(rel: str, text: str) -> list[str]:
                 problems.append(f"area {area}: rule `{rule}` is not an R-number")
             elif rule not in RULES:
                 problems.append(f"area {area}: rule {rule} is not in docs/architecture/rules.md")
+        guide = f"docs/areas/{area}.md"
+        if guide in FILE_SET:
+            section = re.search(
+                r"^## Rules\n(.*?)(?=^## |\Z)", (ROOT / guide).read_text("utf-8"), re.M | re.S
+            )
+            named = set(re.findall(r"\bR\d+\b", section.group(1))) if section else set()
+            for rule in sorted(named - set(area_list(entry, "rules")), key=lambda r: int(r[1:])):
+                problems.append(f"area {area}: {guide} explains {rule} under \"Rules\", the entry's `rules` leaves it out")
         tests = area_list(entry, "tests")
         sub: list[str] = []
         for command in tests:

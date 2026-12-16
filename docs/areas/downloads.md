@@ -24,7 +24,7 @@ sequenceDiagram
     participant UI as Download action
     participant Q as DownloadQueue
     participant D as DownloaderImpl
-    participant Server as MediaRepository
+    participant Server as MediaRepositoryImpl
     participant E as MediaDownloadEngine
     participant Disk as Files
     participant Store as Room stores
@@ -92,7 +92,7 @@ Strings: the English CE strings of the module are in `downloads/src/main/res/val
 ## Rules
 
 - **R13**: only `DownloadState.kt` names the `.download` suffix, also inside SQL. Ask `ItemSource.downloadState` or `DownloadFiles`.
-- **R15**: `downloads` does not depend on `data`, `server/jellyfin`, `core` or an app outside its tests; no file outside `downloads` names `DownloaderImpl`, `MediaDownloadEngine`, `ResumeValidatorStore`, `SharedPreferencesResumeValidatorStore`, `DownloadHttpClient` or `ImagesDownloaderWorker`. Others use `Downloader`, `DownloadQueue`, `SmartDownloads`.
+- **R15**: `downloads` does not depend on `data`, `server/jellyfin`, `core` or an app outside its tests; no file outside `downloads` names `DownloaderImpl`, `MediaDownloadEngine`, `ResumeValidatorStore`, `SharedPreferencesResumeValidatorStore`, `DownloadHttpClient` or `ImagesDownloaderWorker`. Others use `DownloadQueuePort`, `DownloadDeleter` and `SmartDownloadChecker` in `application`, which the TV app binds as no-ops; only `app/phone` (`BaseApplication`) names `DownloadQueue` and `SmartDownloads`.
 - **R24**: `DownloadQueue`, its Android side `DownloadQueueAndroid.kt` (at most 150 lines, ADR 0003) and `DownloaderImpl` may not grow past their line ceilings in `architecture/size-ceilings.txt` (ADR 0003, #970). The steps of the ADR lower them.
 - **R9, R4**: only the apps depend on `data`; only `data` imports `ServerDatabaseDao`. Room access goes through the roles of the download store.
 - **R10**: ids are value classes (`ItemId`, `MediaSourceId`, `MediaStreamId`, … in `domain/.../domain/common/model/Ids.kt`); no `java.util.UUID` and no `String` id outside the adapter. Don't add a line to `architecture/baseline/` to get past it.
@@ -160,7 +160,7 @@ Then on an emulator: start a download, cut the server off with `iptables` (see a
 - [#901](https://github.com/midasvo/ephyra/issues/901) / [#914](https://github.com/midasvo/ephyra/pull/914): `downloads` as its own module (R15).
 - [#918](https://github.com/midasvo/ephyra/issues/918) / [#926](https://github.com/midasvo/ephyra/pull/926): the engine reads its settings through `DownloadSettings` (part 2; part 1 is [#927](https://github.com/midasvo/ephyra/pull/927), and rule R17 now guards both).
 - [#1002](https://github.com/midasvo/ephyra/issues/1002): `DownloadQueue.startDownload` keeps the pending row until `downloadItem` writes a source row, so a start that fails online while the server is away survives process death (`restoreAll` skips any pending row whose item already has an active source).
-- ADRs: [`docs/architecture/adr/0002-hexagonal-ddd.md`](../architecture/adr/0002-hexagonal-ddd.md); T5, T7 and T9 in [`docs/architecture/5-hexagonal-ddd.md`](../architecture/5-hexagonal-ddd.md). Proposed: [`docs/architecture/adr/0003-playback-and-download-use-cases.md`](../architecture/adr/0003-playback-and-download-use-cases.md) ([#970](https://github.com/midasvo/ephyra/issues/970)), the life of one download as a state machine in `domain` and the queue as a service in `application`, without a Room schema change of its own (#1124 added schema 23 outside the series).
+- ADRs: [`docs/architecture/adr/0002-hexagonal-ddd.md`](../architecture/adr/0002-hexagonal-ddd.md); T5, T7 and T9 in [`docs/architecture/5-hexagonal-ddd.md`](../architecture/5-hexagonal-ddd.md). Built: [`docs/architecture/adr/0003-playback-and-download-use-cases.md`](../architecture/adr/0003-playback-and-download-use-cases.md) ([#970](https://github.com/midasvo/ephyra/issues/970)), the life of one download as a state machine in `domain` and the queue as a service in `application`, without a Room schema change of its own (#1124 added schema 23 outside the series).
 
 ## Pitfalls
 
