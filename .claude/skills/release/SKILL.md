@@ -48,8 +48,8 @@ because `main` is checked out in the main checkout.
 
 ### 1b. Smoke test what will ship
 
-Before the version is picked, play something on the build users will get. It takes about half
-an hour on emulators (the `test-devices` and `test-server` skills) and it is the one check that
+Before the version is picked, play something on the build users will get. It runs on
+emulators (the `test-devices` and `test-server` skills) and it is the one check that
 runs the minified app against a server the way a user does. It was added after #960: 2.9.0
 shipped with every test on a debug build over http.
 
@@ -67,6 +67,18 @@ shipped with every test on a debug build over http.
   | one of them | either | start a download, wait until it is finished, play it with the server stopped |
 
   On the TV emulator: one item from 0 and one resume.
+- **The oldest and newest Android versions.** The runs above are on Android 14, and 2.2 shipped a
+  crash on the first key press that only Android 10 and 11 had (#350). So run the same build on
+  these too; how to make the emulators is in `docs/dev-environment.md`, "Older Android versions":
+
+  | Emulator | Player | What |
+  |---|---|---|
+  | Phone, API 29 (the oldest the app supports) | ExoPlayer and mpv | sign in, an item from 0, then volume up, volume down and play/pause |
+  | Phone, API 37 (the target version) | mpv (ExoPlayer can't decode H.264 on that image) | the same |
+  | TV, API 28 (the oldest the app supports) | ExoPlayer | the same |
+
+  Afterwards `adb -s <serial> logcat -b crash -d` has to be empty of the app. When `MIN_SDK`,
+  `PHONE_MIN_SDK` or the target version in `Versions.kt` changes, change this table with it.
 - **A player change since the last release** (`git log "$last"..origin/main -- player/local`)
   also gets `docs/mpv-checklist.md`, on both backends.
 - **Cast** cannot be tested on an emulator. If `player/cast` or the Cast part of the adapter
