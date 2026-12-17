@@ -359,8 +359,12 @@ class JellyfinDeviceProfiles {
         /**
          * Containers media3 reads the Dolby Vision configuration from. Without it (MPEG-TS, for
          * one) ExoPlayer sees a plain HEVC or AV1 stream and never picks the DV decoder.
+         *
+         * `3gp` is one of the names the server gives an MP4 (`mov,mp4,m4a,3gp,3g2,mj2`), and it
+         * applies the codec profile of every name: without it no Dolby Vision MP4 direct-plays
+         * (#1183).
          */
-        private val DOLBY_VISION_CONTAINERS = setOf("mp4", "fmp4", "webm", "mkv")
+        private val DOLBY_VISION_CONTAINERS = setOf("mp4", "fmp4", "webm", "mkv", "3gp")
 
         // Bitrate ceilings, taken from jellyfin-web's browserDeviceProfile.js.
         private const val MAX_STREAMING_BITRATE = 120_000_000

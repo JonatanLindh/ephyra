@@ -133,8 +133,40 @@ class JellyfinDeviceProfilesTest {
 
         assertTrue("DOVI" in rangeTypes(profile, "hevc", container = "mkv"))
         assertTrue("DOVI" in rangeTypes(profile, "hevc", container = "mp4"))
+        assertTrue("DOVI" in rangeTypes(profile, "hevc", container = "3gp"))
         assertFalse("DOVI" in rangeTypes(profile, "hevc", container = "mpegts"))
-        assertFalse("DOVI" in rangeTypes(profile, "hevc", container = "3gp"))
+    }
+
+    @Test
+    fun `every codec profile the server matches to an mp4 allows the same`() {
+        // The server gives an MP4 every name ffprobe has for the format and applies the codec
+        // profile of each one, so the strictest decides. 3gp without the Dolby Vision ranges kept
+        // every Dolby Vision MP4 out of direct play (#1183).
+        val mp4Names = "mov,mp4,m4a,3gp,3g2,mj2".split(",")
+        val profiles =
+            mapOf(
+                "a Dolby Vision decoder" to
+                    JellyfinDeviceProfiles.buildDeviceProfile(
+                        probedWithDolbyVision(5 to uhd60, 7 to uhd60, 8 to uhd60)
+                    ),
+                "the profile 7 base layer" to
+                    JellyfinDeviceProfiles.buildDeviceProfile(
+                        probedWithDolbyVision(),
+                        dolbyVisionBaseLayer = true,
+                    ),
+            )
+
+        for ((name, profile) in profiles) {
+            val hevc = profile.codecProfiles.filter { it.codec == "hevc" }
+            val mp4 = hevc.filter { it.container == "mp4" }.map { it.copy(container = null) }
+            for (container in hevc.mapNotNull { it.container }.filter { it in mp4Names }) {
+                assertEquals(
+                    mp4,
+                    hevc.filter { it.container == container }.map { it.copy(container = null) },
+                    message = "$container with $name",
+                )
+            }
+        }
     }
 
     @Test
