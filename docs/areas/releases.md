@@ -146,13 +146,17 @@ The output goes to `fdroid/repo/` of the composed site. Then `--check-size` adds
 
 **Pull requests** get no secret. One that changes the script or `pages.yml` builds the repository with a throwaway key (`--throwaway-key`), so `fdroid update` and the checks run on the real releases. The unit tests (`python3 -m unittest discover -s .github/scripts/fdroid-repo`) run on every Pages pull request.
 
-**Switches** (repository variables): `FDROID_REPO=off` deploys the site without the repository; `FDROID_PLATFORMS` is `phone` by default, `phone,tv` adds the TV APKs.
+**Switches** (repository variables): `FDROID_REPO=off` deploys the site without the repository; `FDROID_PLATFORMS` is `phone` by default, `phone,tv` adds the TV APKs; `FDROID_SKIP_TAGS` (comma-separated tags) leaves out a release whose assets are broken, so one bad release does not hold up every deploy of the site. A broken release gets a new patch version (a tag never moves); once that one and the release before the broken one are the newest two, the entry can go.
+
+**The links.** The download page links to `fdroidrepos://midasvo.nl/ephyra/fdroid/repo?fingerprint=…`, a scheme F-Droid registers. The `https://` form opens in the browser on Android 12 and later, because midasvo.nl is no verified App Link for F-Droid, so it is only in the QR code, for F-Droid's own scanner. In a browser it shows the page `fdroid update` writes, `repo/index.html`.
 
 **The key.** The index is signed with a key of its own, not the app's release key and not the Play upload key: a PKCS12 keystore with a 4096-bit RSA key, made on 2026-12-17. Its certificate's SHA-256 is `F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43`; that is the fingerprint in the import link, and `REPO_FINGERPRINT` in the script refuses any other key. In CI it is in the secrets `FDROID_REPO_KEYSTORE_BASE64`, `FDROID_REPO_KEYSTORE_PASSWORD` (store and key) and `FDROID_REPO_KEY_ALIAS`, which only the publishing step of `pages.yml` reads; it decodes the key under `$RUNNER_TEMP` and deletes it afterwards. The maintainer keeps a backup of the keystore, its password and alias outside GitHub. To restore: set the three secrets from the backup (`base64 -w0 <keystore>` for the first) and run `gh workflow run pages.yml`. A lost key cannot be replaced without breaking every client: a new key means a new fingerprint, and everyone has to remove the repository and add it again. Then change `REPO_FINGERPRINT`, the links, the QR code (made with [segno](https://pypi.org/project/segno/)) and this section together.
 
 **Retention.** Two complete versions per platform, never an archive: the next release drops the oldest one from the index and the site. Older APKs stay on GitHub Releases. Nothing of it is committed to Git.
 
 **Size and bandwidth.** GitHub Pages allows a 1 GB site and about 100 GB of traffic a month. Two phone releases are about 375 MB; with TV it would be about 730 MB. At about 45 MB per install, some 2,000 installs or updates a month use the whole bandwidth. When the run summary shows the site near the limit, or GitHub warns about the traffic, keep one release instead of two, drop the x86 ABIs, or move the repository to other hosting (the URL in the clients would change with it, so a redirect from the old address is needed).
+
+**After a release** the `release` skill checks the published index with `python3 .github/scripts/fdroid-repo/build.py --check-live <version>` (step 5b).
 
 **Retrying by hand.** `gh workflow run pages.yml` builds the site and the repository from the current releases; it creates and moves no tag. A failed run after a release: read its summary, fix the cause (a missing APK is fixed by rerunning the failed jobs of `release.yml`), then run it again.
 

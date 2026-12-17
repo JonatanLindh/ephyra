@@ -4,6 +4,7 @@
     python3 .github/scripts/fdroid-repo/build.py OUT [--cache DIR] [--platforms phone,tv]
                                                      [--keep 2] [--throwaway-key]
     python3 .github/scripts/fdroid-repo/build.py --check-size SITE [--limit BYTES]
+    python3 .github/scripts/fdroid-repo/build.py --check-live X.Y.Z
 
 It takes the newest `--keep` stable releases (vX.Y.Z, not a draft or prerelease) that are
 complete for each platform, downloads their libre APKs, checks every one against the release's
@@ -23,8 +24,13 @@ key never reaches the clients. `--throwaway-key` signs with a new key instead, f
 Needs `fdroid` (pip install fdroidserver), a JDK, and the Android SDK's build-tools (apksigner,
 aapt2) under ANDROID_HOME. GITHUB_TOKEN (or `gh auth token`) for the GitHub API.
 
+A release can be left out with `--skip-tags` (in CI the repository variable FDROID_SKIP_TAGS), for
+one whose assets are broken and that a newer patch release replaces: it then counts as if it were
+not there.
+
 `--check-size` adds up the files of a composed site and fails when it is over the GitHub Pages
-limit, so that the deploy never fails half-way.
+limit, so that the deploy never fails half-way. `--check-live` reads the published index and fails
+unless it has the version (the release skill runs it after a release).
 """
 
 import argparse
@@ -96,7 +102,7 @@ def stable_releases(releases):
     return [release for _, release in stable]
 
 
-def select(releases, platforms, keep):
+def select(releases, platforms, keep, skip_tags=()):
     """Picks the newest `keep` complete releases per platform.
 
     Returns {platform: [(version, release, [apk names])]}, newest first. A release without its
@@ -107,6 +113,9 @@ def select(releases, platforms, keep):
     for release in stable_releases(releases):
         tag = release["tag_name"]
         version = tag[1:]
+        if tag in skip_tags:
+            log(f"{tag}: left out (skip list)")
+            continue
         assets = {asset["name"] for asset in release.get("assets", [])}
         if sums_name(tag) not in assets:
             log(f"{tag}: no {sums_name(tag)} yet, passed over (still being published?)")
@@ -407,9 +416,9 @@ def summary(lines):
             f.write(text)
 
 
-def build(out, cache, platforms, keep, use_throwaway_key, releases=None):
+def build(out, cache, platforms, keep, use_throwaway_key, releases=None, skip_tags=()):
     releases = releases if releases is not None else fetch_releases()
-    chosen = select(releases, platforms, keep)
+    chosen = select(releases, platforms, keep, skip_tags)
     for platform, entries in chosen.items():
         log(f"{platform}: {', '.join('v' + v for v, _, _ in entries)}")
     apks = fetch_apks(chosen, cache)
@@ -449,6 +458,22 @@ def build(out, cache, platforms, keep, use_throwaway_key, releases=None):
     summary(lines)
 
 
+def check_live(version):
+    """Fails unless the published index has the version (phone, and TV when it is there)."""
+    request = urllib.request.Request(f"{REPO_URL}/index-v2.json",
+                                     headers={"User-Agent": "ephyra-fdroid-repo"})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as r:
+            index = json.load(r)
+    except OSError as error:  # URLError and HTTPError are OSErrors
+        raise RepoError(f"{REPO_URL}/index-v2.json: {error}") from error
+    versions = index.get("packages", {}).get(APP_ID, {}).get("versions", {}).values()
+    names = sorted({v["manifest"]["versionName"] for v in versions})
+    log(f"{REPO_URL}: {', '.join(names)}")
+    if version not in names:
+        raise RepoError(f"the published repository has no {version} yet: check the Pages run")
+
+
 def check_size(site, limit):
     total = sum(p.stat().st_size for p in Path(site).rglob("*") if p.is_file())
     fdroid = Path(site) / "fdroid"
@@ -472,12 +497,17 @@ def main():
     parser.add_argument("--keep", type=int, default=2)
     parser.add_argument("--throwaway-key", action="store_true")
     parser.add_argument("--releases-json", type=Path, help="use this release list (tests)")
+    parser.add_argument("--skip-tags", default="", help="comma-separated tags to leave out")
+    parser.add_argument("--check-live", metavar="X.Y.Z")
     parser.add_argument("--check-size", type=Path, metavar="SITE")
     parser.add_argument("--limit", type=int, default=SIZE_LIMIT)
     args = parser.parse_args()
     try:
         if args.check_size:
             check_size(args.check_size, args.limit)
+            return
+        if args.check_live:
+            check_live(args.check_live)
             return
         if not args.out:
             parser.error("OUT is required")
@@ -486,7 +516,8 @@ def main():
         if unknown or not platforms:
             parser.error(f"platforms are {', '.join(PLATFORMS)}, not {', '.join(unknown) or 'none'}")
         releases = json.loads(args.releases_json.read_text()) if args.releases_json else None
-        build(args.out, args.cache, platforms, args.keep, args.throwaway_key, releases)
+        skip = {t.strip() for t in args.skip_tags.split(",") if t.strip()}
+        build(args.out, args.cache, platforms, args.keep, args.throwaway_key, releases, skip)
     except RepoError as error:
         print(f"::error::{error}", file=sys.stderr)
         sys.exit(1)

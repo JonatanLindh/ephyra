@@ -92,6 +92,12 @@ class SelectTest(unittest.TestCase):
         chosen = select([release("v2.11.1")], ["phone"], 2)
         self.assertEqual(chosen["phone"][0][2], [f"ephyra-v2.11.1-libre-{abi}.apk" for abi in ABIS])
 
+    def test_skipped_tag_is_left_out(self):
+        releases = [release("v2.12.0", drop=["ephyra-v2.12.0-libre-x86.apk"]), release("v2.12.1"),
+                    release("v2.11.1")]
+        chosen = select(releases, ["phone"], 2, skip_tags={"v2.12.0"})
+        self.assertEqual(versions(chosen, "phone"), ["2.12.1", "2.11.1"])
+
     def test_no_release_is_an_error(self):
         with self.assertRaises(RepoError):
             select([release("v2.12.0-beta.1", prerelease=True)], ["phone"], 2)
