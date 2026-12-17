@@ -43,6 +43,7 @@ Android 10 or newer (Android 9 on TV).
 |---|---|---|
 | **Obtainium** | Add `https://github.com/midasvo/ephyra` and set the APK filter for your device | Obtainium finds them; you confirm the install |
 | **Releases** | Download the APK from [Releases](https://github.com/midasvo/ephyra/releases/latest) | By hand |
+| **Google Play** | Closed test for now: [join as a tester](https://github.com/midasvo/ephyra/discussions/1184), Google needs 12 testers for 14 days before a public release | The Play Store |
 | **F-Droid** | Not yet: [submitted](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048), waiting for review | |
 
 Phones and tablets take a `-libre-` file, or `-proprietary-` for Google Cast; Android TV takes a
