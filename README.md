@@ -216,6 +216,42 @@ conventions. With JDK 21 and the Android SDK, this builds the phone app:
 ./gradlew :app:phone:assembleLibreDebug
 ```
 
+## Contributors
+
+Thanks to everyone who has contributed directly to Ephyra, including those who opened issues! Contributions of all kinds are welcome. Findroid and its contributors are credited above.
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/midasvo"><img src="https://avatars.githubusercontent.com/u/5385755?v=4&size=100" width="100px" height="100px" alt="midasvo"/><br /><sub><b>midasvo</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/jaretclifton"><img src="https://avatars.githubusercontent.com/u/20193366?v=4&size=100" width="100px" height="100px" alt="jaretclifton"/><br /><sub><b>jaretclifton</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/jorritsmit"><img src="https://avatars.githubusercontent.com/u/6299705?v=4&size=100" width="100px" height="100px" alt="jorritsmit"/><br /><sub><b>jorritsmit</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kaixuantan"><img src="https://avatars.githubusercontent.com/u/116151241?v=4&size=100" width="100px" height="100px" alt="kaixuantan"/><br /><sub><b>kaixuantan</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Emeseis"><img src="https://avatars.githubusercontent.com/u/86501554?v=4&size=100" width="100px" height="100px" alt="Emeseis"/><br /><sub><b>Emeseis</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/itsmrwalsh"><img src="https://avatars.githubusercontent.com/u/8258427?v=4&size=100" width="100px" height="100px" alt="itsmrwalsh"/><br /><sub><b>itsmrwalsh</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/BredMan0"><img src="https://avatars.githubusercontent.com/u/154546566?v=4&size=100" width="100px" height="100px" alt="BredMan0"/><br /><sub><b>BredMan0</b></sub></a><br /></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/craigchandler"><img src="https://avatars.githubusercontent.com/u/4081451?v=4&size=100" width="100px" height="100px" alt="Craig Chandler"/><br /><sub><b>Craig Chandler</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/DrHurt"><img src="https://avatars.githubusercontent.com/u/13777925?v=4&size=100" width="100px" height="100px" alt="DrHurt"/><br /><sub><b>DrHurt</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/lukeliu01"><img src="https://avatars.githubusercontent.com/u/69196223?v=4&size=100" width="100px" height="100px" alt="lukeliu01"/><br /><sub><b>lukeliu01</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/marcusai"><img src="https://avatars.githubusercontent.com/u/10726634?v=4&size=100" width="100px" height="100px" alt="Marcus Aidley"/><br /><sub><b>Marcus Aidley</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Simsala91"><img src="https://avatars.githubusercontent.com/u/17149377?v=4&size=100" width="100px" height="100px" alt="Simsala91"/><br /><sub><b>Simsala91</b></sub></a><br /></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/SinTan1729"><img src="https://avatars.githubusercontent.com/u/35728385?v=4&size=100" width="100px" height="100px" alt="Sayantan Santra"/><br /><sub><b>Sayantan Santra</b></sub></a><br /></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+Add or update contributors with the [All Contributors CLI](https://allcontributors.org/en/cli/usage/).
+
 ## Privacy
 
 Ephyra collects nothing. It talks to the Jellyfin servers you add, and to MDBList only if you
