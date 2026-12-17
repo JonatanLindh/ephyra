@@ -134,7 +134,8 @@ has the AVD script, the demo-mode commands and the crop.
 | Ads | No ads |
 | Content rating | Media player; no user-generated content shared by the app |
 | Target audience | 18 and over only, so the Families policy doesn't apply |
-| Data safety | No data collected or shared; data goes only to the user's own server. **Review before the first proprietary upload:** the phone bundle now contains the Google Play services Cast SDK, so check the Data safety form and the Play Console's SDK and declaration pages against what that SDK does, and update the answer if needed |
+| Data safety | Collected, not shared: *App activity → App interactions* and *App info and performance → Diagnostics*, both required, for analytics, not ephemeral. These come from the Google Cast SDK in the `proprietary` phone bundle, which sends anonymous usage and diagnostic logs to Google ([Google's disclosure](https://developers.google.com/cast/docs/android_sender/data_disclosure)). Encrypted in transit; the app creates no accounts, and users sign in with an account made outside the app (their Jellyfin server's). The Jellyfin server and the optional MDBList ratings (the user's own key) are not declared: the user picks both. Revisit this if a new SDK joins the phone bundle |
+| Advertising ID | Not used. The merged manifest of the `proprietary` bundle has no `com.google.android.gms.permission.AD_ID`; if a dependency ever adds it, change this answer |
 | Foreground services | `dataSync` for downloads, `mediaPlayback` for playback, each with a short video |
 
 ## Closed test

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ephyra privacy policy</title>
-  <meta name="description" content="Ephyra collects nothing. It talks to the Jellyfin servers you add, and to MDBList only if you switch on external ratings.">
+  <meta name="description" content="Ephyra sends nothing to its developer. It talks to the Jellyfin servers you add, to MDBList only if you switch on external ratings, and in its Cast build Google's Cast SDK sends anonymous usage logs to Google.">
   <link rel="canonical" href="https://midasvo.nl/ephyra/privacy.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ephyra privacy policy">
   <meta property="og:site_name" content="Ephyra">
-  <meta property="og:description" content="Ephyra collects nothing. It talks to the Jellyfin servers you add, and to MDBList only if you switch on external ratings.">
+  <meta property="og:description" content="Ephyra sends nothing to its developer. It talks to the Jellyfin servers you add, to MDBList only if you switch on external ratings, and in its Cast build Google's Cast SDK sends anonymous usage logs to Google.">
   <meta property="og:url" content="https://midasvo.nl/ephyra/privacy.html">
   <meta property="og:image" content="https://midasvo.nl/ephyra/images/branding/ephyra-feature-graphic.png">
   <meta name="color-scheme" content="dark light">
@@ -32,22 +32,23 @@
 
   <main class="prose">
     <h1>Privacy policy</h1>
-    <p class="meta">Effective <time datetime="2026-11-24">November 24, 2026</time></p>
+    <p class="meta">Effective <time datetime="2026-12-17">December 17, 2026</time></p>
 
     <p>This privacy policy applies to the Ephyra app for Android phones, tablets and Android TV
       (application ID <code>nl.midasvo.findroid.ce</code>, formerly Findroid CE). Ephyra is a
       community fork of Findroid, published by midasvo.</p>
 
     <h2>What we collect</h2>
-    <p>Nothing. Ephyra does not collect or store any personal information for the developer, and
-      the developer receives nothing from the app. It has no analytics, no advertising and no crash
-      reporting. The only data that can go to a third party is described under
-      <a href="#ratings">External ratings</a>, and only while you have that option on.</p>
+    <p>Nothing for the developer. Ephyra does not collect or store any personal information for the
+      developer, and the developer receives nothing from the app. Ephyra itself has no analytics, no
+      advertising and no crash reporting. Data goes to a third party in two cases only:
+      <a href="#ratings">External ratings</a>, while you have that option on, and the
+      <a href="#cast">Google Cast</a> SDK in the build with Cast.</p>
 
     <h2>Your Jellyfin server</h2>
     <p>Ephyra is a client for Jellyfin, a media server that you or someone you know runs. The app
-      only talks to the servers you add yourself, and to MDBList while external ratings are on
-      (see below). To sign you in and play your media it sends your
+      only talks to the servers you add yourself, to MDBList while external ratings are on, and, in
+      the build with Cast, to Google (see below). To sign you in and play your media it sends your
       user name, password, playback progress and device name to that server. That server is under
       the control of whoever runs it, not of the Ephyra developer, and its own privacy practices
       apply.</p>
@@ -59,6 +60,18 @@
       While it is on, opening a movie or show page sends that item's IMDb, TMDB or TVDB ID and
       your key to mdblist.com, and MDBList's own privacy practices apply to those requests.
       Nothing is sent to MDBList while it is off.</p>
+
+    <h2 id="cast">Google Cast (build with Cast only)</h2>
+    <p>The phone app on Google Play, and the <code>proprietary</code> APKs on GitHub, include
+      Google's Cast SDK, so you can play on a Chromecast or another Cast device. That SDK sends
+      logs to Google about how it is used: finding Cast devices, Cast sessions, and information
+      about your device and the app. According to
+      <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure">Google</a>,
+      these logs are anonymous, are encrypted in transit, are not shared with others, and are used
+      in aggregate to monitor and improve the SDK. Neither you nor the developer can turn them off,
+      and the developer receives none of it. Google's own privacy policy applies. The builds without
+      Cast (F-Droid, the Amazon Appstore, the <code>libre</code> APKs on GitHub and the TV app) do
+      not contain the Cast SDK.</p>
 
     <h2>Data on your device</h2>
     <p>Your server addresses, sign-in tokens, settings, MDBList key and downloaded media are stored
