@@ -37,13 +37,16 @@ Android 10 or newer (Android 9 on TV).
   <a href="https://midasvo.nl/ephyra/guide/"><img src="images/readme/hero.webp" alt="Ephyra's Home on an Android TV, a tablet and a phone: a backdrop for the focused movie on TV, a navigation rail and carousel on the tablet, Continue Watching and Next Up on the phone" width="860"></a>
 </p>
 
+> **Testers wanted.** Help Ephyra onto Google Play:
+> [join the closed test](#google-play-closed-test).
+
 ## Install
 
 | | How | Updates |
 |---|---|---|
 | **Obtainium** | Add `https://github.com/midasvo/ephyra` and set the APK filter for your device | Obtainium finds them; you confirm the install |
 | **Releases** | Download the APK from [Releases](https://github.com/midasvo/ephyra/releases/latest) | By hand |
-| **Google Play** | Closed test for now: [join as a tester](https://github.com/midasvo/ephyra/discussions/1184), Google needs 12 testers for 14 days before a public release | The Play Store |
+| **Google Play** | Closed test for now: [join as a tester](#google-play-closed-test) | The Play Store |
 | **F-Droid** | Not yet: [submitted](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048), waiting for review | |
 
 Phones and tablets take a `-libre-` file, or `-proprietary-` for Google Cast; Android TV takes a
@@ -55,11 +58,18 @@ from Findroid CE, the update installs over it and
 
 ### Google Play closed test
 
-[![Join the Google Play test group](https://img.shields.io/badge/Google%20Play-Join%20the%20test%20group-34A853?logo=googleplay&logoColor=white)](https://groups.google.com/g/ephyra-play-alpha)
+Ephyra can only go public on the Play Store after at least 12 people have been in its closed test
+for 14 days in a row. You need a Jellyfin server you can sign in to. To join:
 
-Join the Google Group, then [opt in to the closed test on Google Play](https://play.google.com/apps/testing/nl.midasvo.findroid.ce)
-using the same Google account. Once Play confirms that you are a tester, follow the link there
-to install Ephyra. If the opt-in page is unavailable, the test may still be awaiting rollout.
+1. Join the [Google Group](https://groups.google.com/g/ephyra-play-alpha) with the Google account
+   you use on your phone or TV. You are in at once.
+2. Open the [test page](https://play.google.com/apps/testing/nl.midasvo.findroid.ce) with the same
+   account and become a tester.
+3. Install Ephyra from the Play Store link on that page. It can take a few minutes to appear.
+
+Please stay in the test for the 14 days and use the app now and then. The
+[announcement](https://github.com/midasvo/ephyra/discussions/1184) says what testers get, what
+Google sees and where to leave feedback.
 
 ## What you get
 
