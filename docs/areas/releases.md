@@ -209,7 +209,7 @@ python3 .claude/skills/start-work/scripts/check-docs.py
 - **A change to `reproduce.yml`** runs it on its own pull request, against the latest release; `gh workflow run reproduce.yml --ref <branch> -f tag=vX.Y.Z` runs the branch's version against another one (a manual run needs the workflow on `main` too, which it is since #1070). A change to a build file can be checked the same way only after a release, since it compares with published APKs.
 - **A change to `release.yml`** has no dry run: it only starts on a release tag. Its build matrix and steps are the same as the Beta workflow's apart from the Gradle tasks and `BETA_BUILD`, so keep the two alike and test the shared part through a beta.
 - **A change to the listing:** a store changelog is plain text of at most 500 characters, one file per version code. The Pages workflow builds the site on a PR that touches `docs/`, `site/` or `devsite/`.
-- **Before a release**, the skill's smoke test (step 1b) plays items on the newest beta over http and https, on both player backends.
+- **Before a release**, the skill's smoke test (step 1b) plays items on the newest beta over http and https, on both player backends, and runs it on the oldest and newest Android versions the app supports.
 
 ## Before a PR
 

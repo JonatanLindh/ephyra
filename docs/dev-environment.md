@@ -220,9 +220,10 @@ a strong machine; more makes everything slow.
 
 ### Older Android versions
 
-`avds.sh` makes API 34 AVDs only. Tests across Android versions have used these as well, made by
-hand with `avdmanager create avd -n <name> -k "<image>" -d pixel_6` (`-d tv_1080p` for TV; quote the image
-name, it has semicolons) after installing the image with `sdkmanager`:
+`avds.sh` makes API 34 AVDs only. Tests across Android versions use these as well (the release smoke
+test needs API 28, 29 and 37). Install the image with `sdkmanager`, then make the AVD by hand with
+`avdmanager create avd -n <name> -k "<image>" -d pixel_6` (`-d tv_1080p` for TV; quote the image
+name, it has semicolons):
 
 | API | Image | Why it is worth a run |
 |---|---|---|
