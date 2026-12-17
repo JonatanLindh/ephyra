@@ -1,0 +1,68 @@
+{
+  "projectName": "ephyra",
+  "projectOwner": "midasvo",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": [
+    "README.md"
+  ],
+  "imageSize": 100,
+  "commit": false,
+  "contributorsPerLine": 7,
+  "contributors": [
+    {
+      "login": "midasvo",
+      "name": "midasvo",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5385755?v=4",
+      "profile": "https://github.com/midasvo",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "jaretclifton",
+      "name": "jaretclifton",
+      "avatar_url": "https://avatars.githubusercontent.com/u/20193366?v=4",
+      "profile": "https://github.com/jaretclifton",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "jorritsmit",
+      "name": "jorritsmit",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6299705?v=4",
+      "profile": "https://github.com/jorritsmit",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "kaixuantan",
+      "name": "kaixuantan",
+      "avatar_url": "https://avatars.githubusercontent.com/u/116151241?v=4",
+      "profile": "https://github.com/kaixuantan",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "Emeseis",
+      "name": "Emeseis",
+      "avatar_url": "https://avatars.githubusercontent.com/u/86501554?v=4",
+      "profile": "https://github.com/Emeseis",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "itsmrwalsh",
+      "name": "itsmrwalsh",
+      "avatar_url": "https://avatars.githubusercontent.com/u/8258427?v=4",
+      "profile": "https://github.com/itsmrwalsh",
+      "contributions": [
+        "code"
+      ]
+    }
+  ]
+}
