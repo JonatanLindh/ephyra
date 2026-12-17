@@ -7,7 +7,8 @@ import FeatureList from '../../../components/FeatureList.astro';
 import Shots from '../../../components/Shots.astro';
 
 Ephyra plays with ExoPlayer or with [mpv](https://midasvo.nl/libmpv-android/), whichever you
-set, and plays the file as it is whenever the device can.
+set in Settings → Player → Player backend (ExoPlayer at first), and plays the file as it is
+whenever the device can.
 
 <Shots
   kind="wide"
@@ -26,7 +27,8 @@ set, and plays the file as it is whenever the device can.
 ## Dolby Vision and Atmos
 
 Dolby Vision plays directly where the device supports it. Where it doesn't, the server
-converts it, so you get a picture instead of wrong colours. Dolby Atmos goes through the
+converts it, so you get a picture instead of wrong colours. Files from a UHD Blu-ray (profile 7)
+play in HDR10 there, without the server converting them. Dolby Atmos goes through the
 device's own decoder; when a decoder fails, playback continues with ffmpeg instead of stopping.
 
 Movie and episode pages show HDR10+ and Dolby Atmos badges, so you know what a version is

@@ -11,6 +11,8 @@ name: Google Play
 # On a release tag the track, release status and TV upload come from the repository variables
 # PLAY_TRACK (alpha), PLAY_RELEASE_STATUS (draft) and PLAY_TV (false); by hand they are inputs:
 #   gh workflow run play.yml --ref v2.10.0 -f track=alpha -f release_status=draft -f tv=false
+# A tag always uploads the phone bundle. By hand `-f phone=false -f tv=true` uploads only TV, for when
+# Play already has the phone bundle of that version.
 #
 # Secrets: PLAY_UPLOAD_KEYSTORE_BASE64, PLAY_UPLOAD_KEYSTORE_PASSWORD, PLAY_UPLOAD_KEY_ALIAS and
 # PLAY_UPLOAD_KEY_PASSWORD (the upload key), PLAY_SERVICE_ACCOUNT_JSON (the Play API key).
@@ -41,8 +43,13 @@ on:
           - draft
           - completed
         default: draft
+      phone:
+        description: "Upload the phone bundle; off when Play already has this version"
+        required: true
+        type: boolean
+        default: true
       tv:
-        description: "Also upload the TV bundle (needs the Android TV form factor in the Play Console)"
+        description: "Also upload the TV bundle (needs a closed testing track for Android TV, docs/play-store.md)"
         required: true
         type: boolean
         default: false
@@ -67,6 +74,7 @@ jobs:
       upload: ${{ steps.secrets.outputs.upload }}
       track: ${{ steps.options.outputs.track }}
       release_status: ${{ steps.options.outputs.release_status }}
+      phone: ${{ steps.options.outputs.phone }}
       tv: ${{ steps.options.outputs.tv }}
 
     steps:
@@ -76,6 +84,7 @@ jobs:
           TRACK: ${{ github.event_name == 'workflow_dispatch' && inputs.track || vars.PLAY_TRACK || 'alpha' }}
           RELEASE_STATUS: ${{ github.event_name == 'workflow_dispatch' && inputs.release_status || vars.PLAY_RELEASE_STATUS || 'draft' }}
           # format() turns a false input into the string 'false', which is truthy, so it is kept.
+          PHONE: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.phone) || 'true' }}
           TV: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.tv) || vars.PLAY_TV || 'false' }}
         run: |
           case "$TRACK" in
@@ -98,9 +107,14 @@ jobs:
               exit 1
               ;;
           esac
+          if [ "$PHONE" = false ] && [ "$TV" = false ]; then
+            echo "::error::Nothing to upload: phone and tv are both off."
+            exit 1
+          fi
           {
             echo "track=$TRACK"
             echo "release_status=$RELEASE_STATUS"
+            echo "phone=$PHONE"
             echo "tv=$TV"
           } >> "$GITHUB_OUTPUT"
 
@@ -155,6 +169,7 @@ jobs:
     env:
       TRACK: ${{ needs.settings.outputs.track }}
       RELEASE_STATUS: ${{ needs.settings.outputs.release_status }}
+      PHONE: ${{ needs.settings.outputs.phone }}
       TV: ${{ needs.settings.outputs.tv }}
 
     steps:
@@ -226,7 +241,7 @@ jobs:
             echo "|---|---|"
             printf '%s\n' "${rows[@]}"
             echo
-            echo "Track \`$TRACK\`, release status \`$RELEASE_STATUS\`, TV \`$TV\`."
+            echo "Track \`$TRACK\`, release status \`$RELEASE_STATUS\`, phone \`$PHONE\`, TV \`$TV\`."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the bundles and R8 mappings
@@ -268,10 +283,12 @@ jobs:
           LC_ALL: en_US.UTF-8
           LANG: en_US.UTF-8
         run: |
-          bundle exec fastlane android upload track:"$TRACK" release_status:"$RELEASE_STATUS" tv:"$TV"
+          bundle exec fastlane android upload track:"$TRACK" release_status:"$RELEASE_STATUS" phone:"$PHONE" tv:"$TV"
           {
             echo
-            if [ "$TV" = true ]; then
+            if [ "$PHONE" = false ]; then
+              echo "**Uploaded** to \`tv:$TRACK\` (TV) as \`$RELEASE_STATUS\`; the phone bundle was not uploaded."
+            elif [ "$TV" = true ]; then
               echo "**Uploaded** to \`$TRACK\` (phone) and \`tv:$TRACK\` (TV) as \`$RELEASE_STATUS\`."
             else
               echo "**Uploaded** to \`$TRACK\` (phone) as \`$RELEASE_STATUS\`; the TV bundle was not uploaded."

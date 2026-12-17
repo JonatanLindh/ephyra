@@ -133,8 +133,40 @@ class JellyfinDeviceProfilesTest {
 
         assertTrue("DOVI" in rangeTypes(profile, "hevc", container = "mkv"))
         assertTrue("DOVI" in rangeTypes(profile, "hevc", container = "mp4"))
+        assertTrue("DOVI" in rangeTypes(profile, "hevc", container = "3gp"))
         assertFalse("DOVI" in rangeTypes(profile, "hevc", container = "mpegts"))
-        assertFalse("DOVI" in rangeTypes(profile, "hevc", container = "3gp"))
+    }
+
+    @Test
+    fun `every codec profile the server matches to an mp4 allows the same`() {
+        // The server gives an MP4 every name ffprobe has for the format and applies the codec
+        // profile of each one, so the strictest decides. 3gp without the Dolby Vision ranges kept
+        // every Dolby Vision MP4 out of direct play (#1183).
+        val mp4Names = "mov,mp4,m4a,3gp,3g2,mj2".split(",")
+        val profiles =
+            mapOf(
+                "a Dolby Vision decoder" to
+                    JellyfinDeviceProfiles.buildDeviceProfile(
+                        probedWithDolbyVision(5 to uhd60, 7 to uhd60, 8 to uhd60)
+                    ),
+                "the profile 7 base layer" to
+                    JellyfinDeviceProfiles.buildDeviceProfile(
+                        probedWithDolbyVision(),
+                        dolbyVisionBaseLayer = true,
+                    ),
+            )
+
+        for ((name, profile) in profiles) {
+            val hevc = profile.codecProfiles.filter { it.codec == "hevc" }
+            val mp4 = hevc.filter { it.container == "mp4" }.map { it.copy(container = null) }
+            for (container in hevc.mapNotNull { it.container }.filter { it in mp4Names }) {
+                assertEquals(
+                    mp4,
+                    hevc.filter { it.container == container }.map { it.copy(container = null) },
+                    message = "$container with $name",
+                )
+            }
+        }
     }
 
     @Test
@@ -148,6 +180,74 @@ class JellyfinDeviceProfilesTest {
             JellyfinDeviceProfiles.buildDeviceProfile(probedWithDolbyVision()).codecProfiles,
             profile.codecProfiles,
         )
+    }
+
+    @Test
+    fun `dolby vision profile 7 direct-plays as its base layer without a profile 7 decoder`() {
+        val profile =
+            JellyfinDeviceProfiles.buildDeviceProfile(
+                probedWithDolbyVision(),
+                dolbyVisionBaseLayer = true,
+            )
+
+        for (container in listOf("mkv", "mp4")) {
+            assertEquals(
+                listOf("DOVIWithEL", "DOVIWithELHDR10Plus"),
+                rangeTypes(profile, "hevc", container).filter { it.startsWith("DOVI") },
+                message = "hevc range types in $container",
+            )
+        }
+        assertFalse(rangeTypes(profile, "hevc", container = "mpegts").any { it.startsWith("DOVI") })
+        assertFalse(rangeTypes(profile, "av1").any { it.startsWith("DOVI") })
+        // The base layer is HDR10 HEVC: the HEVC codec profile holds it, not a DV level limit.
+        assertEquals(emptyList<Any>(), dolbyVisionLimits(profile, "hevc"))
+    }
+
+    @Test
+    fun `the base layer opens no other dolby vision profile`() {
+        val profile =
+            JellyfinDeviceProfiles.buildDeviceProfile(
+                probedWithDolbyVision(5 to uhd60),
+                dolbyVisionBaseLayer = true,
+            )
+
+        assertEquals(
+            listOf("DOVI", "DOVIWithEL", "DOVIWithELHDR10Plus"),
+            rangeTypes(profile, "hevc").filter { it.startsWith("DOVI") },
+        )
+        assertFalse("DOVIWithHDR10" in rangeTypes(profile, "hevc"))
+    }
+
+    @Test
+    fun `a profile 7 decoder keeps profile 7 as dolby vision`() {
+        val probed = probedWithDolbyVision(7 to DolbyVisionLimit(1920, 1080, 24))
+
+        assertEquals(
+            JellyfinDeviceProfiles.buildDeviceProfile(probed),
+            JellyfinDeviceProfiles.buildDeviceProfile(probed, dolbyVisionBaseLayer = true),
+        )
+    }
+
+    @Test
+    fun `ExoPlayer plays the profile 7 base layer only with the setting on`() {
+        val noDolbyVision =
+            DeviceDecoders(probedWithDolbyVision(), displaySupportsDolbyVision = false)
+
+        val on =
+            profiles.profileFor(
+                local(PlayerEngineId.EXOPLAYER, directPlayDolbyVision = true),
+                bitrateCapped = false,
+                decoders = noDolbyVision,
+            )
+        val off =
+            profiles.profileFor(
+                local(PlayerEngineId.EXOPLAYER, directPlayDolbyVision = false),
+                bitrateCapped = false,
+                decoders = noDolbyVision,
+            )
+
+        assertTrue("DOVIWithEL" in rangeTypes(on, "hevc"))
+        assertFalse(rangeTypes(off, "hevc").any { it.startsWith("DOVI") })
     }
 
     @Test
@@ -530,7 +630,11 @@ class JellyfinDeviceProfilesTest {
     fun `ExoPlayer gets the probed profile, cap or not`() {
         for (bitrateCapped in listOf(false, true)) {
             assertEquals(
-                JellyfinDeviceProfiles.buildDeviceProfile(dvCodecs, directPlayDolbyVision = true),
+                JellyfinDeviceProfiles.buildDeviceProfile(
+                    dvCodecs,
+                    directPlayDolbyVision = true,
+                    dolbyVisionBaseLayer = true,
+                ),
                 profiles.profileFor(
                     local(PlayerEngineId.EXOPLAYER),
                     bitrateCapped,
@@ -553,11 +657,19 @@ class JellyfinDeviceProfilesTest {
         val exo = local(PlayerEngineId.EXOPLAYER)
 
         assertEquals(
-            JellyfinDeviceProfiles.buildDeviceProfile(dvCodecs, directPlayDolbyVision = true),
+            JellyfinDeviceProfiles.buildDeviceProfile(
+                dvCodecs,
+                directPlayDolbyVision = true,
+                dolbyVisionBaseLayer = true,
+            ),
             profiles.profileFor(exo, bitrateCapped = false, decoders = dvDecoders),
         )
         assertEquals(
-            JellyfinDeviceProfiles.buildDeviceProfile(dvCodecs, directPlayDolbyVision = false),
+            JellyfinDeviceProfiles.buildDeviceProfile(
+                dvCodecs,
+                directPlayDolbyVision = false,
+                dolbyVisionBaseLayer = true,
+            ),
             profiles.profileFor(
                 exo,
                 bitrateCapped = false,

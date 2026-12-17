@@ -63,7 +63,8 @@ path limit; the README has the `subst` workaround.
 
 Both apps have the same two rules (`app/phone/proguard-rules.pro`, and `app/tv/proguard-rules.pro`
 since #1047): `-keepnames` on `NavKey` implementations, because the back stack is restored by class
-name, and `-keep,allowshrinking,allowoptimization` on `dev.jdtech.jellyfin.**`. App classes keep
+name, and `-keep,allowshrinking,allowoptimization` on `dev.jdtech.jellyfin.**`. The phone app has
+two more for Cast (#641). App classes keep
 their names, so a crash trace is readable and WorkManager finds a worker it stored by class name
 after an update, while R8 still removes what is unused and inlines and merges the rest. Library
 classes are renamed: retrace those with the build's `mapping.txt`.

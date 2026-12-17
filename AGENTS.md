@@ -17,7 +17,7 @@ The app is **Ephyra**, a fork of [Findroid](https://github.com/jarnedemeulemeest
 - **Tests:** `docs/testing.md` (the kinds of test, which one a change needs, what is checked by hand).
 - **A feature users get** is an entry in `docs/features.yaml` (which apps have it). The user guide (https://midasvo.nl/ephyra/guide/, `devsite/src/content/docs/guide/`) and the README's radar are drawn from it; the release skill brings it up to date.
 - **Modules:** `docs/architecture/modules.md` (generated from the build files: every module, what it is, what it depends on). **Rules R1–R29:** `docs/architecture/rules.md` (generated from the Konsist tests). **Ports and adapters:** `docs/architecture/README.md`, then `5-hexagonal-ddd.md` and the ADRs in `docs/architecture/adr/`.
-- The numbered files in `docs/mpv-research/`, `docs/tablet/` and `docs/tv-research/` are research from before the work was done. Where they differ from the code, the code is right.
+- The numbered files in `docs/mpv-research/`, `docs/tablet/` and `docs/tv-research/` are research from before the work was done. Where they differ from the code, the code is right. Two of them are still kept as the reference: `docs/tablet/4-design.md` (how a screen behaves at each width) and `docs/tablet/6-test-matrix.md` (the sizes to test at). `docs/README.md` says of every doc whether it is kept current.
 
 ## Build Commands
 
@@ -64,7 +64,7 @@ On Windows without WSL, `python3` may be the Microsoft Store alias ("Python was 
 
 CI on a pull request runs `ktfmtCheck` (when `.kt` or `.kts` files or `gradle/libs.versions.toml` change — `ktfmtCheck` covers `.kts` build scripts, comments included) and, unless the change touches only docs-like paths (see `build.yaml`), the CE translation check, a debug build of every app variant and the unit tests (`testDebugUnitTest`, which uploads the test reports when it fails). Pushes to `main` run the same jobs; the Beta workflow does not wait for them. The build needs JDK 21.
 
-`check-docs.py` checks that the paths, links, Kotlin names, rule numbers, Gradle tasks and test names in this file, the map, the guides, the skills and the model exist (its docstring has the details). A rename or a move that a doc names fails the `Docs` check until the doc follows. It does not check what a sentence claims: a green run means nothing named is gone, not that the text is right. A module, a module dependency or a rule changes the generated docs: `EPHYRA_WRITE_GENERATED=1 ./gradlew :architecture:test --rerun --tests '*GeneratedDocsTest*'`, and commit the result.
+`check-docs.py` checks that the paths, links, Kotlin names, rule numbers, Gradle tasks and test names in this file, the map, the guides, the skills and the model exist (its docstring has the details). It also counts: the number of rules and of tests a doc states, the files under `docs/` that `docs/README.md` has to name, and the rules a guide explains against its map entry. A rename or a move that a doc names fails the `Docs` check until the doc follows. It does not check what a sentence claims: a green run means nothing named is gone, not that the text is right. A module, a module dependency or a rule changes the generated docs: `EPHYRA_WRITE_GENERATED=1 ./gradlew :architecture:test --rerun --tests '*GeneratedDocsTest*'`, and commit the result.
 
 ## Architecture
 

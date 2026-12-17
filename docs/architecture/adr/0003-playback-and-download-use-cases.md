@@ -1,6 +1,6 @@
 # ADR 0003: Use cases for playback and downloads
 
-**Status:** Proposed (2026-11-25, in #970). Refines ADR 0001, decision 1, and ADR 0002, decision 3.
+**Status:** Accepted and built (proposed 2026-11-25 in #970; the 18 steps ended on 2026-12-03). Refines ADR 0001, decision 1, and ADR 0002, decision 3.
 The PRs are in "The order of the PRs" below. Corrected the same day after a second-opinion review
 on PR #1000, with the overseer's decisions on the order, the rule numbers and Q4.
 

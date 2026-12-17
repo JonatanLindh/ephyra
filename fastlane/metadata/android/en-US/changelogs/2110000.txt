@@ -1,0 +1,8 @@
+Fixes for the mpv player and for downloads.
+
+- mpv: no more endless freeze when the video decoder runs out of buffers.
+- mpv: Previous starts the earlier episode at the beginning.
+- Play is no longer lost while you pick a quality.
+- Smart Downloads keeps an episode that is queued to play.
+- Offline, an item you mark as watched leaves Continue Watching.
+- In the variant with Google Cast: a preview image while you drag the seek bar.

@@ -5,8 +5,9 @@ rules. Tracked in [issue #733](https://github.com/midasvo/ephyra/issues/733).
 
 **Status: built.** Researched and planned on 2026-11-20; ADR 0001 (ports and adapters) built from
 2026-11-21 to 2026-11-22 in 37 task issues (#735 to #771); ADR 0002 (further towards hexagonal,
-DDD where there are rules) built on 2026-11-22 and 2026-11-23 (#773, #774, #896 to #902). This
-README and `CLAUDE.md` describe the code as it is after both (`main` at `e4dee3f9b`, 2026-11-23).
+DDD where there are rules) built on 2026-11-22 and 2026-11-23 (#773, #774, #896 to #902); ADR 0003
+(use cases for playback and downloads) built in 18 PRs that ended on 2026-12-03 (#970). This
+README and `AGENTS.md` describe the code as it is after all three.
 Files 1 to 4 describe the app as it was on 2026-11-20, file 5 as it was on 2026-11-22: they are
 the record of why, and where they differ from the code, the code is right.
 
@@ -19,7 +20,7 @@ the record of why, and where they differ from the code, the code is right.
 | [adr/0001-ports-and-adapters.md](adr/0001-ports-and-adapters.md) | The decision on ports and adapters, D1 to D5 |
 | [5-hexagonal-ddd.md](5-hexagonal-ddd.md) | 2026-11-22: what was not hexagonal yet, where DDD pays, the tasks T1 to T10 |
 | [adr/0002-hexagonal-ddd.md](adr/0002-hexagonal-ddd.md) | The decision on that, with the owner's answers (it replaces D1 and D2) |
-| [adr/0003-playback-and-download-use-cases.md](adr/0003-playback-and-download-use-cases.md) | 2026-11-25, proposed (#970): which flows of playback and downloads become rules in `domain` or services in `application`, the download state machine, and the order of the PRs |
+| [adr/0003-playback-and-download-use-cases.md](adr/0003-playback-and-download-use-cases.md) | 2026-11-25, built by 2026-12-03 (#970): which flows of playback and downloads become rules in `domain` or services in `application`, the download state machine, and the order of the PRs |
 
 ## Why
 
@@ -79,6 +80,11 @@ app/phone, app/tv   (composition root, screens)
   and `LocalNetworkAccessImpl`). Outside `device` only the apps ask Android about either (R28).
   Since #969 also `StorageVolumesImpl` (behind `StorageVolumes`: the storage the downloads are
   on, and its free space, for the Downloads screen).
+- `http` (#964): `MediaHttpClient`, the API's OkHttp client, which `server/jellyfin` provides and
+  `player/local` takes. ExoPlayer streams the media over it. mpv downloads external subtitle files
+  with it, but gets the media's address and opens that with its own network code, so a problem
+  with an mpv video stream is not in this client. It is a module of its own because no port may
+  name a library type (R19).
 - `downloads`: the download engine and queue, out of `core` and only linked by `app/phone` (`core` and `modes/film` use `DownloadQueuePort`, `DownloadDeleter`, and `SmartDownloadChecker` in `application`; `app/tv` binds no-ops, #1048).
 - `player/local`: ExoPlayer and mpv behind `PlayerEngine`; playback logic in
   `player/local/.../domain/` (`PlaylistManager`, …). The playback reports are a service of
@@ -134,11 +140,12 @@ given in the PR.
 | R21 | No port (an interface in `domain/.../domain/<area>/port/` or in `application`) declares more than fifteen functions and properties, inherited ones included (#967: a wide port is split into roles) |
 | R22 | No file of an adapter (`data`, `server/jellyfin`, `ratings/mdblist`, `device`) names a port another adapter implements: what uses two adapters is in `application` (#966; no exceptions since #1012) |
 | R23 | No view model outside `settings` names `AppPreferences` or takes a `Context` (`Context`, `Application`, `@ApplicationContext`, `AndroidViewModel`): settings come through the ports of `application`, and what a `Context` was for through a port of its own (#969; no exceptions) |
-| R24 | The largest files of playback and downloads (`PlayerViewModel`, `CastPlayerControllerImpl`, `CastViewModel`, `DownloaderImpl`, `DownloadQueue`) stay under the line ceilings in `architecture/size-ceilings.txt`: a list of ceilings, not a baseline, lowered by the PRs of ADR 0003 (#970) |
+| R24 | The largest files of playback and downloads (`PlayerViewModel`, `CastPlayerControllerImpl`, `CastViewModel`, `DownloaderImpl`, `DownloadQueue` and the queue's Android side, `DownloadQueueAndroid.kt`) stay under the line ceilings in `architecture/size-ceilings.txt`: a list of ceilings, not a baseline, lowered by the PRs of ADR 0003 (#970) |
 | R25 | Only the reports service, `PlaybackReporter` in `application`, calls the report operations (`postPlaybackStart`, `postPlaybackProgress`, `postPlaybackStop`), and only `MediaRepositoryImpl` and the server adapter call those of the playback port (`reportStart`, `reportProgress`, `reportStopped`). Cast sends what its own decider returns through the service (step 14 of #970; no exceptions) |
 | R26 | No production file of `domain` names `Dispatchers` or reads a clock (`System.currentTimeMillis`, `System.nanoTime`, the `now()` of the `java.time` types, `Clock.system…`, `TimeSource.Monotonic`); `application` names them only as the default of a constructor parameter. `delay` is fine (#1104; no exceptions) |
 | R27 | No production file of `player/local` outside the packages `engine`, `mapping`, `presentation` and `di` names media3: the player's rules take our own types, and `mapping` turns media3's values into them (step 18 of #970; an allowlist for the media session) |
 | R28 | No production file outside `device` and the apps names `ConnectivityManager` (or its `Compat`), `checkSelfPermission`, `checkCallingOrSelfPermission`, `checkPermission` or `getGroupOfPlatformPermission`: the rest takes `NetworkConnectivity`, `NetworkSignals` or `RuntimePermissions` (#998; no exceptions) |
+| R29 | A file of `domain` or `application` is in the package and the folder of its layer, area and kind: `dev.jdtech.jellyfin.<layer>.<area>.<kind>` (#971; no exceptions) |
 
 ## Not done
 

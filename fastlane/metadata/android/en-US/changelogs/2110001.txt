@@ -1,0 +1,6 @@
+Fixes for the player.
+
+- mpv: no more endless freeze when the video decoder runs out of buffers, as reported on a TV after a pause. Playback goes on in software.
+- mpv: no longer keeps a CPU core busy when the audio runs dry.
+- mpv: Previous starts the earlier episode at the beginning.
+- The queue stays right when you skip through episodes quickly.

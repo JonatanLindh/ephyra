@@ -4,7 +4,7 @@
 
 What Ephyra adds to Findroid:
 
-- Downloads: resumable, to internal storage or an SD card, with a quality per download (the original, or a server conversion from 4K down to 360p), whole seasons or series at once, and opt-in Smart Downloads that keep the next episodes of what you are watching. Downloads play without a connection, with no offline mode to switch on.
+- Downloads: resumable, to internal storage or an SD card, with a quality per download (the original, or a bitrate limit from 120 Mbps down to 720 kbps that the server converts to), whole seasons or series at once, and opt-in Smart Downloads that keep the next episodes of what you are watching. Downloads play without a connection, with no offline mode to switch on.
 - Cast: Google Cast (Chromecast) from phones and tablets, in the proprietary variant of the app. The libre variant has no Google code.
 - Playback: Dolby Vision direct play where the device supports it, Dolby Atmos through the device's decoder, PGS, VobSub and DVB subtitles without transcoding, subtitle styling on ExoPlayer and mpv, a version picker, a quality switch during playback, and audio and subtitle choices remembered per series.
 - Library: Home rows you choose and order, a hide-watched filter, opt-in ratings from IMDb, Rotten Tomatoes, Metacritic and Letterboxd through MDBList, and profiles that can be locked with a PIN.
@@ -23,7 +23,7 @@ Ephyra collects nothing. It talks to the Jellyfin servers the user adds, and to 
 - [Developing Ephyra](https://midasvo.nl/ephyra/dev/): the architecture, the areas of the code and the decision records
 - [Source code](https://github.com/midasvo/ephyra)
 - [Releases](https://github.com/midasvo/ephyra/releases): APK downloads for phone, tablet and Android TV
-- [Beta](https://midasvo.nl/ephyra/guide/beta/): a prerelease of every change, installed next to the stable app
+- [Beta](https://midasvo.nl/ephyra/guide/beta/): a prerelease of each change to the app, installed next to the stable app
 - [Changelog](https://github.com/midasvo/ephyra/blob/main/CHANGELOG.md)
 - [Issues](https://github.com/midasvo/ephyra/issues): bug reports and requests
 - [Privacy policy](https://midasvo.nl/ephyra/privacy.html)

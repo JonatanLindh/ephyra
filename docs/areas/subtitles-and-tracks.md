@@ -1,6 +1,6 @@
 # Subtitles and tracks
 
-Status: works on both engines, phone and TV, as of 2026-11-23 (`main` at `b24b19d54`). Open: a subtitle file from the device ([#853](https://github.com/midasvo/ephyra/issues/853)), libass in Media3 ([#668](https://github.com/midasvo/ephyra/issues/668)).
+Status: works on both engines, phone and TV. Open: a subtitle file from the device ([#853](https://github.com/midasvo/ephyra/issues/853)), libass in Media3 ([#668](https://github.com/midasvo/ephyra/issues/668)).
 
 ## Start here
 
@@ -60,9 +60,10 @@ Both engines are a media3 `Player` to the rest of the app: `MPVPlayer` extends `
 - **R4**: the player reads and writes the series choice through `SeriesTrackPreferences`, never `ServerDatabaseDao`.
 - **R10**: ids are value classes (`ItemId`, `UserId`, `MediaSourceId`, `MediaStreamId` in `domain/.../domain/common/model/Ids.kt`); no `java.util.UUID` and no `String` id in a signature outside the adapter. A random name that is not an id (mpv's subtitle folder, the media session) is not a reason for `java.util.UUID` either: `kotlin.uuid.Uuid.random()` gives the same text ([#930](https://github.com/midasvo/ephyra/pull/930)).
 - **R12**: tick conversions only through `Ticks`.
+- **R27**: in `player/local` only `engine`, `mapping`, `presentation` and `di` name media3 (and `PlaybackService.kt`, the one allowlisted file). The view model reads `Tracks` and `Format`; a rule in `domain/` or `application` takes our own types, which the view model or `mapping` makes of them (see [player](player.md)).
 - Player PRs: run [docs/mpv-checklist.md](../mpv-checklist.md) on both backends. `PlayerInvariantsTest` pins that mpv adds external subtitles off the main thread (#617).
-- A change to the series choice table is a Room migration: it gets an independent review (CLAUDE.md).
-- New strings: all 36 languages through the `translate-strings` skill. Subtitle and track strings are `ce_` keys in `player/local` and `core` (`ce_subtitle_delay`, `ce_track_sdh`, …).
+- A change to the series choice table is a Room migration: when CodeRabbit did not review the latest push, it gets an independent review before the merge (AGENTS.md, "Reviews and merging").
+- New strings: all 36 languages through the `translate-strings` skill. Subtitle and track strings are in `player/local` and `core` (`ce_subtitle_delay`, `ce_track_sdh`, …).
 
 ## How to test it
 

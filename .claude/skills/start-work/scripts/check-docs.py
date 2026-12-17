@@ -10,10 +10,15 @@ For each file in CHECKED it reports:
   - a Gradle task on a module that does not exist, or a `testDebugUnitTest`-style task on a module
     with flavours (it needs `testLibreDebugUnitTest`); other task names are not checked;
   - a test class pattern (`DownloadQueue*Test`) that matches no test file;
+  - a count that drifted: "R1 to R24" or "24 architecture rules" when rules.md has another number
+    (a range that starts at R1 is read as all the rules), "about 2,800 unit tests" when the tree
+    has over 10% more or fewer `@Test` annotations, and a row of the per-module table of
+    docs/testing.md that is off by more than 20% (and more than 15 tests);
+and for docs/README.md: a file or folder directly under docs/ that it does not name;
 and for docs/areas.yaml: unknown or missing fields, 3 to 8 `paths` that exist and are not a whole
 module (unless the module is the area, such as `downloads/`), `docs` that exist, `rules` that are
-R-numbers rules.md lists, `tests` that are Gradle commands passing the checks above, and a guide in
-docs/areas/ without an entry.
+R-numbers rules.md lists and include every rule the area's guide explains under "## Rules", `tests`
+that are Gradle commands passing the checks above, and a guide in docs/areas/ without an entry.
 
 Run from anywhere: `python3 .claude/skills/start-work/scripts/check-docs.py`. It reads only files git tracks, needs no
 packages, and takes about a second. CI runs it on every pull request (.github/workflows/docs.yml).
@@ -61,6 +66,7 @@ CHECKED = [
     "docs/screenshots.md",
     ".github/pull_request_template.md",
     "docs/open-decisions.md",
+    "docs/README.md",
 ]
 
 # Names in backticks that are not in the Kotlin sources, and why.
@@ -241,6 +247,63 @@ def check_test_names(text: str, problems: list[str]) -> None:
             problems.append(f"test `{name}` matches no test file")
 
 
+def tests_per_module() -> dict[str, int]:
+    """The `@Test` annotations per module: its test source sets, and the suites `testing` ships."""
+    counts: dict[str, int] = {}
+    for f in SOURCES:
+        if "/src/test" not in f and not f.startswith("testing/src/main"):
+            continue
+        n = len(re.findall(r"@Test\b", (ROOT / f).read_text("utf-8", "replace")))
+        module = f.split("/src/")[0]
+        counts[module] = counts.get(module, 0) + n
+    return counts
+
+
+TESTS = tests_per_module()
+
+
+def check_counts(rel: str, text: str) -> list[str]:
+    """Numbers a doc states about the tree: how many rules, how many tests."""
+    problems: list[str] = []
+    last = max(int(r[1:]) for r in RULES)
+    for n in re.findall(r"\bR1(?: to |–|-)R(\d+)\b", text):
+        if int(n) != last:
+            problems.append(f"says the rules are R1 to R{n}; docs/architecture/rules.md ends at R{last}")
+    for n in re.findall(r"\b(\d+) architecture rules\b", text):
+        if int(n) != len(RULES):
+            problems.append(f"says {n} architecture rules; docs/architecture/rules.md has {len(RULES)}")
+    total = sum(TESTS.values())
+    for n in re.findall(r"\b[Aa]bout (\d[\d,]*) (?:unit )?tests\b", text):
+        said = int(n.replace(",", ""))
+        if said >= 1000 and abs(said - total) > total * 0.10:
+            problems.append(f"says about {n} tests; the tree has {total} `@Test` annotations")
+    if rel == "docs/testing.md":
+        table = re.search(r"^### Rough numbers\n(.*?)(?=^## )", text, re.M | re.S)
+        rows = re.findall(r"`([a-z][a-z/]*)`[^|`]*\|\s*(\d+)\s*\|", table.group(1)) if table else []
+        if not rows:
+            problems.append("the per-module table under \"Rough numbers\" was not found")
+        for module, n in rows:
+            real = TESTS.get(module, 0)
+            if abs(int(n) - real) > max(15, real * 0.20):
+                problems.append(f"says about {n} tests in `{module}`; it has {real}")
+        for module in sorted(set(TESTS) - {m for m, _ in rows}):
+            if TESTS[module] > 15:
+                problems.append(f"the per-module table leaves out `{module}` ({TESTS[module]} tests)")
+    return problems
+
+
+def check_docs_index(text: str) -> list[str]:
+    """docs/README.md names every file and folder directly under docs/."""
+    entries = {f.split("/")[1] for f in FILES if f.startswith("docs/")} - {"README.md"}
+    # A folder is named with its slash, so the word "audit" in a sentence is not `audit/`.
+    names = {e: e if f"docs/{e}" in FILE_SET else e + "/" for e in entries}
+    return [
+        f"does not name `docs/{names[e]}`: add it to the table it belongs in"
+        for e in sorted(entries)
+        if not re.search(rf"(?<![\w/-]){re.escape(names[e])}" + ("" if names[e].endswith("/") else r"(?![\w-])"), text)
+    ]
+
+
 def strip_code_blocks(text: str) -> tuple[str, str]:
     """The text outside ``` blocks, and the text inside them."""
     parts = re.split(r"^```.*?$\n(.*?)^```$", text, flags=re.M | re.S)
@@ -410,6 +473,14 @@ def check_areas(rel: str, text: str) -> list[str]:
                 problems.append(f"area {area}: rule `{rule}` is not an R-number")
             elif rule not in RULES:
                 problems.append(f"area {area}: rule {rule} is not in docs/architecture/rules.md")
+        guide = f"docs/areas/{area}.md"
+        if guide in FILE_SET:
+            section = re.search(
+                r"^## Rules\n(.*?)(?=^## |\Z)", (ROOT / guide).read_text("utf-8"), re.M | re.S
+            )
+            named = set(re.findall(r"\bR\d+\b", section.group(1))) if section else set()
+            for rule in sorted(named - set(area_list(entry, "rules")), key=lambda r: int(r[1:])):
+                problems.append(f"area {area}: {guide} explains {rule} under \"Rules\", the entry's `rules` leaves it out")
         tests = area_list(entry, "tests")
         sub: list[str] = []
         for command in tests:
@@ -442,10 +513,17 @@ def main() -> int:
         elif rel.endswith(".c4"):
             problems = check_repo_links(text)
         else:
-            problems = check_markdown(rel, text) + check_repo_links(text)
+            problems = check_markdown(rel, text) + check_repo_links(text) + check_counts(rel, text)
+            if rel == "docs/README.md":
+                problems += check_docs_index(text)
         for p in dict.fromkeys(problems):
             print(f"{rel}: {p}")
         failed += len(set(problems))
+    # The docs left out above still state counts.
+    for rel in sorted(NOT_CHECKED):
+        for p in dict.fromkeys(check_counts(rel, (ROOT / rel).read_text("utf-8"))):
+            print(f"{rel}: {p}")
+            failed += 1
     models = {
         rel: (ROOT / rel).read_text("utf-8").replace("\r\n", "\n")
         for rel in checked

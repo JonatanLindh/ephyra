@@ -59,7 +59,7 @@ features:
   - id: downloads-quality
     area: downloads
     title: A quality per download
-    text: The original file, or a copy the server converts, from 4K down to 360p.
+    text: The original file, or a bitrate limit from 120 Mbps down to 720 kbps. The server converts a file above the limit.
     on: [phone, tablet]
   - id: downloads-bulk
     area: downloads
@@ -90,8 +90,9 @@ features:
     on: [phone, tablet]
   - id: downloads-dolby-vision
     area: downloads
-    title: Dolby Vision downloads your device can play
-    text: A Dolby Vision file the device can't play can be downloaded as a converted, compatible copy.
+    title: Dolby Vision downloads that play on any device
+    text: A Dolby Vision file downloads as a converted, compatible copy. To keep the original, switch this off and pick Original.
+    setting: Settings → Downloads → Transcode Dolby Vision downloads
     on: [phone, tablet]
   - id: downloads-videos
     area: downloads
@@ -117,7 +118,7 @@ features:
   - id: quality-switch
     area: playback
     title: Change the video quality while playing
-    text: The player says what plays now, the original or a copy the server converts, with its size and bitrate.
+    text: The player says what plays now, the original or a copy the server converts, with its resolution and, when it knows one, the bitrate or the limit the copy stays under.
     on: [phone, tablet]
   - id: quality-default
     area: playback
@@ -145,8 +146,10 @@ features:
   - id: still-watching
     area: playback
     title: "\"Still watching?\""
-    text: Asks after a run of episodes that started by themselves.
+    text: Asks after a run of episodes that started by themselves, or after a long time without input.
     on: [phone, tablet, tv]
+    optIn: true
+    setting: Settings → Player → Still watching prompt
   - id: up-next
     area: playback
     title: "\"Up next\" card with a countdown"
@@ -213,9 +216,10 @@ features:
   - id: hide-spoilers
     area: library
     title: Hide spoilers
-    text: Blurs the still and hides the title and overview of episodes you haven't watched.
+    text: Blurs the still and hides the title and overview of episodes you haven't watched. Press and hold an episode to reveal it.
     on: [phone, tablet, tv]
     optIn: true
+    setting: Settings → Interface → Hide spoilers
   - id: home-videos
     area: library
     title: Home Videos and Music Videos libraries
@@ -242,6 +246,7 @@ features:
     text: On movie and show pages, through MDBList with a free key of your own.
     on: [phone, tablet, tv]
     optIn: true
+    setting: Settings → Interface → Detail pages → External ratings (MDBList)
   - id: media-badges
     area: pages
     title: HDR10+ and Dolby Atmos badges
@@ -285,9 +290,10 @@ features:
   - id: material-you
     area: look
     title: Material You colours
-    text: Follows the wallpaper colours of the device.
+    text: Follows the wallpaper colours of the device, on Android 12 and newer.
     on: [phone, tablet]
     optIn: true
+    setting: Settings → Interface → Dynamic colors
 
   # Made for the device: the tablet layouts of the phone app, and what the TV app has for the remote.
   - id: tablet-rail
@@ -368,6 +374,7 @@ features:
     title: Refresh rate switching to match the video
     on: [tv]
     optIn: true
+    setting: Settings → Player → Match display refresh rate
   - id: tv-watch-next
     area: device
     title: Watch Next on the Android TV home screen
@@ -376,9 +383,11 @@ features:
   - id: tv-screensaver
     area: device
     title: Screensaver with your library's artwork
+    text: Pick Ephyra as the screen saver in the TV's own settings. Its settings there choose the artwork, how often it changes and whether a clock shows.
     on: [tv]
   - id: tv-theme-music
     area: device
     title: Theme music on show pages
     on: [tv]
     optIn: true
+    setting: Settings → Interface → Theme music

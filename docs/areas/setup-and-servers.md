@@ -1,6 +1,6 @@
 # Setup, servers and users
 
-Status: built, on phone and TV; Jellyfin is the only server type with an adapter. As of 2026-11-23 (`main` at `b24b19d54`).
+Status: built, on phone and TV; Jellyfin is the only server type with an adapter.
 
 ## Start here
 
@@ -67,7 +67,7 @@ On a device: the test server (`docs/dev-environment.md`, `tools/test-server/setu
 - A second address of the same server: `python3 tools/test-server/forward.py` listens on 8097 and passes to 8096; add `http://10.0.2.2:8097` on the Addresses screen, or through Settings > Servers > Add server. Stopping the script takes that address away. With other sessions testing, give it a port of your own (`forward.py 8984 8096`).
 - A second server: `setup.sh` with other `EPHYRA_TEST_SERVER_DIR`, `EPHYRA_TEST_SERVER_PORT` and `EPHYRA_TEST_SERVER_NAME` runs one next to the first.
 - Server gone, internet still there (phone or tablet AVD): `adb root`, then `adb shell iptables -I OUTPUT -d 10.0.2.2 -p tcp --dport 8096 -j REJECT --reject-with tcp-reset`; `-D` removes it. On TV use `forward.py` instead.
-- A fresh login: `ce_phone_tmp` is the AVD for throwaway logins. On TV, type into text fields with `scripts/tv-dpad.sh`, not `adb shell input keyevent`.
+- A fresh login: `ce_phone_tmp` is the AVD for throwaway logins. On TV, move focus and press OK with `scripts/tv-dpad.sh`, not `adb shell input keyevent`, and send text with `adb shell input text` in short pieces.
 - The local network permission (`LocalNetworkAccess`, [#376](https://github.com/midasvo/ephyra/issues/376)) applies from Android 17 only; the standard AVDs are Android 14.
 - A script that logs in to the server needs its own `DeviceId`: a second login with the same one ends the first session.
 
@@ -109,9 +109,9 @@ Then walk the flow on an emulator: add the server, log in, switch user, switch s
 - **A tap on the Addresses screen makes the address current** (of any server; the app moves only for the server in use). Upstream's Compose screen (#1012 upstream) had left the tap empty; Home's server sheet could always switch the address of the server in use. The server lists show `ServerWithAddresses.currentAddress`, not the first address.
 - **Checking another server's address must run unwatched**, or its silence shows the unreachable banner for the server in use ([#819](https://github.com/midasvo/ephyra/issues/819), `addAddress`).
 - **Users and Servers reuse each other's entry on the back stack.** Both `NavigationRoot.kt` files open the server list from the Users and Login screens, and the Users screen from the Servers and Add server screens, with `navigateOrReuse`: when the route is already on the stack, everything above it is popped instead of a second entry being added ([#1071](https://github.com/midasvo/ephyra/issues/1071): with a plain push, Back from Users went to the server list and then to an older Users screen). The reused Users entry keeps its `UsersViewModel`; it shows the server just picked only because the screen calls `loadUsers()` each time it enters composition, and `loadUsers()` cancels the load before it: the previous server's public users are a network request and may answer last (`UsersReloadTest`). A Users screen opened from Settings, the profile button or "ask who is watching" is still a plain push.
-- **Deleting the active user is allowed**: the guard in `SetupRepositoryImpl.deleteUser` is commented out (setup-02 in [`docs/open-decisions.md`](../open-decisions.md)). It now clears the current user and the token.
+- **Deleting the active user is allowed**: the guard in `SetupRepositoryImpl.deleteUser` is commented out on purpose. The delete asks the server to end the session and clears the current user and the token (#334). When the server does not answer, the user is still removed here and the session stays open on the server.
 - **A server type without an adapter** gets `UnsupportedMediaServer`: every request fails; its downloads open from Room.
 - **Reachability follows the app's own requests.** `ServerReachability` also probes the server on a network change, on return to the app and after a failed request, with conditions: no probe for a failed request while the server already counts as unreachable, none on return when it answered seconds ago (`ServerReachabilityTracker` has the rules). Phone screens read it through `LocalServerStatus` and show the unreachable banner (`ServerOrErrorCard`) with a way to Downloads.
 - **Reachability does not run on TV** (`serverReachability.start()` is only in `app/phone`'s `BaseApplication`).
-- **Profile switch race**: an unplayed mark during a profile switch may clear the other user's last-played date ([#907](https://github.com/midasvo/ephyra/issues/907), open).
+- **Profile switch race** (fixed, [#907](https://github.com/midasvo/ephyra/issues/907)): an unplayed mark during a profile switch could clear the other user's last-played date. `markAsUnplayed` now reads the user once and hands it on; a new write that touches the row after a server call must do the same (see [user data](user-data.md)).
 - **Downgrade**: builds with the #1127 startup check preserve the database and show a message when they cannot open a newer schema. Install a compatible build to access the saved account. APKs released before #1127 can still erase the database on downgrade, including saved servers and logins.

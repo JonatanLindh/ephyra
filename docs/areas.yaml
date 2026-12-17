@@ -54,7 +54,7 @@ areas:
       - player/local/src/main/java/dev/jdtech/jellyfin/player/local/PlaybackService.kt
       - app/phone/src/main/java/dev/jdtech/jellyfin/PlayerActivity.kt
     docs: [docs/mpv-checklist.md, docs/dev-environment.md, docs/tv-research/adr/0004-tv-player-ui.md]
-    rules: [R6, R12, R10, R1, R2, R24, R27, R28]
+    rules: [R6, R12, R10, R1, R2, R3, R5, R19, R24, R27, R28]
     tests:
       - ./gradlew :player:local:testDebugUnitTest
       - ./gradlew :application:test --tests '*ResolvePlayback*' --tests '*PlayQueue*' --tests '*StreamSwitches*' --tests '*RebuildQueue*'
@@ -74,7 +74,7 @@ areas:
       - player/local/src/main/java/dev/jdtech/jellyfin/player/local/presentation/PlayerViewModel.kt
       - domain/src/main/kotlin/dev/jdtech/jellyfin/domain/playback/rule/PlaySessions.kt
     docs: [docs/mpv-checklist.md]
-    rules: [R14, R12, R1, R2, R25]
+    rules: [R14, R12, R1, R2, R6, R10, R19, R25, R26]
     tests:
       - ./gradlew :application:test --tests '*PlaybackReporter*'
       - ./gradlew :domain:test --tests '*PlaybackStartGate*' --tests '*PlaybackStopReport*'
@@ -115,7 +115,7 @@ areas:
       - core/src/main/java/dev/jdtech/jellyfin/work/UserDataSync.kt
       - core/src/main/java/dev/jdtech/jellyfin/work/SyncWorker.kt
       - server/jellyfin/src/main/java/dev/jdtech/jellyfin/server/jellyfin/JellyfinUserData.kt
-    rules: [R14, R12, R4, R9]
+    rules: [R14, R12, R4, R9, R1, R2, R10]
     tests:
       - ./gradlew :domain:test :application:test :data:testDebugUnitTest
       - ./gradlew :core:testLibreDebugUnitTest --tests '*Sync*'
@@ -133,7 +133,7 @@ areas:
       - player/cast/src/debug/java/dev/jdtech/jellyfin/player/cast/debug/FakeCast.kt
       - app/phone/src/main/java/dev/jdtech/jellyfin/presentation/cast/CastHost.kt
       - server/jellyfin/src/main/java/dev/jdtech/jellyfin/server/jellyfin/cast/
-    rules: [R1, R2, R10, R25]
+    rules: [R1, R2, R10, R24, R25]
     tests:
       - ./gradlew :player:cast:testProprietaryDebugUnitTest
       - ./gradlew :app:phone:compileLibreDebugKotlin :app:phone:compileProprietaryDebugKotlin
@@ -151,7 +151,7 @@ areas:
       - core/src/main/java/dev/jdtech/jellyfin/core/server/
       - core/src/main/java/dev/jdtech/jellyfin/core/reachability/
       - app/phone/src/main/java/dev/jdtech/jellyfin/presentation/setup/
-    docs: [docs/dev-environment.md, docs/open-decisions.md]
+    docs: [docs/dev-environment.md]
     rules: [R16, R1, R2, R3, R4, R9, R10, R11, R28]
     tests:
       - ./gradlew :setup:testDebugUnitTest :core:testLibreDebugUnitTest
@@ -170,7 +170,7 @@ areas:
       - app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/pin/
       - core/src/main/java/dev/jdtech/jellyfin/viewmodels/MainViewModel.kt
     docs: [docs/profiles/pin/]
-    rules: [R4, R9, R10]
+    rules: [R4, R9, R10, R19]
     tests:
       - ./gradlew :application:test
       - ./gradlew :data:testDebugUnitTest --tests '*ProfileLockTest*'
@@ -261,10 +261,10 @@ areas:
       - app/phone/src/main/java/dev/jdtech/jellyfin/presentation/film/ShowWideLayout.kt
       - app/phone/src/main/java/dev/jdtech/jellyfin/presentation/film/SeasonWideLayout.kt
       - settings/src/main/java/dev/jdtech/jellyfin/settings/domain/WideWindow.kt
-      - scripts/tablet-avds.sh
+      - scripts/avds.sh
     docs: [docs/tablet/4-design.md, docs/tablet/6-test-matrix.md, docs/tablet/README.md]
     tests:
-      - ./gradlew :app:phone:testLibreDebugUnitTest --tests '*Layout*'
+      - ./gradlew :app:phone:testLibreDebugUnitTest --tests '*Layout*' --tests '*Width*' --tests '*Docked*' --tests '*HomeSection*' --tests '*Carousel*'
 
   - id: performance
     title: Performance
@@ -297,7 +297,7 @@ areas:
       - architecture/baseline/
       - testing/src/main/kotlin/dev/jdtech/jellyfin/testing/
     docs: [docs/architecture/README.md, docs/architecture/rules.md, docs/architecture/modules.md, docs/architecture/5-hexagonal-ddd.md, docs/architecture/adr/]
-    rules: [R1, R2, R3, R4, R5, R7, R8, R9, R10, R11, R15, R17, R18, R19, R20, R23, R24, R26, R28]
+    rules: [R1, R2, R3, R4, R5, R7, R8, R9, R10, R11, R15, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29]
     tests:
       - ./gradlew :domain:test :application:test :architecture:test
       - ./gradlew :testing:test

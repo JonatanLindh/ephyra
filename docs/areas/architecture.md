@@ -1,6 +1,6 @@
 # Architecture
 
-Status: built (ADR 0001 and ADR 0002); Jellyfin is the only server adapter. As of 2026-11-25 (`main` at `07d28476c`, with the catalog port split by role in #967).
+Status: built (ADR 0001, ADR 0002 and ADR 0003); Jellyfin is the only server adapter.
 
 ## Start here
 
@@ -73,8 +73,8 @@ the folder of that package. A test is in the package of the file it tests.
 
 `MediaRepositoryImpl` implements roles of three areas and is in `application.catalog.service`,
 with most of what it does. A new area is a line in `PackageLayoutTest`. The other modules keep
-their packages (ADR 0002, Q2), so `core` and `data` still have `dev.jdtech.jellyfin.models` and
-`dev.jdtech.jellyfin.repository` of their own.
+their packages (ADR 0002, Q2), so `core`, `data` and `settings` still have a `dev.jdtech.jellyfin.models` of
+their own.
 
 ## Recipe 1: an operation on a port, or a new port
 
@@ -122,19 +122,19 @@ A PR with a Room migration that no review bot read gets an independent review be
    - `views.c4`: the `modules` view includes every module but the tooling modules it names. A new tooling module is added to that `exclude` line and to the `tooling` view.
    - A new layer needs a value in `ArchitectureModel.Layer` and an `element` kind of the same name in `context.c4`.
    - `components.c4`, only when the module has parts worth showing: each `component` and `port` needs a `link` to its source file or folder in this repository, and an arrow from A to B is only accepted when a source of A names B. `check-docs.py` fails on a missing link and on an arrow the code does not back. `npm run check-model` in `devsite/` validates the LikeC4 files.
-7. For a new adapter, extend the rules that name modules by hand: a test in `DataDependencyTest` (R9, as for `ratings/mdblist` and `device`), the `ADAPTER_MODULES` of `AdapterDependencyTest` (R18) and the `MODULES` list in `AdapterSettingsTest` (R17). R7 guards `server/jellyfin` alone. Nothing fails when one is forgotten: the new module is just not checked.
+7. For a new adapter, extend the rules that name modules by hand: a test in `DataDependencyTest` (R9, as for `ratings/mdblist` and `device`), the `ADAPTER_MODULES` of `AdapterDependencyTest` (R18), the `MODULES` list in `AdapterSettingsTest` (R17) and the `ADAPTERS` of `AdapterPortsTest` (R22). R7 guards `server/jellyfin` alone. Nothing fails when one is forgotten: the new module is just not checked.
 8. By hand: the diagram and "What was built" in [`README.md`](../architecture/README.md), and `docs/areas.yaml` when the module is an area.
 
 ## Recipe 4: a rule, and the baseline files
 
-1. A rule is a test in `architecture/src/test/kotlin/dev/jdtech/jellyfin/architecture/`. Its number is the start of the test's name: `R<n> <what it says>`. Take the next free number. Several tests may share a number (R5, R9 and R10 have two each).
+1. A rule is a test in `architecture/src/test/kotlin/dev/jdtech/jellyfin/architecture/`. Its number is the start of the test's name: `R<n> <what it says>`. Take the next free number. Several tests may share a number (R5, R10, R15 and R19 have two each, R9 three).
 2. Read the tree through `ProjectTree` (`productionKotlinFiles`, `moduleBuildFiles`) and build files through `BuildFileDependencies`. Do not use Konsist's own project scope: from the main checkout it would also parse every copy of the repository in the agents' worktrees.
 3. Make the rule prove that it looks at something. The existing rules assert that the files were found and that the allowed place does match ("so the check looks for the wrong text"), and have a test of the scanner on sample text. A test whose name after the number starts with `finds`, `counts` or `skips` is such a scanner test and is left out of `rules.md`.
 4. Write the failure message for the person who trips it: the file, what is wrong, what to use instead.
 5. Regenerate with the command of recipe 3, step 5. `rules.md` is built from the test names. Forgotten: `the rules page is up to date` fails.
 6. By hand: the table in [`README.md`](../architecture/README.md#the-rules), the range of rule numbers in `AGENTS.md`, and the `rules` of the areas the rule touches in `docs/areas.yaml`.
 
-A baseline is a file `architecture/baseline/<name>` read by `Baseline`: one entry per line, `#` for comments. `assertExactly` fails on a violation that is not listed and on a listed entry that no longer violates, so a cleanup deletes its line. `architecture/baseline/uuid-imports.txt` is an allowlist, not debt: files that may name `java.util.UUID` for a random value the app makes itself. It lists none since #918. `architecture/baseline/player-media3.txt` is one too (R27): the media session and its service, which name media3's session API in the root package of `player/local`. The others hold exceptions with an issue each: `pure-kotlin-imports.txt` and `pure-kotlin-libraries.txt` (R19) and `room-adapter-imports.txt` (R20), all three empty since #968 took paging out of `application` and `data`. A new rule starts at zero, or with lines for what truly cannot move in its PR, each with its issue.
+A baseline is a file `architecture/baseline/<name>` read by `Baseline`: one entry per line, `#` for comments. `assertExactly` fails on a violation that is not listed and on a listed entry that no longer violates, so a cleanup deletes its line. `architecture/baseline/uuid-imports.txt` is an allowlist, not debt: files that may name `java.util.UUID` for a random value the app makes itself. It lists none since #918. `architecture/baseline/player-media3.txt` is one too (R27): the media session's service, `PlaybackService.kt`, which names media3's session API in the root package of `player/local`. The others hold exceptions with an issue each: `pure-kotlin-imports.txt` and `pure-kotlin-libraries.txt` (R19) and `room-adapter-imports.txt` (R20), all three empty since #968 took paging out of `application` and `data`. A new rule starts at zero, or with lines for what truly cannot move in its PR, each with its issue.
 
 ## Recipe 5: a rule fails on your change
 
@@ -201,7 +201,7 @@ python3 .claude/skills/start-work/scripts/check-docs.py
 
 ## Decisions and history
 
-- [ADR 0001](../architecture/adr/0001-ports-and-adapters.md): ports and adapters, one adapter module per server type, Gradle as the boundary and Konsist as the ratchet, capabilities as data. [ADR 0002](../architecture/adr/0002-hexagonal-ddd.md): `application`, the three stores, `AccountKey`, opaque ids, `MediaRepository` (split into roles by #967). [ADR 0003](../architecture/adr/0003-playback-and-download-use-cases.md) (proposed, [#970](https://github.com/midasvo/ephyra/issues/970)): use cases for playback and downloads, what a use case looks like here (a rule in `domain` or a service in `application`, with its scope, dispatcher and clock injected), the download state machine, and the order of the PRs.
+- [ADR 0001](../architecture/adr/0001-ports-and-adapters.md): ports and adapters, one adapter module per server type, Gradle as the boundary and Konsist as the ratchet, capabilities as data. [ADR 0002](../architecture/adr/0002-hexagonal-ddd.md): `application`, the three stores, `AccountKey`, opaque ids, `MediaRepository` (split into roles by #967). [ADR 0003](../architecture/adr/0003-playback-and-download-use-cases.md) (built in 18 PRs, [#970](https://github.com/midasvo/ephyra/issues/970)): use cases for playback and downloads, what a use case looks like here (a rule in `domain` or a service in `application`, with its scope, dispatcher and clock injected), the download state machine, and the order of the PRs.
 - [#733](https://github.com/midasvo/ephyra/issues/733): the tracking issue. [#735](https://github.com/midasvo/ephyra/issues/735): the `architecture` module. [#771](https://github.com/midasvo/ephyra/issues/771): `testing` and the contract suites.
 - [#758](https://github.com/midasvo/ephyra/issues/758): the adapter as its own module (R7). [#770](https://github.com/midasvo/ephyra/issues/770): servers have a type; adapters in maps by `ServerType`.
 - [#896](https://github.com/midasvo/ephyra/issues/896): `application` (R5, R9). [#899](https://github.com/midasvo/ephyra/issues/899): the store ports, `data`'s own Hilt modules, R4 without exceptions, `ActiveServer` (R16).
@@ -213,12 +213,12 @@ python3 .claude/skills/start-work/scripts/check-docs.py
 
 - **Playback and Smart Downloads share state through `PlaybackEvents` (#1143).** The local player publishes download ids through `onQueuedDownloads`; Smart Downloads reads `queuedDownloadIds` and `holdsDownload`. These ids accumulate until player release, because engine queue replacement is asynchronous and can fail. The contract stays in `application`; neither feature depends on the other's implementation.
 - **R1 is a text check.** `SdkBoundaryTest` looks for the SDK's package name in the code, with comments removed (as R10 and R17 do). A type used by its full name without an import, or a string that holds the name, still fails.
-- **A folder is not a package.** Moved files kept their package (ADR 0001, decision 8): the ports of `application` are in package `dev.jdtech.jellyfin.repository`, and `data`'s entities share `dev.jdtech.jellyfin.models` with the models of `domain`. That is why R5 for `application` compares names, not package prefixes.
+- **A folder is not a package outside `domain` and `application`.** Those two follow R29 (`<layer>.<area>.<kind>`). The other modules kept their packages: `data`'s entities are in `dev.jdtech.jellyfin.models`, a package `core` and `settings` also declare things in. That is why R5 for `application` compares the names `data` declares, not a package prefix.
 - **The Compose stability config names classes of `domain`.** `domain` does not apply the Compose compiler, so `compose_stability.conf` marks the item models stable (`dev.jdtech.jellyfin.domain.catalog.model.*`). A move or rename of a class it names breaks that without a compiler error: from #774 to #1157 the models were unstable because the line still said `models.Findroid*`. `ComposeStabilityConfigTest` (no rule number) fails when a line for our code matches no class, and when a file that declares a matched class has a `var` or a property of a mutable type (`MutableList`, `IntArray`, `MutableStateFlow`, …). Make the class immutable, or narrow the pattern.
 - **No production Java outside the adapter.** The rules read Kotlin only; `SdkBoundaryTest` fails on a `.java` file elsewhere instead of letting it pass unread.
 - **Not everything is per server type yet.** `ServerSession`, `MediaHttpClient` and `DeviceReportSource` are bound once, to Jellyfin, in `JellyfinServerModule`; `MediaServer`, `ServerConnector` and the sync ports are maps by `ServerType` ([README](../architecture/README.md), "Not done").
 - **A fake built with a proxy and an id.** Ids are value classes, so a function that takes one has a mangled JVM name and a `String` parameter. A fake made with `java.lang.reflect.Proxy` that switches on the method name stops matching without an error: use `fakeProxy` from `ProxyCalls.kt` (#773).
-- **The contract suites are JUnit Jupiter**, like every unit test (#699). The adapter's subclasses run them on Robolectric's Jupiter engine, with `ContractServer` as an extension (`testing/build.gradle.kts`).
+- **The contract suites are JUnit Jupiter**, like every unit test but `ServerDatabaseMigrationTest` (#699; Room's `MigrationTestHelper` is a JUnit 4 rule, see [testing.md](../testing.md)). The adapter's subclasses run them on Robolectric's Jupiter engine, with `ContractServer` as an extension (`testing/build.gradle.kts`).
 - **One device in a contract test.** Every request of a contract test comes from the same device id, and Jellyfin keeps one token per device. A test that logs in and then has Quick Connect sign "another device" in (`ServerConnectorContract`, #855) loses the first token to the second, so ending that first session answers 401 on the real server: such a test does not assert it.
 - **The catalog's parts are one object in the Jellyfin adapter.** `JellyfinMediaServer`, `FakeMediaServer`, `UnsupportedMediaServer` and `UnansweredServer` hand one object as `items`, `itemLists`, `itemExtras` and `info`; another adapter may use four. A test double of `MediaServer` needs all four properties, and `CurrentMediaServerTest` compares each (#967).
 - **A request pinned to a server.** A port a caller takes from `CurrentMediaServer` is held to the `ActiveServer` of that moment (`MediaServer.at`, #899). An adapter call that skips `pinnedCall` follows whatever server is switched to while it runs.
