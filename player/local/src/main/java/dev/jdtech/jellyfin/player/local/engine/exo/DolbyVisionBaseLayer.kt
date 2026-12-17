@@ -24,8 +24,8 @@ import timber.log.Timber
  *
  * media3 plays the base layer of profiles 4 and 8 on an HEVC decoder when there is no Dolby Vision
  * path, but not of profile 7 (`MediaCodecUtil.getAlternativeCodecMimeType`), so on almost every
- * Android TV device the track has no decoder at all. The server then had to transcode the file to
- * H.264, which a 4K remux at 70 Mbps or more stalls on: an endless spinner over a loaded seek bar.
+ * Android TV device the track has no decoder at all. A download then had no picture, and a stream
+ * had to be converted by the server, which can stall on a large remux (#1180).
  *
  * Unless the device plays profile 7 as Dolby Vision ([playsProfile7]), the track is announced as
  * HEVC instead, as other players do, so it direct-plays as HDR10.
