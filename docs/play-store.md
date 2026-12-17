@@ -31,8 +31,16 @@ key can't be replaced.
 
 ## Building and uploading
 
-Until the app has its first live release, the Play API only accepts drafts, and the TV track only
-exists once Android TV is added under *Test and release → Advanced settings → Form factors*.
+Until the app has its first live release, the Play API only accepts drafts.
+
+The TV track `tv:alpha` has to be made by hand in the Play Console, once. Without it the upload of
+the TV bundle fails with `Track not found: tv:alpha`, as it did for 2.11.1:
+
+1. Add Android TV under *Test and release → Advanced settings → Form factors*. By default it shares
+   the phone's tracks. Under *Manage*, choose a dedicated release track for Android TV.
+2. Under *Closed testing*, pick *Android TV only* in the form factor menu and create a track named
+   `alpha`.
+3. Give it the same countries, testers and feedback address as the phone track.
 
 The API can't create the app's first release: upload the first bundle by hand in the Play Console
 (the signing choice above is made there). After that, CI or fastlane can upload.
@@ -69,15 +77,21 @@ without a code change:
 | `PLAY_RELEASE_STATUS` | `draft` | `draft` or `completed` |
 | `PLAY_TV` | `false` | `true` to upload the TV bundle too |
 
-Once the first release is live, set `PLAY_RELEASE_STATUS` to `completed`; once Android TV is
-enabled, set `PLAY_TV` to `true`. By hand, for a tag that is already out or a retry:
+Once the first release is live, set `PLAY_RELEASE_STATUS` to `completed`; once the TV
+track exists, set `PLAY_TV` to `true`. By hand, for a tag that is already out or a retry:
 
 ```bash
 gh workflow run play.yml --ref v2.10.0 -f track=alpha -f release_status=draft -f tv=false
 ```
 
 Play refuses a versionCode it already has, so a rerun only helps when the upload didn't get
-through.
+through. When the phone bundle did and the TV bundle didn't, upload TV alone:
+
+```bash
+gh workflow run play.yml --ref v2.12.0 -f track=alpha -f release_status=completed -f phone=false -f tv=true
+```
+
+A run uses the workflow file of its ref, so `phone` works for tags after v2.11.1.
 
 ### On a laptop
 

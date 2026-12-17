@@ -29,6 +29,7 @@ default_platform(:android)
 #   fastlane android deploy tv:false                          phone only (before Android TV is enabled)
 #   fastlane android deploy release_status:draft              needed until the app's first release is live
 #   fastlane android upload tv:false release_status:draft     the same, without building
+#   fastlane android upload phone:false                       TV only (the phone bundle is on Play already)
 platform :android do
   # Paths from the repository root, where fastlane runs its actions.
   PHONE_AAB = "app/phone/build/outputs/bundle/proprietaryRelease/phone-proprietary-release.aab"
@@ -51,15 +52,20 @@ platform :android do
   lane :upload do |options|
     track = options.fetch(:track, "alpha")
     release_status = options.fetch(:release_status, "completed")
+    phone = options.fetch(:phone, true).to_s != "false"
     tv = options.fetch(:tv, true).to_s != "false"
+    UI.user_error!("Nothing to upload: phone and tv are both false") unless phone || tv
 
-    upload_to_play_store(
-      track: track,
-      release_status: release_status,
-      aab: PHONE_AAB,
-      json_key: ENV["PLAY_API_CREDENTIALS"],
-      sync_image_upload: true,
-    )
+    # Play refuses a versionCode it already has, so a retry for TV alone leaves this out.
+    if phone
+      upload_to_play_store(
+        track: track,
+        release_status: release_status,
+        aab: PHONE_AAB,
+        json_key: ENV["PLAY_API_CREDENTIALS"],
+        sync_image_upload: true,
+      )
+    end
 
     if tv
       upload_to_play_store(
@@ -67,7 +73,7 @@ platform :android do
         release_status: release_status,
         aab: TV_AAB,
         json_key: ENV["PLAY_API_CREDENTIALS"],
-        # The listing is shared with the phone upload above.
+        # The listing is shared with the phone app and goes up with its bundle.
         skip_upload_metadata: true,
         skip_upload_images: true,
         skip_upload_screenshots: true,
