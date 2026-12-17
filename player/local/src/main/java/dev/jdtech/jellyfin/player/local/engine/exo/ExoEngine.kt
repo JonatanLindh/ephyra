@@ -17,6 +17,7 @@ import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
 import dev.jdtech.jellyfin.domain.playback.model.PlayerEngineId
+import dev.jdtech.jellyfin.domain.playback.port.DeviceCodecs
 import dev.jdtech.jellyfin.player.local.engine.EngineDefaults
 import dev.jdtech.jellyfin.player.local.engine.EnginePlayer
 import dev.jdtech.jellyfin.player.local.engine.PlayerEngine
@@ -27,8 +28,11 @@ import javax.inject.Inject
 /** ExoPlayer, with the platform decoders first and ffmpeg behind them (#764). */
 class ExoEngine
 @Inject
-constructor(private val application: Application, private val appPreferences: AppPreferences) :
-    PlayerEngine {
+constructor(
+    private val application: Application,
+    private val appPreferences: AppPreferences,
+    private val deviceCodecs: DeviceCodecs,
+) : PlayerEngine {
     override val id = PlayerEngineId.EXOPLAYER
 
     override fun create(config: PlayerEngineConfig): EnginePlayer {
@@ -120,7 +124,11 @@ constructor(private val application: Application, private val appPreferences: Ap
                 .setHandleAudioBecomingNoisy(true)
                 .setMediaSourceFactory(
                     SubtitleDelayMediaSource.Factory(
-                        buildMediaSourceFactory(application, config.httpClient),
+                        buildMediaSourceFactory(
+                            application,
+                            config.httpClient,
+                            ::playsDolbyVisionProfile7,
+                        ),
                         config.subtitleDelayUsFor,
                     )
                 )
@@ -142,6 +150,17 @@ constructor(private val application: Application, private val appPreferences: Ap
             )
         return ExoEnginePlayer(player, audioDecoderFallback, tunnelingFallback)
     }
+
+    /**
+     * Whether a Dolby Vision profile 7 track plays as Dolby Vision, under the same rule the device
+     * profile direct-plays it by (`JellyfinDeviceProfiles`): the setting is on, a decoder takes
+     * profile 7 and the display takes Dolby Vision. Otherwise [DolbyVisionBaseLayer] plays its
+     * HDR10 base layer.
+     */
+    private fun playsDolbyVisionProfile7(): Boolean =
+        appPreferences.getValue(appPreferences.playerDirectPlayDolbyVision) &&
+            deviceCodecs.probedCodecsSnapshot().dolbyVisionProfiles.containsKey(7) &&
+            deviceCodecs.displaySupportsDolbyVision()
 }
 
 private class ExoEnginePlayer(
