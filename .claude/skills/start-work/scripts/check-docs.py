@@ -79,6 +79,8 @@ IGNORED_NAMES = {
     "CurrentVersion", "CurrentVersionCode", "AllowedAPKSigningKeys",
     # A Macrobenchmark metric and a Jellyfin user policy field, set outside the code.
     "TotalTime", "EnableContentDownloading",
+    # The fingerprint of the F-Droid repository's key (.github/scripts/fdroid-repo/build.py).
+    "F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43",
 }
 
 # Checked by CHECKED's patterns, but left out: why.

@@ -682,6 +682,14 @@ figcaption {
   margin-bottom: 0.5rem;
 }
 
+/* The QR code keeps its white quiet zone in dark mode too, or scanners miss it. */
+.card .qr img {
+  display: block;
+  width: 196px;
+  height: 196px;
+  border-radius: var(--r-s);
+}
+
 .card p:last-child,
 .card ul:last-child,
 .card table:last-child {
