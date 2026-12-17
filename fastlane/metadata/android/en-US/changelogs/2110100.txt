@@ -1,0 +1,5 @@
+Two fixes for Dolby Vision with ExoPlayer, the default player.
+
+- Files from a UHD Blu-ray (Dolby Vision profile 7) play in HDR10 on devices that can't show that format. They could get stuck on an endless spinner.
+- Downloads of those files in original quality no longer have a black picture.
+- Dolby Vision MP4 files play directly when your device can play them, instead of being converted by the server.
