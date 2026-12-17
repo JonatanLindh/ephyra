@@ -110,6 +110,9 @@ def select(releases, platforms, keep, skip_tags=()):
     APK of a platform is an error.
     """
     chosen = {platform: [] for platform in platforms}
+    known = {release.get("tag_name") for release in releases}
+    for tag in sorted(set(skip_tags) - known):
+        log(f"::warning::the skip list names {tag}, which is no release")
     for release in stable_releases(releases):
         tag = release["tag_name"]
         version = tag[1:]
@@ -459,16 +462,16 @@ def build(out, cache, platforms, keep, use_throwaway_key, releases=None, skip_ta
 
 
 def check_live(version):
-    """Fails unless the published index has the version (phone, and TV when it is there)."""
+    """Fails unless the published index has an APK with this versionName."""
     request = urllib.request.Request(f"{REPO_URL}/index-v2.json",
                                      headers={"User-Agent": "ephyra-fdroid-repo"})
     try:
         with urllib.request.urlopen(request, timeout=60) as r:
             index = json.load(r)
-    except OSError as error:  # URLError and HTTPError are OSErrors
+    except (OSError, ValueError) as error:  # HTTP and network errors; not JSON
         raise RepoError(f"{REPO_URL}/index-v2.json: {error}") from error
     versions = index.get("packages", {}).get(APP_ID, {}).get("versions", {}).values()
-    names = sorted({v["manifest"]["versionName"] for v in versions})
+    names = sorted({v.get("manifest", {}).get("versionName") for v in versions} - {None})
     log(f"{REPO_URL}: {', '.join(names)}")
     if version not in names:
         raise RepoError(f"the published repository has no {version} yet: check the Pages run")
@@ -516,7 +519,9 @@ def main():
         if unknown or not platforms:
             parser.error(f"platforms are {', '.join(PLATFORMS)}, not {', '.join(unknown) or 'none'}")
         releases = json.loads(args.releases_json.read_text()) if args.releases_json else None
-        skip = {t.strip() for t in args.skip_tags.split(",") if t.strip()}
+        # "2.12.0" means the tag v2.12.0.
+        skip = {t if t.startswith("v") else f"v{t}"
+                for t in (t.strip() for t in args.skip_tags.split(",")) if t}
         build(args.out, args.cache, platforms, args.keep, args.throwaway_key, releases, skip)
     except RepoError as error:
         print(f"::error::{error}", file=sys.stderr)

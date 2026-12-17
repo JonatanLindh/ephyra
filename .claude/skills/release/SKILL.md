@@ -198,7 +198,8 @@ gh run list --repo midasvo/ephyra --workflow pages.yml --limit 1
 python3 .github/scripts/fdroid-repo/build.py --check-live <version>
 ```
 
-A failed run keeps the previous repository live. Its summary says why; the retry and the skip
+Right after a green run the Pages cache can still serve the old index for a few minutes: run the
+check again before calling it a failure. A failed run keeps the previous repository live. Its summary says why; the retry and the skip
 list are in `docs/areas/releases.md` ("Ephyra's F-Droid repository").
 
 ### 6. Report

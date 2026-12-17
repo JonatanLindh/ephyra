@@ -156,7 +156,7 @@ The output goes to `fdroid/repo/` of the composed site. Then `--check-size` adds
 
 **Size and bandwidth.** GitHub Pages allows a 1 GB site and about 100 GB of traffic a month. Two phone releases are about 375 MB; with TV it would be about 730 MB. At about 45 MB per install, some 2,000 installs or updates a month use the whole bandwidth. When the run summary shows the site near the limit, or GitHub warns about the traffic, keep one release instead of two, drop the x86 ABIs, or move the repository to other hosting (the URL in the clients would change with it, so a redirect from the old address is needed).
 
-**After a release** the `release` skill checks the published index with `python3 .github/scripts/fdroid-repo/build.py --check-live <version>` (step 5b).
+**After a release** the `release` skill checks the published index with `python3 .github/scripts/fdroid-repo/build.py --check-live <version>` (step 5b). GitHub Pages' cache can serve the old index for a few minutes after the run: when the check fails right after a green run, try again a little later.
 
 **Retrying by hand.** `gh workflow run pages.yml` builds the site and the repository from the current releases; it creates and moves no tag. A failed run after a release: read its summary, fix the cause (a missing APK is fixed by rerunning the failed jobs of `release.yml`), then run it again.
 
