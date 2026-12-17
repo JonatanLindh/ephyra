@@ -67,7 +67,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           # A pull request compares with its base to see whether it touches the F-Droid script.
-          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+          # A quoted '0': a bare 0 is false in an expression, and the fallback 1 would win.
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
 
       - name: Set up Node
         uses: actions/setup-node@v7
@@ -116,12 +117,17 @@ jobs:
           BASE: ${{ github.base_ref }}
           SWITCH: ${{ vars.FDROID_REPO }}
         run: |
+          changed=""
+          if [ "$EVENT" = "pull_request" ]; then
+            # Outside the if below, so a failed diff fails the step (bash -e skips conditions).
+            changed=$(git diff --name-only "origin/$BASE...HEAD")
+          fi
           if [ "$SWITCH" = "off" ]; then
             echo "::warning::The F-Droid repository is switched off (repository variable FDROID_REPO); the site is deployed without it."
             echo "mode=none" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" != "pull_request" ]; then
             echo "mode=signed" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "origin/$BASE...HEAD" | grep -qE '^(\.github/scripts/fdroid-repo/|\.github/workflows/pages\.yml$)'; then
+          elif grep -qE '^(\.github/scripts/fdroid-repo/|\.github/workflows/pages\.yml$)' <<< "$changed"; then
             echo "mode=dry-run" >> "$GITHUB_OUTPUT"
           else
             echo "mode=none" >> "$GITHUB_OUTPUT"
