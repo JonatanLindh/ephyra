@@ -289,6 +289,17 @@
             <tr><th>Android TV, 32-bit</th><td><code>-libre-tv-armeabi-v7a\.apk$</code></td></tr>
           </table>
         </div>
+        <div class="card" id="fdroid">
+          <h3>F-Droid repository</h3>
+          <p>Ephyra keeps its own repository for <a href="https://f-droid.org/">F-Droid</a> and its clients. Add it once and F-Droid installs Ephyra and its updates. It has the stable <strong>libre</strong> builds of the latest two releases for phones and tablets, the same files as on GitHub. The Ephyra project runs it, not F-Droid.</p>
+          <p class="qr"><a href="https://midasvo.nl/ephyra/fdroid/repo?fingerprint=F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43"><img src="images/fdroid-qr.svg" alt="QR code that adds the Ephyra repository to F-Droid" width="196" height="196"></a></p>
+          <p>On a device with F-Droid, <a href="fdroidrepos://midasvo.nl/ephyra/fdroid/repo?fingerprint=F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43">this link opens F-Droid with the repository filled in</a>. From another screen, scan the QR code with F-Droid's own scanner (<strong>Settings</strong>, <strong>Repositories</strong>, <strong>+</strong>). Or add it by hand there:</p>
+          <table>
+            <tr><th>Address</th><td><code>https://midasvo.nl/ephyra/fdroid/repo</code></td></tr>
+            <tr><th>Fingerprint (SHA-256)</th><td><code>F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43</code></td></tr>
+          </table>
+          <p>Using Google Cast? Stay with the proprietary APK: an update from this repository is libre and installs over it without Cast. Android TV is not in the repository yet; use Obtainium or the releases page on TV.</p>
+        </div>
         <div class="card">
           <h3>Releases page</h3>
           <p>Download the APK from <a href="https://github.com/midasvo/ephyra/releases">Releases</a> on GitHub. Each release lists what changed; the full history is in the <a href="https://github.com/midasvo/ephyra/blob/main/CHANGELOG.md">changelog</a>.</p>
@@ -346,7 +357,7 @@
         </div>
         <div class="card">
           <h3>Is Ephyra on Google Play or F-Droid?</h3>
-          <p>Not publicly yet. On Google Play it is in a closed test that <a href="https://github.com/midasvo/ephyra#testers-wanted-for-google-play">you can join</a>; the F-Droid submission is waiting for review. Until then, install it with Obtainium or from the releases page on GitHub; see <a href="#install">Install</a>.</p>
+          <p>Not publicly yet. On Google Play it is in a closed test that <a href="https://github.com/midasvo/ephyra#testers-wanted-for-google-play">you can join</a>; the submission to the F-Droid catalogue is waiting for review. Until then, F-Droid users can add <a href="#fdroid">Ephyra's own repository</a>, and anyone can install it with Obtainium or from the releases page on GitHub; see <a href="#install">Install</a>.</p>
         </div>
         <div class="card">
           <h3>Is it free, and what does it collect?</h3>

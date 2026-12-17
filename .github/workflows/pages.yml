@@ -9,13 +9,26 @@ name: Pages
 #   from docs/features.yaml) and dev/ (#928: the repository's Markdown and the LikeC4 model in
 #   docs/architecture/model/). `npm run pages` composes it all the same way locally.
 #
-# It also checks that the README's radar (images/readme/) is what docs/features.yaml gives.
+# - fdroid/repo/ is Ephyra's own F-Droid repository (#1191): the libre APKs of the latest two
+#   stable releases, taken from GitHub Releases and signed into an index by
+#   .github/scripts/fdroid-repo/build.py. Every deploy builds it again from the releases, so a
+#   docs-only deploy keeps it, and a rerun of an older release cannot roll it back. A failed
+#   check stops the run before the deploy, and the last deployment stays live.
+#
+# It also checks that the README's radar (images/readme/) is what docs/features.yaml gives, and
+# that the whole site fits in GitHub Pages' 1 GB.
 #
 # A pull request that touches either builds them, so a broken page or model fails before the merge;
-# only a push to main deploys.
+# only a push to main, a manual run or a successful Release run deploys. A pull request that
+# changes the F-Droid script or this workflow builds the repository with a throwaway key: no
+# secret reaches a pull request.
 
 on:
   workflow_dispatch:
+  # After a release's APKs are on GitHub (release.yml), so the F-Droid repository gets them.
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
   push:
     branches:
       - main
@@ -27,6 +40,8 @@ on:
       - "images/readme/**"
       - "CLAUDE.md"
       - ".github/workflows/pages.yml"
+      - ".github/scripts/fdroid-repo/**"
+      - "fastlane/metadata/**"
   pull_request:
     branches:
       - main
@@ -44,10 +59,16 @@ concurrency:
 jobs:
   build:
     name: Build sites
+    # A failed release published no APKs: leave the site as it is.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # A pull request compares with its base to see whether it touches the F-Droid script.
+          # A quoted '0': a bare 0 is false in an expression, and the fallback 1 would win.
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
 
       - name: Set up Node
         uses: actions/setup-node@v7
@@ -83,6 +104,79 @@ jobs:
           find . -type f -print0 | while IFS= read -r -d '' f; do
             cmp "$f" "$RUNNER_TEMP/pages/$f"
           done
+
+      - name: Test the F-Droid script
+        run: python3 -m unittest discover -s .github/scripts/fdroid-repo -v
+
+      # Publishing runs always build the repository, unless the variable FDROID_REPO is "off". A
+      # pull request does only when it changes the script or this workflow, with a throwaway key.
+      - name: Decide whether to build the F-Droid repository
+        id: fdroid
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          SWITCH: ${{ vars.FDROID_REPO }}
+        run: |
+          changed=""
+          if [ "$EVENT" = "pull_request" ]; then
+            # Outside the if below, so a failed diff fails the step (bash -e skips conditions).
+            changed=$(git diff --name-only "origin/$BASE...HEAD")
+          fi
+          if [ "$SWITCH" = "off" ]; then
+            echo "::warning::The F-Droid repository is switched off (repository variable FDROID_REPO); the site is deployed without it."
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" != "pull_request" ]; then
+            echo "mode=signed" >> "$GITHUB_OUTPUT"
+          elif grep -qE '^(\.github/scripts/fdroid-repo/|\.github/workflows/pages\.yml$)' <<< "$changed"; then
+            echo "mode=dry-run" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.fdroid.outputs.mode != 'none'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install fdroidserver
+        if: steps.fdroid.outputs.mode != 'none'
+        run: pip install fdroidserver==2.4.6
+
+      # The APKs of a release never change: keep them between runs instead of downloading
+      # 400 MB on every deploy. The script checks each against the release's checksums anyway.
+      - name: Restore the APK cache
+        if: steps.fdroid.outputs.mode != 'none'
+        uses: actions/cache@v6
+        with:
+          path: .fdroid-apk-cache
+          key: fdroid-apks-${{ github.run_id }}
+          restore-keys: fdroid-apks-
+
+      - name: Build the F-Droid repository (throwaway key)
+        if: steps.fdroid.outputs.mode == 'dry-run'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/fdroid-repo/build.py "$RUNNER_TEMP/pages/fdroid" \
+            --platforms "${{ vars.FDROID_PLATFORMS || 'phone' }}" --skip-tags "${{ vars.FDROID_SKIP_TAGS }}" --throwaway-key
+
+      - name: Build the F-Droid repository
+        if: steps.fdroid.outputs.mode == 'signed'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          KEYSTORE_BASE64: ${{ secrets.FDROID_REPO_KEYSTORE_BASE64 }}
+          FDROID_REPO_KEYSTORE_PASSWORD: ${{ secrets.FDROID_REPO_KEYSTORE_PASSWORD }}
+          FDROID_REPO_KEY_ALIAS: ${{ secrets.FDROID_REPO_KEY_ALIAS }}
+        run: |
+          export FDROID_REPO_KEYSTORE="$RUNNER_TEMP/fdroid-repo.p12"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$FDROID_REPO_KEYSTORE"
+          python3 .github/scripts/fdroid-repo/build.py "$RUNNER_TEMP/pages/fdroid" \
+            --platforms "${{ vars.FDROID_PLATFORMS || 'phone' }}" --skip-tags "${{ vars.FDROID_SKIP_TAGS }}"
+          rm -f "$FDROID_REPO_KEYSTORE"
+
+      - name: Check the size of the site
+        run: python3 .github/scripts/fdroid-repo/build.py --check-size "$RUNNER_TEMP/pages"
 
       - name: Upload site
         if: github.event_name != 'pull_request'

@@ -1,11 +1,11 @@
 # Releases, stores and upstream sync
 
-Status: betas and releases are published by workflows, and a release tag also builds the Google Play bundles and uploads them (#1058); the F-Droid merge request is done by hand after each release.
+Status: betas and releases are published by workflows, and a release tag also builds the Google Play bundles and uploads them (#1058). Ephyra's own F-Droid repository follows each release by itself (#1191); the merge request for F-Droid's catalogue is done by hand after each release.
 
 ## Start here
 
 - The version is `EphyraVersion` in `buildSrc/src/main/kotlin/EphyraVersion.kt`: `NAME`, `CODE` and `TV_CODE`. Only a release PR changes them; the build fails when the three disagree.
-- A push to `main` publishes a beta through `.github/workflows/beta.yml`. A tag `vX.Y.Z` publishes a release through `.github/workflows/release.yml`, and starts `.github/workflows/play.yml`, which builds the Play bundles and uploads them to Google Play. Nothing else publishes: F-Droid is a step a person or the `release` skill takes afterwards.
+- A push to `main` publishes a beta through `.github/workflows/beta.yml`. A tag `vX.Y.Z` publishes a release through `.github/workflows/release.yml`, and starts `.github/workflows/play.yml`, which builds the Play bundles and uploads them to Google Play. When `release.yml` succeeds, `.github/workflows/pages.yml` deploys the site again with the new APKs in Ephyra's own F-Droid repository (see "Ephyra's F-Droid repository"). Nothing else publishes: the F-Droid catalogue is a step a person or the `release` skill takes afterwards.
 - The procedures are the skills, not this guide: `.claude/skills/release/SKILL.md`, `.claude/skills/fdroid-update/SKILL.md` and `.claude/skills/upstream-sync/SKILL.md`. Read the one you need before you change anything here; this guide says how the parts fit.
 - The [Amazon Appstore plan](../amazon-appstore.md) covers Fire device targeting and signing. The [submission kit](../amazon-appstore-submission.md) has the draft listing, assets and checks for a manual submission.
 - A beta is another app (`nl.midasvo.findroid.ce.staging`, "Ephyra Beta") that installs next to the stable one. It is the `staging` build type, minified like the release.
@@ -25,7 +25,8 @@ flowchart TD
     TAG --> NOTES[gh release create: the changelog section as notes]
     REL --> GH[GitHub release]
     NOTES --> GH
-    GH --> FD[F-Droid: fdroid-update skill points the merge request at the tag]
+    GH --> FD[F-Droid catalogue: fdroid-update skill points the merge request at the tag]
+    REL -->|workflow_run, on success| PAGES[pages.yml: site plus Ephyra's F-Droid repository with the latest two releases]
     TAG --> PLAY[play.yml: 2 bundles signed with the upload key, fastlane android upload to Google Play]
 ```
 
@@ -105,7 +106,8 @@ The flavours change neither the application ID nor the key, so `libre` and `prop
 |---|---|---|---|
 | GitHub release | `libre` and `proprietary`, `release` | `libre`, `release` | `release.yml` |
 | GitHub beta (prerelease) | `libre` and `proprietary`, `staging` | `libre`, `staging` | `beta.yml` |
-| F-Droid | `libre`, `release`, `arm64-v8a` only | not on F-Droid | F-Droid, from the tag |
+| F-Droid catalogue (submitted) | `libre`, `release`, `arm64-v8a` only | not on F-Droid | F-Droid, from the tag |
+| Ephyra's F-Droid repository | `libre`, `release`, all four ABIs, latest two releases | not yet (`FDROID_PLATFORMS`) | `pages.yml`, from the GitHub release's APKs |
 | Google Play | `proprietary` bundle (#641) | `libre` bundle on the track `tv:<track>` | `play.yml` (#1058), or `fastlane android deploy` by hand |
 | Amazon Appstore | `libre` | `libre` | by hand; the repository has no upload step for it |
 
@@ -127,6 +129,36 @@ With neither, no `release` signing config exists, and the `release` and `staging
 **Google Play** uses Play App Signing with the same release key, and the bundles are uploaded signed with a separate upload key through the same `KEYSTORE_*` variables ([`play-store.md`](../play-store.md), [`fastlane/Fastfile`](../../fastlane/Fastfile)). In CI that key is in its own secrets, `PLAY_UPLOAD_KEYSTORE_BASE64`, `PLAY_UPLOAD_KEYSTORE_PASSWORD`, `PLAY_UPLOAD_KEY_ALIAS` and `PLAY_UPLOAD_KEY_PASSWORD`, which only `play.yml` reads; it decodes the key under `$RUNNER_TEMP`, not in the workspace, with the service account key `PLAY_SERVICE_ACCOUNT_JSON`. **F-Droid** builds the tag itself and compares the result with the `ephyra-v<version>-libre-arm64-v8a.apk` of the GitHub release, which carries our signature.
 
 **What a contributor can build.** Every debug variant, with no key: `./gradlew :app:phone:assembleLibreDebug`, and `:app:phone:assembleProprietaryDebug` or `:app:tv:assembleLibreDebug`. With a keystore of their own in `keystore.properties`, also `release` and `staging` builds, for example to test the minified app. What they cannot build is an APK that updates an installed Ephyra or Ephyra Beta: that needs the release key, which is only in the repository's secrets. For the same reason the Beta workflow never builds a fork's PR.
+
+## Ephyra's F-Droid repository
+
+Ephyra has its own F-Droid repository at `https://midasvo.nl/ephyra/fdroid/repo` (#1191), on GitHub Pages next to the site. It is a different thing from the [catalogue submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048): F-Droid builds that one from the tag and signs its own index; this one carries the APKs of the GitHub release, byte for byte, and Ephyra signs the index. The download page (`site/index.html`, `#fdroid`) and the install guide have the link, the QR code (`site/images/fdroid-qr.svg`) and the fingerprint.
+
+**What builds it.** `.github/scripts/fdroid-repo/build.py`, run by `pages.yml` on every deploy: a push to `main` that changes the site, a manual run, and a successful run of `release.yml` (`workflow_run`). It builds the repository from the releases every time, so a docs-only deploy keeps it and a rerun of an old release cannot roll it back. The script:
+
+1. Lists the releases and keeps the published stable ones (`vX.Y.Z`, not a draft or prerelease, v2 or later), newest version first.
+2. Passes over a release that has no `ephyra-<tag>-sha256sums.txt` yet: `release.yml` is still uploading, and its `workflow_run` deploys again once it is done. A release that has the checksum file but lacks one of the APKs stops the build.
+3. Takes the newest two complete versions per platform. The phone matches the exact names `ephyra-v<version>-libre-<abi>.apk` for the four ABIs, TV `-libre-tv-<abi>.apk`, so neither picks up the other's files, the proprietary APKs or the mappings.
+4. Downloads them (kept between runs with `actions/cache`) and checks each against the checksum file, the release certificate (`e2d940cb…`, as in the F-Droid recipe), the package name, `versionName`, `versionCode` (`CODE`, or `CODE + 1` on TV), the ABI, and the leanback feature (TV only).
+5. Runs `fdroid update` with the listing from `fastlane/metadata/android/en-US`, then checks the index: every listed file is there with its hash, nothing else is, and the key's fingerprint is `REPO_FINGERPRINT`.
+
+The output goes to `fdroid/repo/` of the composed site. Then `--check-size` adds up the whole site, and the run summary shows the size and what is left. Any failure stops the run before the deploy, and the last deployment stays live.
+
+**Pull requests** get no secret. One that changes the script or `pages.yml` builds the repository with a throwaway key (`--throwaway-key`), so `fdroid update` and the checks run on the real releases. The unit tests (`python3 -m unittest discover -s .github/scripts/fdroid-repo`) run on every Pages pull request.
+
+**Switches** (repository variables): `FDROID_REPO=off` deploys the site without the repository; `FDROID_PLATFORMS` is `phone` by default, `phone,tv` adds the TV APKs; `FDROID_SKIP_TAGS` (comma-separated tags) leaves out a release whose assets are broken, so one bad release does not hold up every deploy of the site. A broken release gets a new patch version (a tag never moves); once that one and the release before the broken one are the newest two, the entry can go.
+
+**The links.** The download page links to `fdroidrepos://midasvo.nl/ephyra/fdroid/repo?fingerprint=…`, a scheme F-Droid registers. The `https://` form opens in the browser on Android 12 and later, because midasvo.nl is no verified App Link for F-Droid, so it is only in the QR code, for F-Droid's own scanner. In a browser it shows the page `fdroid update` writes, `repo/index.html`.
+
+**The key.** The index is signed with a key of its own, not the app's release key and not the Play upload key: a PKCS12 keystore with a 4096-bit RSA key, made on 2026-12-17. Its certificate's SHA-256 is `F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43`; that is the fingerprint in the import link, and `REPO_FINGERPRINT` in the script refuses any other key. In CI it is in the secrets `FDROID_REPO_KEYSTORE_BASE64`, `FDROID_REPO_KEYSTORE_PASSWORD` (store and key) and `FDROID_REPO_KEY_ALIAS`, which only the publishing step of `pages.yml` reads; it decodes the key under `$RUNNER_TEMP` and deletes it afterwards. The maintainer keeps a backup of the keystore, its password and alias outside GitHub. To restore: set the three secrets from the backup (`base64 -w0 <keystore>` for the first) and run `gh workflow run pages.yml`. A lost key cannot be replaced without breaking every client: a new key means a new fingerprint, and everyone has to remove the repository and add it again. Then change `REPO_FINGERPRINT`, the links, the QR code (made with [segno](https://pypi.org/project/segno/)) and this section together.
+
+**Retention.** Two complete versions per platform, never an archive: the next release drops the oldest one from the index and the site. Older APKs stay on GitHub Releases. Nothing of it is committed to Git.
+
+**Size and bandwidth.** GitHub Pages allows a 1 GB site and about 100 GB of traffic a month. Two phone releases are about 375 MB; with TV it would be about 730 MB. At about 45 MB per install, some 2,000 installs or updates a month use the whole bandwidth. When the run summary shows the site near the limit, or GitHub warns about the traffic, keep one release instead of two, drop the x86 ABIs, or move the repository to other hosting (the URL in the clients would change with it, so a redirect from the old address is needed).
+
+**After a release** the `release` skill checks the published index with `python3 .github/scripts/fdroid-repo/build.py --check-live <version>` (step 5b). GitHub Pages' cache can serve the old index for a few minutes after the run: when the check fails right after a green run, try again a little later.
+
+**Retrying by hand.** `gh workflow run pages.yml` builds the site and the repository from the current releases; it creates and moves no tag. A failed run after a release: read its summary, fix the cause (a missing APK is fixed by rerunning the failed jobs of `release.yml`), then run it again.
 
 ## Rebuilding a release
 
@@ -170,7 +202,8 @@ Ephyra stays 0 commits behind Findroid: every Findroid commit is in `main`'s his
 | [`.github/workflows/play.yml`](../../.github/workflows/play.yml) | The Google Play workflow: the bundles and their upload |
 | [`.github/workflows/reproduce.yml`](../../.github/workflows/reproduce.yml) | Rebuilds a release from its tag and compares every APK with the published one (see "Rebuilding a release") |
 | [`.github/workflows/build.yaml`](../../.github/workflows/build.yaml) | The checks of a PR: translations, debug builds, unit tests |
-| [`.github/workflows/pages.yml`](../../.github/workflows/pages.yml) | The site, deployed on a push to `main` that changes it; not part of a release |
+| [`.github/workflows/pages.yml`](../../.github/workflows/pages.yml) | The site and Ephyra's F-Droid repository, deployed on a push to `main` that changes the site and after each successful release |
+| [`.github/scripts/fdroid-repo/build.py`](../../.github/scripts/fdroid-repo/build.py) | Builds the F-Droid repository from the releases and checks the site's size (see "Ephyra's F-Droid repository") |
 | [`CHANGELOG.md`](../../CHANGELOG.md) | One section per release: a paragraph, then Added, Changed, Fixed, From Findroid, Maintenance |
 | [`fastlane/Fastfile`](../../fastlane/Fastfile), `fastlane/metadata/android/en-US/` | The Play lanes (`deploy` builds and uploads, `upload` only uploads); the listing and the changelog per version code |
 | `.claude/skills/release/`, `.claude/skills/fdroid-update/`, `.claude/skills/upstream-sync/` | The procedures and their scripts |
@@ -198,6 +231,11 @@ GITHUB_REPOSITORY=midasvo/ephyra bash .github/scripts/beta-changelog.sh HEAD v0.
 # The F-Droid recipe: the diff it would push, and the pipeline's state
 python3 .claude/skills/fdroid-update/scripts/update-mr.py --dry-run
 python3 .claude/skills/fdroid-update/scripts/update-mr.py --status
+
+# The F-Droid repository: unit tests, then a full build with a throwaway key (needs fdroidserver,
+# a JDK and ANDROID_HOME; fdroidserver's metadata step does not work on Windows, use Linux)
+python3 -m unittest discover -s .github/scripts/fdroid-repo
+python3 .github/scripts/fdroid-repo/build.py /tmp/fdroid --throwaway-key
 
 # The docs
 python3 .claude/skills/start-work/scripts/check-docs.py
@@ -246,5 +284,7 @@ python3 .claude/skills/start-work/scripts/check-docs.py
 - **Google Play signing cannot be undone.** Choose the existing key on the first upload, or Play installs and GitHub or F-Droid installs can never update over each other ([`play-store.md`](../play-store.md)). The same page asks for a review of the Data safety form before the first `proprietary` upload.
 - **Listing screenshots come from the Jellyfin demo server only**, never a personal server: third-party artwork risks a rejection ([`play-store.md`](../play-store.md)).
 - **A sync PR is merged with a merge commit, never squashed.** A squash drops the upstream parent and the "behind" counter does not move. `git merge -s ours` marks translations as merged without taking them (`upstream-sync` skill).
+- **The F-Droid repository is rebuilt on every Pages deploy.** A deploy that skips it removes the repository from the site; that is what `FDROID_REPO=off` does on purpose. Don't make the repository a step of its own that deploys separately: each Pages deployment replaces the whole site.
+- **Every ABI of one release has the same `versionCode`**, and only `nativecode` tells the APKs apart. The F-Droid client picks among them by the device's ABIs; on a device that runs both 32-bit and 64-bit ARM, check which one it installs.
 - **Never fetch Findroid's tags** (`--no-tags`): they would clash with Ephyra's `vX.Y.Z` once Findroid reaches 2.0.0.
 - **On a device, the TV beta replaces the phone beta**, and the other way round: one application ID per build type. The login stays.
