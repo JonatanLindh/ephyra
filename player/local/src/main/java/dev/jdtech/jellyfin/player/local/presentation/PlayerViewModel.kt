@@ -1754,7 +1754,7 @@ constructor(
         trackPreferences.remember(item.tracked(), kind, candidates, index)
     }
 
-    private fun PlayerItem.tracked() = TrackedItem(itemId, seriesId)
+    private fun PlayerItem.tracked() = TrackedItem(itemId, seriesId, originalAudioLanguage)
 
     override fun onTracksChanged(tracks: Tracks) {
         handleDisplayRefreshRate(tracks)

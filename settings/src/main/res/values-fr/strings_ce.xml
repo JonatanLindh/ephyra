@@ -229,4 +229,5 @@
     <string name="ce_pref_player_quality_mobile">Sur les données mobiles</string>
     <string name="ce_pref_player_quality_mobile_summary">Données mobiles et autres réseaux limités, comme le point d\'accès d\'un téléphone ou un réseau marqué comme limité. Les fichiers en dessous de la limite sont lus sans modification lorsque votre appareil les prend en charge</string>
     <string name="ce_pref_player_quality_original">Qualité d\'origine</string>
+    <string name="ce_pref_audio_language_original">Langue originale</string>
 </resources>

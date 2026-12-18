@@ -36,6 +36,7 @@ fun SettingsSelectCard(
     val optionValues = stringArrayResource(preference.optionValues)
     val optionNames = stringArrayResource(preference.options)
     val notSetString = stringResource(CoreR.string.not_set)
+    val leadingNames = preference.leadingOptions.map { (_, name) -> stringResource(name) }
 
     val options =
         remember(preference.nameStringResource) {
@@ -44,6 +45,7 @@ fun SettingsSelectCard(
             if (preference.optionsIncludeNull) {
                 options.add(Pair(null, notSetString))
             }
+            options.addAll(preference.leadingOptions.map { it.first }.zip(leadingNames))
             options.addAll(optionValues.zip(optionNames))
 
             options

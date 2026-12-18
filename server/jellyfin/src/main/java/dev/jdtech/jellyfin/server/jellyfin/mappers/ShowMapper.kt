@@ -11,6 +11,7 @@ internal fun BaseItemDto.toShow(baseUrl: String): Show {
         id = id.toItemId(),
         name = name.orEmpty(),
         originalTitle = originalTitle,
+        originalLanguage = originalLanguage?.takeIf { it.isNotBlank() },
         overview = overview.orEmpty(),
         played = userData?.played == true,
         favorite = userData?.isFavorite == true,

@@ -353,4 +353,5 @@
     <!-- CE (#618) -->
     <string name="ce_pref_hide_spoilers">Hide spoilers</string>
     <string name="ce_pref_hide_spoilers_summary">Blur the image and hide the title and overview of episodes you haven\'t watched. Press and hold one to reveal it</string>
+    <string name="ce_pref_audio_language_original">Original language</string>
 </resources>

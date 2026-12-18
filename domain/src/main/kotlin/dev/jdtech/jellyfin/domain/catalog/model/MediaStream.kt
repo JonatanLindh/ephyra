@@ -34,4 +34,9 @@ data class MediaStream(
     val isDefault: Boolean = false,
     /** CE (#767): what the Cast track dialogs show. */
     val isHearingImpaired: Boolean = false,
+    /**
+     * CE (#1215): the file marks this audio stream as the original language (Matroska's
+     * FlagOriginal, ffprobe's "original" disposition). Jellyfin 12.0 and later report it.
+     */
+    val isOriginal: Boolean = false,
 )

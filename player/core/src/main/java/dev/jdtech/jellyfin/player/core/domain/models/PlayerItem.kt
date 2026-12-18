@@ -49,6 +49,11 @@ data class PlayerItem(
      */
     val audioTracks: List<ServerAudioTrack> = emptyList(),
     val audioStreamIndex: Int? = null,
+    /**
+     * CE (#1215): the item's original language ("eng"), when the user prefers that for audio and it
+     * is known: the player starts the item in it unless a track was picked for it.
+     */
+    val originalAudioLanguage: String? = null,
     val parentIndexNumber: Int? = null,
     val indexNumber: Int? = null,
     val indexNumberEnd: Int? = null,

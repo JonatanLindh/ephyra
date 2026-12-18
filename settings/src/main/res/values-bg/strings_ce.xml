@@ -229,4 +229,5 @@
     <string name="ce_pref_player_quality_mobile">При мобилни данни</string>
     <string name="ce_pref_player_quality_mobile_summary">Мобилни данни и други отчитани мрежи, например точка за достъп от телефон или мрежа, отбелязана като отчитана. Файловете под ограничението се възпроизвеждат без промяна, когато устройството ви ги поддържа</string>
     <string name="ce_pref_player_quality_original">Оригинално качество</string>
+    <string name="ce_pref_audio_language_original">Оригинален език</string>
 </resources>

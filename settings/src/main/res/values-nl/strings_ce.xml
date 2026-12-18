@@ -229,4 +229,5 @@
     <string name="ce_pref_player_quality_mobile">Op mobiele data</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobiele data en andere betaalde netwerken, zoals de hotspot van een telefoon of een netwerk dat als betaald netwerk is gemarkeerd. Bestanden onder de limiet worden ongewijzigd afgespeeld als je apparaat ze ondersteunt</string>
     <string name="ce_pref_player_quality_original">Originele kwaliteit</string>
+    <string name="ce_pref_audio_language_original">Originele taal</string>
 </resources>

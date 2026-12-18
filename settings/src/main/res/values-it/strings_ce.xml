@@ -229,4 +229,5 @@
     <string name="ce_pref_player_quality_mobile">Su dati mobili</string>
     <string name="ce_pref_player_quality_mobile_summary">Dati mobili e altre reti a consumo, come l\'hotspot di un telefono o una rete impostata come a consumo. I file sotto il limite vengono riprodotti senza modifiche quando il dispositivo li supporta</string>
     <string name="ce_pref_player_quality_original">Qualità originale</string>
+    <string name="ce_pref_audio_language_original">Lingua originale</string>
 </resources>

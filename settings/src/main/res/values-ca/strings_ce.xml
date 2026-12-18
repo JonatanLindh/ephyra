@@ -229,4 +229,5 @@
     <string name="ce_pref_player_quality_mobile">Amb dades mòbils</string>
     <string name="ce_pref_player_quality_mobile_summary">Dades mòbils i altres xarxes d\'ús mesurat, com el punt d\'accés d\'un telèfon o una xarxa marcada com a d\'ús mesurat. Els fitxers per sota del límit es reprodueixen sense canvis quan el dispositiu els admet</string>
     <string name="ce_pref_player_quality_original">Qualitat original</string>
+    <string name="ce_pref_audio_language_original">Idioma original</string>
 </resources>

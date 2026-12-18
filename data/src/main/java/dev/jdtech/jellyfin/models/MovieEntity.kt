@@ -38,6 +38,8 @@ data class MovieEntity(
      * movie; `RoomDownloadStore.correctMovieKind` fixes it when the server says otherwise.
      */
     @ColumnInfo(defaultValue = "Movie") val kind: String = ItemKind.MOVIE.serialName,
+    /** CE (#1215): [Movie.originalLanguage], for the audio choice of a download. */
+    @ColumnInfo(defaultValue = "NULL") val originalLanguage: String? = null,
 )
 
 /** The [Movie.kind] this row holds; anything unknown is a movie. */
@@ -61,6 +63,7 @@ fun Movie.toMovieEntity(serverId: ServerId? = null): MovieEntity {
         chapters = chapters,
         genres = genres,
         kind = kind.serialName,
+        originalLanguage = originalLanguage,
     )
 }
 
@@ -106,6 +109,7 @@ suspend fun MovieEntity.toMovie(
         chapters = chapters ?: emptyList(),
         trickplayInfo = trickplayInfos,
         kind = itemKind,
+        originalLanguage = originalLanguage,
     )
 }
 

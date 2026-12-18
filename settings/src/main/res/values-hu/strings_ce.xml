@@ -229,4 +229,5 @@
     <string name="ce_pref_player_quality_mobile">Mobiladat-kapcsolaton</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobiladat és más forgalomkorlátos hálózatok, például egy telefon hotspotja vagy forgalomkorlátosnak jelölt hálózat. A korlát alatti fájlok változatlanul játszódnak le, ha az eszköz támogatja őket</string>
     <string name="ce_pref_player_quality_original">Eredeti minőség</string>
+    <string name="ce_pref_audio_language_original">Eredeti nyelv</string>
 </resources>
