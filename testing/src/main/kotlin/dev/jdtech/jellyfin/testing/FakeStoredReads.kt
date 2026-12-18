@@ -124,7 +124,7 @@ class FakeStoredItems : StoredItems {
             of<Episode>(serverId)
                 .filter { it.seriesId == seriesId }
                 // Season by season, as Room orders them.
-                .sortedWith(compareBy({ it.parentIndexNumber }, { it.indexNumber }))
+                .sortedWith(compareBy({ it.parentIndexNumber }, { it.indexNumber })),
         )
 
     override suspend fun moviesOfServer(serverId: ServerId): StoredRows<Movie> =

@@ -43,24 +43,24 @@ class SubtitleDelayMediaSource(
     ) : MediaSource.Factory {
 
         override fun setDrmSessionManagerProvider(
-            drmSessionManagerProvider: DrmSessionManagerProvider
+            drmSessionManagerProvider: DrmSessionManagerProvider,
         ): MediaSource.Factory = apply {
             factory.setDrmSessionManagerProvider(drmSessionManagerProvider)
         }
 
         override fun setLoadErrorHandlingPolicy(
-            loadErrorHandlingPolicy: LoadErrorHandlingPolicy
+            loadErrorHandlingPolicy: LoadErrorHandlingPolicy,
         ): MediaSource.Factory = apply {
             factory.setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
         }
 
         override fun setSubtitleParserFactory(
-            subtitleParserFactory: SubtitleParser.Factory
+            subtitleParserFactory: SubtitleParser.Factory,
         ): MediaSource.Factory = apply { factory.setSubtitleParserFactory(subtitleParserFactory) }
 
         @Deprecated("Deprecated in Media3")
         override fun experimentalParseSubtitlesDuringExtraction(
-            parseSubtitlesDuringExtraction: Boolean
+            parseSubtitlesDuringExtraction: Boolean,
         ): MediaSource.Factory = apply {
             @Suppress("DEPRECATION")
             factory.experimentalParseSubtitlesDuringExtraction(parseSubtitlesDuringExtraction)

@@ -117,7 +117,7 @@ class CastPlaybackRequestTest {
                     itemId = itemId,
                     target = PlaybackTarget.CastReceiver(supportsHevc = false),
                     mediaSourceId = SOURCE_ID.toMediaSourceId(),
-                )
+                ),
             )
 
         assertEquals(StandInServer.resource("playback/cast-request-h264.json"), sentBody())
@@ -149,7 +149,7 @@ class CastPlaybackRequestTest {
                     mediaSourceId = SOURCE_ID.toMediaSourceId(),
                     audioStreamIndex = 2,
                     maxBitrate = 8_000_000,
-                )
+                ),
             )
 
         assertEquals(

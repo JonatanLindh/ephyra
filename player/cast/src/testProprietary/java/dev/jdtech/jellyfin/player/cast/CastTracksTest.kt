@@ -58,7 +58,7 @@ class CastTracksTest {
                     url = "$base/Videos/1/3.vtt",
                     language = "eng",
                     name = null,
-                )
+                ),
             ),
             tracks.receiverTracks,
         )
@@ -259,7 +259,7 @@ class CastTracksTest {
                         "?ApiKey=token",
                 language = "eng",
                 name = "English - SUBRIP - External",
-            )
+            ),
         )
 
     private fun pinnedSubtitles(selected: Int?) =

@@ -441,7 +441,7 @@ private fun MainNavigation(
         with(windowAdaptiveInfo) {
             if (
                 windowSizeClass.isWidthAtLeastBreakpoint(
-                    WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND
+                    WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND,
                 )
             ) {
                 NavigationSuiteType.NavigationRail
@@ -498,7 +498,7 @@ private fun MainNavigation(
                 { navigator.navigate(DownloadsRoute) }
             }
         CompositionLocalProvider(
-            LocalServerStatus provides serverStatus.copy(openDownloads = openDownloads)
+            LocalServerStatus provides serverStatus.copy(openDownloads = openDownloads),
         ) {
             // CE (#626): the Cast mini player and player sit around the screens; without Cast in
             // the build this is the display alone.
@@ -575,7 +575,7 @@ private fun EntryProviderScope<NavKey>.setupEntries(
             onContinueClick =
                 dropUnlessResumed {
                     navigate(if (permissionApplicable) PermissionRoute else ServersRoute)
-                }
+                },
         )
     }
     entry<PermissionRoute> {
@@ -657,7 +657,7 @@ private fun EntryProviderScope<NavKey>.mainEntries(
                             libraryId = library.id,
                             libraryName = library.name,
                             libraryType = library.type,
-                        )
+                        ),
                     )
                 },
             onSearchClick = dropUnlessResumed { onSearchClick() },
@@ -763,7 +763,7 @@ private fun EntryProviderScope<NavKey>.mainEntries(
             navigateToSeries =
                 resumedAction { seriesId ->
                     navigator.navigateOrReuse(
-                        ShowRoute(showId = seriesId, downloadsOnly = key.downloadsOnly)
+                        ShowRoute(showId = seriesId, downloadsOnly = key.downloadsOnly),
                     )
                 },
             navigateToPerson =
@@ -852,12 +852,12 @@ private fun navigateToItem(navigator: Navigator, item: Item, downloadsOnly: Bool
                     seasonId = item.id,
                     downloadsOnly = downloadsOnly,
                     seriesId = item.seriesId,
-                )
+                ),
             )
         is Episode -> navigator.navigate(EpisodeRoute(episodeId = item.id))
         is Library ->
             navigator.navigate(
-                LibraryRoute(libraryId = item.id, libraryName = item.name, libraryType = item.type)
+                LibraryRoute(libraryId = item.id, libraryName = item.name, libraryType = item.type),
             )
         is Folder ->
             navigator.navigate(
@@ -865,7 +865,7 @@ private fun navigateToItem(navigator: Navigator, item: Item, downloadsOnly: Bool
                     libraryId = item.id,
                     libraryName = item.name,
                     libraryType = CollectionType.Folders,
-                )
+                ),
             )
         else -> Unit
     }

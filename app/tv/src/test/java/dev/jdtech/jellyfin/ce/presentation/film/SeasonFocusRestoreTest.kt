@@ -192,7 +192,7 @@ class SeasonFocusRestoreTest {
                                         Modifier.size(64.dp)
                                             .focusPosition(position, row = 0, column = col)
                                             .testTag("item_$col")
-                                            .focusable()
+                                            .focusable(),
                                     )
                                 }
                             }

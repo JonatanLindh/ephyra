@@ -83,7 +83,7 @@ internal class HeroImages(
             .listener(
                 onError = { _, result ->
                     if ((result.throwable as? HttpException)?.response?.code == 404) missing += url
-                }
+                },
             )
             .build()
 

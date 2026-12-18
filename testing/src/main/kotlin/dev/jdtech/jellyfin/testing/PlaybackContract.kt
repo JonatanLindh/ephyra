@@ -49,7 +49,7 @@ abstract class PlaybackContract : MediaServerContract() {
                 server()
                     .playback
                     .sources(
-                        PlaybackRequest(library.movieWithResume.id, player, maxBitrate = 100_000)
+                        PlaybackRequest(library.movieWithResume.id, player, maxBitrate = 100_000),
                     )
                     .single()
 
@@ -68,7 +68,7 @@ abstract class PlaybackContract : MediaServerContract() {
                         library.movieWithResume.id,
                         PlaybackTarget.Download(transcodeDolbyVision = false),
                         maxBitrate = 100_000,
-                    )
+                    ),
                 )
                 .single()
 

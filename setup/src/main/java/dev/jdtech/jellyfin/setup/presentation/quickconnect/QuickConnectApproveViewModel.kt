@@ -89,8 +89,8 @@ class QuickConnectApproveViewModel @Inject constructor(private val repository: S
                         QuickConnectApproval.UNKNOWN_CODE ->
                             QuickConnectApproveStatus.Failed(
                                 UiText.StringResource(
-                                    SetupR.string.ce_quick_connect_approve_unknown
-                                )
+                                    SetupR.string.ce_quick_connect_approve_unknown,
+                                ),
                             )
                     }
                 } catch (e: CancellationException) {

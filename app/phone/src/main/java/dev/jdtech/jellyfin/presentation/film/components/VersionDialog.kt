@@ -38,7 +38,7 @@ fun VersionDialog(
             modifier =
                 Modifier.fillMaxWidth()
                     .weight(1f, fill = false)
-                    .padding(bottom = MaterialTheme.spacings.default)
+                    .padding(bottom = MaterialTheme.spacings.default),
         ) {
             items(items = versions, key = { it.id }) { version ->
                 Row(

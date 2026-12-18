@@ -99,7 +99,7 @@ class TrickplayLoader(
         if (offsetX + tileWidth > bitmap.width || offsetY + tileHeight > bitmap.height) {
             Timber.w(
                 "Trickplay tile out of bounds: sheet=$sheetIndex tile=${location.index} " +
-                    "offset=($offsetX,$offsetY) sheet=${bitmap.width}x${bitmap.height}"
+                    "offset=($offsetX,$offsetY) sheet=${bitmap.width}x${bitmap.height}",
             )
             return null
         }

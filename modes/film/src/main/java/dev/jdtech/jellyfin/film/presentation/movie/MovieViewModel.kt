@@ -118,7 +118,7 @@ internal constructor(
                 _state.value.copy(
                     error = null,
                     cappedDownloads = capabilities.get().cappedDownloadTranscode,
-                )
+                ),
             )
             try {
                 // The preference doesn't depend on the movie, so it is read while it loads.
@@ -149,9 +149,10 @@ internal constructor(
                                 movieId,
                                 movie.ratingsLookup(),
                                 _state.value.externalRatings,
-                                rottenTomatoes = sections.criticRating && movie.criticRating == null,
+                                rottenTomatoes =
+                                    sections.criticRating && movie.criticRating == null,
                             ),
-                    )
+                    ),
                 )
                 // A reload of a page that has its rows: a switch may have changed since.
                 if (relatedFor == movieId) loadRelated(movieId)

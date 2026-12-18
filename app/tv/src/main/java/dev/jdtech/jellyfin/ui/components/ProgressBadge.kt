@@ -35,8 +35,8 @@ fun ProgressBadge(item: Item, modifier: Modifier = Modifier) {
                     .clip(RoundedCornerShape(12.dp))
                     .background(
                         if (item.played) MaterialTheme.colorScheme.tertiary
-                        else MaterialTheme.colorScheme.secondaryContainer
-                    )
+                        else MaterialTheme.colorScheme.secondaryContainer,
+                    ),
         ) {
             when (item.played) {
                 true -> {

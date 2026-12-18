@@ -35,7 +35,7 @@ class CastSeekBarTest {
     private val AndroidComposeUiTest<ComponentActivity>.seekBar
         get() =
             onNodeWithContentDescription(
-                activity!!.getString(PlayerR.string.player_controls_progress)
+                activity!!.getString(PlayerR.string.player_controls_progress),
             )
 
     private fun AndroidComposeUiTest<ComponentActivity>.setUp() {

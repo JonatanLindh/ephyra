@@ -59,7 +59,7 @@ fun ChapterListDialog(
             shape = RoundedCornerShape(12.dp),
             colors =
                 androidx.tv.material3.SurfaceDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.surface
+                    containerColor = MaterialTheme.colorScheme.surface,
                 ),
         ) {
             Column(modifier = Modifier.padding(MaterialTheme.spacings.large)) {
@@ -146,7 +146,7 @@ private fun ChapterRow(
                             Modifier.fillMaxWidth()
                                 .fillMaxHeight()
                                 .clip(MaterialTheme.shapes.extraSmall)
-                                .background(MaterialTheme.colorScheme.surface)
+                                .background(MaterialTheme.colorScheme.surface),
                     )
                 }
             }

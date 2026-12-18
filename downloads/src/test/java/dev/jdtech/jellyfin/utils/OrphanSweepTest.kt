@@ -213,7 +213,7 @@ class OrphanSweepTest {
                     "getUserId" -> UUID.randomUUID().toString().toItemId()
                     else ->
                         throw NotImplementedError(
-                            "${method.declaringClass.simpleName}.${method.kotlinName}"
+                            "${method.declaringClass.simpleName}.${method.kotlinName}",
                         )
                 }
             }

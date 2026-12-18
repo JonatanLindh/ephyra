@@ -107,7 +107,7 @@ class TvLoadErrorTest {
                             id = Constants.FAVORITE_TYPE_MOVIES,
                             name = UiText.StringResource(CoreR.string.movies_label),
                             items = movies,
-                        )
+                        ),
                     ),
             )
         waitForIdle()

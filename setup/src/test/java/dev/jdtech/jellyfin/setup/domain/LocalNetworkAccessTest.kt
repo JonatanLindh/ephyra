@@ -143,7 +143,7 @@ class LocalNetworkAccessTest {
     fun `a name is local when it resolves to a local address`() {
         assertTrue(isLocalNetworkHost("jellyfin.example.org", listOf(bytes("192.168.1.10"))))
         assertTrue(
-            isLocalNetworkHost("jellyfin.example.org", listOf(bytes("8.8.8.8"), bytes("10.0.0.5")))
+            isLocalNetworkHost("jellyfin.example.org", listOf(bytes("8.8.8.8"), bytes("10.0.0.5"))),
         )
         assertFalse(isLocalNetworkHost("demo.jellyfin.org", listOf(bytes("8.8.8.8"))))
         assertFalse(isLocalNetworkHost("localhost", listOf(bytes("127.0.0.1"), bytes("::1"))))

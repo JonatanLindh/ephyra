@@ -211,7 +211,7 @@ class DownloadQueue(
                 setEntries(
                     _entries.value.map {
                         if (it === existing) next.toEntry(item, previous = existing) else it
-                    }
+                    },
                 )
             } else {
                 // Rows 1 and 2: a new entry, which replaces a failed or finished one.
@@ -437,7 +437,7 @@ class DownloadQueue(
 
     /** Resumes downloads at their original queue position when the server returns (#912, #1124). */
     private suspend fun retryAfterServerReturned(
-        event: DownloadEvent = DownloadEvent.ServerConfirmed
+        event: DownloadEvent = DownloadEvent.ServerConfirmed,
     ) {
         if (requeueFailed(event)) {
             log.info("Server reachable again: resuming the downloads that failed without it")
@@ -467,8 +467,8 @@ class DownloadQueue(
                             retried.add(entry.id)
                             next.toEntry(entry.item, previous = entry)
                         }
-                    }
-                )
+                    },
+                ),
             )
         }
         for (id in retried) {
@@ -487,7 +487,7 @@ class DownloadQueue(
                 setEntries(
                     _entries.value.filter {
                         decide(it.id, it.stage, DownloadEvent.ClearFinished, now).stage != null
-                    }
+                    },
                 )
             }
         }
@@ -518,7 +518,7 @@ class DownloadQueue(
                 { priority(it.stage) },
                 { it.stage.transferOrNull?.startedAt ?: it.stage.facts.addedAt },
                 { it.stage.facts.addedAt },
-            )
+            ),
         )
     }
 
@@ -735,7 +735,7 @@ class DownloadQueue(
                         if (stage is DownloadStage.Queued) {
                             autoRetried.add(done.before.id)
                             log.info(
-                                "Auto-retry #${stage.facts.retryCount} for ${done.before.item.name} in ${retryBackoffMs(done.before.stage.facts.retryCount) / 1000}s"
+                                "Auto-retry #${stage.facts.retryCount} for ${done.before.item.name} in ${retryBackoffMs(done.before.stage.facts.retryCount) / 1000}s",
                             )
                         }
                         if (DownloadEffect.NotifyFailure in done.effects) exhausted.add(done.before)
@@ -758,7 +758,7 @@ class DownloadQueue(
                     if (exhausted.isNotEmpty()) {
                         val confirmedAt = lastServerConfirmedAt.takeIf { it != 0L }
                         retryAfterServerReturned(
-                            DownloadEvent.ServerConfirmedDuringPoll(polledAt, confirmedAt)
+                            DownloadEvent.ServerConfirmedDuringPoll(polledAt, confirmedAt),
                         )
                     }
                     // A finished download changes what the screens show (#251).
@@ -942,7 +942,7 @@ class DownloadQueue(
                             facts.addedAt,
                             facts.maxBitrate,
                             facts.smartQueued,
-                        )
+                        ),
                     )
                     saved = true
                 } catch (e: Exception) {
@@ -1009,7 +1009,7 @@ class DownloadQueue(
                     val next = decide(entry.id, stage, event, now).stage
                     if (next == null || next == stage) entry
                     else next.toEntry(entry.item, previous = entry)
-                }
+                },
             )
         }
     }
@@ -1056,7 +1056,8 @@ class DownloadQueue(
             return when (val next = running.on(event, now).stage) {
                 is DownloadStage.Failed ->
                     failed.copy(
-                        stage = stage.copy(resumesWhenServerReturns = next.resumesWhenServerReturns)
+                        stage =
+                            stage.copy(resumesWhenServerReturns = next.resumesWhenServerReturns),
                     )
                 else -> next!!.toEntry(failed.item, previous = failed)
             }

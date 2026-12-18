@@ -64,7 +64,10 @@ class SubtitleFileMediaPeriodTest {
                 endUs = it * 5_000_000L + 4_000_000L,
                 data =
                     CueEncoder()
-                        .encode(listOf(Cue.Builder().setText("Line ${it + 1}").build()), 4_000_000L),
+                        .encode(
+                            listOf(Cue.Builder().setText("Line ${it + 1}").build()),
+                            4_000_000L,
+                        ),
             )
         }
 
@@ -286,7 +289,7 @@ class SubtitleFileMediaPeriodTest {
         assertFalse(SubtitleFileMediaPeriod.isRetriable(http(404)), "not found")
         assertFalse(
             SubtitleFileMediaPeriod.isRetriable(
-                ParserException.createForMalformedContainer("", null)
+                ParserException.createForMalformedContainer("", null),
             ),
             "a file that does not parse",
         )
@@ -370,9 +373,10 @@ class SubtitleFileMediaPeriodTest {
         val uri = Uri.parse("http://server/Stream.srt")
 
         val read = readSubtitleFile(ByteArrayDataSource(file), uri) { false }
-        val error =
-            runCatching { readSubtitleFile(ByteArrayDataSource(file), uri) { true } }
-                .exceptionOrNull()
+        val error = runCatching {
+            readSubtitleFile(ByteArrayDataSource(file), uri) { true }
+        }
+            .exceptionOrNull()
 
         assertTrue(read.contentEquals(file), "the whole file")
         assertTrue(error is InterruptedIOException, "canceled, not read to the end")

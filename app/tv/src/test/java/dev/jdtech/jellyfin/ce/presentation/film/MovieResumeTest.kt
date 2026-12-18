@@ -121,8 +121,8 @@ class MovieResumeTest {
                     listOf(
                         first.copy(id = "a".toMediaSourceId(), name = "720p"),
                         first.copy(id = "b".toMediaSourceId(), name = "4K"),
-                    )
-            )
+                    ),
+            ),
         )
 
         select("Restart")

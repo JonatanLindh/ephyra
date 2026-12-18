@@ -60,7 +60,7 @@ fun InfoText(
                 ?.let {
                     stringResource(
                         if (studiosAreNetworks) CoreR.string.item_networks
-                        else CoreR.string.item_studios
+                        else CoreR.string.item_studios,
                     ) to it.joinToString()
                 },
         )

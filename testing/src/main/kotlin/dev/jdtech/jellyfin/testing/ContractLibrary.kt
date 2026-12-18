@@ -122,7 +122,7 @@ object ContractLibrary : FakeLibrary {
                     listOf(
                         source(movie.id.toN(), "720p", bitrate = 3_888_000),
                         source(id(104).toN(), "360p", bitrate = 1_866_000),
-                    )
+                    ),
             )
         }
 
@@ -144,9 +144,9 @@ object ContractLibrary : FakeLibrary {
                                         stream(MediaStreamType.VIDEO, "h264", 3, false),
                                         stream(MediaStreamType.AUDIO, "aac", 4, false),
                                         stream(MediaStreamType.AUDIO, "ac3", 5, false),
-                                    )
-                            )
-                    )
+                                    ),
+                            ),
+                    ),
             )
         }
 

@@ -38,7 +38,7 @@ class MpvItemTransitionsTest {
                 override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                     events += "transition ${mediaItem?.mediaId} reason $reason"
                 }
-            }
+            },
         )
     }
 

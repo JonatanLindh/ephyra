@@ -110,7 +110,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
                     downloadId = downloadId,
                     downloadMaxBitrate = downloadMaxBitrate,
                     smartQueued = smartQueued,
-                )
+                ),
         )
     }
 
@@ -126,7 +126,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
         source.toEntity().toItemSource(database)
 
     override suspend fun localSourcesOfItems(
-        itemIds: Collection<ItemId>
+        itemIds: Collection<ItemId>,
     ): Map<ItemId, List<ItemSource>> = database.getLocalSourcesForItems(itemIds)
 
     override suspend fun clearSmartQueued(itemId: ItemId) {
@@ -408,7 +408,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
                 savedAt = pending.savedAt,
                 maxBitrate = pending.maxBitrate,
                 smartQueued = pending.smartQueued,
-            )
+            ),
         )
     }
 

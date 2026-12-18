@@ -143,7 +143,7 @@ constructor(
         // it. The sync that pushes it runs a check afterwards.
         if (episodes.any { downloadUserData.hasUserDataToBeSynced(userId, it.id) }) {
             Timber.d(
-                "Smart Downloads: unsynced progress for series ${seriesId.asString()}, waiting"
+                "Smart Downloads: unsynced progress for series ${seriesId.asString()}, waiting",
             )
             return
         }
@@ -182,7 +182,7 @@ constructor(
             )
 
         Timber.d(
-            "Smart Downloads: series ${seriesId.asString()}, queue ${plan.toQueue.map { it.describe() }}, remove ${plan.toDelete.map { it.describe() }}"
+            "Smart Downloads: series ${seriesId.asString()}, queue ${plan.toQueue.map { it.describe() }}, remove ${plan.toDelete.map { it.describe() }}",
         )
 
         for (episode in plan.toDelete) {

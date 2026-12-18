@@ -19,7 +19,7 @@ class NetworkPauseTest {
                 isRoaming = false,
                 allowMetered = true,
                 allowRoaming = true,
-            )
+            ),
         )
     }
 
@@ -32,7 +32,7 @@ class NetworkPauseTest {
                 isRoaming = true,
                 allowMetered = false,
                 allowRoaming = false,
-            )
+            ),
         )
     }
 
@@ -45,7 +45,7 @@ class NetworkPauseTest {
                 isRoaming = false,
                 allowMetered = false,
                 allowRoaming = true,
-            )
+            ),
         )
     }
 
@@ -58,7 +58,7 @@ class NetworkPauseTest {
                 isRoaming = true,
                 allowMetered = true,
                 allowRoaming = false,
-            )
+            ),
         )
     }
 
@@ -71,7 +71,7 @@ class NetworkPauseTest {
                 isRoaming = true,
                 allowMetered = false,
                 allowRoaming = false,
-            )
+            ),
         )
     }
 
@@ -84,7 +84,7 @@ class NetworkPauseTest {
                 isRoaming = false,
                 allowMetered = false,
                 allowRoaming = false,
-            )
+            ),
         )
     }
 
@@ -97,7 +97,7 @@ class NetworkPauseTest {
                 isRoaming = false,
                 allowMetered = true,
                 allowRoaming = false,
-            )
+            ),
         )
     }
 
@@ -110,7 +110,7 @@ class NetworkPauseTest {
                 isRoaming = true,
                 allowMetered = false,
                 allowRoaming = true,
-            )
+            ),
         )
     }
 
@@ -123,7 +123,7 @@ class NetworkPauseTest {
                 isRoaming = true,
                 allowMetered = true,
                 allowRoaming = true,
-            )
+            ),
         )
     }
 }

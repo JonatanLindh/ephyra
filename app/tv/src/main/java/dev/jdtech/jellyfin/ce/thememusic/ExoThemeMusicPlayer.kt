@@ -40,7 +40,7 @@ class ExoThemeMusicPlayer(context: Context, private val onFinished: () -> Unit) 
                     MediaCodecSelector.DEFAULT,
                     eventHandler,
                     audioListener,
-                )
+                ),
             )
         }
         val player =
@@ -63,7 +63,7 @@ class ExoThemeMusicPlayer(context: Context, private val onFinished: () -> Unit) 
                     Timber.w(error, "Theme song failed")
                     finish()
                 }
-            }
+            },
         )
         player.volume = 0f
         player.setMediaItem(MediaItem.fromUri(url))

@@ -156,7 +156,7 @@ class SearchViewModelUserSwitchTest {
                     else ItemsResult(if (sessionUser == bob) bobResults else aliceResults)
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }

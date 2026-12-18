@@ -54,7 +54,7 @@ class LoadDataConcurrencyMechanismTest {
         val escaped = CompletableDeferred<Throwable>()
         val scope =
             CoroutineScope(
-                SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped.complete(e) }
+                SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped.complete(e) },
             )
 
         var caughtByTryCatch: Throwable? = null
@@ -99,7 +99,7 @@ class LoadDataConcurrencyMechanismTest {
         val escaped = CompletableDeferred<Throwable>()
         val scope =
             CoroutineScope(
-                SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped.complete(e) }
+                SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped.complete(e) },
             )
 
         var caughtByTryCatch: Throwable? = null
@@ -134,7 +134,7 @@ class LoadDataConcurrencyMechanismTest {
         val escaped = CompletableDeferred<Throwable>()
         val scope =
             CoroutineScope(
-                SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped.complete(e) }
+                SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped.complete(e) },
             )
 
         var caughtByTryCatch: Throwable? = null
@@ -171,7 +171,7 @@ class LoadDataConcurrencyMechanismTest {
         val escaped = CompletableDeferred<Throwable>()
         val scope =
             CoroutineScope(
-                SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped.complete(e) }
+                SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped.complete(e) },
             )
 
         var results: List<Result<String>> = emptyList()

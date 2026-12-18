@@ -30,7 +30,7 @@ class NextUpDateCutoffTest {
                 seriesId = UUID.randomUUID().toString().toItemId(),
                 maxDays = 365,
                 now = now,
-            )
+            ),
         )
     }
 }

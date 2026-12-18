@@ -95,7 +95,7 @@ class MdbListClient(
                         RatingsAnswer.RateLimited(
                             response.header("Retry-After")?.trim()?.toLongOrNull()?.takeIf {
                                 it >= 0
-                            }
+                            },
                         )
                     else ->
                         RatingsAnswer.Failed.also { Timber.w("MDBList: HTTP %d", response.code) }
@@ -195,6 +195,6 @@ private suspend fun Call.await(): Response = suspendCancellableCoroutine { conti
                     continuation.resumeWith(Result.failure(e))
                 }
             }
-        }
+        },
     )
 }

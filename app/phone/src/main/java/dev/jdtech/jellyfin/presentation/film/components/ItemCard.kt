@@ -65,8 +65,8 @@ fun ItemCard(
                         Modifier.revealOnLongClick(item, onClick = { onClick(item) })
                     } else {
                         Modifier.copyOnLongClick(item.name, onClick = { onClick(item) })
-                    }
-                )
+                    },
+                ),
     ) {
         Surface(shape = MaterialTheme.shapes.small) {
             Box {

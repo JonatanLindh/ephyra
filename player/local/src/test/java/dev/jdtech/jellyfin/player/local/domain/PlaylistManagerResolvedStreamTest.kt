@@ -55,7 +55,7 @@ class PlaylistManagerResolvedStreamTest {
                     "source",
                     null,
                     4_000_000,
-                )
+                ),
             ),
             requests,
         )
@@ -77,7 +77,7 @@ class PlaylistManagerResolvedStreamTest {
                     null,
                     null,
                     null,
-                )
+                ),
             ),
             requests,
         )
@@ -182,7 +182,7 @@ class PlaylistManagerResolvedStreamTest {
                         mobile?.let { QualityNetwork.MOBILE to it },
                     )
                     .toMap()
-                    .toMutableMap()
+                    .toMutableMap(),
         )
 
     private fun remote() =

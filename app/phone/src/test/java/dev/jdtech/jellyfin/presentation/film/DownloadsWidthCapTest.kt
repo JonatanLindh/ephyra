@@ -115,7 +115,7 @@ class DownloadsWidthCapTest {
                                         bytesDownloaded = 164_000_000L,
                                         totalBytes = 498_000_000L,
                                         bytesPerSecond = 6_400_000L,
-                                    )
+                                    ),
                                 ),
                             sections =
                                 listOf(
@@ -123,7 +123,7 @@ class DownloadsWidthCapTest {
                                         id = Constants.FAVORITE_TYPE_MOVIES,
                                         name = UiText.StringResource(CoreR.string.movies_label),
                                         items = movies,
-                                    )
+                                    ),
                                 ),
                             sectionBytes = mapOf(Constants.FAVORITE_TYPE_MOVIES to 1_500_000_000L),
                             storageUsedBytes = 1_500_000_000L,

@@ -202,14 +202,13 @@ class HomeViewModelDownloadsAwayTest {
         get() = viewModel.state.value
 
     /** The items on screen, by name. */
-    private fun HomeState.shown(): Set<String> =
-        buildSet {
-                suggestionsSection?.items?.let(::addAll)
-                resumeSection?.homeSection?.items?.let(::addAll)
-                nextUpSection?.homeSection?.items?.let(::addAll)
-                views.forEach { addAll(it.view.items) }
-            }
-            .mapTo(mutableSetOf()) { it.toString() }
+    private fun HomeState.shown(): Set<String> = buildSet {
+        suggestionsSection?.items?.let(::addAll)
+        resumeSection?.homeSection?.items?.let(::addAll)
+        nextUpSection?.homeSection?.items?.let(::addAll)
+        views.forEach { addAll(it.view.items) }
+    }
+        .mapTo(mutableSetOf()) { it.toString() }
 
     private fun downloadsOf(user: User) =
         setOf(
@@ -569,7 +568,7 @@ class HomeViewModelDownloadsAwayTest {
                         HomeRowConfig(HomeRowType.NEXT_UP),
                         HomeRowConfig(HomeRowType.SUGGESTIONS),
                         HomeRowConfig(HomeRowType.CONTINUE_WATCHING, visible = false),
-                    )
+                    ),
                 )
             serverGoesAway()
             viewModel.loadData()
@@ -598,7 +597,7 @@ class HomeViewModelDownloadsAwayTest {
                         HomeRowConfig(HomeRowType.CONTINUE_WATCHING),
                         HomeRowConfig(HomeRowType.NEXT_UP),
                         HomeRowConfig(HomeRowType.LATEST, serverLibrary.id, visible = false),
-                    )
+                    ),
                 )
             serverGoesAway()
             viewModel.loadData()

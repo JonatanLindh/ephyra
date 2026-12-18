@@ -15,7 +15,7 @@ import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
                 parentColumns = arrayOf("id"),
                 childColumns = arrayOf("sourceId"),
                 onDelete = ForeignKey.CASCADE,
-            )
+            ),
         ],
 )
 data class ItemTrickplayInfoEntity(

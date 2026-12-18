@@ -80,21 +80,21 @@ class SubtitleFilesTest {
                 subtitle(2, "eng", codec = "PGSSUB", method = SubtitleDeliveryMethod.EXTERNAL)
                     .copy(
                         path =
-                            "http://server/Videos/id/source/Subtitles/2/0/Stream.pgssub?ApiKey=key"
+                            "http://server/Videos/id/source/Subtitles/2/0/Stream.pgssub?ApiKey=key",
                     ),
                 subtitle(3, "nld", codec = "DVDSUB", method = SubtitleDeliveryMethod.EXTERNAL)
                     .copy(
                         path =
-                            "http://server/Videos/id/source/Subtitles/3/0/Stream.dvdsub?ApiKey=key"
+                            "http://server/Videos/id/source/Subtitles/3/0/Stream.dvdsub?ApiKey=key",
                     ),
                 subtitle(4, "deu", codec = "mov_text", method = SubtitleDeliveryMethod.EXTERNAL)
                     .copy(
-                        path = "http://server/Videos/id/source/Subtitles/4/0/Stream.srt?ApiKey=key"
+                        path = "http://server/Videos/id/source/Subtitles/4/0/Stream.srt?ApiKey=key",
                     ),
                 subtitle(5, "fra", codec = "pgssub", external = true)
                     .copy(
                         path =
-                            "http://server/Videos/id/source/Subtitles/5/0/Stream.pgssub?ApiKey=key"
+                            "http://server/Videos/id/source/Subtitles/5/0/Stream.pgssub?ApiKey=key",
                     ),
             )
 
@@ -153,7 +153,10 @@ class SubtitleFilesTest {
         )
         assertEquals(
             MimeTypes.APPLICATION_SUBRIP,
-            subtitleMimeType("subrip", "http://server/Videos/id/source/Subtitles/3/0/Stream.subrip"),
+            subtitleMimeType(
+                "subrip",
+                "http://server/Videos/id/source/Subtitles/3/0/Stream.subrip",
+            ),
         )
         assertEquals(MimeTypes.TEXT_VTT, subtitleMimeType("subrip", "http://server/Stream.vtt"))
         assertEquals(MimeTypes.TEXT_SSA, subtitleMimeType("ass", "http://server/Stream.ass?a=b.c"))

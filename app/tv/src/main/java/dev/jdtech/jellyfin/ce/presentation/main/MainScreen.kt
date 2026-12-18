@@ -591,7 +591,9 @@ fun MainScreenLayout(
                                     contentDescription = null,
                                     modifier =
                                         Modifier.size(24.dp)
-                                            .testTag("drawer_icon_library_${library.id.asString()}"),
+                                            .testTag(
+                                                "drawer_icon_library_${library.id.asString()}",
+                                            ),
                                 )
                             },
                             border = ephyraDrawerItemBorder(),
@@ -661,7 +663,7 @@ fun MainScreenLayout(
                             else FocusRequester.Default
                         }
                     }
-                    .focusGroup()
+                    .focusGroup(),
         ) {
             saveableStateHolder.SaveableStateProvider(activeDestinationKey) {
                 CompositionLocalProvider(LocalRestoreFocusSuppressed provides restoreSuppressed) {

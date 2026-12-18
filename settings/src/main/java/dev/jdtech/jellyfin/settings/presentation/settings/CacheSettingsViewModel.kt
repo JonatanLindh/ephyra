@@ -52,8 +52,8 @@ constructor(tree: SettingsTree, private val appCaches: AppCaches = AppCaches.Non
                             descriptionStringRes = R.string.settings_clear_cache_summary,
                             onClick = { clearCache() },
                         ),
-                    )
-            )
+                    ),
+            ),
         )
 
     private fun clearCache() {

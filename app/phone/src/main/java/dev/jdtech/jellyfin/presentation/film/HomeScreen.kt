@@ -101,7 +101,7 @@ fun HomeScreen(
         shouldReload = {
             viewModel.onServerAwayChanged(serverAway)
             viewModel.shouldReload(stopEventFollows = true)
-        }
+        },
     ) {
         viewModel.loadData(silent = true)
     }
@@ -250,7 +250,7 @@ internal fun HomeScreenLayout(
     val showDownloadsOnly = state.downloadsOnly && rows.isNotEmpty()
     val listState =
         rememberLazyListStateAtStart(
-            firstKey = if (showDownloadsOnly) DOWNLOADS_ONLY_KEY else rows.firstOrNull()?.id
+            firstKey = if (showDownloadsOnly) DOWNLOADS_ONLY_KEY else rows.firstOrNull()?.id,
         )
 
     Box(modifier = Modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
@@ -274,7 +274,7 @@ internal fun HomeScreenLayout(
                     if (showDownloadsOnly) {
                         item(key = DOWNLOADS_ONLY_KEY, contentType = DOWNLOADS_ONLY_KEY) {
                             DownloadsOnlyLine(
-                                modifier = Modifier.padding(itemsPadding).animateItem()
+                                modifier = Modifier.padding(itemsPadding).animateItem(),
                             )
                         }
                     }

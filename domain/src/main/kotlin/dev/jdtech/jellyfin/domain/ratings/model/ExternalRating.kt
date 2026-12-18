@@ -13,7 +13,7 @@ import kotlin.math.roundToInt
 /** The sites the detail pages show, in the order they show them. */
 enum class RatingSource(
     /** The site's own name; a name, so not translated. */
-    val label: String
+    val label: String,
 ) {
     IMDB("IMDb"),
     ROTTEN_TOMATOES("Rotten Tomatoes"),

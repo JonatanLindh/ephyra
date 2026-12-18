@@ -45,7 +45,7 @@ class FileRatingsCacheTest {
         File(cacheDir, "tmdb-movie-1.json")
             .writeText(
                 """{"fetchedAt": 5, "ratings": [{"source": "TRAKT", "value": 80},""" +
-                    """ {"source": "IMDB", "value": 8.1}]}"""
+                    """ {"source": "IMDB", "value": 8.1}]}""",
             )
         assertEquals(
             CachedRatings(5, listOf(ExternalRating(RatingSource.IMDB, 8.1f))),

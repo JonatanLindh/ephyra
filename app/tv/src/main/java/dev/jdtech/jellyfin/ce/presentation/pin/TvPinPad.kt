@@ -236,8 +236,8 @@ private fun PinDots(count: Int, error: Boolean, modifier: Modifier = Modifier) {
                     Modifier.size(16.dp)
                         .then(
                             if (index < count) Modifier.background(filled, CircleShape)
-                            else Modifier.border(2.dp, outline, CircleShape)
-                        )
+                            else Modifier.border(2.dp, outline, CircleShape),
+                        ),
             )
         }
     }

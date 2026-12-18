@@ -56,7 +56,7 @@ private constructor(
                     """{"Username":${quote(username)},"Pw":${quote(password)}}""",
                     token = null,
                     device = "ephyra-contract-proxy",
-                )
+                ),
             )
         token = login.text("AccessToken")
         userId = login.getValue("User").jsonObject.text("Id")
@@ -229,7 +229,7 @@ private constructor(
     private fun find(kind: String, name: String): String? {
         val term = encode(name.substringBefore(" ("))
         return json(
-                get("/Items?userId=$userId&recursive=true&includeItemTypes=$kind&searchTerm=$term")
+                get("/Items?userId=$userId&recursive=true&includeItemTypes=$kind&searchTerm=$term"),
             )
             .items()
             .firstOrNull { it.text("Name") == name }
@@ -314,7 +314,7 @@ private constructor(
         val ID =
             Regex(
                 "(?<![0-9a-fA-F-])(?:[0-9a-fA-F]{32}(?![0-9a-fA-F-])|[0-9a-fA-F]{8}-" +
-                    "[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})"
+                    "[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
             )
 
         /** A Quick Connect secret: 64 hex digits. */

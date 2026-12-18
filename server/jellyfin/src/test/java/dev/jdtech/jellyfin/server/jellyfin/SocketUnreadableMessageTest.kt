@@ -59,7 +59,7 @@ class SocketUnreadableMessageTest {
                     baseUrl = "http://a.test",
                     accessToken = "token-a",
                     userId = "00000000-0000-0000-0000-000000000001".toUserId(),
-                )
+                ),
             )
         }
     private val api =
@@ -98,7 +98,7 @@ class SocketUnreadableMessageTest {
                 sockets.awaitConnects(1)
                 val conn = sockets.made.single()
                 conn.receive(
-                    """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000001","Data":{}}"""
+                    """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000001","Data":{}}""",
                 )
                 delay(50)
                 assertEquals(0, conn.disconnects, "SDK disconnected on unknown MessageType")
@@ -129,7 +129,7 @@ class SocketUnreadableMessageTest {
                 sockets.awaitConnects(1)
                 val conn = sockets.made.single()
                 conn.receive(
-                    """{"MessageType":"UserDataChanged","MessageId":"00000000000000000000000000000002","Data":{"UserId":"00000000-0000-0000-0000-000000000001","UserDataList":[{"ItemId":"not-a-uuid"}]}}"""
+                    """{"MessageType":"UserDataChanged","MessageId":"00000000000000000000000000000002","Data":{"UserId":"00000000-0000-0000-0000-000000000001","UserDataList":[{"ItemId":"not-a-uuid"}]}}""",
                 )
                 delay(50)
                 assertEquals(0, conn.disconnects, "SDK disconnected on non-UUID ItemId")
@@ -168,7 +168,7 @@ class SocketUnreadableMessageTest {
                 withTimeout(2_000) { while (received.size < 1) delay(10) }
 
                 conn.receive(
-                    """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000004","Data":{}}"""
+                    """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000004","Data":{}}""",
                 )
                 delay(50)
 
@@ -195,7 +195,7 @@ class SocketUnreadableMessageTest {
                 conn.receive(VALID_PLAYSTATE)
                 delay(50)
                 conn.receive(
-                    """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000005","Data":{}}"""
+                    """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000005","Data":{}}""",
                 )
                 delay(50)
 
@@ -254,7 +254,7 @@ class SocketUnreadableMessageTest {
                         get() = current
 
                     override suspend fun collect(
-                        collector: FlowCollector<SocketConnectionState>
+                        collector: FlowCollector<SocketConnectionState>,
                     ): Nothing {
                         collector.emit(current)
                         nextEmission.collect { collector.emit(it) }
@@ -291,7 +291,7 @@ class SocketUnreadableMessageTest {
             val accepted = SocketConnectionState.Message(VALID_PLAYSTATE)
             val unreadable =
                 SocketConnectionState.Message(
-                    """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000007","Data":{}}"""
+                    """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000007","Data":{}}""",
                 )
             val collected = Channel<SocketConnectionState>(Channel.UNLIMITED)
             val collector1 = launch { wrapped.state.collect { collected.send(it) } }
@@ -327,7 +327,7 @@ class SocketUnreadableMessageTest {
             val countedState =
                 object : StateFlow<SocketConnectionState> by delegateState {
                     override suspend fun collect(
-                        collector: FlowCollector<SocketConnectionState>
+                        collector: FlowCollector<SocketConnectionState>,
                     ): Nothing {
                         collectCalls.incrementAndGet()
                         delegateState.collect(collector)
@@ -387,7 +387,7 @@ class SocketUnreadableMessageTest {
 
                 val unreadable =
                     SocketConnectionState.Message(
-                        """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000008","Data":{}}"""
+                        """{"MessageType":"SomethingNewer","MessageId":"00000000000000000000000000000008","Data":{}}""",
                     )
                 delegateState.value = unreadable
                 runCurrent()

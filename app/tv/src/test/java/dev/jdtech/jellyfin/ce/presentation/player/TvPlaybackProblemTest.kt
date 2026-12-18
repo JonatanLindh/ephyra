@@ -31,7 +31,7 @@ class TvPlaybackProblemTest {
     @Test
     fun `no wait and no error is no problem`() = runComposeUiTest {
         assertNull(
-            playbackProblem(waitingForNetwork = false, hasError = false, nothingLoaded = false)
+            playbackProblem(waitingForNetwork = false, hasError = false, nothingLoaded = false),
         )
     }
 

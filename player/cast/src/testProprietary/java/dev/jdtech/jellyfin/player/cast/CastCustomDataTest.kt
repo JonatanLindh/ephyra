@@ -62,7 +62,7 @@ class CastCustomDataTest {
     fun `read back, it gives the play session and whether it is a transcode`() {
         val data =
             CastCustomData.decode(
-                CastCustomData.of(source, castTracks(source, null, null)).encode()
+                CastCustomData.of(source, castTracks(source, null, null)).encode(),
             )!!
 
         assertEquals("session", data.playSessionId)
@@ -91,7 +91,7 @@ class CastCustomDataTest {
     fun `what another version wrote is read as far as it goes`() {
         val data =
             CastCustomData.decode(
-                """{"mediaSourceId":"abc","transcoded":true,"somethingNew":[1,2]}"""
+                """{"mediaSourceId":"abc","transcoded":true,"somethingNew":[1,2]}""",
             )!!
 
         assertEquals("abc", data.mediaSourceId.asString())

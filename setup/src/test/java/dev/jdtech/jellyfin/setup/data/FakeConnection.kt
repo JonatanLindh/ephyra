@@ -110,7 +110,7 @@ class RecordingServerSession(
                 baseUrl = baseUrl,
                 accessToken = accessToken,
                 userId = userId,
-            )
+            ),
         )
 
     val uses: MutableList<Use> = Collections.synchronizedList(mutableListOf())

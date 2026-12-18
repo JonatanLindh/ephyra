@@ -316,7 +316,7 @@ private fun FavoritesScreenLayoutPreview() {
                                 name = UiText.StringResource(CoreR.string.episodes_label),
                                 items = dummyEpisodes,
                             ),
-                        )
+                        ),
                 ),
             onItemClick = {},
             onRetry = {},

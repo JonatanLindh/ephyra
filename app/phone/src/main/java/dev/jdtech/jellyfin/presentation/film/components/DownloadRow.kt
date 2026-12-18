@@ -106,8 +106,8 @@ fun DownloadRow(
                                 onLongClickLabel = onLongClickLabel,
                                 onLongClick = onLongClick,
                             )
-                        } else Modifier
-                    )
+                        } else Modifier,
+                    ),
         ) {
             Row(
                 modifier =
@@ -130,7 +130,7 @@ fun DownloadRow(
                 )
                 Column(
                     modifier =
-                        Modifier.weight(1f).padding(end = if (trailing == null) 8.dp else 0.dp)
+                        Modifier.weight(1f).padding(end = if (trailing == null) 8.dp else 0.dp),
                 ) {
                     Text(
                         text = title,
@@ -207,8 +207,8 @@ fun DownloadArtwork(
                             role = Role.Button,
                             onClick = onPlayClick,
                         )
-                    } else Modifier
-                )
+                    } else Modifier,
+                ),
     ) {
         ArtworkImage(
             sources = sources,
@@ -254,13 +254,13 @@ fun DownloadArtwork(
                     Modifier.align(Alignment.BottomStart)
                         .fillMaxWidth()
                         .height(3.dp)
-                        .background(Color.Black.copy(alpha = 0.4f))
+                        .background(Color.Black.copy(alpha = 0.4f)),
             ) {
                 Box(
                     modifier =
                         Modifier.fillMaxHeight()
                             .fillMaxWidth(progress)
-                            .background(MaterialTheme.colorScheme.primary)
+                            .background(MaterialTheme.colorScheme.primary),
                 )
             }
         }

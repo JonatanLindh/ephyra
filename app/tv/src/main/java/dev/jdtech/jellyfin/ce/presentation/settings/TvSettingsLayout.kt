@@ -112,7 +112,7 @@ fun TvSettingsLayout(
                     start = TvSafeArea.horizontal,
                     top = TvSafeArea.vertical,
                     end = TvSafeArea.horizontal,
-                )
+                ),
     ) {
         if (parentTitle != null) {
             Text(
@@ -153,7 +153,7 @@ fun TvSettingsLayout(
             }
             Box(
                 modifier =
-                    Modifier.weight(1f - LIST_WEIGHT).onFocusChanged { paneFocused = it.hasFocus }
+                    Modifier.weight(1f - LIST_WEIGHT).onFocusChanged { paneFocused = it.hasFocus },
             ) {
                 TvSettingsDetails(preference = shown, onAction = onAction)
             }
@@ -192,7 +192,7 @@ private fun TvSettingsGroup(
             modifier =
                 Modifier.fillMaxWidth()
                     .clip(GroupShape)
-                    .background(MaterialThemePhone.colorScheme.surfaceContainerLow)
+                    .background(MaterialThemePhone.colorScheme.surfaceContainerLow),
         ) {
             group.preferences.forEachIndexed { row, preference ->
                 val modifier =
@@ -297,7 +297,7 @@ private fun TvSettingsRow(
             ),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(GroupShape, inside = true)
+                focusedBorder = ephyraFocusedBorder(GroupShape, inside = true),
             ),
         scale = ClickableSurfaceScale.None,
         modifier = modifier.fillMaxWidth(),

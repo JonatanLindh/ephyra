@@ -111,7 +111,7 @@ fun SeasonScreen(
     val episodeListState = rememberSeasonListState()
 
     ReloadOnResume(
-        shouldReload = { viewModel.shouldReload(seasonId, downloadsOnly, stopEventFollows = true) }
+        shouldReload = { viewModel.shouldReload(seasonId, downloadsOnly, stopEventFollows = true) },
     ) {
         viewModel.loadSeason(
             seasonId = seasonId,
@@ -354,7 +354,9 @@ private fun SeasonScreenLayout(
                         canDownload = anyCanDownload,
                         isDownloaded = hasDownloads,
                         hasMoreToDownload =
-                            episodes.any { it.canDownload && episodeProgress[it.id]?.stage == null },
+                            episodes.any {
+                                it.canDownload && episodeProgress[it.id]?.stage == null
+                            },
                     )
                     Spacer(Modifier.height(MaterialTheme.spacings.default))
                 }

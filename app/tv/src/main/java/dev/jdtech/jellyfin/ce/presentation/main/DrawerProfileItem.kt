@@ -77,7 +77,7 @@ internal fun NavigationDrawerScope.DrawerProfileItem(
         scale = ClickableSurfaceScale.None,
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(shape.shape, inside = true)
+                focusedBorder = ephyraFocusedBorder(shape.shape, inside = true),
             ),
         interactionSource = interactionSource,
         modifier = modifier.width(width).height(DrawerProfileItemHeight),

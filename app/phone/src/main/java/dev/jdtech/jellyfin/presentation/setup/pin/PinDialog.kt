@@ -80,7 +80,7 @@ fun PinField(
             KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
         keyboardActions =
             KeyboardActions(
-                onDone = { if (ProfilePinHasher.isValid(pin.value)) onSubmit(pin.value) }
+                onDone = { if (ProfilePinHasher.isValid(pin.value)) onSubmit(pin.value) },
             ),
         supportingText = prompt.error?.let { error -> { Text(error.message()) } },
         modifier =

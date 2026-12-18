@@ -42,28 +42,28 @@ internal fun externalLinks(
 
     val ids = providerIds.orEmpty().mapKeys { it.key.lowercase() }
     return buildList {
-            ids["imdb"]
-                ?.takeIf { it.isNotBlank() }
-                ?.let { add(ExternalLink("IMDb", "https://www.imdb.com/title/$it")) }
-            ids["tmdb"]
-                ?.takeIf { it.isNotBlank() }
-                ?.let { id ->
-                    when (type) {
-                        BaseItemKind.MOVIE ->
-                            add(ExternalLink("TheMovieDb", "https://www.themoviedb.org/movie/$id"))
-                        BaseItemKind.SERIES ->
-                            add(ExternalLink("TheMovieDb", "https://www.themoviedb.org/tv/$id"))
-                        else -> Unit
-                    }
+        ids["imdb"]
+            ?.takeIf { it.isNotBlank() }
+            ?.let { add(ExternalLink("IMDb", "https://www.imdb.com/title/$it")) }
+        ids["tmdb"]
+            ?.takeIf { it.isNotBlank() }
+            ?.let { id ->
+                when (type) {
+                    BaseItemKind.MOVIE ->
+                        add(ExternalLink("TheMovieDb", "https://www.themoviedb.org/movie/$id"))
+                    BaseItemKind.SERIES ->
+                        add(ExternalLink("TheMovieDb", "https://www.themoviedb.org/tv/$id"))
+                    else -> Unit
                 }
-            ids["tvdb"]
-                ?.takeIf { it.isNotBlank() }
-                ?.let { id ->
-                    if (type == BaseItemKind.SERIES) {
-                        add(ExternalLink("TheTVDB", "https://thetvdb.com/?tab=series&id=$id"))
-                    }
+            }
+        ids["tvdb"]
+            ?.takeIf { it.isNotBlank() }
+            ?.let { id ->
+                if (type == BaseItemKind.SERIES) {
+                    add(ExternalLink("TheTVDB", "https://thetvdb.com/?tab=series&id=$id"))
                 }
-        }
+            }
+    }
         .distinctBy { it.url }
 }
 

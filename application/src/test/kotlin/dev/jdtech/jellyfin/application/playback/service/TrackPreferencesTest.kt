@@ -377,7 +377,7 @@ class TrackPreferencesTest {
         val asked = mutableListOf<TrackKind>()
         val selections =
             trackSelections(
-                listOf(TrackPick(TrackKind.AUDIO, null), TrackPick(TrackKind.SUBTITLE, null))
+                listOf(TrackPick(TrackKind.AUDIO, null), TrackPick(TrackKind.SUBTITLE, null)),
             ) {
                 asked += it
                 listOf(english)

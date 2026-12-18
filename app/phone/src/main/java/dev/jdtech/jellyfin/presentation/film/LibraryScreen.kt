@@ -169,13 +169,13 @@ internal fun LibraryScreenLayout(
                     IconButton(
                         onClick = {
                             onAction(LibraryAction.ToggleWatchedFilter(!state.filterWatched))
-                        }
+                        },
                     ) {
                         Icon(
                             painter =
                                 painterResource(
                                     if (state.filterWatched) CoreR.drawable.ic_eye_off
-                                    else CoreR.drawable.ic_eye
+                                    else CoreR.drawable.ic_eye,
                                 ),
                             contentDescription = stringResource(CoreR.string.toggle_watched),
                         )
@@ -281,7 +281,7 @@ private fun ItemCardSkeleton(modifier: Modifier = Modifier) {
                 Modifier.fillMaxWidth()
                     .aspectRatio(0.66f)
                     .clip(MaterialTheme.shapes.small)
-                    .background(MaterialTheme.colorScheme.surfaceContainer)
+                    .background(MaterialTheme.colorScheme.surfaceContainer),
         )
         Spacer(modifier = Modifier.height(MaterialTheme.spacings.extraSmall))
         // One line of title and the card's bottom spacer: most titles fit on one line, so the

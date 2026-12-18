@@ -81,7 +81,7 @@ class MediaDownloadEngineHttpErrorTest {
                 destFile = File(dir, "item.mkv.download"),
                 allowMetered = true,
                 allowRoaming = true,
-            )
+            ),
         )
         val seen = mutableListOf<EngineStatus>()
         // Under the old code a server error sat in PAUSED for 1.5 s before FAILED.

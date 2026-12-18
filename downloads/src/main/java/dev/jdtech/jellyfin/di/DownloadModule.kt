@@ -40,6 +40,6 @@ object DownloadModule {
     @Provides
     fun provideResumeValidatorStore(@ApplicationContext context: Context): ResumeValidatorStore =
         SharedPreferencesResumeValidatorStore(
-            context.getSharedPreferences("download_resume_validators", Context.MODE_PRIVATE)
+            context.getSharedPreferences("download_resume_validators", Context.MODE_PRIVATE),
         )
 }

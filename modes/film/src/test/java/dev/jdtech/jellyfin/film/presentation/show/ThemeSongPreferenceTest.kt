@@ -141,7 +141,7 @@ class ThemeSongPreferenceTest {
                     "getStringSet" -> args!![1]
                     else ->
                         throw UnsupportedOperationException(
-                            "SharedPreferences.${method.kotlinName}"
+                            "SharedPreferences.${method.kotlinName}",
                         )
                 }
             }

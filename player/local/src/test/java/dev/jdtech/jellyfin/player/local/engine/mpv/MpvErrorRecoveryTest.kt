@@ -196,7 +196,7 @@ class MpvErrorRecoveryTest {
         assertEquals(
             PlaybackException.ERROR_CODE_IO_UNSPECIFIED,
             recovery.loadErrorCode(
-                "stream: Failed to open http://host/ffmpeg: http: Connection reset by peer"
+                "stream: Failed to open http://host/ffmpeg: http: Connection reset by peer",
             ),
         )
     }

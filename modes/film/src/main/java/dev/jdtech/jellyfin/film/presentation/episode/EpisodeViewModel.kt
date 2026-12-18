@@ -90,7 +90,7 @@ internal constructor(
                 _state.value.copy(
                     error = null,
                     cappedDownloads = capabilities.get().cappedDownloadTranscode,
-                )
+                ),
             )
             try {
                 // The preference doesn't depend on the episode, so it is read while it loads.
@@ -110,7 +110,7 @@ internal constructor(
                         videoMetadata = videoMetadata,
                         actors = actors,
                         useEpisodeImages = useEpisodeImages,
-                    )
+                    ),
                 )
                 reloadPolicy.complete(token)
             } catch (e: CancellationException) {

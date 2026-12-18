@@ -315,12 +315,12 @@ class PlaybackReporter(
                     }
                     if (report.playedPercentage == null) {
                         log.debug(
-                            "Sending playback stop for ${itemId.asString()} at its start, $position ms"
+                            "Sending playback stop for ${itemId.asString()} at its start, $position ms",
                         )
                     } else {
                         log.debug(
                             "Sending playback stop for $itemId at $position / $duration ms" +
-                                if (finished) ", as finished" else ""
+                                if (finished) ", as finished" else "",
                         )
                     }
                     reports.postPlaybackStop(itemId, report.positionTicks, report.playedPercentage)

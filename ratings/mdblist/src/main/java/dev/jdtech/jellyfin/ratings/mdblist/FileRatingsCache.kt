@@ -77,7 +77,7 @@ class FileRatingsCache(private val directory: File) : RatingsCache {
                                 buildJsonObject {
                                     put(SOURCE, rating.source.name)
                                     put(VALUE, rating.value)
-                                }
+                                },
                             )
                         }
                     },

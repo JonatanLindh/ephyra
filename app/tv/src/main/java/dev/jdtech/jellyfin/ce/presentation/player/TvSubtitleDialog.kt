@@ -68,7 +68,7 @@ fun TvSubtitleDialog(
                     colors =
                         SurfaceDefaults.colors(
                             containerColor =
-                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                         ),
                     modifier =
                         Modifier.fillMaxWidth().padding(bottom = MaterialTheme.spacings.medium),
@@ -109,7 +109,7 @@ fun TvSubtitleDialog(
                                 },
                                 colors =
                                     ButtonDefaults.colors(
-                                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
                                     ),
                             ) {
                                 Text("-0.1s")
@@ -120,7 +120,7 @@ fun TvSubtitleDialog(
                                 },
                                 colors =
                                     ButtonDefaults.colors(
-                                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
                                     ),
                             ) {
                                 Text("+0.1s")
@@ -131,7 +131,7 @@ fun TvSubtitleDialog(
                                     colors =
                                         ButtonDefaults.colors(
                                             containerColor =
-                                                MaterialTheme.colorScheme.surfaceVariant
+                                                MaterialTheme.colorScheme.surfaceVariant,
                                         ),
                                 ) {
                                     Text(stringResource(PlayerR.string.ce_reset))
@@ -169,7 +169,7 @@ fun TvSubtitleDialog(
                                     .then(
                                         if (index == initial)
                                             Modifier.focusRequester(focusRequester)
-                                        else Modifier
+                                        else Modifier,
                                     ),
                         )
                     }

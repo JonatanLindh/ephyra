@@ -65,22 +65,22 @@ internal object DolbyVisionBaseLayer {
             delegate.createExtractors(uri, responseHeaders).map(::wrap).toTypedArray()
 
         override fun setSubtitleParserFactory(
-            subtitleParserFactory: SubtitleParser.Factory
+            subtitleParserFactory: SubtitleParser.Factory,
         ): ExtractorsFactory = apply { delegate.setSubtitleParserFactory(subtitleParserFactory) }
 
         @Deprecated("Deprecated in media3")
         @Suppress("DEPRECATION")
         override fun experimentalSetTextTrackTranscodingEnabled(
-            textTrackTranscodingEnabled: Boolean
+            textTrackTranscodingEnabled: Boolean,
         ): ExtractorsFactory = apply {
             delegate.experimentalSetTextTrackTranscodingEnabled(textTrackTranscodingEnabled)
         }
 
         override fun experimentalSetCodecsToParseWithinGopSampleDependencies(
-            codecsToParseWithinGopSampleDependencies: Int
+            codecsToParseWithinGopSampleDependencies: Int,
         ): ExtractorsFactory = apply {
             delegate.experimentalSetCodecsToParseWithinGopSampleDependencies(
-                codecsToParseWithinGopSampleDependencies
+                codecsToParseWithinGopSampleDependencies,
             )
         }
 
@@ -107,7 +107,7 @@ internal object DolbyVisionBaseLayer {
                             val track = super.track(id, type)
                             return if (type == C.TRACK_TYPE_VIDEO) BaseLayerTrack(track) else track
                         }
-                    }
+                    },
                 )
             }
         }

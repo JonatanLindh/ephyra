@@ -74,9 +74,9 @@ fun ItemTopBar(
                     Modifier.matchParentSize()
                         .background(
                             Brush.verticalGradient(
-                                listOf(Color.Black.copy(alpha = 0.45f), Color.Transparent)
-                            )
-                        )
+                                listOf(Color.Black.copy(alpha = 0.45f), Color.Transparent),
+                            ),
+                        ),
             )
         }
         Box(
@@ -84,8 +84,8 @@ fun ItemTopBar(
                 Modifier.matchParentSize()
                     .graphicsLayer { alpha = backgroundAlpha() }
                     .background(
-                        Brush.verticalGradient(0.85f to backgroundColor, 1f to Color.Transparent)
-                    )
+                        Brush.verticalGradient(0.85f to backgroundColor, 1f to Color.Transparent),
+                    ),
         )
         Row(
             modifier =
@@ -95,7 +95,7 @@ fun ItemTopBar(
                         top = safePadding.top + MaterialTheme.spacings.small,
                         end = safePadding.end + MaterialTheme.spacings.small,
                         bottom = MaterialTheme.spacings.small,
-                    )
+                    ),
         ) {
             if (hasBackButton) {
                 IconButton(onClick = onBackClick, colors = buttonColors) {

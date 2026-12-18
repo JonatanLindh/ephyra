@@ -49,7 +49,7 @@ class AndroidPlayerMediaSessions @Inject constructor(private val application: Ap
                 Intent()
                     .setClassName(application.packageName, "dev.jdtech.jellyfin.PlayerActivity"),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
+            ),
         )
         PlaybackService.mediaSession = session
         application.startService(Intent(application, PlaybackService::class.java))

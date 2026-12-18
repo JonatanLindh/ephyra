@@ -87,7 +87,7 @@ class TrickplayDownloadTest {
                         name = "Original",
                         type = ItemSourceType.LOCAL,
                         path = "/downloads/Movie.mkv.download",
-                    )
+                    ),
                 )
         }
     }
@@ -191,7 +191,7 @@ class TrickplayDownloadTest {
                     }
                     else ->
                         throw IllegalStateException(
-                            "${method.declaringClass.simpleName}.${method.kotlinName}"
+                            "${method.declaringClass.simpleName}.${method.kotlinName}",
                         )
                 }
             }
@@ -237,8 +237,8 @@ class TrickplayDownloadTest {
             FakeRepositoryStores()
                 .repository(away, downloadedFiles = DownloadedFilesOnDisk(context))
         return runBlocking {
-                repository.getTrickplayData(itemId, info.width, index, version?.toMediaSourceId())
-            }
+            repository.getTrickplayData(itemId, info.width, index, version?.toMediaSourceId())
+        }
             ?.decodeToString()
     }
 

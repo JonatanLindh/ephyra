@@ -137,7 +137,7 @@ class MpvSubtitleOptionsTest {
             mpvSubtitleNeedsReselect(
                 options(overrideEmbeddedStyles = true),
                 options(overrideEmbeddedStyles = true, foregroundColor = "#FFFFFF00"),
-            )
+            ),
         )
     }
 }

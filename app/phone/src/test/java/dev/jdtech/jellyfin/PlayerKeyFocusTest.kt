@@ -17,7 +17,7 @@ class PlayerKeyFocusTest {
                 focusChosenByKeyboard = false,
                 focusOnControl = true,
                 controlsShowing = true,
-            )
+            ),
         )
         assertEquals(
             SpaceKeyAction.PLAY_PAUSE,
@@ -32,7 +32,7 @@ class PlayerKeyFocusTest {
                 focusChosenByKeyboard = true,
                 focusOnControl = true,
                 controlsShowing = true,
-            )
+            ),
         )
         assertEquals(
             SpaceKeyAction.FOCUSED_CONTROL,
@@ -47,14 +47,14 @@ class PlayerKeyFocusTest {
                 focusChosenByKeyboard = true,
                 focusOnControl = true,
                 controlsShowing = false,
-            )
+            ),
         )
         assertFalse(
             keyGoesToFocusedControl(
                 focusChosenByKeyboard = true,
                 focusOnControl = false,
                 controlsShowing = true,
-            )
+            ),
         )
     }
 
@@ -85,7 +85,7 @@ class PlayerKeyFocusTest {
                 focusChosenByKeyboard = true,
                 focusOnControl = onRow,
                 controlsShowing = true,
-            )
+            ),
         )
     }
 
@@ -97,7 +97,7 @@ class PlayerKeyFocusTest {
                 insideControls = false,
                 insideEpisodeSheet = true,
                 episodeSheetOpen = false,
-            )
+            ),
         )
         // The sheet opened by touch: focus is on the player view.
         assertFalse(
@@ -105,14 +105,14 @@ class PlayerKeyFocusTest {
                 insideControls = false,
                 insideEpisodeSheet = false,
                 episodeSheetOpen = true,
-            )
+            ),
         )
         assertTrue(
             focusIsOnControl(
                 insideControls = true,
                 insideEpisodeSheet = false,
                 episodeSheetOpen = false,
-            )
+            ),
         )
     }
 

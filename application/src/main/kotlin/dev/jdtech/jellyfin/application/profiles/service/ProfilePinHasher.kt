@@ -52,8 +52,10 @@ object ProfilePinHasher {
     fun verify(entry: ProfileLockEntry, salt: String, expectedHash: String): Boolean {
         if (!entry.isValid) return false
         val expected = runCatching { Base64.getDecoder().decode(expectedHash) }.getOrNull()
-        val actual =
-            runCatching { Base64.getDecoder().decode(hash(entry.secret, salt)) }.getOrNull()
+        val actual = runCatching {
+            Base64.getDecoder().decode(hash(entry.secret, salt))
+        }
+            .getOrNull()
         return expected != null && actual != null && MessageDigest.isEqual(actual, expected)
     }
 }

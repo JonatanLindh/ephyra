@@ -139,7 +139,7 @@ class SettingsCapabilitiesTest {
         assertTrue(
             interfacePage(AppVariant.TV)
                 .interfaceSettings()
-                .contains(SettingsR.string.pref_tv_theme_music)
+                .contains(SettingsR.string.pref_tv_theme_music),
         )
 
         capabilities = ServerCapabilities.ALL.copy(themeSongs = false)

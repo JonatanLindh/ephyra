@@ -166,7 +166,7 @@ class SeasonLoadingTest {
                 }
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -205,7 +205,7 @@ class SeasonLoadingTest {
                     "getStringSet" -> args!![1]
                     else ->
                         throw UnsupportedOperationException(
-                            "SharedPreferences.${method.kotlinName}"
+                            "SharedPreferences.${method.kotlinName}",
                         )
                 }
             }

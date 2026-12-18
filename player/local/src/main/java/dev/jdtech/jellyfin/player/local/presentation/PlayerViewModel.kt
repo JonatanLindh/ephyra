@@ -190,7 +190,7 @@ constructor(
                 fileLoaded = false,
                 showStillWatching = false,
                 stillWatchingTimeoutSeconds = 30,
-            )
+            ),
         )
     val uiState = _uiState.asStateFlow()
 
@@ -199,26 +199,25 @@ constructor(
      * while something collects it (the TV player). Phone doesn't collect it, so there it never
      * runs. Each tick also refreshes the playing snapshot, as the TV screen's own poll loop did.
      */
-    val progress: StateFlow<PlaybackProgress> =
-        flow {
-                while (true) {
-                    refreshPlayingSnapshot()
-                    val duration = player.duration
-                    emit(
-                        PlaybackProgress(
-                            positionMs = player.currentPosition.coerceAtLeast(0L),
-                            durationMs = if (duration == C.TIME_UNSET) 0L else duration,
-                            isPlaying = player.isPlaying,
-                        )
-                    )
-                    delay(PROGRESS_TICK_MS)
-                }
-            }
-            .stateIn(
-                viewModelScope,
-                SharingStarted.WhileSubscribed(5_000L),
-                PlaybackProgress(positionMs = 0L, durationMs = 0L, isPlaying = false),
+    val progress: StateFlow<PlaybackProgress> = flow {
+        while (true) {
+            refreshPlayingSnapshot()
+            val duration = player.duration
+            emit(
+                PlaybackProgress(
+                    positionMs = player.currentPosition.coerceAtLeast(0L),
+                    durationMs = if (duration == C.TIME_UNSET) 0L else duration,
+                    isPlaying = player.isPlaying,
+                ),
             )
+            delay(PROGRESS_TICK_MS)
+        }
+    }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000L),
+            PlaybackProgress(positionMs = 0L, durationMs = 0L, isPlaying = false),
+        )
 
     // Buffered so transient events (e.g. NavigateBack on STATE_ENDED, error toasts) are not
     // dropped if the collector is paused mid-config-change. trySend on a rendezvous channel
@@ -629,7 +628,7 @@ constructor(
                             }
                         if (continuation.isActive) continuation.resume(text)
                     }
-                }
+                },
             )
         }
 
@@ -647,7 +646,8 @@ constructor(
                 autoAdvanceThreshold =
                     if (enabled) episodes.coerceAtLeast(0) else StillWatchingTracker.OFF,
                 inactivityThresholdMs =
-                    if (!enabled || minutes <= 0) StillWatchingTracker.OFF_MS else minutes * 60_000L,
+                    if (!enabled || minutes <= 0) StillWatchingTracker.OFF_MS
+                    else minutes * 60_000L,
             )
         stillWatchingTracker.reset(nowMs = System.currentTimeMillis())
         val promptTimeoutSeconds = stillWatchingSettings.promptTimeoutSeconds.coerceAtLeast(5)
@@ -671,7 +671,7 @@ constructor(
                     itemDurationUs = itemDurationUs::get,
                     subtitleDelayUsFor = ::subtitleDelayUsFor,
                     scope = viewModelScope,
-                )
+                ),
             )
         player = enginePlayer.player
 
@@ -784,7 +784,7 @@ constructor(
                         externalSubtitle.title.ifBlank { null }
                     } else {
                         externalSubtitle.title.ifBlank { texts.externalSubtitle }
-                    }
+                    },
                 )
                 .setMimeType(externalSubtitle.mimeType)
                 .setLanguage(externalSubtitle.language)
@@ -794,7 +794,7 @@ constructor(
                             (if (externalSubtitle.forced) C.SELECTION_FLAG_FORCED else 0)
                     } else {
                         0
-                    }
+                    },
                 )
                 .build()
         }
@@ -809,7 +809,7 @@ constructor(
                         .setTitle(name)
                         .setArtist(seriesName)
                         .setArtworkUri(artworkUri?.let { resolveArtworkUri(it) })
-                        .build()
+                        .build(),
                 )
                 .setSubtitleConfigurations(mediaSubtitles)
                 // CE (#1024): for ExoPlayer's frame rate vote when it plays an mkv tunneled.
@@ -1535,7 +1535,11 @@ constructor(
                 lastNetworkError = error
                 waitForNetwork()
                 eventsChannel.trySend(
-                    PlayerEvents.PlayerError(error, nothingLoaded = false, waitingForNetwork = true)
+                    PlayerEvents.PlayerError(
+                        error,
+                        nothingLoaded = false,
+                        waitingForNetwork = true,
+                    ),
                 )
                 return
             }
@@ -1593,7 +1597,7 @@ constructor(
                 endNetworkWait()
                 error?.let {
                     eventsChannel.trySend(
-                        PlayerEvents.PlayerError.fromPlayer(it, player.currentMediaItem)
+                        PlayerEvents.PlayerError.fromPlayer(it, player.currentMediaItem),
                     )
                 }
             }
@@ -1675,7 +1679,7 @@ constructor(
             delay(DISPLAY_RATE_LOG_DELAY_MS)
             val after = displayRefreshRateManager.describeDisplay() ?: return@launch
             Timber.i(
-                "Video ${frameRate}fps, display $after after ${DISPLAY_RATE_LOG_DELAY_MS / 1000}s"
+                "Video ${frameRate}fps, display $after after ${DISPLAY_RATE_LOG_DELAY_MS / 1000}s",
             )
         }
     }
@@ -1797,7 +1801,7 @@ constructor(
                                     TrackSelectionOverride(
                                         supportedGroups(trackType)[selection.index].mediaTrackGroup,
                                         0,
-                                    )
+                                    ),
                                 )
                                 .setTrackTypeDisabled(trackType, false)
                     }
@@ -1837,7 +1841,7 @@ constructor(
                             }
                         ) {
                             _observedLiveCues.add(
-                                SubtitleSyncCue(startTimeMs = currentPos, text = text)
+                                SubtitleSyncCue(startTimeMs = currentPos, text = text),
                             )
                             if (_observedLiveCues.size > 100) {
                                 _observedLiveCues.removeAt(0)

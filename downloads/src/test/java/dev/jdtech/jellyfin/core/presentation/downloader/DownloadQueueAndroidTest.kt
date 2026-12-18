@@ -63,7 +63,7 @@ class DownloadQueueAndroidTest {
 
         val storage =
             texts.failureText(
-                DownloadFailure.NotEnoughStorage(neededBytes = 2_000_000, availableBytes = 1_000)
+                DownloadFailure.NotEnoughStorage(neededBytes = 2_000_000, availableBytes = 1_000),
             )
         val resource = storage as DownloadText.Resource
         assertEquals(TestDownloadTexts.NOT_ENOUGH_STORAGE, resource.resId)

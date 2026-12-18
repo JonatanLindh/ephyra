@@ -95,17 +95,16 @@ private fun fadeStops(
     band: Float,
     alpha: Float,
     solidPast: Boolean,
-): Array<Pair<Float, Color>> =
-    buildList {
-            for (step in 0..FadeSteps) {
-                val t = step / FadeSteps.toFloat()
-                // Smoothstep: starts and ends flat, so the band has no hard edge.
-                val eased = t * t * (3 - 2 * t)
-                add(t * band to background.copy(alpha = alpha * eased))
-            }
-            if (solidPast) add(1f to background)
-        }
-        .toTypedArray()
+): Array<Pair<Float, Color>> = buildList {
+    for (step in 0..FadeSteps) {
+        val t = step / FadeSteps.toFloat()
+        // Smoothstep: starts and ends flat, so the band has no hard edge.
+        val eased = t * t * (3 - 2 * t)
+        add(t * band to background.copy(alpha = alpha * eased))
+    }
+    if (solidPast) add(1f to background)
+}
+    .toTypedArray()
 
 /** Colour stops of the eased part of [drawFadeIntoPage], past its first one. */
 private const val FadeSteps = 8

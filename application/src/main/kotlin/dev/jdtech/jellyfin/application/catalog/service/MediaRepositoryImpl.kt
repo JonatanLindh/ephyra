@@ -191,7 +191,7 @@ class MediaRepositoryImpl(
      * that do hold something.
      */
     private suspend fun <T> storedHomeRow(
-        read: suspend (ServerId) -> List<T>
+        read: suspend (ServerId) -> List<T>,
     ): (suspend () -> List<T>)? {
         val serverId = currentServerId()?.takeIf { storedLists.hasDownloads(it) } ?: return null
         return suspend { read(serverId) }
@@ -219,7 +219,7 @@ class MediaRepositoryImpl(
         get() =
             server.session.userId
                 ?: throw IllegalStateException(
-                    "No authenticated user. userId is null — session may have expired."
+                    "No authenticated user. userId is null — session may have expired.",
                 )
 
     override suspend fun getServerInfo(): ServerInfo = server.info.serverInfo()
@@ -633,8 +633,8 @@ class MediaRepositoryImpl(
                         target = PlaybackTarget.Download(transcodeDolbyVision),
                         maxBitrate = maxBitrate,
                         includePath = includePath,
-                    )
-                )
+                    ),
+                ),
             )
             // CE (#718): the current server's download of the item, not another server's.
             currentServerId()?.let { serverId ->
@@ -687,8 +687,8 @@ class MediaRepositoryImpl(
                         maxBitrate = maxBitrate,
                         includePath = true,
                         decoders = decoders,
-                    )
-                )
+                    ),
+                ),
             )
             sources.addAll(localSources)
             sources
@@ -799,7 +799,7 @@ class MediaRepositoryImpl(
         // CE (#599): Transcode with the transcode's play session, see PlaySessions.playReport.
         val report = playSessions.playReport(itemId, transcoded)
         log.debug(
-            "Sending start ${itemId.asString()} at $positionTicks, transcoded: ${report.transcoded}"
+            "Sending start ${itemId.asString()} at $positionTicks, transcoded: ${report.transcoded}",
         )
         withContext(io) {
             // CE (#637): read alongside the start report, not before it, so a slow or failing read
@@ -815,7 +815,7 @@ class MediaRepositoryImpl(
                         transcoded = report.transcoded,
                         playSessionId = report.playSessionId,
                         mediaSourceId = report.mediaSourceId,
-                    )
+                    ),
                 )
             }
         }
@@ -849,7 +849,7 @@ class MediaRepositoryImpl(
                         // With it the server ends the item's transcode now, not a minute later.
                         playSessionId = stream?.playSessionId,
                         mediaSourceId = stream?.mediaSourceId,
-                    )
+                    ),
                 )
             }
             if (playStop == null) {
@@ -885,7 +885,7 @@ class MediaRepositoryImpl(
                             transcoded = report.transcoded,
                             playSessionId = report.playSessionId,
                             mediaSourceId = report.mediaSourceId,
-                        )
+                        ),
                     )
                 },
             ) {

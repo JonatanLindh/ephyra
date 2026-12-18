@@ -64,7 +64,7 @@ fun SettingsMultiSelectCard(
             ),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp), inside = true)
+                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp), inside = true),
             ),
         scale = ClickableSurfaceScale.None,
         modifier = modifier.fillMaxWidth(),

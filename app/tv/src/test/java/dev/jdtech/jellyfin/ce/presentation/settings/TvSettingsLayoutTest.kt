@@ -51,10 +51,10 @@ class TvSettingsLayoutTest {
                                     listOf(
                                         select(SettingsR.string.settings_preferred_audio_language),
                                         select(
-                                            SettingsR.string.settings_preferred_subtitle_language
+                                            SettingsR.string.settings_preferred_subtitle_language,
                                         ),
-                                    )
-                            )
+                                    ),
+                            ),
                         ),
                     onAction = {},
                 )

@@ -70,7 +70,7 @@ class PosterSourcesTest {
         val showBackdrop = "https://demo.example/items/show/Images/Backdrop/0?tag=b"
         val episode =
             dummyEpisode.copy(
-                images = ItemImages(primary = own, showBackdrop = showBackdrop, showThumb = thumb)
+                images = ItemImages(primary = own, showBackdrop = showBackdrop, showThumb = thumb),
             )
         assertEquals(
             listOf(thumb, showBackdrop, own),

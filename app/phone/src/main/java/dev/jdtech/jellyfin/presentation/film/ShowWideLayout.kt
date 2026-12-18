@@ -292,8 +292,8 @@ private fun NextUpCard(episode: Episode, widthClass: WidthClass, onClick: () -> 
                 .clip(MaterialTheme.shapes.small)
                 .then(
                     if (hidden) Modifier.revealOnLongClick(episode, onClick)
-                    else Modifier.clickable(onClick = onClick)
-                )
+                    else Modifier.clickable(onClick = onClick),
+                ),
     ) {
         ItemPoster(
             item = episode,

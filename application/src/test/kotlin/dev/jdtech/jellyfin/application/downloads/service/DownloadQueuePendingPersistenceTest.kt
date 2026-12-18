@@ -117,7 +117,7 @@ class DownloadQueuePendingPersistenceTest {
                         downloadId = OLD_DOWNLOAD_ID,
                         maxBitrate = 3_000_000,
                         smartQueued = true,
-                    )
+                    ),
                 )
             downloader.startResult = DownloadStart.Started(DOWNLOAD_ID)
 

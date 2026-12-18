@@ -36,7 +36,7 @@ fun List<ItemPerson>.mergeDuplicateRoles(): List<ItemPerson> {
                         .map { it.role }
                         .filter { it.isNotBlank() }
                         .distinct()
-                        .joinToString(" / ")
+                        .joinToString(" / "),
             )
         }
     }

@@ -157,7 +157,15 @@ class PlaybackReportRequestTest {
                     SOURCE,
                 ),
                 // The stop names the session, so the server ends the transcode now.
-                Report("POST /Sessions/Playing/Stopped", ITEM, "$STOP", null, null, SESSION, SOURCE),
+                Report(
+                    "POST /Sessions/Playing/Stopped",
+                    ITEM,
+                    "$STOP",
+                    null,
+                    null,
+                    SESSION,
+                    SOURCE,
+                ),
             ),
             reports(),
         )
@@ -206,7 +214,7 @@ class PlaybackReportRequestTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         database.insertUserData(
             UserDataEntity(
@@ -215,7 +223,7 @@ class PlaybackReportRequestTest {
                 played = false,
                 favorite = false,
                 playbackPositionTicks = 0L,
-            )
+            ),
         )
 
         repository.postPlaybackStop(itemId, STOP, playedPercentage = 30)

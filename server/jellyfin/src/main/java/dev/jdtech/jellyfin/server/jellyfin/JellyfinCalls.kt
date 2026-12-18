@@ -45,7 +45,7 @@ internal val JellyfinApi.currentUserId: UUID
     get() =
         userId
             ?: throw IllegalStateException(
-                "No authenticated user. userId is null — session may have expired."
+                "No authenticated user. userId is null — session may have expired.",
             )
 
 /** The base URL of the current server, empty when none is set. */

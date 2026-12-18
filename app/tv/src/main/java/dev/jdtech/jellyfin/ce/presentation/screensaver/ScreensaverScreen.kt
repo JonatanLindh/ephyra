@@ -72,19 +72,19 @@ fun ScreensaverScreen(
         appPreferences
             .observe(appPreferences.tvScreensaverSource)
             .collectAsStateWithLifecycle(
-                initialValue = appPreferences.getValue(appPreferences.tvScreensaverSource)
+                initialValue = appPreferences.getValue(appPreferences.tvScreensaverSource),
             )
     val intervalStr by
         appPreferences
             .observe(appPreferences.tvScreensaverInterval)
             .collectAsStateWithLifecycle(
-                initialValue = appPreferences.getValue(appPreferences.tvScreensaverInterval)
+                initialValue = appPreferences.getValue(appPreferences.tvScreensaverInterval),
             )
     val showClock by
         appPreferences
             .observe(appPreferences.tvScreensaverShowClock)
             .collectAsStateWithLifecycle(
-                initialValue = appPreferences.getValue(appPreferences.tvScreensaverShowClock)
+                initialValue = appPreferences.getValue(appPreferences.tvScreensaverShowClock),
             )
 
     val intervalSeconds = remember(intervalStr) { intervalStr.toIntOrNull() ?: 20 }
@@ -209,9 +209,9 @@ private fun ScreensaverArtwork(
                     .align(Alignment.BottomStart)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f))
-                        )
-                    )
+                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f)),
+                        ),
+                    ),
         )
 
         // Bottom-start title or logo within TV safe area

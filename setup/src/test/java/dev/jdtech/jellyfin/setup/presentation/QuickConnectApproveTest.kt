@@ -136,7 +136,7 @@ class QuickConnectApproveTest {
         runTest(scheduler) {
             val viewModel =
                 QuickConnectApproveViewModel(
-                    FakeRepository(enabled = { throw ServerException.Timeout() })
+                    FakeRepository(enabled = { throw ServerException.Timeout() }),
                 )
 
             viewModel.load()
@@ -146,7 +146,7 @@ class QuickConnectApproveTest {
         }
 
     private fun submitted(
-        onAuthorize: suspend (String) -> QuickConnectApproval
+        onAuthorize: suspend (String) -> QuickConnectApproval,
     ): QuickConnectApproveViewModel {
         val viewModel = QuickConnectApproveViewModel(FakeRepository(onAuthorize = onAuthorize))
         viewModel.onAction(QuickConnectApproveAction.OnCodeChange("123456"))

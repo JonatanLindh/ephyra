@@ -122,7 +122,7 @@ fun ItemButtonsBar(
         ) {
             if (
                 !windowSizeClass.isWidthAtLeastBreakpoint(
-                    WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND
+                    WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND,
                 )
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.small)) {
@@ -161,7 +161,7 @@ fun ItemButtonsBar(
             ) {
                 if (
                     windowSizeClass.isWidthAtLeastBreakpoint(
-                        WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND
+                        WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND,
                     )
                 ) {
                     PlayButton(
@@ -196,7 +196,7 @@ fun ItemButtonsBar(
                             onClick = {
                                 if (trailers.size == 1) onTrailerClick(trailers.first().url)
                                 else trailerMenuOpen = true
-                            }
+                            },
                         ) {
                             Icon(
                                 painter = painterResource(CoreR.drawable.ic_film),
@@ -217,7 +217,7 @@ fun ItemButtonsBar(
                                                     ?: stringResource(
                                                         CoreR.string.item_trailer_number,
                                                         index + 1,
-                                                    )
+                                                    ),
                                         )
                                     },
                                     onClick = {

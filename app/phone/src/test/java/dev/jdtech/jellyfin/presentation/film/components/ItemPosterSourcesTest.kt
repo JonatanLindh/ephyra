@@ -26,7 +26,8 @@ class ItemPosterSourcesTest {
 
     private val episode =
         dummyEpisode.copy(
-            images = ItemImages(primary = still, showBackdrop = showBackdrop, showThumb = showThumb)
+            images =
+                ItemImages(primary = still, showBackdrop = showBackdrop, showThumb = showThumb),
         )
     private val movie =
         dummyMovie.copy(images = ItemImages(primary = poster, backdrop = backdrop, thumb = thumb))

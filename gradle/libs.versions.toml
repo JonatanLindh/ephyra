@@ -36,15 +36,11 @@ kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 ksp = "2.3.16"
-# The ktfmt Gradle plugin. 0.27.0 is the first version that finds the Kotlin sources under
-# AGP 9's built-in Kotlin: 0.26.0 checked only the .gradle.kts scripts (#661).
-ktfmt = "0.27.0"
-# CE-owned: the formatter itself stays on ktfmt 0.62, set through the plugin's `ktfmt`
-# configuration in the root build.gradle.kts. The plugin's default, 0.64, formats differently
-# across the whole tree (trailing commas, call chains); upstream took it without reformatting and
-# left their own main red on the format check. Move to 0.64 only together with a tree-wide
-# ktfmtFormat. Plugin 0.28.0 moves to ktfmt 0.65's new coordinates and can't run 0.62.
-ktfmt-formatter = "0.62"
+# The ktfmt Gradle plugin, with the formatter version it brings. 0.27.0 is the first version that
+# finds the Kotlin sources under AGP 9's built-in Kotlin: 0.26.0 checked only the .gradle.kts
+# scripts (#661). A new formatter can format the whole tree differently: run ktfmtFormat in the
+# same PR.
+ktfmt = "0.29.0"
 libmpv = "1.5.1"
 material = "1.14.0"
 media3-ffmpeg-decoder = "1.9.0+1"
@@ -121,7 +117,6 @@ junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter" }
 junit-vintage-engine = { group = "org.junit.vintage", name = "junit-vintage-engine" }
 junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
 konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist" }
-ktfmt-formatter = { group = "com.facebook", name = "ktfmt", version.ref = "ktfmt-formatter" }
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4", version.ref = "androidx-compose" }
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest", version.ref = "androidx-compose" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }

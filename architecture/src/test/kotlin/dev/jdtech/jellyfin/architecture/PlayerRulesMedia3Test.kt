@@ -67,7 +67,7 @@ class PlayerRulesMedia3Test {
             usesMedia3(
                 "// androidx.media3.common.C in a comment\n" +
                     "/** [androidx.media3.common.Player] in KDoc. */\n" +
-                    "import androidx.media.AudioAttributesCompat\n"
+                    "import androidx.media.AudioAttributesCompat\n",
             ),
         )
     }

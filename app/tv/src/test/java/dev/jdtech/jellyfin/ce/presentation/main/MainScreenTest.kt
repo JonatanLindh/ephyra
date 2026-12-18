@@ -41,7 +41,7 @@ class MainScreenTest {
     private var focusManager: androidx.compose.ui.focus.FocusManager? = null
 
     private fun AndroidComposeUiTest<ComponentActivity>.setUpMainScreen(
-        showFavorites: Boolean = true
+        showFavorites: Boolean = true,
     ) {
         settingsOpened = false
         usersOpened = false
@@ -69,7 +69,7 @@ class MainScreenTest {
                         Box(
                             Modifier.fillMaxSize()
                                 .testTag("library_screen_content_${it.id.asString()}")
-                                .focusable()
+                                .focusable(),
                         )
                     },
                 )
@@ -282,7 +282,7 @@ class MainScreenTest {
                             Box(
                                 Modifier.fillMaxSize()
                                     .testTag("library_screen_content_${it.id.asString()}")
-                                    .focusable()
+                                    .focusable(),
                             )
                         },
                     )

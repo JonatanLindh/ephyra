@@ -221,7 +221,7 @@ class LocalNetworkErrorTest {
         runAndroidComposeUiTest<ComponentActivity> { assertRowsStartUnderTheCard(fontScale = 2f) }
 
     private fun AndroidComposeUiTest<ComponentActivity>.assertRowsStartUnderTheCard(
-        fontScale: Float
+        fontScale: Float,
     ) {
         val state =
             HomeState(

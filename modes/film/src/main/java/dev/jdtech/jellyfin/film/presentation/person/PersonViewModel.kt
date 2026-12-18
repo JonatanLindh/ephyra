@@ -50,7 +50,7 @@ class PersonViewModel @Inject internal constructor(private val catalog: ItemCata
                             starredInMovies = movies,
                             starredInShows = shows,
                             isLoading = false,
-                        )
+                        ),
                     )
                 }
             } catch (e: CancellationException) {

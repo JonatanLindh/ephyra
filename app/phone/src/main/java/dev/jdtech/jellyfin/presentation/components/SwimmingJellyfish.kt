@@ -133,7 +133,7 @@ fun SwimmingJellyfish(modifier: Modifier = Modifier, logoSize: Dp = 100.dp) {
                         },
                         onDragCancel = { if (holding) sim.release() },
                     )
-                }
+                },
     ) {
         // Reading the frame makes the canvas redraw on every simulation step.
         @Suppress("UNUSED_EXPRESSION") frame
@@ -249,7 +249,7 @@ private class JellyfishSim {
                     color,
                     parent = stem,
                     phase = 1.6f * side,
-                )
+                ),
             )
             add(
                 Tentacle(
@@ -257,7 +257,7 @@ private class JellyfishSim {
                     color,
                     parent = stem,
                     phase = 2.2f * side,
-                )
+                ),
             )
             add(
                 Tentacle(
@@ -265,7 +265,7 @@ private class JellyfishSim {
                     color,
                     curls = true,
                     phase = 2.9f * side,
-                )
+                ),
             )
         }
     }

@@ -79,7 +79,11 @@ class StoredVideoRangeTypeTest {
             val sourceId = "source-${range.name}"
             database.insertMediaStream(
                 video(range)
-                    .toMediaStreamEntity(MediaStreamId.random(), sourceId.toMediaSourceId(), "path")
+                    .toMediaStreamEntity(
+                        MediaStreamId.random(),
+                        sourceId.toMediaSourceId(),
+                        "path",
+                    ),
             )
 
             val stored = database.getMediaStreamsBySourceId(sourceId.toMediaSourceId()).single()

@@ -106,15 +106,15 @@ fun PlayerEpisodeSheet(
                                 bounds.top.roundToInt(),
                                 bounds.right.roundToInt(),
                                 bounds.bottom.roundToInt(),
-                            )
+                            ),
                         )
-                    }
+                    },
         )
 
         if (visibleState.targetState) {
             Box(
                 modifier =
-                    Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onDismiss() } }
+                    Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onDismiss() } },
             )
         }
 
@@ -123,7 +123,7 @@ fun PlayerEpisodeSheet(
             modifier = Modifier.align(Alignment.CenterEnd),
             enter =
                 slideInHorizontally(
-                    tween(EphyraMotion.DURATION_MEDIUM, easing = EphyraMotion.EasingEnter)
+                    tween(EphyraMotion.DURATION_MEDIUM, easing = EphyraMotion.EasingEnter),
                 ) {
                     it
                 },
@@ -193,9 +193,9 @@ private fun EpisodeSheetContent(
             Modifier.fillMaxSize()
                 .windowInsetsPadding(
                     WindowInsets.displayCutout.only(
-                        WindowInsetsSides.End + WindowInsetsSides.Vertical
-                    )
-                )
+                        WindowInsetsSides.End + WindowInsetsSides.Vertical,
+                    ),
+                ),
     ) {
         val title =
             state.season?.name

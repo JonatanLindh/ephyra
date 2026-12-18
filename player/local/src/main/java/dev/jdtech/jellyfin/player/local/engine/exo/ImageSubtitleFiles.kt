@@ -38,7 +38,7 @@ import timber.log.Timber
  */
 @OptIn(UnstableApi::class)
 internal class ImageSubtitleParserFactory(
-    private val delegate: SubtitleParser.Factory = DefaultSubtitleParserFactory()
+    private val delegate: SubtitleParser.Factory = DefaultSubtitleParserFactory(),
 ) : SubtitleParser.Factory {
     override fun supportsFormat(format: Format): Boolean = delegate.supportsFormat(format)
 
@@ -127,7 +127,7 @@ internal class LastingUntilNext(private val output: (CuesWithTiming) -> Unit) {
                     previous
                 } else {
                     previous.lasting(cues.startTimeUs - previous.startTimeUs)
-                }
+                },
             )
         }
         pending = cues
@@ -137,7 +137,7 @@ internal class LastingUntilNext(private val output: (CuesWithTiming) -> Unit) {
         pending?.let { last ->
             output(
                 if (last.durationUs != C.TIME_UNSET || last.cues.isEmpty()) last
-                else last.lasting(LAST_PICTURE_DURATION_US)
+                else last.lasting(LAST_PICTURE_DURATION_US),
             )
         }
         pending = null

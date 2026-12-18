@@ -159,10 +159,10 @@ private fun SettingsSubScreenLayoutPreview() {
                                             backendPreference = Preference("", ""),
                                             options = SettingsR.array.mpv_hwdec,
                                             optionValues = SettingsR.array.mpv_hwdec,
-                                        )
-                                    )
-                            )
-                        )
+                                        ),
+                                    ),
+                            ),
+                        ),
                 ),
             onAction = {},
         )

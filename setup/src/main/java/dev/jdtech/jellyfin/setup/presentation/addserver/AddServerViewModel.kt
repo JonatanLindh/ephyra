@@ -109,7 +109,7 @@ constructor(
             } catch (e: Exception) {
                 // CE (#606): plain words, never the exception's own text (#377).
                 _state.emit(
-                    _state.value.copy(isLoading = false, error = listOf(LoadErrorText.reason(e)))
+                    _state.value.copy(isLoading = false, error = listOf(LoadErrorText.reason(e))),
                 )
             }
         }

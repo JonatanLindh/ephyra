@@ -263,7 +263,7 @@ class MpvStreamBreakTest {
                 "ffmpeg",
                 "amediacodec: java.lang.IllegalStateException: releaseOutputBuffer() is valid " +
                     "only at Executing states; currently during flush()",
-            )
+            ),
         )
         assertTrue(!MpvStreamBreak.isStreamError("ffmpeg", " "))
     }

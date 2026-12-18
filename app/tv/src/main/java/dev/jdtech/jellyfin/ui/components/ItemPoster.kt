@@ -69,7 +69,7 @@ fun ItemPoster(
             modifier
                 .fillMaxWidth()
                 .aspectRatio(if (direction == Direction.HORIZONTAL) 1.77f else 0.66f)
-                .background(MaterialTheme.colorScheme.surface)
+                .background(MaterialTheme.colorScheme.surface),
     ) {
         if (imageUri == null) {
             PosterPlaceholder(

@@ -45,14 +45,14 @@ class Av1DecoderProbeTest {
                                 MediaFormat.MIMETYPE_VIDEO_AV1,
                                 3840,
                                 2160,
-                            )
+                            ),
                         )
                         .setColorFormats(intArrayOf(CodecCapabilities.COLOR_FormatYUV420Flexible))
                         .setIsEncoder(false)
                         .setProfileLevels(profileLevels)
-                        .build()
+                        .build(),
                 )
-                .build()
+                .build(),
         )
     }
 

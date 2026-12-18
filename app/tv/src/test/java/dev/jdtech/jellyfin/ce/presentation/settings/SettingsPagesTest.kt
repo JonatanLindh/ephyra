@@ -116,7 +116,7 @@ class SettingsPagesTest {
         val player = PlayerSettingsViewModel(context, tree())
         val timeout =
             player.row<PreferenceIntInput>(
-                SettingsR.string.pref_player_still_watching_prompt_timeout
+                SettingsR.string.pref_player_still_watching_prompt_timeout,
             )
         assertEquals(5, timeout.value)
         player.onAction(SettingsAction.OnUpdate(timeout.copy(value = 0)))

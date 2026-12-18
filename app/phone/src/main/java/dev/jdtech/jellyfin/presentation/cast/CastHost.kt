@@ -195,8 +195,8 @@ fun CastHost(
                                             WindowInsetsSides.Horizontal
                                         } else {
                                             WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-                                        }
-                                    )
+                                        },
+                                    ),
                                 )
                                 .padding(
                                     horizontal = Layout.margin(widthClass),

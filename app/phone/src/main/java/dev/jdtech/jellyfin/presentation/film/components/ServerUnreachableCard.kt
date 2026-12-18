@@ -89,7 +89,7 @@ fun ServerUnreachableCard(
             modifier
                 .then(
                     if (onDismissClick != null) Modifier.swipeToDismiss(onDismissClick)
-                    else Modifier
+                    else Modifier,
                 )
                 .semantics { liveRegion = LiveRegionMode.Polite },
         shape = MaterialTheme.shapes.medium,
@@ -130,7 +130,7 @@ fun ServerUnreachableCard(
                                 else MaterialTheme.spacings.medium,
                             end = MaterialTheme.spacings.small,
                             bottom = MaterialTheme.spacings.small,
-                        )
+                        ),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Message(
@@ -217,10 +217,10 @@ private fun RowScope.Message(
                             CustomAccessibilityAction(dismissLabel) {
                                 onDismissClick()
                                 true
-                            }
+                            },
                         )
                 }
-            }
+            },
     ) {
         Text(
             text = stringResource(CoreR.string.download_error_server_unreachable),
@@ -408,7 +408,7 @@ private fun ServerUnreachableCardNoDownloadsPreview() {
 private fun ServerOffIndicatorPreview() {
     FindroidTheme {
         CompositionLocalProvider(
-            LocalServerStatus provides ServerStatusUi(unreachable = true, bannerDismissed = true)
+            LocalServerStatus provides ServerStatusUi(unreachable = true, bannerDismissed = true),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ServerOffIndicator()

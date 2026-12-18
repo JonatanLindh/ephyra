@@ -25,7 +25,7 @@ class HomeRowsOrderTest {
                 UUID.randomUUID().toString().toItemId(),
                 UiText.DynamicString(""),
                 emptyList(),
-            )
+            ),
         )
 
     private val state =

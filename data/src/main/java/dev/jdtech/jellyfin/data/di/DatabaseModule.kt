@@ -107,7 +107,7 @@ object DatabaseModule {
 
     @Provides
     fun provideDownloadSegmentsAndTrickplay(
-        store: RoomDownloadStore
+        store: RoomDownloadStore,
     ): DownloadSegmentsAndTrickplay = store
 
     @Provides fun provideDownloadUserData(store: RoomDownloadStore): DownloadUserData = store

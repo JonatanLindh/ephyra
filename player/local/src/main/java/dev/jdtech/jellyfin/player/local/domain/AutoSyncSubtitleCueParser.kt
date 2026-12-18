@@ -194,7 +194,7 @@ object AutoSyncSubtitleCueParser {
                                 .replace(assOverrideBlockRegex, "")
                                 .replace("\\N", "\n")
                                 .replace("\\n", "\n")
-                                .replace("\\h", " ")
+                                .replace("\\h", " "),
                         )
                     if (body.isNotBlank()) {
                         cues += SubtitleSyncCue(startTimeMs = start, endTimeMs = end, text = body)
@@ -231,7 +231,7 @@ object AutoSyncSubtitleCueParser {
                             match.groupValues[2].replace(
                                 Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE),
                                 "\n",
-                            )
+                            ),
                         )
                     if (body.isBlank()) null
                     else SubtitleSyncCue(startTimeMs = start, endTimeMs = end, text = body)

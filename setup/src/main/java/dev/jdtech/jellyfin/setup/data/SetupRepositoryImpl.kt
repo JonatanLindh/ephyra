@@ -148,7 +148,7 @@ class SetupRepositoryImpl(
                 baseUrl = serverAddress.address,
                 accessToken = user?.accessToken,
                 userId = user?.id,
-            )
+            ),
         )
     }
 
@@ -156,7 +156,7 @@ class SetupRepositoryImpl(
         // Check if address is not blank
         if (address.isBlank()) {
             throw ExceptionUiText(
-                UiText.StringResource(SetupR.string.add_server_error_empty_address)
+                UiText.StringResource(SetupR.string.add_server_error_empty_address),
             )
         }
 
@@ -258,7 +258,7 @@ class SetupRepositoryImpl(
                 baseUrl = resolved.address,
                 accessToken = currentUser?.accessToken,
                 userId = currentUser?.id,
-            )
+            ),
         )
 
         return server

@@ -100,7 +100,7 @@ class MediaViewModelUserSwitchTest {
                     ItemsResult(if (sessionUser == bob) bobLibraries else aliceLibraries)
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }

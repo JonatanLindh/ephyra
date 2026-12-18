@@ -27,7 +27,7 @@ class LicenseDialogTextTest {
     fun `bundled text wins over the url`() {
         val lib =
             library(
-                license("Apache-2.0", "https://spdx.org/licenses/Apache-2.0.html", "Apache text")
+                license("Apache-2.0", "https://spdx.org/licenses/Apache-2.0.html", "Apache text"),
             )
         assertEquals(LicenseDialogText.Content("Apache text"), licenseDialogText(lib))
     }

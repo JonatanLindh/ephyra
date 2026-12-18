@@ -203,10 +203,10 @@ class DrawerSafeAreaTest {
                         Modifier.padding(start = TvSafeArea.horizontal, top = 120.dp)
                             .size(150.dp, 225.dp)
                             .focusable()
-                            .testTag("poster")
+                            .testTag("poster"),
                     )
                 }
-            }
+            },
         )
         onNodeWithTag("poster").requestFocus()
         waitForIdle()

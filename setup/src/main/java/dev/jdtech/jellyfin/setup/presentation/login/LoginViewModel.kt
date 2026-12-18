@@ -115,7 +115,7 @@ constructor(
                 var quickConnectState = repository.initiateQuickConnect()
                 // CE (#606): a new code replaces the error of the previous attempt.
                 _state.emit(
-                    _state.value.copy(quickConnectCode = quickConnectState.code, error = null)
+                    _state.value.copy(quickConnectCode = quickConnectState.code, error = null),
                 )
 
                 step = QuickConnectStep.POLL

@@ -51,7 +51,7 @@ class PersonFocusRestoreTest {
     private var opened: Item? = null
 
     private fun ComposeUiTest.setUpPerson(
-        starredInShows: List<dev.jdtech.jellyfin.domain.catalog.model.Show> = emptyList()
+        starredInShows: List<dev.jdtech.jellyfin.domain.catalog.model.Show> = emptyList(),
     ) {
         setContent {
             val stateHolder = rememberSaveableStateHolder()

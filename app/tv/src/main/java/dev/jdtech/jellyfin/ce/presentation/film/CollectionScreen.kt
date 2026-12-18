@@ -120,7 +120,8 @@ internal fun CollectionScreenLayout(
                                 Text(
                                     text = section.name.asString(),
                                     style = MaterialTheme.typography.headlineSmall,
-                                    modifier = Modifier.padding(top = MaterialTheme.spacings.medium),
+                                    modifier =
+                                        Modifier.padding(top = MaterialTheme.spacings.medium),
                                 )
                             }
                         }
@@ -196,7 +197,7 @@ private fun CollectionScreenLayoutPreview() {
                                 id = 0,
                                 name = UiText.StringResource(CoreR.string.movies_label),
                                 items = dummyMovies,
-                            )
+                            ),
                         ),
                     isLoading = false,
                 ),

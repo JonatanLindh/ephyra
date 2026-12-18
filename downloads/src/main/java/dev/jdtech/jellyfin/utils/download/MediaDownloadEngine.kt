@@ -306,7 +306,7 @@ constructor(
                 // and falling to the queue's slow 30s/2m/10m backoff retry.
                 if (pausedForNetwork(req)) {
                     Timber.i(
-                        "Download id=${req.id} interrupted by connectivity loss; pausing to resume"
+                        "Download id=${req.id} interrupted by connectivity loss; pausing to resume",
                     )
                     continue
                 }

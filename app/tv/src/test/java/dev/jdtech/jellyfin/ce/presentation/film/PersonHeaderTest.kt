@@ -58,7 +58,7 @@ class PersonHeaderTest {
         setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
-                LocalDensity provides Density(density.density, fontScale = fontScale)
+                LocalDensity provides Density(density.density, fontScale = fontScale),
             ) {
                 FindroidTheme {
                     PersonScreenLayout(

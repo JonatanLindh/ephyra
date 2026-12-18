@@ -102,7 +102,7 @@ internal class TunneledFrameRateRenderer(baseRenderer: Renderer) :
         // Device checks read this line (docs/mpv-checklist.md): -1.0 is a format without a rate.
         Timber.d(
             "Video stream: tunneling=$tunneling, format frame rate=" +
-                "${formats.map { it.frameRate }}, server's=$fps"
+                "${formats.map { it.frameRate }}, server's=$fps",
         )
         val wrapped = frameRateStream(stream, tunneling, fps)
         this.stream = wrapped as? FrameRateSampleStream

@@ -63,7 +63,7 @@ class SubtitleStyleSettingsViewModel @Inject constructor(tree: SettingsTree) :
                                 R.string.subtitle_override_embedded_styles_summary,
                             backendPreference = appPreferences.subtitleOverrideEmbeddedStyles,
                         ),
-                    )
-            )
+                    ),
+            ),
         )
 }

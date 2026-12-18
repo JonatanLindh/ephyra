@@ -97,7 +97,7 @@ fun ItemHeroHeader(
                     Modifier.align(Alignment.TopEnd)
                         .width(backdropWidth)
                         .height(heroHeight)
-                        .clipToBounds()
+                        .clipToBounds(),
             ) {
                 ArtworkBackdrop(
                     state = artwork,
@@ -146,7 +146,7 @@ fun ItemHeroHeader(
             Row(modifier = headerPadding, horizontalArrangement = Arrangement.spacedBy(margin)) {
                 HeroPoster(item = item, posterWidth = posterWidth)
                 Column(
-                    modifier = Modifier.weight(1f, fill = false).widthIn(max = Layout.textMaxWidth)
+                    modifier = Modifier.weight(1f, fill = false).widthIn(max = Layout.textMaxWidth),
                 ) {
                     Spacer(Modifier.height(posterOverlap + MaterialTheme.spacings.medium))
                     HeroText(title = title, content = content)

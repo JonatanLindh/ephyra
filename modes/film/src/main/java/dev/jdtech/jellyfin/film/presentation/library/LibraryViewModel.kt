@@ -239,7 +239,7 @@ constructor(private val lists: ItemLists, private val librarySettings: LibrarySe
                     sortBy = sortBy,
                     sortOrder = sortOrder,
                     filterWatched = filterWatched,
-                )
+                ),
             )
         }
     }

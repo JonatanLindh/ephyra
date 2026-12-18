@@ -121,5 +121,5 @@ internal fun failedEntry(
 
 /** This entry with its stage's facts changed by [change]. */
 internal fun DownloadQueue.Entry.withFacts(
-    change: (DownloadFacts) -> DownloadFacts
+    change: (DownloadFacts) -> DownloadFacts,
 ): DownloadQueue.Entry = copy(stage = stage.stageWithFacts(change(stage.facts)))

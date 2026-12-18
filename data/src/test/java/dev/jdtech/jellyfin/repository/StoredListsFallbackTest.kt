@@ -124,7 +124,7 @@ class StoredListsFallbackTest {
                 productionYear = premiere?.year,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         storeSource(id, downloadedAt, download)
     }
@@ -142,7 +142,7 @@ class StoredListsFallbackTest {
             Download.WRITING ->
                 database.insertSource(
                     source(itemId, null)
-                        .copy(path = "/storage/downloads/${itemId.asString()}.mkv.download")
+                        .copy(path = "/storage/downloads/${itemId.asString()}.mkv.download"),
                 )
             Download.NO_SOURCE -> Unit
         }
@@ -166,7 +166,7 @@ class StoredListsFallbackTest {
                 status = "Continuing",
                 productionYear = 2018,
                 endDate = null,
-            )
+            ),
         )
         database.insertSeason(
             SeasonEntity(
@@ -176,7 +176,7 @@ class StoredListsFallbackTest {
                 seriesName = "Bluey",
                 overview = "",
                 indexNumber = 1,
-            )
+            ),
         )
         database.insertEpisode(
             EpisodeEntity(
@@ -194,7 +194,7 @@ class StoredListsFallbackTest {
                 premiereDate = null,
                 communityRating = null,
                 chapters = null,
-            )
+            ),
         )
         storeSource(episodeId, null, download)
     }
@@ -214,7 +214,7 @@ class StoredListsFallbackTest {
                 favorite = favorite,
                 playbackPositionTicks = 0L,
                 lastPlayedDate = lastPlayed,
-            )
+            ),
         )
 
     private fun source(itemId: ItemId, downloadedAt: Long?) =
@@ -578,7 +578,7 @@ class StoredListsFallbackTest {
         storeMovie(id(1), "Movie")
         assertTrue(fails { page(UUID.randomUUID().toString().toItemId()) })
         assertTrue(
-            fails { repository.getItemCount(parentId = UUID.randomUUID().toString().toItemId()) }
+            fails { repository.getItemCount(parentId = UUID.randomUUID().toString().toItemId()) },
         )
     }
 
