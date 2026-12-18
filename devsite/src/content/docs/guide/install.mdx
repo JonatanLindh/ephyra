@@ -6,9 +6,8 @@ description: How to install Ephyra on a phone, a tablet or an Android TV, and wh
 import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components';
 
 Ephyra needs a [Jellyfin](https://jellyfin.org/) server, version 12.0 or newer, and Android 10 or
-newer on phones and tablets or Android 9 or newer on TV. Until it is in the stores, install it
-from Ephyra's own F-Droid repository, with Obtainium, or by hand from the
-releases page. The first two keep it up to date.
+newer on phones and tablets or Android 9 or newer on TV. Install it with F-Droid, with
+Obtainium, or by hand from the releases page. The first two keep it up to date.
 
 ## Which file
 
@@ -30,12 +29,11 @@ Nearly every device is `arm64-v8a`; 32-bit TV boxes such as the Xiaomi Mi Box ne
 Both have the same application ID and the same signing key, so one installs over the other and
 keeps your login, settings and downloads. The Android TV app is libre only.
 
-## Ephyra's F-Droid repository
+## F-Droid
 
-Ephyra keeps its own repository for [F-Droid](https://f-droid.org/) and other clients that read
+Ephyra has its own repository for [F-Droid](https://f-droid.org/) and other clients that read
 F-Droid repositories. Add it once, and F-Droid installs Ephyra and tells you about updates. The
-Ephyra project runs it, not F-Droid, and it is separate from the
-[submission to F-Droid's catalogue](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048).
+Ephyra project runs it, not F-Droid.
 
 - It has the stable **libre** builds of the latest two releases, for phones, tablets and
   Android TV, in all four ABIs. They are the same files as on the releases page, byte for byte.
@@ -147,14 +145,14 @@ Releases after 2.9.0 have what the first two checks need; the other two work for
 
 | Store | Variant | Status |
 |---|---|---|
-| F-Droid, Ephyra's repository | libre, phones, tablets and TV | [Available](#ephyras-f-droid-repository) |
-| F-Droid, main catalogue | libre | [Submitted](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048), waiting for review |
+| F-Droid | libre, phones, tablets and TV | [Available](#f-droid), through Ephyra's repository |
 | Google Play, phone | proprietary | Closed test: [join as a tester](https://github.com/midasvo/ephyra#testers-wanted-for-google-play) |
 | Google Play, Android TV | libre | In the same closed test, once Google has reviewed it |
 | Amazon Appstore | libre | Coming |
 
-The F-Droid build is reproducible and verified against the GitHub APKs, so once it is listed
-you can switch sources without reinstalling.
+Ephyra is also [submitted](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048) to
+F-Droid's own catalogue, waiting for review. That build is reproducible and verified against the
+GitHub APKs, so if it is listed it updates the same install.
 
 ## After installing
 
