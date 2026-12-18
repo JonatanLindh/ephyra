@@ -67,7 +67,7 @@ class VideoMetadataParserTest {
     fun `atmos is read from the profile of an eac3 stream`() = runTest {
         val metadata =
             VideoMetadataParser.parse(
-                source(audio("eac3", profile = "Dolby Digital Plus + Dolby Atmos"))
+                source(audio("eac3", profile = "Dolby Digital Plus + Dolby Atmos")),
             )
 
         assertEquals(listOf(SpatialAudio.ATMOS), metadata.spatialAudio)
@@ -77,7 +77,7 @@ class VideoMetadataParserTest {
     fun `atmos falls back to the display title when there is no profile`() = runTest {
         val metadata =
             VideoMetadataParser.parse(
-                source(audio("eac3", profile = null, displayTitle = "English - Dolby Atmos - 5.1"))
+                source(audio("eac3", profile = null, displayTitle = "English - Dolby Atmos - 5.1")),
             )
 
         assertEquals(listOf(SpatialAudio.ATMOS), metadata.spatialAudio)
@@ -103,7 +103,7 @@ class VideoMetadataParserTest {
     fun `a plain aac stream has no spatial audio`() = runTest {
         val metadata =
             VideoMetadataParser.parse(
-                source(audio("aac", profile = "LC", displayTitle = "English - AAC - Stereo"))
+                source(audio("aac", profile = "LC", displayTitle = "English - AAC - Stereo")),
             )
 
         assertTrue(metadata.spatialAudio.isEmpty())
@@ -116,7 +116,7 @@ class VideoMetadataParserTest {
                 source(
                     audio("truehd", profile = "Dolby TrueHD + Dolby Atmos"),
                     audio("eac3", profile = "Dolby Digital Plus + Dolby Atmos"),
-                )
+                ),
             )
 
         assertEquals(listOf(SpatialAudio.ATMOS), metadata.spatialAudio)

@@ -67,7 +67,7 @@ fun ItemSourceEntity.toItemSource(streams: List<MediaStreamEntity>): ItemSource 
  * however long the list is (none when it is empty). Items without a download are absent.
  */
 suspend fun ServerDatabaseDao.getLocalSourcesForItems(
-    itemIds: Collection<ItemId>
+    itemIds: Collection<ItemId>,
 ): Map<ItemId, List<ItemSource>> = localSourcesForItems(itemIds) { ids -> getSourcesForItems(ids) }
 
 /**

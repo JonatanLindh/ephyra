@@ -77,7 +77,7 @@ fun ItemCard(
                     Column(
                         modifier =
                             Modifier.align(Alignment.BottomStart)
-                                .padding(MaterialTheme.spacings.small)
+                                .padding(MaterialTheme.spacings.small),
                     ) {
                         val progress =
                             if (item.runtimeTicks > 0) {
@@ -91,7 +91,7 @@ fun ItemCard(
                                 Modifier.height(4.dp)
                                     .width(progress.times(width - 16).dp)
                                     .clip(MaterialTheme.shapes.extraSmall)
-                                    .background(MaterialTheme.colorScheme.primary)
+                                    .background(MaterialTheme.colorScheme.primary),
                         )
                     }
                 }

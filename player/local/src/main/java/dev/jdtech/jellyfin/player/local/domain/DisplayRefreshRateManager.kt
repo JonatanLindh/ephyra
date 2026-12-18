@@ -15,7 +15,7 @@ data class DisplayModeCandidate(
     val refreshRate: Float,
 ) {
     constructor(
-        mode: Display.Mode
+        mode: Display.Mode,
     ) : this(mode.modeId, mode.physicalWidth, mode.physicalHeight, mode.refreshRate)
 }
 
@@ -95,7 +95,7 @@ class DisplayRefreshRateManager(private val settings: PlayerSettings) {
                     window.attributes.preferredDisplayModeId != targetModeId
             ) {
                 Timber.i(
-                    "Switching display mode for ${frameRate}fps to mode $targetModeId (${targetMode.refreshRate}Hz, current is ${currentMode.refreshRate}Hz)"
+                    "Switching display mode for ${frameRate}fps to mode $targetModeId (${targetMode.refreshRate}Hz, current is ${currentMode.refreshRate}Hz)",
                 )
                 val attrs = window.attributes
                 attrs.preferredDisplayModeId = targetModeId
@@ -148,7 +148,7 @@ class DisplayRefreshRateManager(private val settings: PlayerSettings) {
                     compareBy<MatchedMode> { !it.isExact }
                         .thenBy { it.normalizedDiff }
                         .thenBy { it.roundedRatio }
-                        .thenBy { !it.isCurrent }
+                        .thenBy { !it.isCurrent },
                 )
                 .firstOrNull()
                 ?.candidate

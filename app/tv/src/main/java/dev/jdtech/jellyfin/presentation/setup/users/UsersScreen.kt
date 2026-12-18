@@ -170,7 +170,8 @@ internal fun UsersScreenLayout(state: UsersState, onAction: (UsersAction) -> Uni
                                 onAction(UsersAction.OnPublicUserClick(username = it.name))
                             },
                             // CE (#541)
-                            focusRequester = publicRequesters.getOrPut(user.id) { FocusRequester() },
+                            focusRequester =
+                                publicRequesters.getOrPut(user.id) { FocusRequester() },
                         )
                     }
                 }
@@ -305,7 +306,7 @@ private fun UsersScreenLayoutPreview() {
                             dummyUser.copy(
                                 id = "00000000-0000-0000-0000-000000000003".toUserId(),
                                 name = "Guest",
-                            )
+                            ),
                         ),
                     serverName = "Demo",
                     currentUserId = previewUsers.first().id,

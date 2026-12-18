@@ -34,7 +34,7 @@ aboutLibraries {
 
 composeCompiler {
     stabilityConfigurationFiles.add(
-        rootProject.layout.projectDirectory.file("compose_stability.conf")
+        rootProject.layout.projectDirectory.file("compose_stability.conf"),
     )
 }
 
@@ -146,7 +146,7 @@ androidComponents {
         // libreRelease alone, so the proprietary flavor and staging would ship without it.
         if (variant.name != "libreRelease") {
             variant.sources.baselineProfiles?.addStaticSourceDirectory(
-                "src/libreRelease/generated/baselineProfiles"
+                "src/libreRelease/generated/baselineProfiles",
             )
         }
         variant.outputs.forEach { output ->
@@ -162,7 +162,7 @@ androidComponents {
                     ?.identifier
             // CE-owned: "ephyra-" so the APKs carry the app name, not upstream's.
             output.outputFileName.set(
-                "ephyra-v${output.versionName.get()}-${variant.flavorName}-$abi.apk"
+                "ephyra-v${output.versionName.get()}-${variant.flavorName}-$abi.apk",
             )
         }
     }

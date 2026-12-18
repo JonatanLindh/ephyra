@@ -70,7 +70,7 @@ class DetailPagesSettingsViewModel @Inject constructor(tree: SettingsTree) :
                             descriptionStringRes = R.string.ce_pref_external_ratings_summary,
                             onClick = { send(SettingsEvent.NavigateToExternalRatings) },
                         ),
-                    )
+                    ),
             ),
             PreferenceGroup(
                 preferences =
@@ -90,7 +90,7 @@ class DetailPagesSettingsViewModel @Inject constructor(tree: SettingsTree) :
                             descriptionStringRes = R.string.ce_pref_detail_similar_summary,
                             backendPreference = appPreferences.detailSimilar,
                         ),
-                    )
+                    ),
             ),
         )
 }

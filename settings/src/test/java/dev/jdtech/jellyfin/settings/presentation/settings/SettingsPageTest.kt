@@ -49,7 +49,7 @@ class SettingsPageTest {
                     R.string.settings_category_player,
                     R.string.title_settings,
                     R.string.mpv_options,
-                )
+                ),
             ),
         )
     }
@@ -61,13 +61,13 @@ class SettingsPageTest {
         assertEquals(
             SettingsPage.PLAYER,
             SettingsPage.of(
-                listOf(R.string.settings_category_player, R.string.settings_category_network)
+                listOf(R.string.settings_category_player, R.string.settings_category_network),
             ),
         )
         assertEquals(
             SettingsPage.MPV,
             SettingsPage.of(
-                listOf(R.string.settings_category_player, R.string.users, R.string.mpv_options)
+                listOf(R.string.settings_category_player, R.string.users, R.string.mpv_options),
             ),
         )
     }

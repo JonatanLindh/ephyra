@@ -73,7 +73,7 @@ constructor(
                 devices = sessionManager.availableDevices.value,
                 device = sessionManager.connectedDevice.value,
                 player = playerController.playerState.value,
-            )
+            ),
         )
     val state: StateFlow<CastUiState> = _state.asStateFlow()
 

@@ -84,7 +84,7 @@ fun UserItem(
                 Modifier.graphicsLayer {
                     scaleX = scale
                     scaleY = scale
-                }
+                },
         ) {
             Surface(
                 onClick = { onClick(user) },
@@ -92,7 +92,7 @@ fun UserItem(
                 shape = ClickableSurfaceDefaults.shape(shape = CircleShape),
                 border =
                     ClickableSurfaceDefaults.border(
-                        focusedBorder = ephyraFocusedBorder(CircleShape)
+                        focusedBorder = ephyraFocusedBorder(CircleShape),
                     ),
                 glow = ClickableSurfaceDefaults.glow(focusedGlow = ephyraFocusedGlow()),
                 scale = ClickableSurfaceScale.None,
@@ -105,7 +105,7 @@ fun UserItem(
                     Modifier.size(UserItemAvatarSize)
                         .then(
                             if (focusRequester != null) Modifier.focusRequester(focusRequester)
-                            else Modifier
+                            else Modifier,
                         )
                         .onFocusChanged {
                             focused = it.hasFocus || it.isFocused

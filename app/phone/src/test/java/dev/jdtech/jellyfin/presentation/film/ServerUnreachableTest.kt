@@ -266,7 +266,7 @@ class ServerUnreachableTest {
                     server = dummyServer,
                     isLoading = false,
                     error = ConnectException("Failed to connect"),
-                )
+                ),
             )
 
             // The Home cache is off or empty: the page says it once, with the way to Downloads.
@@ -609,7 +609,7 @@ class ServerUnreachableTest {
                     server = dummyServer,
                     isLoading = false,
                     error = ConnectException("Failed to connect"),
-                )
+                ),
             )
 
             onNodeWithText(unreachableText).assertIsDisplayed()
@@ -693,7 +693,7 @@ class ServerUnreachableTest {
                         id = 0,
                         name = UiText.StringResource(CoreR.string.movies_label),
                         items = listOf(dummyMovie.copy(name = "Favorite movie")),
-                    )
+                    ),
                 ),
             isLoading = false,
             downloadsOnly = downloadsOnly,

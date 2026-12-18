@@ -63,14 +63,14 @@ class AddServerLocalNetworkTest {
 
             override suspend fun addServer(address: String) =
                 throw ExceptionUiText(
-                    UiText.StringResource(SetupR.string.add_server_error_not_found)
+                    UiText.StringResource(SetupR.string.add_server_error_not_found),
                 )
         }
 
     private val appPreferences =
         AppPreferences(
             RuntimeEnvironment.getApplication()
-                .getSharedPreferences("add-server-local-network-test", Context.MODE_PRIVATE)
+                .getSharedPreferences("add-server-local-network-test", Context.MODE_PRIVATE),
         )
 
     private fun errorOf(viewModel: AddServerViewModel): Int =

@@ -37,12 +37,12 @@ class GeneratedDocsTest {
                         "architecture/src/test/kotlin/dev/jdtech/jellyfin/architecture/" +
                         "GeneratedDocsTest.kt: \"$module\" to Module(Layer.FEATURE, \"What it is, " +
                         "in one plain sentence.\"), with the layer one of " +
-                        "${ArchitectureModel.Layer.entries.joinToString()}."
+                        "${ArchitectureModel.Layer.entries.joinToString()}.",
                 )
             }
             for (module in ArchitectureModel.MODULES.keys.filter { it !in modules }) {
                 add(
-                    "ArchitectureModel.MODULES has an entry for $module, which is no module: remove it."
+                    "ArchitectureModel.MODULES has an entry for $module, which is no module: remove it.",
                 )
             }
         }
@@ -50,7 +50,7 @@ class GeneratedDocsTest {
             fail(
                 problems.joinToString("\n") +
                     "\nThen regenerate the docs and commit them: " +
-                    "`$WRITE=1 ./gradlew :architecture:test --rerun --tests '*GeneratedDocsTest*'`"
+                    "`$WRITE=1 ./gradlew :architecture:test --rerun --tests '*GeneratedDocsTest*'`",
             )
         }
     }
@@ -74,7 +74,7 @@ class GeneratedDocsTest {
                     "c" to "",
                     "d" to "",
                     "e" to "",
-                )
+                ),
             )
         assertEquals(
             listOf(
@@ -98,7 +98,7 @@ class GeneratedDocsTest {
             fail(
                 "$path is out of date. Regenerate it with " +
                     "`$WRITE=1 ./gradlew :architecture:test --rerun --tests '*GeneratedDocsTest*'` " +
-                    "and commit the result. Don't edit it by hand."
+                    "and commit the result. Don't edit it by hand.",
             )
         }
     }
@@ -245,7 +245,7 @@ object ArchitectureModel {
 
     fun dependencies(): List<Dependency> =
         dependenciesIn(
-            ProjectTree.moduleBuildFiles.filterKeys { it != "." }.mapValues { it.value.readText() }
+            ProjectTree.moduleBuildFiles.filterKeys { it != "." }.mapValues { it.value.readText() },
         )
 
     /**
@@ -322,7 +322,7 @@ object ArchitectureModel {
                 "and `application`, which every module may use (`application` → `domain` " +
                 "stays). The table has every dependency. " +
                 "The rules that guard these arrows are in [rules.md](rules.md); the interactive " +
-                "model is [model/](model/).\n\n"
+                "model is [model/](model/).\n\n",
         )
         append("```mermaid\nflowchart TD\n")
         for (layer in Layer.entries.filter { it != Layer.TOOLING }) {
@@ -395,7 +395,7 @@ object ArchitectureModel {
                 "fails, fix the code: the files in `architecture/baseline/` are allowlists, " +
                 "not debt. A rule says what each of its tests checks; the tests of the scanner " +
                 "itself (`finds …`, `counts …`, `skips …`) are left out. Why each rule exists is " +
-                "in [README.md](README.md#the-rules) and the ADRs.\n\n"
+                "in [README.md](README.md#the-rules) and the ADRs.\n\n",
         )
         append("| Rule | Says | Tests |\n|---|---|---|\n")
         for (rule in rules()) {

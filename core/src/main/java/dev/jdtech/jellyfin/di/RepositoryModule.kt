@@ -70,7 +70,7 @@ object RepositoryModule {
                     CollectionType.MusicVideos -> CoreR.string.ce_music_videos_label
                     CollectionType.HomeVideos -> CoreR.string.ce_home_videos_label
                     else -> CoreR.string.shows_label
-                }
+                },
             )
         }
 }

@@ -224,7 +224,7 @@ class CastAndCrewPreferenceTest {
                 "getEpisodes" -> emptyList<Any>()
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -331,7 +331,7 @@ class CastAndCrewPreferenceTest {
                     "getStringSet" -> args!![1]
                     else ->
                         throw UnsupportedOperationException(
-                            "SharedPreferences.${method.kotlinName}"
+                            "SharedPreferences.${method.kotlinName}",
                         )
                 }
             }

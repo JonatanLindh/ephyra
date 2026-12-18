@@ -201,7 +201,7 @@ class MediaDownloadEngineResumeTest {
                 destFile = dest,
                 allowMetered = true,
                 allowRoaming = true,
-            )
+            ),
         )
         val deadline = System.currentTimeMillis() + 10_000L
         while (System.currentTimeMillis() < deadline) {

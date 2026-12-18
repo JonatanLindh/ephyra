@@ -405,12 +405,12 @@ class DownloadQueueCharacterisationTest {
     fun `row 21, afterFailure flags a used-up failure only when it has no status`() {
         val refused = usedUp(first, failure = DownloadText.Resource(1, 503))
         assertFalse(
-            DownloadQueue.afterFailure(refused, permanent = false, now = 0L).retryWhenServerReturns
+            DownloadQueue.afterFailure(refused, permanent = false, now = 0L).retryWhenServerReturns,
         )
         val unanswered = usedUp(first, failure = null)
         assertTrue(
             DownloadQueue.afterFailure(unanswered, permanent = false, now = 0L)
-                .retryWhenServerReturns
+                .retryWhenServerReturns,
         )
     }
 

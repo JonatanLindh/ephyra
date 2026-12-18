@@ -78,7 +78,7 @@ private fun TvExternalRatingsScreenLayout(
                     top = TvSafeArea.vertical,
                     end = TvSafeArea.horizontal,
                 )
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
     ) {
         Text(
             text = stringResource(SettingsR.string.ce_pref_external_ratings),

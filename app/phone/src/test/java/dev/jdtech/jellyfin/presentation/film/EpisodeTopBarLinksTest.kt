@@ -61,7 +61,7 @@ class EpisodeTopBarLinksTest {
 
             assertEquals<List<EpisodeAction>>(
                 listOf(
-                    EpisodeAction.NavigateToSeason(dummyEpisode.seasonId, dummyEpisode.seriesId)
+                    EpisodeAction.NavigateToSeason(dummyEpisode.seasonId, dummyEpisode.seriesId),
                 ),
                 actions,
             )

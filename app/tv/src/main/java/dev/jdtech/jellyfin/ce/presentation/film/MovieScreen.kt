@@ -185,7 +185,7 @@ private fun MovieScreenContent(
         modifier =
             Modifier.fillMaxSize()
                 .semantics { testTagsAsResourceId = true }
-                .testTag(MOVIE_SCREEN_TAG)
+                .testTag(MOVIE_SCREEN_TAG),
     ) {
         // CE (#544): an if, not movie?.let { } ?: run { }. That let ended with the version
         // dialog's ?.let, null while the dialog is closed, so the spinner showed over the page.
@@ -227,7 +227,7 @@ private fun MovieScreenContent(
                 modifier =
                     Modifier.fillMaxSize().onGloballyPositioned { coordinates ->
                         size = coordinates.size.toSize()
-                    }
+                    },
             ) {
                 AsyncImage(
                     model = rememberDetailBackdrop(movie.images.backdrop),
@@ -247,8 +247,8 @@ private fun MovieScreenContent(
                                         ),
                                         center = Offset(size.width, 0f),
                                         radius = size.width * .8f,
-                                    )
-                                )
+                                    ),
+                                ),
                     )
                 }
                 LazyColumn(
@@ -266,7 +266,7 @@ private fun MovieScreenContent(
                                         start = MaterialTheme.spacings.default * 2,
                                         end = MaterialTheme.spacings.default * 2,
                                     )
-                                    .onFocusChanged { if (it.hasFocus) scrollToRow(ROW_BUTTONS) }
+                                    .onFocusChanged { if (it.hasFocus) scrollToRow(ROW_BUTTONS) },
                         ) {
                             Text(text = movie.name, style = MaterialTheme.typography.displayMedium)
                             if (movie.originalTitle != movie.name) {
@@ -280,7 +280,7 @@ private fun MovieScreenContent(
                             Spacer(modifier = Modifier.height(MaterialTheme.spacings.small))
                             Row(
                                 horizontalArrangement =
-                                    Arrangement.spacedBy(MaterialTheme.spacings.small)
+                                    Arrangement.spacedBy(MaterialTheme.spacings.small),
                             ) {
                                 movie.premiereDate?.let { premiereDate ->
                                     Text(
@@ -320,7 +320,7 @@ private fun MovieScreenContent(
                                         )
                                         Spacer(
                                             modifier =
-                                                Modifier.width(MaterialTheme.spacings.extraSmall)
+                                                Modifier.width(MaterialTheme.spacings.extraSmall),
                                         )
                                         Text(
                                             text = String.format(locale, "%.1f", it),
@@ -335,7 +335,7 @@ private fun MovieScreenContent(
                             }
                             if (movie.playCount > 0) {
                                 Spacer(
-                                    modifier = Modifier.height(MaterialTheme.spacings.extraSmall)
+                                    modifier = Modifier.height(MaterialTheme.spacings.extraSmall),
                                 )
                                 TvWatchHistory(movie.playCount, movie.lastPlayedDate)
                             }
@@ -376,7 +376,8 @@ private fun MovieScreenContent(
                                 Button(
                                     border = ephyraButtonBorder(),
                                     onClick = { play(false) },
-                                    modifier = Modifier.focusPosition(focusPosition, ROW_BUTTONS, 0),
+                                    modifier =
+                                        Modifier.focusPosition(focusPosition, ROW_BUTTONS, 0),
                                 ) {
                                     Icon(
                                         painter = painterResource(id = CoreR.drawable.ic_play),
@@ -388,8 +389,8 @@ private fun MovieScreenContent(
                                             stringResource(
                                                 id =
                                                     if (inProgress) CoreR.string.resume
-                                                    else CoreR.string.play
-                                            )
+                                                    else CoreR.string.play,
+                                            ),
                                     )
                                 }
                                 // CE (#660): a reload on wake can end the progress under Restart.
@@ -462,8 +463,8 @@ private fun MovieScreenContent(
                                             stringResource(
                                                 id =
                                                     if (movie.played) CoreR.string.unmark_as_played
-                                                    else CoreR.string.mark_as_played
-                                            )
+                                                    else CoreR.string.mark_as_played,
+                                            ),
                                     )
                                 }
                                 Button(
@@ -487,7 +488,7 @@ private fun MovieScreenContent(
                                                 id =
                                                     if (movie.favorite)
                                                         CoreR.drawable.ic_heart_filled
-                                                    else CoreR.drawable.ic_heart
+                                                    else CoreR.drawable.ic_heart,
                                             ),
                                         contentDescription = null,
                                         tint =
@@ -501,8 +502,8 @@ private fun MovieScreenContent(
                                                 id =
                                                     if (movie.favorite)
                                                         CoreR.string.remove_from_favorites
-                                                    else CoreR.string.add_to_favorites
-                                            )
+                                                    else CoreR.string.add_to_favorites,
+                                            ),
                                     )
                                 }
                             }
@@ -517,7 +518,7 @@ private fun MovieScreenContent(
                                         state.writers.joinToString { it.name },
                                     stringResource(CoreR.string.item_studios) to
                                         movie.studios.joinToString(),
-                                )
+                                ),
                             )
                             if (state.actors.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(MaterialTheme.spacings.large))
@@ -537,7 +538,7 @@ private fun MovieScreenContent(
                                         Arrangement.spacedBy(MaterialTheme.spacings.default),
                                     contentPadding =
                                         PaddingValues(
-                                            horizontal = MaterialTheme.spacings.default * 2
+                                            horizontal = MaterialTheme.spacings.default * 2,
                                         ),
                                     modifier =
                                         Modifier.focusRestorer().onFocusChanged {
@@ -581,7 +582,7 @@ private fun MovieScreenContent(
                                     onAction(
                                         if (related.row == ROW_EXTRAS)
                                             MovieAction.PlayExtra(item.id)
-                                        else MovieAction.NavigateToItem(item)
+                                        else MovieAction.NavigateToItem(item),
                                     )
                                 },
                             )
@@ -618,7 +619,7 @@ private fun MovieScreenContent(
                                 MovieAction.Play(
                                     startFromBeginning = startFromBeginning,
                                     mediaSourceId = mediaSourceId,
-                                )
+                                ),
                             )
                         },
                         onDismiss = { versionDialogStartFromBeginning = null },

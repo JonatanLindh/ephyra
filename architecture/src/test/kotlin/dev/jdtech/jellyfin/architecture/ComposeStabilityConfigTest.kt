@@ -89,7 +89,7 @@ class ComposeStabilityConfigTest {
                     val cache = hashMapOf<String, Int>()
                     private val state: MutableStateFlow<Int> = MutableStateFlow(0)
                 }
-                """
+                """,
             )
         assertEquals(
             listOf(
@@ -108,7 +108,7 @@ class ComposeStabilityConfigTest {
             Regex(
                 text.split("**").joinToString(".*") { part ->
                     part.split('*').joinToString("[^.]*") { Regex.escape(it) }
-                }
+                },
             )
 
         fun matches(className: String): Boolean = regex.matches(className)
@@ -129,11 +129,11 @@ class ComposeStabilityConfigTest {
         val PROPERTY = Regex("""\b(var|val)\s+(\w+)\s*(?::\s*([^=\n]*))?(?:=\s*(\w+))?""")
         val MUTABLE_TYPE =
             Regex(
-                """\b(Mutable\w*|ArrayList|HashMap|HashSet|LinkedHashMap|LinkedHashSet|Array|(?:Int|Long|Short|Byte|Char|Float|Double|Boolean|UInt|ULong|UShort|UByte)Array)\b"""
+                """\b(Mutable\w*|ArrayList|HashMap|HashSet|LinkedHashMap|LinkedHashSet|Array|(?:Int|Long|Short|Byte|Char|Float|Double|Boolean|UInt|ULong|UShort|UByte)Array)\b""",
             )
         val MUTABLE_FACTORY =
             Regex(
-                """mutable\w*|MutableStateFlow|arrayListOf|hashMapOf|hashSetOf|linkedMapOf|linkedSetOf|arrayOf|\w+ArrayOf|ArrayList|HashMap|HashSet"""
+                """mutable\w*|MutableStateFlow|arrayListOf|hashMapOf|hashSetOf|linkedMapOf|linkedSetOf|arrayOf|\w+ArrayOf|ArrayList|HashMap|HashSet""",
             )
 
         /**

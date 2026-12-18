@@ -201,7 +201,7 @@ class HomeViewModelPartialFailureTest {
                 }
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -220,7 +220,7 @@ class HomeViewModelPartialFailureTest {
     private val unusedDao: FakeRoles =
         FakeRoles(StoredServers::class, StoredUsers::class) { _, method, _ ->
             throw NotImplementedError(
-                "${method.declaringClass.simpleName}.${method.kotlinName} not expected in this test"
+                "${method.declaringClass.simpleName}.${method.kotlinName} not expected in this test",
             )
         }
 

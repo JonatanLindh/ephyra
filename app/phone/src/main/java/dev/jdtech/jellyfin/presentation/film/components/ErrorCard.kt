@@ -109,7 +109,7 @@ private fun ErrorCardContent(
                                 SetupR.string.ce_local_network_off
                             } else {
                                 CoreR.string.error_loading_data
-                            }
+                            },
                         ),
                     modifier = Modifier.weight(1f).align(Alignment.CenterVertically),
                 )
@@ -136,7 +136,7 @@ private fun ErrorCardContent(
                             .padding(horizontal = MaterialTheme.spacings.small),
                     colors =
                         ButtonDefaults.textButtonColors(
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
                         ),
                 ) {
                     Text(text = stringResource(SetupR.string.ce_local_network_allow))
@@ -157,7 +157,7 @@ private fun ErrorCardPreview() {
 private fun ErrorCardLocalNetworkPreview() {
     FindroidTheme {
         CompositionLocalProvider(
-            LocalLocalNetworkBlock provides LocalNetworkBlock(blocked = true, request = {})
+            LocalLocalNetworkBlock provides LocalNetworkBlock(blocked = true, request = {}),
         ) {
             ErrorCard(onShowStacktrace = {}, onRetryClick = {}, error = SocketTimeoutException())
         }

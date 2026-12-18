@@ -73,7 +73,7 @@ class FakeMediaServer(
         Collections.synchronizedMap(
             library.items.associateTo(mutableMapOf()) {
                 it.id to Marks(it.played, it.favorite, it.playbackPositionTicks)
-            }
+            },
         )
 
     @Volatile private var failure: ServerException? = null
@@ -254,7 +254,7 @@ class FakeMediaServer(
             .filter { query.kinds == null || kindOf(it) in query.kinds!! }
             .filter { ItemFilter.IS_UNPLAYED !in query.filters || !it.played }
             .sortedWith(
-                if (query.sortOrder == SortOrder.DESCENDING) comparator.reversed() else comparator
+                if (query.sortOrder == SortOrder.DESCENDING) comparator.reversed() else comparator,
             )
     }
 

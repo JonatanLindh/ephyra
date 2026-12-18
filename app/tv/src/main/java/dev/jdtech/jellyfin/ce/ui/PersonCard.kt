@@ -57,7 +57,7 @@ fun PersonCard(person: ItemPerson, onClick: () -> Unit, modifier: Modifier = Mod
                 modifier =
                     Modifier.fillMaxWidth()
                         .aspectRatio(0.66f)
-                        .background(MaterialTheme.colorScheme.surface)
+                        .background(MaterialTheme.colorScheme.surface),
             ) {
                 var failed by remember(person.image.uri) { mutableStateOf(false) }
                 if (person.image.uri == null || failed) {

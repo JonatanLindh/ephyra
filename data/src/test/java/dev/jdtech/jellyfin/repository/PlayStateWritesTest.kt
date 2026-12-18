@@ -108,7 +108,7 @@ class PlayStateWritesTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         database.insertUserData(row)
     }

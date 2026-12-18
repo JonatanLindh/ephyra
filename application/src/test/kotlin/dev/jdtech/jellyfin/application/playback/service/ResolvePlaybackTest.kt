@@ -89,7 +89,7 @@ class ResolvePlaybackTest {
                     "source",
                     2,
                     4_000_000,
-                )
+                ),
             ),
             requests,
         )
@@ -108,7 +108,7 @@ class ResolvePlaybackTest {
                     null,
                     null,
                     null,
-                )
+                ),
             ),
             requests,
         )
@@ -272,7 +272,7 @@ class ResolvePlaybackTest {
                     "source",
                     null,
                     720_000,
-                )
+                ),
             ),
             requests,
         )
@@ -340,7 +340,7 @@ class ResolvePlaybackTest {
                         mobile?.let { QualityNetwork.MOBILE to it },
                     )
                     .toMap()
-                    .toMutableMap()
+                    .toMutableMap(),
         )
 
     private fun resolve(

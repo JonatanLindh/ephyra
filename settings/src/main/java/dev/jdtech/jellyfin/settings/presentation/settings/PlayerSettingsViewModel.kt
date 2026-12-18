@@ -69,8 +69,8 @@ constructor(
                             SettingsEvent.NavigateToSubtitleStyle,
                             descriptionStringRes = R.string.subtitle_style_summary,
                             iconDrawableId = R.drawable.ic_closed_caption,
-                        )
-                    )
+                        ),
+                    ),
             ),
             // CE (#837): a default quality per kind of network. A TV has no mobile data, and keeps
             // the one value it had.
@@ -122,7 +122,7 @@ constructor(
                             backendPreference = appPreferences.playerKeepLandscape,
                         ),
                         pageCategory(SettingsPage.MPV),
-                    )
+                    ),
             ),
             PreferenceGroup(
                 nameStringResource = R.string.gestures,
@@ -318,7 +318,7 @@ constructor(
                             backendPreference = appPreferences.playerAutoPlayNext,
                             options = R.array.player_autoplay_next,
                             optionValues = R.array.player_autoplay_next_values,
-                        )
+                        ),
                     ),
             ),
             PreferenceGroup(
@@ -368,7 +368,7 @@ constructor(
                             descriptionStringRes = R.string.picture_in_picture_gesture_summary,
                             supportedDeviceTypes = listOf(DeviceType.PHONE),
                             backendPreference = appPreferences.playerPipGesture,
-                        )
+                        ),
                     ),
             ),
             // CE (#626)
@@ -409,7 +409,7 @@ constructor(
                             descriptionStringRes = R.string.pref_player_background_audio_summary,
                             supportedDeviceTypes = listOf(DeviceType.PHONE),
                             backendPreference = appPreferences.playerBackgroundAudio,
-                        )
+                        ),
                     ),
             ),
         )

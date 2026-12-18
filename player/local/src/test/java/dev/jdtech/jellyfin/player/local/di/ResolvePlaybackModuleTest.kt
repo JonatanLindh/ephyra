@@ -16,7 +16,7 @@ class ResolvePlaybackModuleTest {
     private val settings =
         FakePlayerSettings(
             maxBitrates =
-                mutableMapOf(QualityNetwork.WIFI to 8_000_000, QualityNetwork.MOBILE to 720_000)
+                mutableMapOf(QualityNetwork.WIFI to 8_000_000, QualityNetwork.MOBILE to 720_000),
         )
     private val metered = FakeNetworkConnectivity(QualityNetwork.MOBILE)
 

@@ -125,7 +125,7 @@ internal fun PersonScreenLayout(
                             id = "movies",
                             titleRes = CoreR.string.movies_label,
                             items = state.starredInMovies,
-                        )
+                        ),
                     )
                 }
                 if (state.starredInShows.isNotEmpty()) {
@@ -134,7 +134,7 @@ internal fun PersonScreenLayout(
                             id = "shows",
                             titleRes = CoreR.string.shows_label,
                             items = state.starredInShows,
-                        )
+                        ),
                     )
                 }
             }
@@ -215,7 +215,7 @@ internal fun PersonScreenLayout(
                                             modifier = Modifier.size(64.dp),
                                             tint =
                                                 MaterialTheme.colorScheme.onSurfaceVariant.copy(
-                                                    alpha = 0.6f
+                                                    alpha = 0.6f,
                                                 ),
                                         )
                                     } else {
@@ -249,7 +249,8 @@ internal fun PersonScreenLayout(
                                             name = person.name,
                                             biography = person.overview,
                                             modifier =
-                                                Modifier.weight(1f, fill = false).fillMaxWidth(0.9f),
+                                                Modifier.weight(1f, fill = false)
+                                                    .fillMaxWidth(0.9f),
                                         )
                                     }
                                 }
@@ -263,7 +264,7 @@ internal fun PersonScreenLayout(
                                         Modifier.fillMaxWidth()
                                             .height(1.dp)
                                             .focusPosition(focusPosition, 0, 0)
-                                            .focusable()
+                                            .focusable(),
                                 )
                             }
                         }
@@ -278,8 +279,8 @@ internal fun PersonScreenLayout(
                                             if (sectionIndex == 0) 0.dp
                                             else
                                                 MaterialTheme.spacings.large -
-                                                    MaterialTheme.spacings.medium
-                                    )
+                                                    MaterialTheme.spacings.medium,
+                                    ),
                             ) {
                                 Text(
                                     text = stringResource(section.titleRes),

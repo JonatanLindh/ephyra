@@ -55,7 +55,7 @@ class AddServerUnexpectedErrorTest {
     private val appPreferences =
         AppPreferences(
             RuntimeEnvironment.getApplication()
-                .getSharedPreferences("add-server-unexpected-error-test", Context.MODE_PRIVATE)
+                .getSharedPreferences("add-server-unexpected-error-test", Context.MODE_PRIVATE),
         )
 
     @BeforeEach

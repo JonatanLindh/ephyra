@@ -344,7 +344,7 @@ class DownloadTrickplayRestartTest {
                 destFile = partialFile,
                 allowMetered = true,
                 allowRoaming = true,
-            )
+            ),
         )
         val deadline = System.currentTimeMillis() + 5_000L
         while (
@@ -380,7 +380,7 @@ class DownloadTrickplayRestartTest {
                 status = "Continuing",
                 productionYear = 2024,
                 endDate = null,
-            )
+            ),
         )
         dao.insertSeason(
             SeasonEntity(
@@ -390,7 +390,7 @@ class DownloadTrickplayRestartTest {
                 seriesName = "Show",
                 overview = "",
                 indexNumber = 1,
-            )
+            ),
         )
         dao.insertEpisode(
             EpisodeEntity(
@@ -408,7 +408,7 @@ class DownloadTrickplayRestartTest {
                 premiereDate = null,
                 communityRating = null,
                 chapters = null,
-            )
+            ),
         )
         dao.insertSource(
             ItemSourceEntity(
@@ -418,7 +418,7 @@ class DownloadTrickplayRestartTest {
                 type = ItemSourceType.LOCAL,
                 path = sourcePathFile.absolutePath,
                 downloadId = OLD_DOWNLOAD_ID,
-            )
+            ),
         )
     }
 
@@ -518,7 +518,7 @@ class DownloadTrickplayRestartTest {
                                 path = "http://server.test/video",
                                 size = VIDEO.size.toLong(),
                                 mediaStreams = emptyList(),
-                            )
+                            ),
                         )
                     }
                     "getServerSegments" -> emptyList<Any>()
@@ -533,7 +533,7 @@ class DownloadTrickplayRestartTest {
                     }
                     else ->
                         fail(
-                            "Unexpected call ${method.declaringClass.simpleName}.${method.kotlinName}"
+                            "Unexpected call ${method.declaringClass.simpleName}.${method.kotlinName}",
                         )
                 }
             }
@@ -558,7 +558,7 @@ class DownloadTrickplayRestartTest {
 
     private fun serverEpisode(
         trickplayInfo:
-            Map<dev.jdtech.jellyfin.domain.common.model.MediaSourceId, ItemTrickplayInfo>?
+            Map<dev.jdtech.jellyfin.domain.common.model.MediaSourceId, ItemTrickplayInfo>?,
     ) =
         Episode(
             id = episodeId,

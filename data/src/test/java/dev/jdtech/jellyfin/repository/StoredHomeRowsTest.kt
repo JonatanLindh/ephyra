@@ -124,7 +124,7 @@ class StoredHomeRowsTest {
                 type = ItemSourceType.LOCAL,
                 path = if (download == Download.FINISHED) finished else "$finished.download",
                 downloadedAt = downloadedAt.takeIf { download == Download.FINISHED },
-            )
+            ),
         )
     }
 
@@ -150,7 +150,7 @@ class StoredHomeRowsTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         storeSource(id, download, downloadedAt)
     }
@@ -169,7 +169,7 @@ class StoredHomeRowsTest {
                 status = "Continuing",
                 productionYear = 2018,
                 endDate = null,
-            )
+            ),
         )
     }
 
@@ -191,7 +191,7 @@ class StoredHomeRowsTest {
                 seriesName = showName,
                 overview = "",
                 indexNumber = season,
-            )
+            ),
         )
         val id = episodeId(show, season, episode)
         database.insertEpisode(
@@ -210,7 +210,7 @@ class StoredHomeRowsTest {
                 premiereDate = null,
                 communityRating = null,
                 chapters = null,
-            )
+            ),
         )
         storeSource(id, download, downloadedAt)
         return id
@@ -231,7 +231,7 @@ class StoredHomeRowsTest {
                 favorite = false,
                 playbackPositionTicks = position,
                 lastPlayedDate = lastPlayed,
-            )
+            ),
         )
 
     private suspend fun fails(get: suspend () -> Any?): Boolean = runCatching { get() }.isFailure

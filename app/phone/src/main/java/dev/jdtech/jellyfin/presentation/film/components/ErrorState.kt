@@ -54,7 +54,7 @@ fun ErrorState(error: Exception, onRetryClick: () -> Unit, modifier: Modifier = 
                         CoreR.string.ce_server_unreachable_downloads
                     } else {
                         CoreR.string.error_loading_data_body
-                    }
+                    },
                 ),
             iconContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             iconColor = MaterialTheme.colorScheme.onSurfaceVariant,

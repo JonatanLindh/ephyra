@@ -124,7 +124,7 @@ class CastViewModelSegmentTest {
                     itemId = itemId,
                     mediaSourceId = "source".toMediaSourceId(),
                     playbackPosition = playbackPosition,
-                )
+                ),
             )
     }
 
@@ -374,7 +374,7 @@ class CastViewModelSegmentTest {
         override val currentItem = MutableStateFlow<CastMediaItem?>(null)
         override val playerState =
             MutableStateFlow(
-                CastPlayerState(status = CastPlaybackStatus.PLAYING, duration = duration)
+                CastPlayerState(status = CastPlaybackStatus.PLAYING, duration = duration),
             )
         override val errors = emptyFlow<CastError>()
         val seeks = mutableListOf<Long>()
@@ -485,11 +485,11 @@ class CastViewModelSegmentTest {
         override fun edit(): SharedPreferences.Editor = Editor()
 
         override fun registerOnSharedPreferenceChangeListener(
-            listener: SharedPreferences.OnSharedPreferenceChangeListener
+            listener: SharedPreferences.OnSharedPreferenceChangeListener,
         ) {}
 
         override fun unregisterOnSharedPreferenceChangeListener(
-            listener: SharedPreferences.OnSharedPreferenceChangeListener
+            listener: SharedPreferences.OnSharedPreferenceChangeListener,
         ) {}
 
         private inner class Editor : SharedPreferences.Editor {

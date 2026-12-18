@@ -178,7 +178,7 @@ fun PatternGrid(
                                 else -> currentOnPattern(dots)
                             }
                         }
-                    }
+                    },
         ) {
             val cell = size.width / ProfilePattern.SIZE
             fun center(dot: Int) =

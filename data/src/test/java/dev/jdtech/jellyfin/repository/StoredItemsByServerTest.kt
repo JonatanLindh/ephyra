@@ -93,7 +93,7 @@ class StoredItemsByServerTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         database.insertSource(source(movieId))
     }
@@ -118,7 +118,7 @@ class StoredItemsByServerTest {
                 status = "Continuing",
                 productionYear = 2018,
                 endDate = null,
-            )
+            ),
         )
         database.insertSeason(
             SeasonEntity(
@@ -128,7 +128,7 @@ class StoredItemsByServerTest {
                 seriesName = "Bluey",
                 overview = "",
                 indexNumber = index,
-            )
+            ),
         )
         database.insertEpisode(
             EpisodeEntity(
@@ -146,7 +146,7 @@ class StoredItemsByServerTest {
                 premiereDate = null,
                 communityRating = null,
                 chapters = null,
-            )
+            ),
         )
         database.insertSource(source(episode))
     }
@@ -275,7 +275,7 @@ class StoredItemsByServerTest {
                 .copy(
                     id = "partial".toMediaSourceId(),
                     path = "/storage/downloads/other.mkv.download",
-                )
+                ),
         )
 
         current(SERVER_A)
@@ -337,7 +337,7 @@ class StoredItemsByServerTest {
                     favorite = false,
                     playbackPositionTicks = 1_200_000_000L,
                     toBeSynced = true,
-                )
+                ),
             )
 
             assertEquals(

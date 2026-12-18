@@ -90,14 +90,14 @@ fun PlayerUpNextCard(
         enter =
             fadeIn(tween(EphyraMotion.DURATION_MEDIUM, easing = EphyraMotion.EasingEnter)) +
                 slideInVertically(
-                    tween(EphyraMotion.DURATION_MEDIUM, easing = EphyraMotion.EasingEnter)
+                    tween(EphyraMotion.DURATION_MEDIUM, easing = EphyraMotion.EasingEnter),
                 ) {
                     drift
                 },
         exit = fadeOut(tween(EphyraMotion.DURATION_SHORT, easing = EphyraMotion.EasingExit)),
         modifier =
             modifier.windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.End + WindowInsetsSides.Bottom)
+                WindowInsets.safeDrawing.only(WindowInsetsSides.End + WindowInsetsSides.Bottom),
             ),
     ) {
         last.value?.let {
@@ -130,7 +130,7 @@ private fun UpNextCardContent(
                 modifier =
                     Modifier.size(width = 112.dp, height = 63.dp)
                         .clip(MaterialTheme.shapes.small)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
             ) {
                 ArtworkImage(
                     sources = listOf(state.imageUri?.toString()),
@@ -160,9 +160,9 @@ private fun UpNextCardContent(
                                         listOf(
                                             EphyraColor.scrimOverArtTop,
                                             EphyraColor.scrimOverArtBottom,
-                                        )
-                                    )
-                                )
+                                        ),
+                                    ),
+                                ),
                     )
                     Text(
                         text = seconds.toString(),
@@ -172,7 +172,7 @@ private fun UpNextCardContent(
                         // to the corner rather than sit on it.
                         modifier =
                             Modifier.align(
-                                    if (spoiler.hidden) Alignment.TopEnd else Alignment.Center
+                                    if (spoiler.hidden) Alignment.TopEnd else Alignment.Center,
                                 )
                                 .padding(if (spoiler.hidden) 6.dp else 0.dp)
                                 .semantics { contentDescription = description },
@@ -209,7 +209,7 @@ private fun UpNextCardContent(
                         onClick = onCancel,
                         colors =
                             ButtonDefaults.textButtonColors(
-                                contentColor = MaterialTheme.colorScheme.onSurface
+                                contentColor = MaterialTheme.colorScheme.onSurface,
                             ),
                     ) {
                         Text(stringResource(CoreR.string.cancel))
@@ -244,7 +244,7 @@ private fun CountdownBar(fraction: Float, modifier: Modifier = Modifier) {
         )
     Box(
         modifier =
-            modifier.fillMaxWidth(shown).height(3.dp).background(MaterialTheme.colorScheme.primary)
+            modifier.fillMaxWidth(shown).height(3.dp).background(MaterialTheme.colorScheme.primary),
     )
 }
 

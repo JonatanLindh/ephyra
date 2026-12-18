@@ -165,8 +165,8 @@ private fun SubtitleStylePreview(state: SubtitleStyleState, modifier: Modifier =
                     // Dark gradient that mimics a bright-then-dark frame, so the user can judge
                     // contrast against both extremes.
                     Brush.horizontalGradient(
-                        listOf(Color(0xFF1E1E1E), Color(0xFF5C4A2E), Color(0xFFE2C792))
-                    )
+                        listOf(Color(0xFF1E1E1E), Color(0xFF5C4A2E), Color(0xFFE2C792)),
+                    ),
                 ),
         contentAlignment = Alignment.Center,
     ) {
@@ -181,14 +181,14 @@ private fun SubtitleStylePreview(state: SubtitleStyleState, modifier: Modifier =
                         edgeColorHex = state.edgeColor,
                         edgeType = state.edgeType,
                         fontFamily = state.fontFamily,
-                    )
+                    ),
                 )
                 view.setFractionalTextSize(
                     SubtitleView.DEFAULT_TEXT_SIZE_FRACTION *
                         (state.fontScale.coerceIn(
                             Constants.SubtitleStyle.FONT_SCALE_MIN,
                             Constants.SubtitleStyle.FONT_SCALE_MAX,
-                        ) / 100f)
+                        ) / 100f),
                 )
                 view.setCues(listOf(Cue.Builder().setText(sampleText).build()))
             },

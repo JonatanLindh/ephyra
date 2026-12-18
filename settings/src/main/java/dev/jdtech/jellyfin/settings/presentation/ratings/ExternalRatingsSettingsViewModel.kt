@@ -54,7 +54,7 @@ constructor(
             ExternalRatingsSettingsState(
                 enabled = appPreferences.getValue(appPreferences.externalRatings),
                 apiKey = appPreferences.getValue(appPreferences.mdbListApiKey).orEmpty(),
-            )
+            ),
         )
     val state = _state.asStateFlow()
 

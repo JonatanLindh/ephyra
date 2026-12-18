@@ -170,8 +170,8 @@ class DownloadQueueRetryTransitionTest {
                     failedEntry(first),
                     finishedEntry(first),
                     queuedEntry(first, retryAt = 30_000L),
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -211,7 +211,8 @@ class DownloadQueueRetryTransitionTest {
         val usedUp = failed.withFacts { it.copy(retryCount = 3) }
         assertEquals(
             usedUp.copy(
-                stage = (usedUp.stage as DownloadStage.Failed).copy(resumesWhenServerReturns = true)
+                stage =
+                    (usedUp.stage as DownloadStage.Failed).copy(resumesWhenServerReturns = true),
             ),
             DownloadQueue.afterFailure(usedUp, permanent = false, now = 1_000L),
         )

@@ -223,7 +223,7 @@ fun EpisodeWideContent(
                                 EpisodeAction.Play(
                                     startFromBeginning = startFromBeginning,
                                     mediaSourceId = mediaSourceId,
-                                )
+                                ),
                             )
                         },
                         onMarkAsPlayedClick = {

@@ -133,7 +133,7 @@ class StreamSwitchesTest {
     private fun answer(bitrate: Int) {
         val request = requests.first { !it.response.isCompleted && it.bitrate == bitrate }
         request.response.complete(
-            item(request.item.itemId, request.bitrate, request.pickedAudio ?: request.item.audio)
+            item(request.item.itemId, request.bitrate, request.pickedAudio ?: request.item.audio),
         )
     }
 

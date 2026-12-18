@@ -42,7 +42,7 @@ fun DiscoveredServerItem(name: String, modifier: Modifier = Modifier, onClick: (
             shape = ClickableSurfaceDefaults.shape(shape = RoundedCornerShape(16.dp)),
             border =
                 ClickableSurfaceDefaults.border(
-                    focusedBorder = ephyraFocusedBorder(RoundedCornerShape(16.dp))
+                    focusedBorder = ephyraFocusedBorder(RoundedCornerShape(16.dp)),
                 ),
             glow = ClickableSurfaceDefaults.glow(focusedGlow = ephyraFocusedGlow()),
             scale = ClickableSurfaceScale.None,

@@ -54,10 +54,10 @@ class ProfilePatternTest {
         val hash = ProfilePinHasher.hash("0-1-2-5-8", salt)
 
         assertTrue(
-            ProfilePinHasher.verify(ProfileLockEntry.Pattern(listOf(0, 1, 2, 5, 8)), salt, hash)
+            ProfilePinHasher.verify(ProfileLockEntry.Pattern(listOf(0, 1, 2, 5, 8)), salt, hash),
         )
         assertFalse(
-            ProfilePinHasher.verify(ProfileLockEntry.Pattern(listOf(0, 1, 2, 5)), salt, hash)
+            ProfilePinHasher.verify(ProfileLockEntry.Pattern(listOf(0, 1, 2, 5)), salt, hash),
         )
         assertFalse(ProfilePinHasher.verify(ProfileLockEntry.Pattern(listOf(0, 1, 2)), salt, hash))
     }

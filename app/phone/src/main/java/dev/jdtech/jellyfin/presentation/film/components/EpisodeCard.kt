@@ -41,19 +41,18 @@ fun EpisodeCard(
     onDownloadRetryClick: (() -> Unit)? = null,
     onDownloadRemoveClick: (() -> Unit)? = null,
 ) {
-    val meta =
-        buildList {
-                add(stringResource(CoreR.string.episode_number_short, episode.indexNumber))
-                if (episode.runtimeTicks > 0) {
-                    add(
-                        stringResource(
-                            CoreR.string.runtime_minutes,
-                            Ticks.toMinutes(episode.runtimeTicks).toInt(),
-                        )
-                    )
-                }
-            }
-            .joinToString(" · ")
+    val meta = buildList {
+        add(stringResource(CoreR.string.episode_number_short, episode.indexNumber))
+        if (episode.runtimeTicks > 0) {
+            add(
+                stringResource(
+                    CoreR.string.runtime_minutes,
+                    Ticks.toMinutes(episode.runtimeTicks).toInt(),
+                ),
+            )
+        }
+    }
+        .joinToString(" · ")
 
     // CE (#618): a hidden episode is "Episode 5" without its overview, until held.
     val spoilers = LocalSpoilers.current

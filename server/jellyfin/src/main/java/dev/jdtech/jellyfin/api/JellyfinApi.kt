@@ -191,7 +191,7 @@ class JellyfinApi(
                         val answered = response.use { it.code < HTTP_SERVER_ERROR }
                         if (continuation.isActive) continuation.resume(answered)
                     }
-                }
+                },
             )
         }
     }

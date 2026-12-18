@@ -43,7 +43,7 @@ fun SettingsActionCard(preference: PreferenceAction, modifier: Modifier = Modifi
             ),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp), inside = true)
+                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp), inside = true),
             ),
         scale = ClickableSurfaceScale.None,
         modifier = modifier.fillMaxWidth(),
@@ -86,7 +86,7 @@ private fun SettingsActionCardPreview() {
                 PreferenceAction(
                     nameStringResource = SettingsR.string.settings_clear_cache_title,
                     descriptionStringRes = SettingsR.string.settings_clear_cache_summary,
-                )
+                ),
         )
     }
 }

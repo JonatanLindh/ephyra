@@ -141,7 +141,7 @@ class HomeRowsTest {
         assertEquals(
             listOf(HomeRowConfig(NEXT_UP, visible = false)),
             HomeRows.decode(
-                "next_up,,0;favorites,,1;genres,,1;latest,,1;latest,not-a-uuid,1;broken"
+                "next_up,,0;favorites,,1;genres,,1;latest,,1;latest,not-a-uuid,1;broken",
             ),
         )
     }
@@ -208,7 +208,7 @@ class HomeRowsTest {
             "server" -> servers[args!![0]]
             else ->
                 throw NotImplementedError(
-                    "${method.declaringClass.simpleName}.${method.kotlinName}"
+                    "${method.declaringClass.simpleName}.${method.kotlinName}",
                 )
         }
     }
@@ -240,11 +240,11 @@ internal class MemorySharedPreferences : SharedPreferences {
     override fun edit(): SharedPreferences.Editor = Editor()
 
     override fun registerOnSharedPreferenceChangeListener(
-        listener: SharedPreferences.OnSharedPreferenceChangeListener
+        listener: SharedPreferences.OnSharedPreferenceChangeListener,
     ) = Unit
 
     override fun unregisterOnSharedPreferenceChangeListener(
-        listener: SharedPreferences.OnSharedPreferenceChangeListener
+        listener: SharedPreferences.OnSharedPreferenceChangeListener,
     ) = Unit
 
     private inner class Editor : SharedPreferences.Editor {
@@ -289,10 +289,13 @@ internal class MemorySharedPreferences : SharedPreferences {
         val legacy = LegacyHomeSwitches(latest = false)
 
         assertTrue(
-            HomeRows.showsStoredLatest(rest + latest(library, false) + latest(other, true), legacy)
+            HomeRows.showsStoredLatest(rest + latest(library, false) + latest(other, true), legacy),
         )
         assertFalse(
-            HomeRows.showsStoredLatest(rest + latest(library, false) + latest(other, false), legacy)
+            HomeRows.showsStoredLatest(
+                rest + latest(library, false) + latest(other, false),
+                legacy,
+            ),
         )
         // A layout stored before any library was known hid none.
         assertTrue(HomeRows.showsStoredLatest(rest, legacy))

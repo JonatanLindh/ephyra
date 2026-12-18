@@ -171,17 +171,17 @@ interface ServerDatabaseDao {
     suspend fun updateUserPinOnStart(id: UserId, pinOnStart: Boolean)
 
     @Query(
-        "SELECT * FROM users WHERE id = (SELECT currentUserId FROM servers WHERE id = :serverId)"
+        "SELECT * FROM users WHERE id = (SELECT currentUserId FROM servers WHERE id = :serverId)",
     )
     fun observeServerCurrentUser(serverId: ServerId): Flow<UserEntity?>
 
     @Query(
-        "SELECT * FROM users WHERE id = (SELECT currentUserId FROM servers WHERE id = :serverId)"
+        "SELECT * FROM users WHERE id = (SELECT currentUserId FROM servers WHERE id = :serverId)",
     )
     suspend fun getServerCurrentUser(serverId: ServerId): UserEntity?
 
     @Query(
-        "SELECT * FROM serverAddresses WHERE id = (SELECT currentServerAddressId FROM servers WHERE id = :serverId)"
+        "SELECT * FROM serverAddresses WHERE id = (SELECT currentServerAddressId FROM servers WHERE id = :serverId)",
     )
     suspend fun getServerCurrentAddress(serverId: ServerId): ServerAddressEntity?
 
@@ -191,7 +191,7 @@ interface ServerDatabaseDao {
      * CE (#1076): sets the kind of the movie stored for [serverId]; the number of rows it changed.
      */
     @Query(
-        "UPDATE movies SET kind = :kind WHERE id = :id AND serverId = :serverId AND kind != :kind"
+        "UPDATE movies SET kind = :kind WHERE id = :id AND serverId = :serverId AND kind != :kind",
     )
     suspend fun setMovieKind(id: ItemId, serverId: ServerId, kind: String): Int
 
@@ -229,14 +229,14 @@ interface ServerDatabaseDao {
     @Query(
         "SELECT * FROM sources WHERE type = 'LOCAL' AND path LIKE '" +
             DownloadFiles.PARTIAL_LIKE +
-            "'"
+            "'",
     )
     suspend fun getActiveDownloadSources(): List<ItemSourceEntity>
 
     @Query(
         "SELECT * FROM sources WHERE type = 'LOCAL' AND path NOT LIKE '" +
             DownloadFiles.PARTIAL_LIKE +
-            "'"
+            "'",
     )
     suspend fun getCompletedDownloadSources(): List<ItemSourceEntity>
 
@@ -245,7 +245,7 @@ interface ServerDatabaseDao {
         "SELECT * FROM sources WHERE itemId = :itemId AND path NOT LIKE '" +
             DownloadFiles.PARTIAL_LIKE +
             "' " +
-            "AND $SOURCE_OF_SERVER"
+            "AND $SOURCE_OF_SERVER",
     )
     suspend fun getCompletedSources(itemId: ItemId, serverId: ServerId): List<ItemSourceEntity>
 
@@ -255,7 +255,7 @@ interface ServerDatabaseDao {
             "WHERE sources.type = 'LOCAL' AND sources.path NOT LIKE '" +
             DownloadFiles.PARTIAL_LIKE +
             "' " +
-            "AND episodes.serverId = :serverId"
+            "AND episodes.serverId = :serverId",
     )
     suspend fun getSeriesIdsWithCompletedDownloads(serverId: ServerId): List<ItemId>
 
@@ -323,7 +323,7 @@ interface ServerDatabaseDao {
     /** CE (#637): the server's runtime of a downloaded movie or episode; null when not stored. */
     @Query(
         "SELECT runtimeTicks FROM movies WHERE id = :itemId " +
-            "UNION ALL SELECT runtimeTicks FROM episodes WHERE id = :itemId LIMIT 1"
+            "UNION ALL SELECT runtimeTicks FROM episodes WHERE id = :itemId LIMIT 1",
     )
     suspend fun getRuntimeTicks(itemId: ItemId): Long?
 
@@ -331,7 +331,7 @@ interface ServerDatabaseDao {
     @Query(
         "UPDATE userdata SET played = :played, favorite = :favorite, " +
             "playbackPositionTicks = :playbackPositionTicks, lastPlayedDate = :lastPlayedDate " +
-            "WHERE userId = :userId AND itemId = :itemId"
+            "WHERE userId = :userId AND itemId = :itemId",
     )
     suspend fun setPlayState(
         userId: UserId,
@@ -406,7 +406,7 @@ interface ServerDatabaseDao {
 
     @Query(
         "SELECT * FROM seasons WHERE seriesId = :seriesId AND $SEASON_OF_SERVER " +
-            "ORDER BY indexNumber ASC"
+            "ORDER BY indexNumber ASC",
     )
     suspend fun getSeasonsByShowIdOfServer(seriesId: ItemId, serverId: ServerId): List<SeasonEntity>
 
@@ -427,7 +427,7 @@ interface ServerDatabaseDao {
 
     @Query(
         "SELECT * FROM episodes WHERE seriesId = :seriesId AND serverId = :serverId " +
-            "ORDER BY parentIndexNumber ASC, indexNumber ASC"
+            "ORDER BY parentIndexNumber ASC, indexNumber ASC",
     )
     suspend fun getEpisodesByShowIdOfServer(
         seriesId: ItemId,
@@ -440,7 +440,7 @@ interface ServerDatabaseDao {
 
     @Query(
         "SELECT * FROM episodes WHERE seasonId = :seasonId AND serverId = :serverId " +
-            "ORDER BY indexNumber ASC"
+            "ORDER BY indexNumber ASC",
     )
     suspend fun getEpisodesBySeasonIdOfServer(
         seasonId: ItemId,
@@ -450,7 +450,7 @@ interface ServerDatabaseDao {
     /** CE (#379): every stored item of every server and user, which may own downloaded artwork. */
     @Query(
         "SELECT id FROM movies UNION SELECT id FROM shows UNION SELECT id FROM seasons " +
-            "UNION SELECT id FROM episodes"
+            "UNION SELECT id FROM episodes",
     )
     suspend fun getAllItemIds(): List<ItemId>
 
@@ -467,7 +467,7 @@ interface ServerDatabaseDao {
             "') " +
             "THEN 1 ELSE 0 END) AS downloaded " +
             "FROM episodes WHERE episodes.seriesId = :seriesId " +
-            "AND episodes.serverId = :serverId GROUP BY episodes.seasonId"
+            "AND episodes.serverId = :serverId GROUP BY episodes.seasonId",
     )
     suspend fun getSeasonEpisodeCounts(
         seriesId: ItemId,
@@ -536,7 +536,7 @@ interface ServerDatabaseDao {
     /** Removes a synced row whose download is gone. Does nothing while the item is stored. */
     @Query(
         "DELETE FROM userdata WHERE userId = :userId AND itemId = :itemId AND toBeSynced = 0 " +
-            "AND itemId NOT IN (SELECT id FROM movies) AND itemId NOT IN (SELECT id FROM episodes)"
+            "AND itemId NOT IN (SELECT id FROM movies) AND itemId NOT IN (SELECT id FROM episodes)",
     )
     suspend fun deleteUserDataIfOrphaned(userId: UserId, itemId: ItemId)
 
@@ -555,19 +555,19 @@ interface ServerDatabaseDao {
             "itemId IN (SELECT id FROM episodes WHERE serverId = :serverId) OR (" +
             "itemId NOT IN (SELECT id FROM movies WHERE serverId = :serverId) " +
             "AND itemId NOT IN (SELECT id FROM episodes WHERE serverId = :serverId) " +
-            "AND itemId NOT IN (SELECT id FROM seasons) AND itemId NOT IN (SELECT id FROM shows)))"
+            "AND itemId NOT IN (SELECT id FROM seasons) AND itemId NOT IN (SELECT id FROM shows)))",
     )
     suspend fun getAllUserDataToBeSynced(serverId: ServerId, userId: UserId): List<UserDataEntity>
 
     @Query(
-        "UPDATE userdata SET toBeSynced = :toBeSynced WHERE itemId = :itemId AND userId = :userId"
+        "UPDATE userdata SET toBeSynced = :toBeSynced WHERE itemId = :itemId AND userId = :userId",
     )
     suspend fun setUserDataToBeSynced(userId: UserId, itemId: ItemId, toBeSynced: Boolean)
 
     /** Whether any movie or episode row, stored or not, still has to reach the server. */
     @Query(
         "SELECT EXISTS(SELECT 1 FROM userdata WHERE toBeSynced = 1 " +
-            "AND itemId NOT IN (SELECT id FROM seasons) AND itemId NOT IN (SELECT id FROM shows))"
+            "AND itemId NOT IN (SELECT id FROM seasons) AND itemId NOT IN (SELECT id FROM shows))",
     )
     suspend fun hasUserDataToBeSynced(): Boolean
 
@@ -577,7 +577,7 @@ interface ServerDatabaseDao {
      */
     @Query(
         "UPDATE userdata SET toBeSynced = 1 " +
-            "WHERE itemId = :itemId AND userId = :userId AND toBeSynced = 0"
+            "WHERE itemId = :itemId AND userId = :userId AND toBeSynced = 0",
     )
     suspend fun markUserDataToBeSynced(userId: UserId, itemId: ItemId): Int
 
@@ -605,14 +605,14 @@ interface ServerDatabaseDao {
     @Query(
         "SELECT itemId FROM userdata WHERE userId = :userId AND toBeSynced = 0 AND (" +
             "itemId IN (SELECT id FROM movies WHERE serverId = :serverId) OR " +
-            "itemId IN (SELECT id FROM episodes WHERE serverId = :serverId))"
+            "itemId IN (SELECT id FROM episodes WHERE serverId = :serverId))",
     )
     suspend fun getSyncedUserDataItemIds(serverId: ServerId, userId: UserId): List<ItemId>
 
     /** CE (#635): whether any downloaded movie or episode has user data the server may refresh. */
     @Query(
         "SELECT EXISTS(SELECT 1 FROM userdata WHERE toBeSynced = 0 " +
-            "AND (itemId IN (SELECT id FROM movies) OR itemId IN (SELECT id FROM episodes)))"
+            "AND (itemId IN (SELECT id FROM movies) OR itemId IN (SELECT id FROM episodes)))",
     )
     suspend fun hasSyncedUserData(): Boolean
 
@@ -628,7 +628,7 @@ interface ServerDatabaseDao {
             "WHERE userId = :userId AND itemId = :itemId AND toBeSynced = 0 " +
             "AND (played != :played OR favorite != :favorite " +
             "OR playbackPositionTicks != :playbackPositionTicks " +
-            "OR lastPlayedDate IS NOT :lastPlayedDate)"
+            "OR lastPlayedDate IS NOT :lastPlayedDate)",
     )
     suspend fun refreshUserDataFromServer(
         userId: UserId,
@@ -651,7 +651,7 @@ interface ServerDatabaseDao {
             "WHERE userId = :userId AND itemId = :itemId AND toBeSynced = 1 " +
             "AND played = :sentPlayed " +
             "AND favorite = :sentFavorite AND playbackPositionTicks = :sentPlaybackPositionTicks " +
-            "AND lastPlayedDate IS :sentLastPlayedDate"
+            "AND lastPlayedDate IS :sentLastPlayedDate",
     )
     suspend fun takeServerProgress(
         userId: UserId,
@@ -673,7 +673,7 @@ interface ServerDatabaseDao {
         "UPDATE userdata SET toBeSynced = 0 WHERE itemId = :itemId AND userId = :userId " +
             "AND played = :played AND favorite = :favorite " +
             "AND playbackPositionTicks = :playbackPositionTicks " +
-            "AND lastPlayedDate IS :lastPlayedDate"
+            "AND lastPlayedDate IS :lastPlayedDate",
     )
     suspend fun clearUserDataToBeSynced(
         userId: UserId,
@@ -688,7 +688,7 @@ interface ServerDatabaseDao {
     // :serverId (#718) and the user data of :userId, and only what has a finished download.
 
     @Query(
-        "SELECT * FROM movies WHERE serverId = :serverId AND $MOVIE_DOWNLOADED ORDER BY name ASC"
+        "SELECT * FROM movies WHERE serverId = :serverId AND $MOVIE_DOWNLOADED ORDER BY name ASC",
     )
     suspend fun getDownloadedMoviesOfServer(serverId: ServerId): List<MovieEntity>
 
@@ -698,7 +698,7 @@ interface ServerDatabaseDao {
     /** CE (#1054): show by show, each in watching order, for Home's rows of the downloads. */
     @Query(
         "SELECT * FROM episodes WHERE serverId = :serverId AND $EPISODE_DOWNLOADED " +
-            "ORDER BY seriesName ASC, seriesId ASC, parentIndexNumber ASC, indexNumber ASC"
+            "ORDER BY seriesName ASC, seriesId ASC, parentIndexNumber ASC, indexNumber ASC",
     )
     suspend fun getDownloadedEpisodesOfServer(serverId: ServerId): List<EpisodeEntity>
 
@@ -710,40 +710,40 @@ interface ServerDatabaseDao {
 
     @Query(
         "SELECT * FROM movies WHERE serverId = :serverId AND $MOVIE_DOWNLOADED AND id IN " +
-            "(SELECT itemId FROM userdata WHERE userId = :userId AND favorite = 1) ORDER BY name ASC"
+            "(SELECT itemId FROM userdata WHERE userId = :userId AND favorite = 1) ORDER BY name ASC",
     )
     suspend fun getFavoriteMoviesOfServer(serverId: ServerId, userId: UserId): List<MovieEntity>
 
     @Query(
         "SELECT * FROM shows WHERE $SHOW_DOWNLOADED AND id IN " +
-            "(SELECT itemId FROM userdata WHERE userId = :userId AND favorite = 1) ORDER BY name ASC"
+            "(SELECT itemId FROM userdata WHERE userId = :userId AND favorite = 1) ORDER BY name ASC",
     )
     suspend fun getFavoriteShowsOfServer(serverId: ServerId, userId: UserId): List<ShowEntity>
 
     @Query(
         "SELECT * FROM episodes WHERE serverId = :serverId AND $EPISODE_DOWNLOADED AND id IN " +
             "(SELECT itemId FROM userdata WHERE userId = :userId AND favorite = 1) " +
-            "ORDER BY seriesName ASC, parentIndexNumber ASC, indexNumber ASC"
+            "ORDER BY seriesName ASC, parentIndexNumber ASC, indexNumber ASC",
     )
     suspend fun getFavoriteEpisodesOfServer(serverId: ServerId, userId: UserId): List<EpisodeEntity>
 
     /** [pattern] is a LIKE pattern with `\` as its escape character. */
     @Query(
         "SELECT * FROM movies WHERE serverId = :serverId AND $MOVIE_DOWNLOADED " +
-            "AND name LIKE :pattern ESCAPE '\\' ORDER BY name ASC"
+            "AND name LIKE :pattern ESCAPE '\\' ORDER BY name ASC",
     )
     suspend fun searchMoviesOfServer(serverId: ServerId, pattern: String): List<MovieEntity>
 
     @Query(
         "SELECT * FROM shows WHERE $SHOW_DOWNLOADED AND name LIKE :pattern ESCAPE '\\' " +
-            "ORDER BY name ASC"
+            "ORDER BY name ASC",
     )
     suspend fun searchShowsOfServer(serverId: ServerId, pattern: String): List<ShowEntity>
 
     @Query(
         "SELECT * FROM episodes WHERE serverId = :serverId AND $EPISODE_DOWNLOADED " +
             "AND name LIKE :pattern ESCAPE '\\' " +
-            "ORDER BY seriesName ASC, parentIndexNumber ASC, indexNumber ASC"
+            "ORDER BY seriesName ASC, parentIndexNumber ASC, indexNumber ASC",
     )
     suspend fun searchEpisodesOfServer(serverId: ServerId, pattern: String): List<EpisodeEntity>
 
@@ -757,7 +757,7 @@ interface ServerDatabaseDao {
             "GROUP BY movies.id UNION ALL " +
             "SELECT episodes.seriesId AS itemId, MAX(sources.downloadedAt) AS date FROM episodes " +
             "JOIN sources ON sources.itemId = episodes.id WHERE episodes.serverId = :serverId " +
-            "GROUP BY episodes.seriesId"
+            "GROUP BY episodes.seriesId",
     )
     suspend fun getDownloadDatesOfServer(serverId: ServerId): List<StoredItemDate>
 
@@ -765,7 +765,7 @@ interface ServerDatabaseDao {
     @Query(
         "SELECT episodes.seriesId AS itemId, MAX(userdata.lastPlayedDate) AS date FROM episodes " +
             "JOIN userdata ON userdata.itemId = episodes.id AND userdata.userId = :userId " +
-            "WHERE episodes.serverId = :serverId GROUP BY episodes.seriesId"
+            "WHERE episodes.serverId = :serverId GROUP BY episodes.seriesId",
     )
     suspend fun getShowPlayedDatesOfServer(serverId: ServerId, userId: UserId): List<StoredItemDate>
 

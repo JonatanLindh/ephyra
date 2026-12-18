@@ -62,7 +62,7 @@ private fun TvProfilePinGateLayout(
     val pin = rememberTvPinState(prompt)
 
     Box(
-        modifier = Modifier.fillMaxSize().padding(TvSafeArea.paddingValues).testTag("ce_pin_gate")
+        modifier = Modifier.fillMaxSize().padding(TvSafeArea.paddingValues).testTag("ce_pin_gate"),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

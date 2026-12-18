@@ -14,7 +14,7 @@ class TranscodeBitrateTest {
             transcodeBitrateOf(
                 "/videos/eab70ed9/master.m3u8?DeviceId=x&VideoCodec=h264&AudioCodec=aac" +
                     "&VideoBitrate=3871997&AudioBitrate=128003&MaxFramerate=24" +
-                    "&TranscodeReasons=ContainerBitrateExceedsLimit"
+                    "&TranscodeReasons=ContainerBitrateExceedsLimit",
             ),
         )
     }

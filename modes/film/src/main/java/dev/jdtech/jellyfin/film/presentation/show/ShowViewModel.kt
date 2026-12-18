@@ -168,7 +168,7 @@ internal constructor(
                 _state.value.copy(
                     error = null,
                     cappedDownloads = capabilities.get().cappedDownloadTranscode,
-                )
+                ),
             )
             try {
                 // coroutineScope { } is required: without it a failure inside an async { }
@@ -245,7 +245,7 @@ internal constructor(
                                 localCounts?.let { counts ->
                                     seasons.any { (counts[it.id]?.downloaded ?: 0) > 0 }
                                 } ?: _state.value.hasDownloads,
-                        )
+                        ),
                     )
                     // A reload of a page that has its rows: a switch may have changed since.
                     if (relatedFor == showId) loadRelated(showId)
@@ -270,8 +270,8 @@ internal constructor(
                                             totalCount = total,
                                             canDownload = seasonTotals.canDownload,
                                         )
-                                }
-                        )
+                                },
+                        ),
                     )
                 }
                 reloadPolicy.complete(token)

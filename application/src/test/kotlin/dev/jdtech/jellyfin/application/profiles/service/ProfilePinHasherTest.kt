@@ -51,7 +51,7 @@ class ProfilePinHasherTest {
         val salt = ProfilePinHasher.newSalt()
         assertFalse(ProfilePinHasher.verify("1234", salt, "not base64!"))
         assertFalse(
-            ProfilePinHasher.verify("1234", "not base64!", ProfilePinHasher.hash("1234", salt))
+            ProfilePinHasher.verify("1234", "not base64!", ProfilePinHasher.hash("1234", salt)),
         )
     }
 }

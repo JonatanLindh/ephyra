@@ -67,7 +67,7 @@ fun SettingsSelectDetailsCard(
                 Modifier.padding(
                     horizontal = MaterialTheme.spacings.default,
                     vertical = MaterialTheme.spacings.medium,
-                )
+                ),
         ) {
             Text(
                 text = stringResource(id = preference.nameStringResource),
@@ -81,7 +81,7 @@ fun SettingsSelectDetailsCard(
             LazyColumn(
                 verticalArrangement =
                     Arrangement.spacedBy(
-                        MaterialTheme.spacings.medium - MaterialTheme.spacings.extraSmall
+                        MaterialTheme.spacings.medium - MaterialTheme.spacings.extraSmall,
                     ),
                 contentPadding = PaddingValues(vertical = MaterialTheme.spacings.extraSmall),
             ) {
@@ -116,7 +116,7 @@ private fun SettingsSelectDetailsCardItem(
             ),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp))
+                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp)),
             ),
         glow = ClickableSurfaceDefaults.glow(focusedGlow = ephyraFocusedGlow()),
         scale = ClickableSurfaceScale.None,

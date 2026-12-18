@@ -40,7 +40,7 @@ fun SettingsCategoryCard(preference: PreferenceCategory, modifier: Modifier = Mo
             ),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp), inside = true)
+                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp), inside = true),
             ),
         scale = ClickableSurfaceScale.None,
         modifier = modifier,
@@ -85,7 +85,7 @@ private fun SettingsCategoryCardPreview() {
                 PreferenceCategory(
                     nameStringResource = SettingsR.string.settings_category_player,
                     iconDrawableId = SettingsR.drawable.ic_play,
-                )
+                ),
         )
     }
 }

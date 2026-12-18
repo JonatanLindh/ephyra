@@ -59,7 +59,7 @@ fun SettingsScreen(
                     listOf(
                         SettingsR.string.settings_category_player,
                         SettingsR.string.subtitle_style,
-                    )
+                    ),
                 )
             is SettingsEvent.UpdateTheme -> Unit
             is SettingsEvent.CacheCleared ->
@@ -123,7 +123,7 @@ private fun SettingsScreenLayoutPreview() {
                                             nameStringResource =
                                                 SettingsR.string.settings_category_language,
                                             iconDrawableId = SettingsR.drawable.ic_languages,
-                                        )
+                                        ),
                                     ),
                             ),
                             PreferenceGroup(
@@ -134,10 +134,10 @@ private fun SettingsScreenLayoutPreview() {
                                             nameStringResource =
                                                 SettingsR.string.settings_category_appearance,
                                             iconDrawableId = SettingsR.drawable.ic_palette,
-                                        )
+                                        ),
                                     ),
                             ),
-                        )
+                        ),
                 ),
             onAction = {},
         )

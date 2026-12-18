@@ -197,7 +197,7 @@ class DownloaderImpl(
                     sources.firstOrNull { it.id == existingSource.id }
                         ?: sources.firstOrNull()
                         ?: throw IllegalStateException(
-                            "No media sources for ${item.name} on resume"
+                            "No media sources for ${item.name} on resume",
                         )
                 engine.start(
                     MediaDownloadEngine.Request(
@@ -207,7 +207,7 @@ class DownloaderImpl(
                         allowMetered = allowMetered,
                         allowRoaming = allowRoaming,
                         resumable = !source.transcoded,
-                    )
+                    ),
                 )
                 // Resume external streams: restart any still-in-progress subtitle transfers.
                 val resolvedSource = downloadSources.itemSource(existingSource)
@@ -277,7 +277,7 @@ class DownloaderImpl(
             val stats = StatFs(storageLocation.path)
             if (stats.availableBytes < expectedSize) {
                 return@coroutineScope DownloadStart.Failed(
-                    DownloadFailure.NotEnoughStorage(expectedSize, stats.availableBytes)
+                    DownloadFailure.NotEnoughStorage(expectedSize, stats.availableBytes),
                 )
             }
 
@@ -302,7 +302,7 @@ class DownloaderImpl(
                     allowMetered = allowMetered,
                     allowRoaming = allowRoaming,
                     resumable = !source.transcoded,
-                )
+                ),
             )
 
             when (item) {
@@ -586,7 +586,7 @@ class DownloaderImpl(
                     File(
                             downloadsDir,
                             DownloadFiles.partialPath(
-                                sidecarFileName(item.name, source.id, id, mediaStreamPath)
+                                sidecarFileName(item.name, source.id, id, mediaStreamPath),
                             ),
                         )
                         .absolutePath
@@ -599,7 +599,7 @@ class DownloaderImpl(
                         destFile = File(streamPath),
                         allowMetered = allowMetered,
                         allowRoaming = allowRoaming,
-                    )
+                    ),
                 )
                 downloadStreams.setMediaStreamDownloadId(id, downloadId)
             } catch (e: Exception) {
@@ -724,7 +724,7 @@ class DownloaderImpl(
             val url = serverExternal.sidecarFor(row.type, row.language, row.codec, row.title)?.path
             if (url == null) {
                 Timber.w(
-                    "No server match for in-progress subtitle '${row.title}'; dropping stale row"
+                    "No server match for in-progress subtitle '${row.title}'; dropping stale row",
                 )
                 engine.cancel(downloadId)
                 File(row.path).delete()
@@ -740,7 +740,7 @@ class DownloaderImpl(
                     destFile = File(row.path),
                     allowMetered = allowMetered,
                     allowRoaming = allowRoaming,
-                )
+                ),
             )
         }
     }
@@ -868,7 +868,7 @@ class DownloaderImpl(
                     savedAt = System.currentTimeMillis(),
                     maxBitrate = pending.maxBitrate,
                     smartQueued = pending.smartQueued,
-                )
+                ),
             )
         }
 
@@ -907,11 +907,11 @@ class DownloaderImpl(
                                 row.addedAt,
                                 row.maxBitrate,
                                 row.smartQueued,
-                            )
+                            ),
                         )
                     row.savedAt < cutoff -> {
                         Timber.i(
-                            "Dropping unresolvable pending download ${row.itemId.asString()} (saved over 30 days ago)"
+                            "Dropping unresolvable pending download ${row.itemId.asString()} (saved over 30 days ago)",
                         )
                         queuedDownloads.deletePendingDownload(row.itemId)
                     }
@@ -959,7 +959,7 @@ class DownloaderImpl(
                             downloadId,
                             source.downloadMaxBitrate,
                             source.smartQueued,
-                        )
+                        ),
                     )
                 }
             }
@@ -1099,7 +1099,7 @@ class DownloaderImpl(
                             deletedFiles++
                             deletedBytes += bytes
                             Timber.i(
-                                "Deleted orphan download file: ${file.relativeTo(downloadsDir)}"
+                                "Deleted orphan download file: ${file.relativeTo(downloadsDir)}",
                             )
                         }
                         pruneEmptyParents(file)
@@ -1123,7 +1123,7 @@ class DownloaderImpl(
                     .forEach { dir ->
                         if (dir.delete()) {
                             Timber.i(
-                                "Deleted empty download folder: ${dir.relativeTo(downloadsDir)}"
+                                "Deleted empty download folder: ${dir.relativeTo(downloadsDir)}",
                             )
                             pruneEmptyParents(dir)
                         }
@@ -1292,7 +1292,7 @@ class DownloaderImpl(
                             }
                         if (done == null) {
                             Timber.w(
-                                "Subtitles of ${source.path} not done; left for the next start"
+                                "Subtitles of ${source.path} not done; left for the next start",
                             )
                         }
                     } catch (e: CancellationException) {

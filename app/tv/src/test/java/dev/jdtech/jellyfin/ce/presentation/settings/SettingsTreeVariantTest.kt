@@ -197,7 +197,7 @@ class SettingsTreeVariantTest {
         // Shared with phone; TV shows the duration read-only.
         assertTrue(names.contains(SettingsR.string.pref_player_media_segments_skip_button_duration))
         assertTrue(
-            names.contains(SettingsR.string.pref_player_media_segments_next_episode_threshold)
+            names.contains(SettingsR.string.pref_player_media_segments_next_episode_threshold),
         )
         // Picture-in-picture is phone-only.
         assertFalse(names.contains(SettingsR.string.pref_player_media_segments_auto_skip_mode))
@@ -212,7 +212,7 @@ class SettingsTreeVariantTest {
         assertTrue(names.contains(SettingsR.string.pref_player_media_segments_skip_button_duration))
         assertTrue(names.contains(SettingsR.string.pref_player_media_segments_auto_skip_mode))
         assertTrue(
-            names.contains(SettingsR.string.pref_player_media_segments_next_episode_threshold)
+            names.contains(SettingsR.string.pref_player_media_segments_next_episode_threshold),
         )
     }
 

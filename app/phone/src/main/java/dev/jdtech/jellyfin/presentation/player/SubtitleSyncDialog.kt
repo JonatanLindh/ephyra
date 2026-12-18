@@ -116,7 +116,7 @@ fun PlayerSubtitleSyncSheet(
         // Backdrop: tap outside the sheet to dismiss
         Box(
             modifier =
-                Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onDismiss() } }
+                Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { onDismiss() } },
         )
 
         Surface(
@@ -386,7 +386,7 @@ private fun SubtitleTimingPanel(
                 colors =
                     CardDefaults.cardColors(
                         containerColor =
-                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                     ),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -415,15 +415,15 @@ private fun SubtitleTimingPanel(
                         onDecrease = {
                             onDelayChanged(
                                 (subtitleDelayMs - SUBTITLE_DELAY_STEP_MS).coerceAtLeast(
-                                    SUBTITLE_DELAY_MIN_MS
-                                )
+                                    SUBTITLE_DELAY_MIN_MS,
+                                ),
                             )
                         },
                         onIncrease = {
                             onDelayChanged(
                                 (subtitleDelayMs + SUBTITLE_DELAY_STEP_MS).coerceAtMost(
-                                    SUBTITLE_DELAY_MAX_MS
-                                )
+                                    SUBTITLE_DELAY_MAX_MS,
+                                ),
                             )
                         },
                     )
@@ -439,7 +439,7 @@ private fun SubtitleTimingPanel(
                 colors =
                     CardDefaults.cardColors(
                         containerColor =
-                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                     ),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -490,7 +490,7 @@ private fun SubtitleTimingPanel(
                         Text(
                             if (capturedPositionMs == null)
                                 stringResource(PlayerR.string.ce_capture_spoken_line)
-                            else stringResource(PlayerR.string.ce_recapture_spoken_line)
+                            else stringResource(PlayerR.string.ce_recapture_spoken_line),
                         )
                     }
 
@@ -584,7 +584,7 @@ private fun CueRow(cue: SubtitleSyncCue, offsetMs: Int, onClick: () -> Unit) {
                 modifier =
                     Modifier.clip(RoundedCornerShape(6.dp))
                         .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f))
-                        .padding(horizontal = 6.dp, vertical = 3.dp)
+                        .padding(horizontal = 6.dp, vertical = 3.dp),
             ) {
                 Text(
                     text = formatCueTimestamp(cue.startTimeMs),
@@ -609,7 +609,7 @@ private fun CueRow(cue: SubtitleSyncCue, offsetMs: Int, onClick: () -> Unit) {
                 modifier =
                     Modifier.clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
             ) {
                 Text(
                     text = formatSubtitleDelay(offsetMs),

@@ -172,7 +172,7 @@ private fun SortOptionItem(
             ),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp))
+                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp)),
             ),
         glow = ClickableSurfaceDefaults.glow(focusedGlow = ephyraFocusedGlow()),
         scale = ClickableSurfaceScale.None,

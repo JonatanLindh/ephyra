@@ -144,7 +144,7 @@ fun VideoMetadataBarItem(
                         Modifier.indication(interactionSource, ripple())
                     } else {
                         Modifier
-                    }
+                    },
                 )
                 .padding(
                     horizontal = MaterialTheme.spacings.small,

@@ -210,7 +210,7 @@ class EpisodeDownloadSelectionTest {
                             path = "/downloads/Episode.mkv",
                             size = 0L,
                             mediaStreams = emptyList(),
-                        )
+                        ),
                     )
                 } else emptyList(),
             played = played,

@@ -53,7 +53,7 @@ class MdbListClientTest {
                     ExternalRating(RatingSource.ROTTEN_TOMATOES, 89f),
                     ExternalRating(RatingSource.METACRITIC, 82f),
                     ExternalRating(RatingSource.LETTERBOXD, 4.5f),
-                )
+                ),
             ),
             result,
         )

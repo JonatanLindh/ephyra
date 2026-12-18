@@ -172,7 +172,7 @@ class MpvSubtitleFilesTest {
 
         val show =
             files.onTrackList(
-                mpvTracks(trackList(subtitle(1, "/cache/0-Stream.pgssub", "eng", "pgs", false)))
+                mpvTracks(trackList(subtitle(1, "/cache/0-Stream.pgssub", "eng", "pgs", false))),
             )
 
         assertEquals("1", show, "shown without a pick")
@@ -187,8 +187,8 @@ class MpvSubtitleFilesTest {
         val show =
             files.onTrackList(
                 mpvTracks(
-                    trackList(embedded, subtitle(2, "/cache/0-Stream.pgssub", "eng", "pgs", false))
-                )
+                    trackList(embedded, subtitle(2, "/cache/0-Stream.pgssub", "eng", "pgs", false)),
+                ),
             )
 
         assertNull(show, "mpv's own choice stays")
@@ -207,7 +207,7 @@ class MpvSubtitleFilesTest {
 
         val show =
             files.onTrackList(
-                mpvTracks(trackList(subtitle(1, "/cache/1-Stream.srt", "nld", "subrip", false)))
+                mpvTracks(trackList(subtitle(1, "/cache/1-Stream.srt", "nld", "subrip", false))),
             )
 
         assertEquals("1", show, "shown without picking it again")
@@ -221,7 +221,7 @@ class MpvSubtitleFilesTest {
         files.downloaded(pgs.url, "/cache/0-Stream.pgssub")
         val show =
             files.onTrackList(
-                mpvTracks(trackList(subtitle(1, "/cache/0-Stream.pgssub", "eng", "pgs", false)))
+                mpvTracks(trackList(subtitle(1, "/cache/0-Stream.pgssub", "eng", "pgs", false))),
             )
 
         assertNull(show, "stays off")
@@ -234,7 +234,7 @@ class MpvSubtitleFilesTest {
         val files = files(pgs, srt)
         files.downloaded(srt.url, "/cache/1-Stream.srt")
         files.onTrackList(
-            mpvTracks(trackList(subtitle(4, "/cache/1-Stream.srt", "nld", "subrip", false)))
+            mpvTracks(trackList(subtitle(4, "/cache/1-Stream.srt", "nld", "subrip", false))),
         )
 
         assertEquals("4", files.select(files.id(1)), "mpv's id for it")
@@ -325,7 +325,7 @@ class MpvSubtitleFilesTest {
         files.downloaded(pgs.url, "/cache/0-Stream.pgssub")
         val show =
             files.onTrackList(
-                mpvTracks(trackList(subtitle(1, "/cache/0-Stream.pgssub", "eng", "pgs", false)))
+                mpvTracks(trackList(subtitle(1, "/cache/0-Stream.pgssub", "eng", "pgs", false))),
             )
         assertNull(show, "a file that arrives anyway stays off")
         files.select(files.id(1))

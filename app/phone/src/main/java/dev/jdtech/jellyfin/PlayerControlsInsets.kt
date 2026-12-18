@@ -10,5 +10,5 @@ import androidx.core.view.WindowInsetsCompat
  */
 internal fun playerControlsInsets(windowInsets: WindowInsetsCompat): Insets =
     windowInsets.getInsets(
-        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
     )

@@ -125,7 +125,7 @@ abstract class BasePlayerActivity : AppCompatActivity() {
             // CE (#455): the visible system bars too, not only the cutout.
             val insets =
                 playerControlsInsets(
-                    WindowInsetsCompat.toWindowInsetsCompat(windowInsets, playerControls)
+                    WindowInsetsCompat.toWindowInsetsCompat(windowInsets, playerControls),
                 )
             playerControls.updatePadding(
                 left = insets.left,

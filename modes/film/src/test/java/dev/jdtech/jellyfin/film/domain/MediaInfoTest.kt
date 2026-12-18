@@ -100,7 +100,7 @@ class MediaInfoTest {
                 MediaInfoTrack(
                     "4K HEVC Dolby Vision",
                     listOf("3840×2160", "23.976 fps", "10-bit", "58.3 Mbps"),
-                )
+                ),
             ),
             info.video,
         )

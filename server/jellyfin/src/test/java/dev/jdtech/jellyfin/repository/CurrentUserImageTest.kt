@@ -46,7 +46,11 @@ class CurrentUserImageTest {
     fun `the tag goes to the user the server answered for`() = runBlocking {
         database.insertServer(ServerEntity(SERVER.toServerId(), "Server", null, OTHER))
         database.insertUser(
-            UserEntity(id = StandInServer.USER_ID, name = "Session", serverId = SERVER.toServerId())
+            UserEntity(
+                id = StandInServer.USER_ID,
+                name = "Session",
+                serverId = SERVER.toServerId(),
+            ),
         )
         database.insertUser(UserEntity(id = OTHER, name = "Token", serverId = SERVER.toServerId()))
 

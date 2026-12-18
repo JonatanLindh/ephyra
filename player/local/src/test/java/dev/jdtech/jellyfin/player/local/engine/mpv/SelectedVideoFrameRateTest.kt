@@ -36,7 +36,7 @@ class SelectedVideoFrameRateTest {
     fun `no video track or an unknown frame rate gives nothing to hint`() {
         assertNull(selectedVideoFrameRate(emptyList()))
         assertNull(
-            selectedVideoFrameRate(listOf(video(Format.NO_VALUE.toFloat(), selected = true)))
+            selectedVideoFrameRate(listOf(video(Format.NO_VALUE.toFloat(), selected = true))),
         )
     }
 }

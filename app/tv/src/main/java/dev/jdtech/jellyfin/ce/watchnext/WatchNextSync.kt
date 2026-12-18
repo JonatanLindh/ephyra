@@ -161,7 +161,7 @@ constructor(
                 nowMs = System.currentTimeMillis(),
             )
         Timber.d(
-            "Watch Next: ${plan.inserts.size} new, ${plan.updates.size} updated, ${plan.deletes.size} removed"
+            "Watch Next: ${plan.inserts.size} new, ${plan.updates.size} updated, ${plan.deletes.size} removed",
         )
         store.programs = publisher.apply(plan, published, userId)
         store.updateDismissed(before = dismissedBefore, after = plan.dismissed)

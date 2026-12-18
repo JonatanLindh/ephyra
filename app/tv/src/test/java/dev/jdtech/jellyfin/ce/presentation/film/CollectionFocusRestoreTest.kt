@@ -49,7 +49,7 @@ class CollectionFocusRestoreTest {
                     id = 0,
                     name = UiText.StringResource(CoreR.string.movies_label),
                     items = movies,
-                )
+                ),
             )
         setContent {
             val stateHolder = rememberSaveableStateHolder()

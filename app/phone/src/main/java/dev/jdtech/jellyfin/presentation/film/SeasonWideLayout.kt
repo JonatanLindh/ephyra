@@ -367,7 +367,7 @@ fun SeasonWideLayout(
             // Both panes, side by side with the divider instead of a gap.
             scaffoldDirective =
                 calculatePaneScaffoldDirective(currentWindowAdaptiveInfo())
-                    .copy(maxHorizontalPartitions = 2, horizontalPartitionSpacerSize = 0.dp)
+                    .copy(maxHorizontalPartitions = 2, horizontalPartitionSpacerSize = 0.dp),
         )
     LaunchedEffect(selectedEpisodeId) {
         selectedEpisodeId?.let { navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, it) }
@@ -404,8 +404,8 @@ fun SeasonWideLayout(
                                     onPlayClick = { startFromBeginning ->
                                         onAction(
                                             SeasonAction.Play(
-                                                startFromBeginning = startFromBeginning
-                                            )
+                                                startFromBeginning = startFromBeginning,
+                                            ),
                                         )
                                     },
                                     onShuffleClick = { onAction(SeasonAction.Shuffle) },
@@ -670,19 +670,18 @@ internal fun CompactEpisodeRow(
     onDownloadRemoveClick: (() -> Unit)? = null,
     showDownloadControl: Boolean = true,
 ) {
-    val meta =
-        buildList {
-                add(stringResource(CoreR.string.episode_number_short, episode.indexNumber))
-                if (episode.runtimeTicks > 0) {
-                    add(
-                        stringResource(
-                            CoreR.string.runtime_minutes,
-                            Ticks.toMinutes(episode.runtimeTicks).toInt(),
-                        )
-                    )
-                }
-            }
-            .joinToString(" · ")
+    val meta = buildList {
+        add(stringResource(CoreR.string.episode_number_short, episode.indexNumber))
+        if (episode.runtimeTicks > 0) {
+            add(
+                stringResource(
+                    CoreR.string.runtime_minutes,
+                    Ticks.toMinutes(episode.runtimeTicks).toInt(),
+                ),
+            )
+        }
+    }
+        .joinToString(" · ")
 
     // CE (#618): a hidden episode is "Episode 5" until held.
     val spoilers = LocalSpoilers.current
@@ -853,7 +852,7 @@ private fun DetailPaneStatusBarBackground(alpha: () -> Float) {
             Modifier.fillMaxWidth()
                 .height(rememberSafePadding().top + MaterialTheme.spacings.medium)
                 .graphicsLayer { this.alpha = alpha() }
-                .background(Brush.verticalGradient(0.7f to background, 1f to Color.Transparent))
+                .background(Brush.verticalGradient(0.7f to background, 1f to Color.Transparent)),
     )
 }
 

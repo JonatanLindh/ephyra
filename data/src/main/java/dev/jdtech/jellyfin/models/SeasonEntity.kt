@@ -20,7 +20,7 @@ import dev.jdtech.jellyfin.domain.common.model.UserId
                 parentColumns = arrayOf("id"),
                 childColumns = arrayOf("seriesId"),
                 onDelete = ForeignKey.CASCADE,
-            )
+            ),
         ],
     indices = [Index("seriesId")],
 )

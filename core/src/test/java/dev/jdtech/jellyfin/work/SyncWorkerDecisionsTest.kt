@@ -43,14 +43,14 @@ class SyncWorkerDecisionsTest {
     fun `a session the server still has playing is ended before its row is sent`() {
         val item = UUID(0L, 1L).toString().toItemId()
         assertTrue(
-            endsStaleSession(rowItemId = item, leftPlayingOnServer = item, playingHere = null)
+            endsStaleSession(rowItemId = item, leftPlayingOnServer = item, playingHere = null),
         )
         assertTrue(
             endsStaleSession(
                 item,
                 leftPlayingOnServer = item,
                 playingHere = UUID(0L, 2L).toString().toItemId(),
-            )
+            ),
         )
     }
 
@@ -63,7 +63,7 @@ class SyncWorkerDecisionsTest {
                 item,
                 leftPlayingOnServer = UUID(0L, 2L).toString().toItemId(),
                 playingHere = null,
-            )
+            ),
         )
     }
 

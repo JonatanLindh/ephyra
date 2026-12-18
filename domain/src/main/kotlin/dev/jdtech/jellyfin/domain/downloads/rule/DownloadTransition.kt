@@ -86,12 +86,12 @@ fun DownloadStage?.on(event: DownloadEvent, now: Long): Transition =
         is DownloadEvent.RestoredPartial ->
             // Row 29.
             restored(
-                DownloadFacts(event.itemId, event.maxBitrate, event.smartQueued, event.addedAt)
+                DownloadFacts(event.itemId, event.maxBitrate, event.smartQueued, event.addedAt),
             )
         is DownloadEvent.RestoredPending ->
             // Row 30.
             restored(
-                DownloadFacts(event.itemId, event.maxBitrate, event.smartQueued, event.addedAt)
+                DownloadFacts(event.itemId, event.maxBitrate, event.smartQueued, event.addedAt),
             )
         is DownloadEvent.Reattached -> reattached(event, now)
     }
@@ -290,7 +290,7 @@ private fun DownloadStage?.serverConfirmed(): Transition =
 
 /** Row 22: a confirmation from after the poll began, applied as row 24. */
 private fun DownloadStage?.serverConfirmedDuringPoll(
-    event: DownloadEvent.ServerConfirmedDuringPoll
+    event: DownloadEvent.ServerConfirmedDuringPoll,
 ): Transition {
     val confirmedAt = event.confirmedAt
     // A difference, as the clock is monotonic and may wrap.
@@ -342,6 +342,6 @@ private fun DownloadStage?.reattached(event: DownloadEvent.Reattached, now: Long
             Running(
                 DownloadFacts(event.itemId, maxBitrate = null, smartQueued = false, addedAt = now),
                 Transfer(event.downloadId, startedAt = now, isTranscode = false),
-            )
+            ),
         )
     }

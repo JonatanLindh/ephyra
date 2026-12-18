@@ -374,7 +374,7 @@ internal class FakeCastPlayerController(
     override fun setAudioTrack(track: Track?, itemId: ItemId?) {
         _currentItem.update { item ->
             item?.copy(
-                audioTracks = item.audioTracks.map { it.copy(selected = it.id == track?.id) }
+                audioTracks = item.audioTracks.map { it.copy(selected = it.id == track?.id) },
             )
         }
     }
@@ -382,7 +382,7 @@ internal class FakeCastPlayerController(
     override fun setSubtitleTrack(track: Track?) {
         _currentItem.update { item ->
             item?.copy(
-                subtitleTracks = item.subtitleTracks.map { it.copy(selected = it.id == track?.id) }
+                subtitleTracks = item.subtitleTracks.map { it.copy(selected = it.id == track?.id) },
             )
         }
     }

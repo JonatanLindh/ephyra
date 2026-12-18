@@ -40,7 +40,7 @@ class LoginDisclaimerTest {
     fun `the demo server's line breaks and entities become text`() {
         val text =
             loginDisclaimerText(
-                "For testing and evaluation.<br/>Fish &amp; chips.<br/><p>A paragraph.</p>"
+                "For testing and evaluation.<br/>Fish &amp; chips.<br/><p>A paragraph.</p>",
             )!!
 
         assertEquals("For testing and evaluation.\nFish & chips.\nA paragraph.", text.text)
@@ -65,7 +65,7 @@ class LoginDisclaimerTest {
         val text =
             loginDisclaimerText(
                 "<font color=\"#ff0000\">red</font> <big>big</big> <h1>Title</h1>" +
-                    "<span style=\"color:blue;background-color:yellow\">blue</span>"
+                    "<span style=\"color:blue;background-color:yellow\">blue</span>",
             )!!
 
         for (range in text.spanStyles) {
@@ -91,7 +91,7 @@ class LoginDisclaimerTest {
                         "<a href=\"relative/page\">relative</a>",
                         "<a>none</a>",
                     )
-                    .joinToString(" ")
+                    .joinToString(" "),
             )!!
 
         assertEquals("secure plain script mixed intent file content relative none", text.text)
@@ -112,7 +112,7 @@ class LoginDisclaimerTest {
             loginDisclaimerText(
                 "Before<script>alert('x')</script> middle<SCRIPT type=\"text/javascript\">" +
                     "document.cookie</SCRIPT> <style>p { color: red }</style>after" +
-                    "<script>never closed"
+                    "<script>never closed",
             )!!
 
         assertEquals("Before middle after", text.text)
@@ -122,7 +122,7 @@ class LoginDisclaimerTest {
     fun `images, unknown tags and objects leave only their text`() {
         val text =
             loginDisclaimerText(
-                "<img src=\"https://x/y.png\">Text <unknown>kept</unknown> <iframe>framed</iframe>"
+                "<img src=\"https://x/y.png\">Text <unknown>kept</unknown> <iframe>framed</iframe>",
             )!!
 
         assertFalse(text.text.contains('\uFFFC'))

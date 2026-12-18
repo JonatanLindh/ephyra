@@ -31,7 +31,7 @@ class NetworkSettingsViewModel @Inject constructor(tree: SettingsTree) :
                             backendPreference = appPreferences.socketTimeout,
                             suffixRes = R.string.ms,
                         ),
-                    )
-            )
+                    ),
+            ),
         )
 }

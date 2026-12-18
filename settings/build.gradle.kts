@@ -8,7 +8,7 @@ plugins {
 
 composeCompiler {
     stabilityConfigurationFiles.add(
-        rootProject.layout.projectDirectory.file("compose_stability.conf")
+        rootProject.layout.projectDirectory.file("compose_stability.conf"),
     )
 }
 

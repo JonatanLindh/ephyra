@@ -34,7 +34,7 @@ internal class FakeServerSession(
 
     val active =
         ActiveServerHolder(
-            ActiveServer(baseUrl = baseUrl, accessToken = accessToken, userId = userId)
+            ActiveServer(baseUrl = baseUrl, accessToken = accessToken, userId = userId),
         )
 
     val uses: MutableList<Use> = Collections.synchronizedList(mutableListOf())

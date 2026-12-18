@@ -69,7 +69,7 @@ class DeviceAdapterTest {
             listOf("ConnectivityManagerCompat", "checkCallingOrSelfPermission", "checkPermission"),
             askedAndroid(
                 "ConnectivityManagerCompat.isActiveNetworkMetered(cm)\n" +
-                    "context.checkCallingOrSelfPermission(id)\npm.checkPermission(id, pkg)"
+                    "context.checkCallingOrSelfPermission(id)\npm.checkPermission(id, pkg)",
             ),
         )
     }

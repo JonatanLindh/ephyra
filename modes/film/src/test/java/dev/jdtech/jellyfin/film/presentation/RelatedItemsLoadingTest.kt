@@ -274,7 +274,7 @@ class RelatedItemsLoadingTest {
             val viewModel =
                 movieViewModel(
                     movie(itemId, "Movie")
-                        .copy(tagline = "In space…", criticRating = 98f, playCount = 3)
+                        .copy(tagline = "In space…", criticRating = 98f, playCount = 3),
                 )
             viewModel.loadMovie(itemId)
             advanceUntilIdle()
@@ -405,7 +405,7 @@ class RelatedItemsLoadingTest {
                 "getSimilarItems" -> listOf(similar, movie(itemId, "Self"))
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -492,7 +492,7 @@ class RelatedItemsLoadingTest {
                     "getStringSet" -> args!![1]
                     else ->
                         throw UnsupportedOperationException(
-                            "SharedPreferences.${method.kotlinName}"
+                            "SharedPreferences.${method.kotlinName}",
                         )
                 }
             }

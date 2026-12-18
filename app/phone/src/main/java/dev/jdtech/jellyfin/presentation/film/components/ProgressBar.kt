@@ -33,7 +33,7 @@ fun ProgressBar(item: Item, width: Dp, modifier: Modifier = Modifier) {
                 Modifier.height(4.dp)
                     .width((width - 16.dp) * progress)
                     .clip(MaterialTheme.shapes.extraSmall)
-                    .background(MaterialTheme.colorScheme.primary)
+                    .background(MaterialTheme.colorScheme.primary),
         )
     }
 }

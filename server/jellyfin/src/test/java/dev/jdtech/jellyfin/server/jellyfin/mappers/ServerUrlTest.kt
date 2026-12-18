@@ -144,7 +144,9 @@ class ServerUrlTest {
         val mapped = runBlocking {
             source(
                     "/videos/${itemId.asString()}/stream.mp4",
-                    listOf(subtitle("/Videos/${itemId.asString()}/source/Subtitles/2/0/Stream.srt")),
+                    listOf(
+                        subtitle("/Videos/${itemId.asString()}/source/Subtitles/2/0/Stream.srt"),
+                    ),
                 )
                 .toItemSource(context("https://host/jellyfin/"), itemId)
         }

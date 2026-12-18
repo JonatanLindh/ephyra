@@ -93,7 +93,7 @@ constructor(
                 librariesLoadedAtNanos = System.nanoTime()
                 reloadPolicy.complete(token)
                 _state.emit(
-                    _state.value.copy(libraries = result.items, error = null, userId = user)
+                    _state.value.copy(libraries = result.items, error = null, userId = user),
                 )
                 // CE (#779): the stored libraries before the server was known to be away get one
                 // more try, quietly, so they do not stay when the server did answer the probe.

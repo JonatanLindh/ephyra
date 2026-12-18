@@ -85,7 +85,7 @@ abstract class ServerDatabase : RoomDatabase() {
         override suspend fun onPostMigrate(connection: SQLiteConnection) {
             connection.execSQL(
                 "UPDATE userdata SET lastPlayedDate = CAST(strftime('%s', 'now') AS INTEGER) * 1000 " +
-                    "WHERE toBeSynced = 1 AND (playbackPositionTicks > 0 OR played = 1)"
+                    "WHERE toBeSynced = 1 AND (playbackPositionTicks > 0 OR played = 1)",
             )
         }
     }
@@ -97,7 +97,7 @@ abstract class ServerDatabase : RoomDatabase() {
     class SegmentsKeyMigration : AutoMigrationSpec {
         override suspend fun onPostMigrate(connection: SQLiteConnection) {
             connection.execSQL(
-                "DELETE FROM segments WHERE itemId NOT IN (SELECT itemId FROM sources)"
+                "DELETE FROM segments WHERE itemId NOT IN (SELECT itemId FROM sources)",
             )
         }
     }
@@ -108,7 +108,7 @@ val MIGRATION_6_7 =
         override suspend fun migrate(connection: SQLiteConnection) {
             connection.execSQL("DROP TABLE segments")
             connection.execSQL(
-                "CREATE TABLE segments (`itemId` TEXT NOT NULL, `type` TEXT NOT NULL, `startTicks` INTEGER NOT NULL, `endTicks` INTEGER NOT NULL, PRIMARY KEY(`itemId`, `type`), FOREIGN KEY(`itemId`) REFERENCES `episodes`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )"
+                "CREATE TABLE segments (`itemId` TEXT NOT NULL, `type` TEXT NOT NULL, `startTicks` INTEGER NOT NULL, `endTicks` INTEGER NOT NULL, PRIMARY KEY(`itemId`, `type`), FOREIGN KEY(`itemId`) REFERENCES `episodes`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
             )
         }
     }

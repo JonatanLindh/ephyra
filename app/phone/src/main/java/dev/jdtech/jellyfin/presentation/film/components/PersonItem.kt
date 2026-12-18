@@ -34,7 +34,7 @@ fun PersonItem(
             modifier
                 .width(110.dp)
                 .clip(MaterialTheme.shapes.small)
-                .copyOnLongClick(person.name, enabled = enabled, onClick = onClick)
+                .copyOnLongClick(person.name, enabled = enabled, onClick = onClick),
     ) {
         PersonPhoto(
             uri = person.image.uri,

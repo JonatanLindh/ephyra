@@ -34,6 +34,6 @@ object ServerModule {
     @Singleton
     @Provides
     fun provideServerConnectors(
-        connectors: Map<ServerType, @JvmSuppressWildcards ServerConnector>
+        connectors: Map<ServerType, @JvmSuppressWildcards ServerConnector>,
     ): ServerConnectors = ServerConnectors(connectors)
 }

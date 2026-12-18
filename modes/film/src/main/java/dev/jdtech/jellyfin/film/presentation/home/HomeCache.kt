@@ -76,7 +76,7 @@ open class HomeCache internal constructor(private val dir: File) {
                                     name = obj.getString("name"),
                                     items = items(obj),
                                     type = CollectionType.valueOf(obj.getString("type")),
-                                )
+                                ),
                             )
                         },
                     rowOrder = json.getJSONArray("rowOrder").strings(),
@@ -104,7 +104,7 @@ open class HomeCache internal constructor(private val dir: File) {
                                         .put("name", item.view.name)
                                         .put("type", item.view.type.name)
                                         .put("items", items(item.view.items))
-                                }
+                                },
                             ),
                         )
                 state.suggestionsSection?.let {
@@ -145,7 +145,7 @@ open class HomeCache internal constructor(private val dir: File) {
                 id = obj.getString("id").toItemId(),
                 name = UiText.StringResource(nameRes),
                 items = items(obj),
-            )
+            ),
         )
 
     private fun items(list: List<Item>): JSONArray =

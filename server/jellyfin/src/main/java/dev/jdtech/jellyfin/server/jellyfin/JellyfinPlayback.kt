@@ -189,7 +189,7 @@ class JellyfinPlayback(
                     // CE (#868): where the player is, as the web client sends it. Without it the
                     // server shows the item at 0 until the first progress report.
                     positionTicks = report.positionTicks,
-                )
+                ),
             )
         }
     }
@@ -208,7 +208,7 @@ class JellyfinPlayback(
                     repeatMode = RepeatMode.REPEAT_NONE,
                     playbackOrder = PlaybackOrder.DEFAULT,
                     positionTicks = report.positionTicks,
-                )
+                ),
             )
         }
     }
@@ -223,7 +223,7 @@ class JellyfinPlayback(
                     // With it the server ends the item's transcode now, not a minute later.
                     playSessionId = report.playSessionId,
                     mediaSourceId = report.mediaSourceId?.asString(),
-                )
+                ),
             )
         }
     }

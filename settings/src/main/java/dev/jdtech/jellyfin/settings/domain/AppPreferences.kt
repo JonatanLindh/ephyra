@@ -434,7 +434,7 @@ class AppPreferences @Inject constructor(val sharedPreferences: SharedPreference
             }
         } catch (_: Exception) {
             Timber.w(
-                "Failed to load ${preference.backendName} preference. Resetting to default value..."
+                "Failed to load ${preference.backendName} preference. Resetting to default value...",
             )
             setValue(preference, preference.defaultValue)
             preference.defaultValue
@@ -466,7 +466,7 @@ class AppPreferences @Inject constructor(val sharedPreferences: SharedPreference
             is Set<*> -> editor.putStringSet(preference.backendName, value as Set<String>)
             else ->
                 throw IllegalArgumentException(
-                    "Unsupported preference type: ${preference.defaultValue}"
+                    "Unsupported preference type: ${preference.defaultValue}",
                 )
         }
         editor.apply()

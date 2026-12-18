@@ -96,7 +96,9 @@ class RoomStoredReadsTest {
         assertNull(store.episodeOfServer(episode.id, otherServer))
         assertEquals(
             ContractLibrary.series.name,
-            assertNotNull(store.showOfServer(ContractLibrary.series.id, serverId)).load(userId).name,
+            assertNotNull(store.showOfServer(ContractLibrary.series.id, serverId))
+                .load(userId)
+                .name,
         )
         assertNotNull(store.seasonOfServer(ContractLibrary.season1.id, serverId))
         assertNull(store.showOfServer(ContractLibrary.series.id, otherServer))

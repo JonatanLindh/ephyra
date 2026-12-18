@@ -53,8 +53,8 @@ fun HomeView(
                                 name = view.view.name,
                                 images = ItemImages(),
                                 type = view.view.type,
-                            )
-                        )
+                            ),
+                        ),
                     )
                 },
                 modifier = Modifier.align(Alignment.CenterEnd),

@@ -49,7 +49,7 @@ fun HomeCarouselItem(item: Item, onAction: (HomeAction) -> Unit, modifier: Modif
                 .copyOnLongClick(
                     text = item.name,
                     onClick = { onAction(HomeAction.OnItemClick(item)) },
-                )
+                ),
     ) {
         // CE (#433): the poster stands in for a missing backdrop. With neither, the card is plain
         // and its text takes the theme's colours instead of white over a scrim.
@@ -66,12 +66,12 @@ fun HomeCarouselItem(item: Item, onAction: (HomeAction) -> Unit, modifier: Modif
                     Modifier.fillMaxSize().drawWithCache {
                         val brush = Brush.verticalGradient(colorStops = scrimColorStops)
                         onDrawBehind { drawRect(brush = brush) }
-                    }
+                    },
             )
         } else {
             Spacer(
                 modifier =
-                    Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)
+                    Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer),
             )
         }
         Column(

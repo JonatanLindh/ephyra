@@ -74,7 +74,7 @@ internal fun castTracks(
                         url = trackUrl,
                         language = language,
                         name = stream.label,
-                    )
+                    ),
                 )
             }
 
@@ -90,7 +90,7 @@ internal fun castTracks(
                     isForced = stream.isForced,
                     isHearingImpaired = stream.isHearingImpaired,
                     isDefault = stream.isDefault,
-                )
+                ),
             )
         } else if (stream.type == MediaStreamType.AUDIO) {
             audio.add(
@@ -106,7 +106,7 @@ internal fun castTracks(
                     isHearingImpaired = stream.isHearingImpaired,
                     isDefault = stream.isDefault,
                     channelLayout = stream.channelLayout,
-                )
+                ),
             )
         }
     }

@@ -627,7 +627,7 @@ internal constructor(
                 null
             } else {
                 HomeItem.Section(
-                    HomeSection(UUID_CONTINUE_WATCHING, uiTextContinueWatching, result.items)
+                    HomeSection(UUID_CONTINUE_WATCHING, uiTextContinueWatching, result.items),
                 )
             }
 

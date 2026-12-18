@@ -63,7 +63,7 @@ private fun DeviceProfileScreenLayout(info: AboutInfo?, codecs: ProbedCodecs?) {
                     start = TvSafeArea.horizontal,
                     top = TvSafeArea.vertical,
                     end = TvSafeArea.horizontal,
-                )
+                ),
     ) {
         Text(
             text = stringResource(SettingsR.string.about_device_profile),
@@ -106,7 +106,7 @@ private fun DeviceProfileScreenLayout(info: AboutInfo?, codecs: ProbedCodecs?) {
                     codecs.audioCodecs
                         .sorted()
                         .joinToString(", ", transform = ::codecName)
-                        .ifEmpty { none }
+                        .ifEmpty { none },
             )
 
         LazyColumn(
@@ -145,8 +145,8 @@ private fun LazyListScope.section(
                     .then(
                         if (firstItem != null && label == rows.first().first) {
                             Modifier.focusRequester(firstItem)
-                        } else Modifier
-                    )
+                        } else Modifier,
+                    ),
         ) {
             InfoRow(label = label, value = value, labelWidth = MaterialTheme.spacings.large * 7)
         }

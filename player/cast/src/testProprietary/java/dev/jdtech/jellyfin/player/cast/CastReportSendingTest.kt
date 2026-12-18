@@ -102,7 +102,8 @@ class CastReportSendingTest {
                 playbackReporter = playbackReporterOver(reports),
                 sessionManager = FakeSession(),
                 playlistManagers = Provider<PlaylistManager> { error("unused") },
-                appPreferences = AppPreferences(application.getSharedPreferences("cast-reports", 0)),
+                appPreferences =
+                    AppPreferences(application.getSharedPreferences("cast-reports", 0)),
             )
     }
 
@@ -154,7 +155,7 @@ class CastReportSendingTest {
             listOf(
                 CastReport.Progress(itemA, positionMs = 4_000L, isPaused = true),
                 CastReport.Progress(itemA, positionMs = 0L, isPaused = false),
-            )
+            ),
         )
 
         assertEquals(
@@ -174,7 +175,7 @@ class CastReportSendingTest {
                 CastReport.Stop(itemA, positionMs = 1_190_000L, playedPercentage = 99),
                 CastReport.Stop(itemA, positionMs = 30_000L, playedPercentage = null),
                 CastReport.Stop(itemA, positionMs = 130_000L, playedPercentage = 100),
-            )
+            ),
         )
 
         assertEquals(
@@ -194,7 +195,7 @@ class CastReportSendingTest {
             listOf(
                 CastReport.Stop(itemB, positionMs = 600_000L, playedPercentage = 50),
                 CastReport.Start(itemA),
-            )
+            ),
         )
 
         assertEquals(listOf("stop $itemB 6000000000 50", "start $itemA null false"), calls)
@@ -207,7 +208,7 @@ class CastReportSendingTest {
             listOf(
                 CastReport.Start(itemB),
                 CastReport.Progress(itemB, positionMs = 1_000L, isPaused = false),
-            )
+            ),
         )
 
         assertEquals(
@@ -230,7 +231,7 @@ class CastReportSendingTest {
             listOf(
                 CastReport.Start(itemA),
                 CastReport.Stop(itemA, positionMs = 2_000L, playedPercentage = 2),
-            )
+            ),
         )
 
         assertEquals(listOf("start $itemA null false", "stop $itemA 20000000 2"), calls)

@@ -26,7 +26,7 @@ enum class CastAvailability {
 }
 
 enum class CastError {
-    PLAYBACK_FAILED
+    PLAYBACK_FAILED,
 }
 
 enum class CastPlaybackStatus {

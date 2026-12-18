@@ -135,7 +135,7 @@ fun MovieWideLayout(
                                 MovieAction.Play(
                                     startFromBeginning = startFromBeginning,
                                     mediaSourceId = mediaSourceId,
-                                )
+                                ),
                             )
                         },
                         onMarkAsPlayedClick = {

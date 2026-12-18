@@ -112,7 +112,7 @@ private fun SettingsIntSelectCardPreview() {
                         listOf(
                             0 to
                                 UiText.StringResource(
-                                    SettingsR.string.ce_pref_player_quality_original
+                                    SettingsR.string.ce_pref_player_quality_original,
                                 ),
                             8_000_000 to UiText.DynamicString("8 Mbps"),
                         ),

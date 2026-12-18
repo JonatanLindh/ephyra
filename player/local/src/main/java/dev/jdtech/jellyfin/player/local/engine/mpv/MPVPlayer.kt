@@ -204,7 +204,7 @@ class MPVPlayer(
     }
 
     private constructor(
-        builder: Builder
+        builder: Builder,
     ) : this(
         context = builder.context,
         audioAttributes = builder.audioAttributes,
@@ -684,7 +684,7 @@ class MPVPlayer(
                     stalledBuffering = true
                     Timber.w(
                         "mpv reports playing, but the position stood still at " +
-                            "$currentPositionMs ms for ${stallWatch.stillForMs(now)} ms"
+                            "$currentPositionMs ms for ${stallWatch.stillForMs(now)} ms",
                     )
                     setPlayerStateAndNotifyIfChanged(playbackState = STATE_BUFFERING)
                 }
@@ -692,7 +692,7 @@ class MPVPlayer(
                 Timber.e(
                     "mpv playback stood still at $currentPositionMs ms" +
                         (if (mpvBuffering) " while mpv buffered" else "") +
-                        ", giving up"
+                        ", giving up",
                 )
                 stalledBuffering = false
                 stallWatch.reset()
@@ -981,7 +981,7 @@ class MPVPlayer(
                 MpvEvent.MPV_EVENT_END_FILE -> {
                     Timber.d(
                         "mpv END_FILE: fileLoaded=${loadState.fileLoaded}, " +
-                            "endFileExpected=${loadState.endFileExpected}"
+                            "endFileExpected=${loadState.endFileExpected}",
                     )
                     val end = loadState.endFile {
                         mpv.getPropertyInt("playlist-playing-pos").also {
@@ -1017,7 +1017,7 @@ class MPVPlayer(
         // (localized) text instead of an English sentence from here.
         Timber.e(
             "mpv could not open the file: ${message ?: "no error logged before END_FILE"}" +
-                " (mpv error ${failure.mpvError})"
+                " (mpv error ${failure.mpvError})",
         )
         // #474: a reload after a network error that fails is a network error again.
         // #576: so is a first load that could not connect.
@@ -1035,7 +1035,7 @@ class MPVPlayer(
      */
     private fun onStreamBroken(broken: MpvStreamBreak.Outcome.Broken) {
         Timber.e(
-            "mpv lost the stream at ${broken.positionMs} / $currentDurationMs ms: ${broken.message}"
+            "mpv lost the stream at ${broken.positionMs} / $currentDurationMs ms: ${broken.message}",
         )
         currentPositionMs = broken.positionMs
         failPlayback(
@@ -1189,7 +1189,7 @@ class MPVPlayer(
                             post { onSubtitleDownloadFailed(url, call, e, retriable = true) }
                         }
                     }
-                }
+                },
             )
         }
     }
@@ -1253,7 +1253,7 @@ class MPVPlayer(
                     /* flags= */ "auto",
                     /* title= */ file.title,
                     /* lang= */ file.language,
-                )
+                ),
             )
         }
     }
@@ -1511,7 +1511,7 @@ class MPVPlayer(
                     "${mediaItem.localConfiguration?.uri}",
                     "insert-at",
                     (insertAt + offset).toString(),
-                )
+                ),
             )
         }
         // mpv's playlist-current-pos follows, but the index is needed right away by callers.
@@ -1993,7 +1993,7 @@ class MPVPlayer(
         // count as standing at the end.
         stallWatch.reset()
         mpv.command(
-            arrayOf("seek", "${initialSeekTo.toDouble().div(C.MILLIS_PER_SECOND)}", "absolute")
+            arrayOf("seek", "${initialSeekTo.toDouble().div(C.MILLIS_PER_SECOND)}", "absolute"),
         )
         streamBreak.onSeek(initialSeekTo)
         initialSeekTo = 0L
@@ -2161,9 +2161,9 @@ class MPVPlayer(
         subtitleDownloads.values.forEach { it.cancel() }
         subtitleDownloads.clear()
         Thread {
-                subtitleDir.deleteRecursively()
-                liveSubtitleDirs -= subtitleDir.name
-            }
+            subtitleDir.deleteRecursively()
+            liveSubtitleDirs -= subtitleDir.name
+        }
             .start()
         playbackState = STATE_IDLE
         currentPlayWhenReady = false
@@ -2539,7 +2539,7 @@ class MPVPlayer(
     @Deprecated("Deprecated in Java")
     override fun setDeviceVolume(volume: Int) {
         throw IllegalArgumentException(
-            "You should use global volume controls. Check out AUDIO_SERVICE."
+            "You should use global volume controls. Check out AUDIO_SERVICE.",
         )
     }
 
@@ -2551,13 +2551,13 @@ class MPVPlayer(
     @Deprecated("Deprecated in Java")
     override fun increaseDeviceVolume() {
         throw IllegalArgumentException(
-            "You should use global volume controls. Check out AUDIO_SERVICE."
+            "You should use global volume controls. Check out AUDIO_SERVICE.",
         )
     }
 
     override fun increaseDeviceVolume(flags: Int) {
         throw IllegalArgumentException(
-            "You should use global volume controls. Check out AUDIO_SERVICE."
+            "You should use global volume controls. Check out AUDIO_SERVICE.",
         )
     }
 
@@ -2565,13 +2565,13 @@ class MPVPlayer(
     @Deprecated("Deprecated in Java")
     override fun decreaseDeviceVolume() {
         throw IllegalArgumentException(
-            "You should use global volume controls. Check out AUDIO_SERVICE."
+            "You should use global volume controls. Check out AUDIO_SERVICE.",
         )
     }
 
     override fun decreaseDeviceVolume(flags: Int) {
         throw IllegalArgumentException(
-            "You should use global volume controls. Check out AUDIO_SERVICE."
+            "You should use global volume controls. Check out AUDIO_SERVICE.",
         )
     }
 
@@ -2579,7 +2579,7 @@ class MPVPlayer(
     @Deprecated("Deprecated in Java")
     override fun setDeviceMuted(muted: Boolean) {
         throw IllegalArgumentException(
-            "You should use global volume controls. Check out AUDIO_SERVICE."
+            "You should use global volume controls. Check out AUDIO_SERVICE.",
         )
     }
 
@@ -2750,11 +2750,11 @@ class MPVPlayer(
          */
         private fun removeStaleSubtitleDirs(parent: File) {
             Thread {
-                    parent
-                        .listFiles()
-                        ?.filter { it.name !in liveSubtitleDirs }
-                        ?.forEach { it.deleteRecursively() }
-                }
+                parent
+                    .listFiles()
+                    ?.filter { it.name !in liveSubtitleDirs }
+                    ?.forEach { it.deleteRecursively() }
+            }
                 .start()
         }
 
@@ -2827,7 +2827,7 @@ class MPVPlayer(
                                 C.SELECTION_FLAG_FORCED
                             } else {
                                 0
-                            })
+                            }),
                     )
                     .setCodecs(json.optNullableString("codec"))
                     .build()
@@ -2842,7 +2842,7 @@ class MPVPlayer(
                             .setWidth(json.optInt("demux-w", Format.NO_VALUE))
                             .setHeight(json.optInt("demux-h", Format.NO_VALUE))
                             .setFrameRate(
-                                (json.optNullableDouble("demux-fps") ?: Format.NO_VALUE).toFloat()
+                                (json.optNullableDouble("demux-fps") ?: Format.NO_VALUE).toFloat(),
                             )
                             .build()
                     }
@@ -2907,7 +2907,7 @@ class MPVPlayer(
                             subtitles.id(index),
                             subtitles.isWaitingFor(index),
                         )
-                    }
+                    },
                 )
             }
             return if (trackGroups.isEmpty()) Tracks.EMPTY else Tracks(trackGroups)

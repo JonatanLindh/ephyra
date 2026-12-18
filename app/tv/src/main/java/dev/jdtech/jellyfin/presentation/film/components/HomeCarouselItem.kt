@@ -48,7 +48,7 @@ fun HomeCarouselItem(item: Item, onAction: (HomeAction) -> Unit) {
         shape = ClickableSurfaceDefaults.shape(shape = MaterialTheme.shapes.large),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(MaterialTheme.shapes.large)
+                focusedBorder = ephyraFocusedBorder(MaterialTheme.shapes.large),
             ),
         glow = ClickableSurfaceDefaults.glow(focusedGlow = ephyraFocusedGlow()),
         scale = ClickableSurfaceDefaults.scale(focusedScale = EphyraFocusScale),

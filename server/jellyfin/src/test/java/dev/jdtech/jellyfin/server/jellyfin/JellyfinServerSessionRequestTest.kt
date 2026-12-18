@@ -138,7 +138,7 @@ class JellyfinServerSessionRequestTest {
                             .write(
                                 ("HTTP/1.1 $status Status\r\nContent-Type: application/json\r\n" +
                                         "Content-Length: ${bytes.size}\r\nConnection: close\r\n\r\n")
-                                    .toByteArray() + bytes
+                                    .toByteArray() + bytes,
                             )
                     }
                 }

@@ -216,7 +216,7 @@ class SdkBoundaryTest {
             // Konsist resolves the paths against the root it finds itself.
             val konsistRoot = java.io.File(Konsist.projectRootPath)
             Konsist.scopeFromFiles(
-                ProjectTree.productionKotlinFiles.values.map { it.relativeTo(konsistRoot).path }
+                ProjectTree.productionKotlinFiles.values.map { it.relativeTo(konsistRoot).path },
             )
         }
     }

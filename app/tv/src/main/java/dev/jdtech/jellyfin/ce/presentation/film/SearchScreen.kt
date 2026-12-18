@@ -227,7 +227,7 @@ internal fun SearchScreenLayout(
                         onSearch = {
                             keyboardController?.hide()
                             if (canLeaveField) focusManager.moveFocus(FocusDirection.Down)
-                        }
+                        },
                     ),
                 modifier =
                     Modifier.padding(horizontal = TvSafeArea.horizontal)

@@ -18,7 +18,7 @@ import dev.jdtech.jellyfin.domain.server.model.ServerAddress
                 parentColumns = arrayOf("id"),
                 childColumns = arrayOf("serverId"),
                 onDelete = ForeignKey.CASCADE,
-            )
+            ),
         ],
 )
 data class ServerAddressEntity(

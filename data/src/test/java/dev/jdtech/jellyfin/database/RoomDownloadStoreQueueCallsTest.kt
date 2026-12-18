@@ -45,7 +45,7 @@ class RoomDownloadStoreQueueCallsTest {
                     else -> throw NotImplementedError("ServerDatabaseDao.$name")
                 }
             }
-                as ServerDatabaseDao
+                as ServerDatabaseDao,
         )
 
     @Test
@@ -59,7 +59,7 @@ class RoomDownloadStoreQueueCallsTest {
                     type = ItemSourceType.LOCAL,
                     path = partial.path,
                     downloadId = 42L,
-                )
+                ),
             ),
             store.sources(itemId),
         )

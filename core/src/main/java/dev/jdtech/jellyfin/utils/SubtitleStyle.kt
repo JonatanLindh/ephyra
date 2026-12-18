@@ -95,7 +95,7 @@ fun AppPreferences.subtitleFontScaleFraction(): Float {
 fun SubtitleView.applySubtitleStyle(appPreferences: AppPreferences) {
     setStyle(appPreferences.buildCaptionStyle())
     setFractionalTextSize(
-        SubtitleView.DEFAULT_TEXT_SIZE_FRACTION * appPreferences.subtitleFontScaleFraction()
+        SubtitleView.DEFAULT_TEXT_SIZE_FRACTION * appPreferences.subtitleFontScaleFraction(),
     )
     // CE (#300): the user's style only replaces the colours, fonts and sizes that ASS/SSA tracks
     // bring when they ask for it. Off by default, see subtitle_override_embedded_styles_summary.

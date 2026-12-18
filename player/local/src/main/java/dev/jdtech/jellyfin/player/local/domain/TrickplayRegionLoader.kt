@@ -96,7 +96,7 @@ class TrickplayRegionLoader(
                         Timber.w(
                             "Trickplay tile out of bounds: sheet=${location.sheetIndex} " +
                                 "tile=${location.index} rect=$rect " +
-                                "sheet=${decoder.width}x${decoder.height}"
+                                "sheet=${decoder.width}x${decoder.height}",
                         )
                         return@withContext null
                     }

@@ -41,7 +41,7 @@ fun WelcomeScreen(onContinueClick: () -> Unit) {
                     uriHandler.openUri("https://jellyfin.org/")
                 }
             }
-        }
+        },
     )
 }
 
@@ -57,7 +57,7 @@ private fun WelcomeScreenLayout(onAction: (WelcomeAction) -> Unit) {
             val halo =
                 MaterialTheme.colorScheme.primary.copy(
                     alpha =
-                        if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) 0.10f else 0.22f
+                        if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) 0.10f else 0.22f,
                 )
             SwimmingJellyfish(
                 logoSize = 120.dp,

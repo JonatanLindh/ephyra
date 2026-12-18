@@ -121,7 +121,7 @@ class CastPlayerControllerSeekTest {
                     itemId = itemA,
                     mediaSourceId = "source".toMediaSourceId(),
                     playbackPosition = 0L,
-                )
+                ),
             )
         controller.setTestState(
             item = castItem,
@@ -354,11 +354,11 @@ class CastPlayerControllerSeekTest {
         override fun edit(): SharedPreferences.Editor = Editor()
 
         override fun registerOnSharedPreferenceChangeListener(
-            listener: SharedPreferences.OnSharedPreferenceChangeListener
+            listener: SharedPreferences.OnSharedPreferenceChangeListener,
         ) {}
 
         override fun unregisterOnSharedPreferenceChangeListener(
-            listener: SharedPreferences.OnSharedPreferenceChangeListener
+            listener: SharedPreferences.OnSharedPreferenceChangeListener,
         ) {}
 
         private inner class Editor : SharedPreferences.Editor {

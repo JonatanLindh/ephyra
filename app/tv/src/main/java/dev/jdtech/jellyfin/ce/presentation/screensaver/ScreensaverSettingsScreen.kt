@@ -50,19 +50,19 @@ fun ScreensaverSettingsScreen(
         appPreferences
             .observe(appPreferences.tvScreensaverSource)
             .collectAsStateWithLifecycle(
-                initialValue = appPreferences.getValue(appPreferences.tvScreensaverSource)
+                initialValue = appPreferences.getValue(appPreferences.tvScreensaverSource),
             )
     val intervalStr by
         appPreferences
             .observe(appPreferences.tvScreensaverInterval)
             .collectAsStateWithLifecycle(
-                initialValue = appPreferences.getValue(appPreferences.tvScreensaverInterval)
+                initialValue = appPreferences.getValue(appPreferences.tvScreensaverInterval),
             )
     val showClock by
         appPreferences
             .observe(appPreferences.tvScreensaverShowClock)
             .collectAsStateWithLifecycle(
-                initialValue = appPreferences.getValue(appPreferences.tvScreensaverShowClock)
+                initialValue = appPreferences.getValue(appPreferences.tvScreensaverShowClock),
             )
 
     val sourceOptions =

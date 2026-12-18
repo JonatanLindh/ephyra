@@ -130,7 +130,7 @@ constructor(@ApplicationContext context: Context, tree: SettingsTree) :
                             SettingsPage.DETAIL_PAGES,
                             descriptionStringRes = R.string.ce_settings_detail_pages_summary,
                         ),
-                    )
+                    ),
             ),
         )
 }

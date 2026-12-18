@@ -173,7 +173,9 @@ fun DownloadedShowScreen(
                                 ?: stringResource(CoreR.string.season_number, season.number),
                         style = MaterialTheme.typography.titleMedium,
                         modifier =
-                            rowWidth.padding(start = 4.dp, top = 20.dp, bottom = 8.dp).animateItem(),
+                            rowWidth
+                                .padding(start = 4.dp, top = 20.dp, bottom = 8.dp)
+                                .animateItem(),
                     )
                 }
                 itemsIndexed(items = season.episodes, key = { _, ep -> ep.id }) { index, episode ->
@@ -194,7 +196,7 @@ fun DownloadedShowScreen(
                         onClick = { removeEpisodes(episodes) },
                         colors =
                             ButtonDefaults.textButtonColors(
-                                contentColor = MaterialTheme.colorScheme.error
+                                contentColor = MaterialTheme.colorScheme.error,
                             ),
                         modifier = rowWidth.padding(top = 16.dp).animateItem(),
                     ) {
@@ -221,20 +223,19 @@ private fun EpisodeRow(
     LaunchedEffect(dismissState.currentValue) {
         if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) onRemove()
     }
-    val meta =
-        buildList {
-                add(stringResource(CoreR.string.episode_number, episode.indexNumber))
-                if (episode.runtimeTicks > 0) {
-                    add(
-                        stringResource(
-                            CoreR.string.runtime_minutes,
-                            Ticks.toMinutes(episode.runtimeTicks).toInt(),
-                        )
-                    )
-                }
-                sizeBytes?.let { add(downloadRowSize(context, it)) }
-            }
-            .joinToString(" · ")
+    val meta = buildList {
+        add(stringResource(CoreR.string.episode_number, episode.indexNumber))
+        if (episode.runtimeTicks > 0) {
+            add(
+                stringResource(
+                    CoreR.string.runtime_minutes,
+                    Ticks.toMinutes(episode.runtimeTicks).toInt(),
+                ),
+            )
+        }
+        sizeBytes?.let { add(downloadRowSize(context, it)) }
+    }
+        .joinToString(" · ")
     SwipeToDismissBox(
         state = dismissState,
         enableDismissFromStartToEnd = false,

@@ -79,5 +79,7 @@ fun EpisodeField.toSdk(): ItemFields =
     }
 
 /** No filters is sent as no parameter, as before. */
-fun Set<ItemFilter>.toSdkFilters(): List<SdkItemFilter>? =
-    takeIf { it.isNotEmpty() }?.map { it.toSdk() }
+fun Set<ItemFilter>.toSdkFilters(): List<SdkItemFilter>? = takeIf {
+    it.isNotEmpty()
+}
+    ?.map { it.toSdk() }

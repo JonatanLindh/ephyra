@@ -95,7 +95,7 @@ fun SettingsPermissionCard(preference: PreferencePermission, modifier: Modifier 
             ),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp), inside = true)
+                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp), inside = true),
             ),
         scale = ClickableSurfaceScale.None,
         modifier = modifier.fillMaxWidth(),
@@ -130,7 +130,7 @@ fun SettingsPermissionCard(preference: PreferencePermission, modifier: Modifier 
                             CoreR.drawable.ic_check
                         } else {
                             CoreR.drawable.ic_x
-                        }
+                        },
                     ),
                 contentDescription =
                     stringResource(
@@ -138,7 +138,7 @@ fun SettingsPermissionCard(preference: PreferencePermission, modifier: Modifier 
                             SettingsR.string.permission_status_granted
                         } else {
                             SettingsR.string.permission_status_denied
-                        }
+                        },
                     ),
                 tint =
                     if (isGranted) {
@@ -156,7 +156,7 @@ fun SettingsPermissionCard(preference: PreferencePermission, modifier: Modifier 
 private fun SettingsPermissionCardPreview() {
     FindroidTheme {
         SettingsPermissionCard(
-            preference = PreferencePermission(permission = PermissionDefinitions.localNetwork)
+            preference = PreferencePermission(permission = PermissionDefinitions.localNetwork),
         )
     }
 }

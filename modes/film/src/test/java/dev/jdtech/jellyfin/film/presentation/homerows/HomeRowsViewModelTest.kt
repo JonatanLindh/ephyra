@@ -61,7 +61,7 @@ class HomeRowsViewModelTest {
                         "Server",
                         null,
                         UUID.randomUUID().toString().toUserId(),
-                    )
+                    ),
                 ),
             )
         viewModel = HomeRowsViewModel(repository.role(), store, events)
@@ -101,7 +101,7 @@ class HomeRowsViewModelTest {
                 "getUserViews" -> listOf(movies)
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -111,7 +111,7 @@ class HomeRowsViewModelTest {
             "server" -> server.takeIf { it.id == args!![0].asServerId() }
             else ->
                 throw NotImplementedError(
-                    "${method.declaringClass.simpleName}.${method.kotlinName}"
+                    "${method.declaringClass.simpleName}.${method.kotlinName}",
                 )
         }
     }

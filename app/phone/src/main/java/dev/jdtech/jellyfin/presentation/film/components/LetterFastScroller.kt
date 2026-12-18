@@ -99,7 +99,7 @@ fun LetterFastScroller(
                 // The end of the track is the end of the list, not its last screen at the top
                 // (the grid stops at the end by itself).
                 gridState.scrollToItem(
-                    if (target >= maxFirst) (currentItemCount - 1).coerceAtLeast(0) else target
+                    if (target >= maxFirst) (currentItemCount - 1).coerceAtLeast(0) else target,
                 )
             }
     }
@@ -185,7 +185,7 @@ fun LetterFastScroller(
                                     },
                                 )
                             }
-                        } else Modifier
+                        } else Modifier,
                     ),
         ) {
             Box(
@@ -197,7 +197,7 @@ fun LetterFastScroller(
                             if (dragging) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.onSurfaceVariant,
                             CircleShape,
-                        )
+                        ),
             )
         }
     }

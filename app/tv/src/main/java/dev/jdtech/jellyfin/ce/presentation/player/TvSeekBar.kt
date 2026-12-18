@@ -130,11 +130,11 @@ fun TvSeekBar(
                     val target = from + if (forward) delta else -delta
                     onPendingChange(
                         if (durationMs > 0) target.coerceIn(0L, durationMs)
-                        else target.coerceAtLeast(0L)
+                        else target.coerceAtLeast(0L),
                     )
                     true
                 }
-                .focusable(interactionSource = interactionSource)
+                .focusable(interactionSource = interactionSource),
     ) {
         val shown = pendingMs ?: positionMs()
         val fraction = if (durationMs > 0) (shown.toFloat() / durationMs).coerceIn(0f, 1f) else 0f

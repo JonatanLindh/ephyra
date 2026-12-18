@@ -106,7 +106,7 @@ class SubtitleFileMediaSource(
                 /* useLiveConfiguration= */ false,
                 /* manifest= */ null,
                 mediaItem,
-            )
+            ),
         )
     }
 

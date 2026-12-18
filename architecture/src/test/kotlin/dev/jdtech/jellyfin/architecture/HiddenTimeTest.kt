@@ -154,7 +154,7 @@ class HiddenTimeTest {
                     """(?<!\w)(Instant|LocalDateTime|LocalDate|LocalTime|ZonedDateTime|""" +
                     """OffsetDateTime|OffsetTime|Year|YearMonth|MonthDay)\s*(?:\.|::)\s*(now)\b|""" +
                     """(?<!\w)(Clock)\s*(?:\.|::)\s*(system\w*|System)\b|""" +
-                    """(?<!\w)(TimeSource)\s*(?:\.|::)\s*(Monotonic)\b"""
+                    """(?<!\w)(TimeSource)\s*(?:\.|::)\s*(Monotonic)\b""",
             )
 
         /** The types whose alias hides a dispatcher or a clock. */

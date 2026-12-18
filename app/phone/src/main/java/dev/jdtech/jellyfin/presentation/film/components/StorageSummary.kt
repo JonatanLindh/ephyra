@@ -75,7 +75,7 @@ fun StorageSummary(
                             it.sumOf { p -> p.bytes },
                             colors.inversePrimary,
                         )
-                    }
+                    },
             ) +
             StorageSegment(
                 stringResource(CoreR.string.storage_legend_other),
@@ -98,7 +98,7 @@ fun StorageSummary(
                             .height(10.dp)
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                            .clearAndSetSemantics {}
+                            .clearAndSetSemantics {},
                 ) {
                     segments.forEach { segment ->
                         if (segment.bytes > 0) {
@@ -109,7 +109,7 @@ fun StorageSummary(
                                 modifier =
                                     Modifier.fillMaxHeight()
                                         .weight(fraction)
-                                        .background(segment.color)
+                                        .background(segment.color),
                             )
                         }
                     }

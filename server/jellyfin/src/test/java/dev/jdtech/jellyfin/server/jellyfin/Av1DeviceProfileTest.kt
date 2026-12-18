@@ -106,7 +106,7 @@ class Av1DeviceProfileTest {
     fun `av1 without any decoder is not direct-played`() {
         val profile =
             JellyfinDeviceProfiles.buildDeviceProfile(
-                ProbedCodecs(mapOf("h264" to setOf("high")), setOf("aac"))
+                ProbedCodecs(mapOf("h264" to setOf("high")), setOf("aac")),
             )
 
         assertFalse(directPlays(profile, eightBit))
