@@ -28,11 +28,6 @@ subprojects {
         kotlinLangStyle()
     }
 
-    // The formatter version, instead of the plugin's default (see libs.versions.toml). The plugin
-    // adds its own version to the configuration, so this one is forced.
-    val ktfmtFormatter = rootProject.libs.ktfmt.formatter.get().toString()
-    configurations.named("ktfmt") { resolutionStrategy.force(ktfmtFormatter) }
-
     // The plugin's scripts tasks take every .kts file under the module folder, build/ included, so
     // they read the build outputs while a build in the same Gradle call writes them and fail on a
     // folder that disappears (#663). Only the module's own build scripts are formatted.
