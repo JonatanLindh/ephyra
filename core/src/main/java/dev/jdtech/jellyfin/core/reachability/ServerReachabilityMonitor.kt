@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -31,6 +32,8 @@ class ServerReachabilityMonitor(
     private val now: () -> Long,
     private val probeTimeoutMs: Long,
     private val settleMs: Long = NETWORK_SETTLE_MS,
+    private val noNetworkGraceMs: Long = NO_NETWORK_GRACE_MS,
+    private val quickRetryMs: Long = QUICK_RETRY_MS,
     private val slowRequestMs: Long = ServerReachabilityTracker.SLOW_REQUEST_MS,
 ) : RequestWatcher {
     private val tracker = ServerReachabilityTracker(now)
@@ -62,6 +65,22 @@ class ServerReachabilityMonitor(
     private var probeAgain = false
     private var foreground = false
 
+    /** When the default network last changed, or null when it has not since the start. */
+    private var networkChangedAt: Long? = null
+
+    /** Counts the network changes: a probe's failure is only quick-retried for the one it saw. */
+    private var networkChanges = 0
+
+    /** True until the first probe after a network change has run. */
+    private var quickRetryArmed = false
+    private var graceJob: Job? = null
+
+    /**
+     * The grace period hid a moment without a network. Until the server answers again, the next
+     * answer is passed on in [serverConfirmed] as if the server had counted as unreachable.
+     */
+    private var noNetworkHidden = false
+
     override fun onStarted() {
         synchronized(lock) {
             tracker.onRequestStarted()
@@ -74,7 +93,8 @@ class ServerReachabilityMonitor(
     override fun onAnswered() {
         val returned =
             synchronized(lock) {
-                val wasUnreachable = tracker.state.unreachable
+                val wasUnreachable = tracker.state.unreachable || noNetworkHidden
+                noNetworkHidden = false
                 tracker.onRequestAnswered()
                 publish()
                 wasUnreachable
@@ -133,8 +153,24 @@ class ServerReachabilityMonitor(
         }
     }
 
-    /** The default network changed or went away. Waits a moment, as such changes come in bursts. */
-    fun onNetworkChanged() = requestProbe(settle = true)
+    /**
+     * The default network changed or went away. Waits a moment, as such changes come in bursts.
+     *
+     * A handoff can leave the device with no network for a moment (#1168). Without a network the
+     * server only counts as unreachable [noNetworkGraceMs] after the change, and the first probe
+     * that fails on the new network is followed by another after [quickRetryMs].
+     */
+    fun onNetworkChanged() {
+        synchronized(lock) {
+            networkChangedAt = now()
+            networkChanges++
+            quickRetryArmed = true
+            // The new network is looked at afresh, with a grace period of its own.
+            graceJob?.cancel()
+            graceJob = null
+        }
+        requestProbe(settle = true)
+    }
 
     /** The user asked (Retry, pull to refresh). */
     fun check() = requestProbe()
@@ -188,13 +224,29 @@ class ServerReachabilityMonitor(
     private suspend fun runProbe() {
         if (!hasNetwork()) {
             synchronized(lock) {
+                val graceLeft = networkChangedAt?.let { it + noNetworkGraceMs - now() } ?: 0
+                if (graceLeft > 0) {
+                    noNetworkHidden = true
+                    // Maybe a gap in a handoff: look again when the grace period ends. The state
+                    // stays what it was until then, unreachable included.
+                    if (graceJob?.isActive != true) {
+                        graceJob = scope.launch {
+                            delay(graceLeft)
+                            requestProbe(again = true)
+                        }
+                    }
+                    return
+                }
+                // Unreachable now: the next answer is passed on for that.
+                noNetworkHidden = false
                 tracker.onNoNetwork()
                 publish()
             }
             return
         }
         val startedAt = now()
-        val askedServer = synchronized(lock) { server }
+        val (askedServer, change, fresh) =
+            synchronized(lock) { Triple(server, networkChanges, quickRetryArmed) }
         // Boxed, so "no server set" (null) is told apart from the timeout.
         val result =
             try {
@@ -209,29 +261,51 @@ class ServerReachabilityMonitor(
         synchronized(lock) {
             // The server changed meanwhile: this answer is about the old one.
             if (askedServer != server) return
+            // The first probe over the network as it is now. One that failed there may have gone
+            // out before the new network carried anything: it is asked again soon (#1168).
+            val firstOnNewNetwork = fresh && change == networkChanges
+            if (firstOnNewNetwork) quickRetryArmed = false
             if (reached == null) {
                 tracker.reset()
             } else {
                 tracker.onProbe(reached, startedAt)
-                if (reached) _serverConfirmed.tryEmit(Unit)
+                if (reached) {
+                    noNetworkHidden = false
+                    _serverConfirmed.tryEmit(Unit)
+                }
             }
-            publish()
+            publish(quickRetry = firstOnNewNetwork && reached == false)
         }
     }
 
-    /** Call with [lock] held. */
-    private fun publish() {
+    /**
+     * Call with [lock] held. With [quickRetry] the next probe comes after [quickRetryMs] in place
+     * of any retry already planned, and the steps of the usual retries start after it.
+     */
+    private fun publish(quickRetry: Boolean = false) {
         val state = tracker.state
         _state.value = state
         if (!state.unreachable) {
             retryJob?.cancel()
             retryJob = null
-        } else if (foreground && retryJob?.isActive != true) {
-            val delayMs = tracker.nextRetryDelayMs()
+        } else if (foreground && (quickRetry || retryJob?.isActive != true)) {
+            val delayMs =
+                if (quickRetry) {
+                    // The usual steps start again after the quick retry, from the first one.
+                    tracker.resetRetrySteps()
+                    quickRetryMs
+                } else {
+                    tracker.nextRetryDelayMs()
+                }
+            retryJob?.cancel()
             retryJob = scope.launch {
                 delay(delayMs)
-                synchronized(lock) { retryJob = null }
-                requestProbe()
+                // A retry replaced by another while it waited for the lock does not probe.
+                val current =
+                    synchronized(lock) {
+                        (retryJob === coroutineContext.job).also { if (it) retryJob = null }
+                    }
+                if (current) requestProbe()
             }
         }
     }
@@ -240,5 +314,11 @@ class ServerReachabilityMonitor(
 
     companion object {
         const val NETWORK_SETTLE_MS = 250L
+
+        /** How long after a network change no network at all may still be a gap in a handoff. */
+        const val NO_NETWORK_GRACE_MS = 3_000L
+
+        /** The wait before asking again when the first probe on a new network failed. */
+        const val QUICK_RETRY_MS = 1_000L
     }
 }

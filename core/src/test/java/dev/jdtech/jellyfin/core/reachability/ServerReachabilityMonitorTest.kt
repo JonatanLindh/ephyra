@@ -35,6 +35,8 @@ class ServerReachabilityMonitorTest {
             probeTimeoutMs = 3_000,
             settleMs = 250,
             slowRequestMs = 1_500,
+            noNetworkGraceMs = 3_000,
+            quickRetryMs = 1_000,
         )
 
     private val ServerReachabilityMonitor.reachability
@@ -373,5 +375,218 @@ class ServerReachabilityMonitorTest {
         runCurrent()
 
         assertEquals(Reachability.Reachable, monitor.reachability)
+    }
+
+    @Test
+    fun `a gap in a handoff shorter than the grace period shows nothing (#1168)`() = runTest {
+        val monitor = monitor()
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(Reachability.Reachable, monitor.reachability)
+
+        // Wi-Fi goes, mobile data comes 2 s later.
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertEquals(Reachability.Reachable, monitor.reachability)
+
+        network = true
+        monitor.onNetworkChanged()
+        advanceTimeBy(251)
+        runCurrent()
+        assertEquals(2, probes)
+        assertEquals(Reachability.Reachable, monitor.reachability)
+
+        // The grace period of the first change ends with nothing to say.
+        advanceTimeBy(5_000)
+        runCurrent()
+        assertEquals(2, probes)
+        assertEquals(Reachability.Reachable, monitor.reachability)
+    }
+
+    @Test
+    fun `no network for longer than the grace period is unreachable when it ends (#1168)`() =
+        runTest {
+            val monitor = monitor()
+            monitor.onForeground()
+            runCurrent()
+
+            network = false
+            monitor.onNetworkChanged()
+            advanceTimeBy(2_999)
+            runCurrent()
+            assertEquals(Reachability.Reachable, monitor.reachability)
+
+            advanceTimeBy(2)
+            runCurrent()
+            assertTrue(monitor.state.value.confirmedUnreachable)
+            assertEquals(1, probes, message = "nothing is probed without a network")
+        }
+
+    @Test
+    fun `a network change during the grace period starts it again (#1168)`() = runTest {
+        val monitor = monitor()
+        monitor.onForeground()
+        runCurrent()
+
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(2_000)
+        runCurrent()
+
+        // Another change, still without a network: the grace period counts from this one.
+        monitor.onNetworkChanged()
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertEquals(Reachability.Reachable, monitor.reachability)
+
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertTrue(monitor.state.value.confirmedUnreachable)
+    }
+
+    @Test
+    fun `the grace period does not hide a server that was unreachable already (#1168)`() = runTest {
+        probe = { false }
+        val monitor = monitor()
+        monitor.onForeground()
+        runCurrent()
+        assertTrue(monitor.state.value.unreachable)
+
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(1_000)
+        runCurrent()
+        assertTrue(monitor.state.value.unreachable)
+
+        advanceTimeBy(2_001)
+        runCurrent()
+        assertTrue(monitor.state.value.confirmedUnreachable)
+    }
+
+    @Test
+    fun `a failed first probe on a new network is asked again after a second (#1168)`() = runTest {
+        val monitor = monitor()
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, probes)
+
+        // The first probe over the new network gets nowhere.
+        probe = { false }
+        monitor.onNetworkChanged()
+        advanceTimeBy(251)
+        runCurrent()
+        assertEquals(2, probes)
+        assertTrue(monitor.state.value.unreachable)
+
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(3, probes)
+
+        // After that the usual steps: 5 s, then 10 s.
+        advanceTimeBy(4_997)
+        runCurrent()
+        assertEquals(3, probes)
+        advanceTimeBy(2)
+        runCurrent()
+        assertEquals(4, probes)
+
+        advanceTimeBy(9_998)
+        runCurrent()
+        assertEquals(4, probes)
+        probe = { true }
+        advanceTimeBy(2)
+        runCurrent()
+        assertEquals(5, probes)
+        assertEquals(Reachability.Reachable, monitor.reachability)
+    }
+
+    @Test
+    fun `the quick retry replaces a long retry that was already planned (#1168)`() = runTest {
+        probe = { false }
+        val monitor = monitor()
+        monitor.onForeground()
+        runCurrent()
+        advanceTimeBy(5_001 + 10_001)
+        runCurrent()
+        assertEquals(3, probes)
+        // The next retry would come 20 s from now.
+
+        monitor.onNetworkChanged()
+        advanceTimeBy(251)
+        runCurrent()
+        assertEquals(4, probes)
+
+        // The quick retry fails too: the usual steps follow from the first, 5 s and then 10 s.
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(5, probes)
+        advanceTimeBy(4_997)
+        runCurrent()
+        assertEquals(5, probes)
+        advanceTimeBy(2)
+        runCurrent()
+        assertEquals(6, probes)
+        advanceTimeBy(9_998)
+        runCurrent()
+        assertEquals(6, probes)
+
+        probe = { true }
+        advanceTimeBy(2)
+        runCurrent()
+        assertEquals(7, probes)
+        assertEquals(Reachability.Reachable, monitor.reachability)
+    }
+
+    @Test
+    fun `an answer after a gap the grace period hid is passed on once (#1168)`() = runTest {
+        val monitor = monitor()
+        var confirmed = 0
+        backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, confirmed)
+
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(1_000)
+        runCurrent()
+
+        // The first probe on the new network hangs, and a request of the app is answered meanwhile.
+        probe = { awaitCancellation() }
+        network = true
+        monitor.onNetworkChanged()
+        advanceTimeBy(251)
+        runCurrent()
+        monitor.onStarted()
+        monitor.onAnswered()
+        runCurrent()
+        assertEquals(2, confirmed, message = "the sync starts over as it did when the gap showed")
+
+        // The probe times out and is dropped; later answers say nothing new.
+        advanceTimeBy(3_000)
+        monitor.onStarted()
+        monitor.onAnswered()
+        runCurrent()
+        assertEquals(Reachability.Reachable, monitor.reachability)
+        assertEquals(2, confirmed)
+    }
+
+    @Test
+    fun `only the first probe on a new network is retried quickly (#1168)`() = runTest {
+        probe = { false }
+        val monitor = monitor()
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, probes)
+
+        // No network change: the first retry comes after 5 s, not 1 s.
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(1, probes)
+        advanceTimeBy(4_000)
+        runCurrent()
+        assertEquals(2, probes)
     }
 }

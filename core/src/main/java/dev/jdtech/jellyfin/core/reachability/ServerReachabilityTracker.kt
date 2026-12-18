@@ -145,6 +145,11 @@ class ServerReachabilityTracker(private val now: () -> Long) {
         return delay
     }
 
+    /** The retries start again from the first step. Nothing else changes. */
+    fun resetRetrySteps() {
+        retryStep = 0
+    }
+
     private fun requestEnded() {
         if (inFlight > 0) inFlight--
         if (inFlight == 0) waitingSince = null
