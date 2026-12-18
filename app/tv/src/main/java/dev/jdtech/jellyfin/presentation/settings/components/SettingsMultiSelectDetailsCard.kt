@@ -57,7 +57,7 @@ fun SettingsMultiSelectDetailsCard(
                 Modifier.padding(
                     horizontal = MaterialTheme.spacings.default,
                     vertical = MaterialTheme.spacings.medium,
-                )
+                ),
         ) {
             Text(
                 text = stringResource(id = preference.nameStringResource),
@@ -71,7 +71,7 @@ fun SettingsMultiSelectDetailsCard(
             LazyColumn(
                 verticalArrangement =
                     Arrangement.spacedBy(
-                        MaterialTheme.spacings.medium - MaterialTheme.spacings.extraSmall
+                        MaterialTheme.spacings.medium - MaterialTheme.spacings.extraSmall,
                     ),
                 contentPadding = PaddingValues(vertical = MaterialTheme.spacings.extraSmall),
             ) {
@@ -114,7 +114,7 @@ private fun SettingsMultiSelectDetailsCardItem(
             ),
         border =
             ClickableSurfaceDefaults.border(
-                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp))
+                focusedBorder = ephyraFocusedBorder(RoundedCornerShape(10.dp)),
             ),
         glow = ClickableSurfaceDefaults.glow(focusedGlow = ephyraFocusedGlow()),
         scale = ClickableSurfaceScale.None,

@@ -82,7 +82,7 @@ internal class MpvFfmpegLog {
                         override fun logMessage(prefix: String, level: Int, text: String) {
                             log.dispatch(prefix, level, text)
                         }
-                    }
+                    },
                 )
                 holder = mpv
                 shared = log

@@ -85,7 +85,7 @@ class SeasonWakeReloadTest {
                 id = UUID(6, 21).toString().toItemId(),
                 name = "Episode 2.1",
                 seasonId = season2.id,
-            )
+            ),
         )
 
     /**
@@ -329,7 +329,7 @@ class SeasonWakeReloadTest {
                 }
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -364,7 +364,7 @@ class SeasonWakeReloadTest {
                     "getStringSet" -> args!![1]
                     else ->
                         throw UnsupportedOperationException(
-                            "SharedPreferences.${method.kotlinName}"
+                            "SharedPreferences.${method.kotlinName}",
                         )
                 }
             }

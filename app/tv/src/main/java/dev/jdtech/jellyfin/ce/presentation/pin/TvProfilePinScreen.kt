@@ -79,7 +79,7 @@ private fun TvProfilePinLayout(
                     top = TvSafeArea.vertical,
                     end = TvSafeArea.horizontal,
                 )
-                .testTag("ce_profile_pin_settings")
+                .testTag("ce_profile_pin_settings"),
     ) {
         Text(
             text = stringResource(SetupR.string.ce_profile_pin),
@@ -91,7 +91,7 @@ private fun TvProfilePinLayout(
                         state.user?.name,
                         stringResource(
                             if (state.hasPin) SetupR.string.ce_profile_pin_status_on
-                            else SetupR.string.ce_profile_pin_status_off
+                            else SetupR.string.ce_profile_pin_status_off,
                         ),
                     )
                     .joinToString(" · "),
@@ -152,7 +152,7 @@ private fun TvProfilePinLayout(
                         is PinStep.Current -> SetupR.string.ce_profile_pin_enter_current
                         is PinStep.New -> SetupR.string.ce_profile_pin_choose
                         is PinStep.Confirm -> SetupR.string.ce_profile_pin_repeat
-                    }
+                    },
                 ),
             footnote =
                 if (step is PinStep.Current) stringResource(SetupR.string.ce_profile_pin_forgot)

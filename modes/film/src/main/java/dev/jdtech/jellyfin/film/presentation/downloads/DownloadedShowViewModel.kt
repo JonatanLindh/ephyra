@@ -69,7 +69,7 @@ constructor(
                         )
                     }
             _state.emit(
-                DownloadedShowState(seasons = seasons, itemSizes = sizes, isLoading = false)
+                DownloadedShowState(seasons = seasons, itemSizes = sizes, isLoading = false),
             )
         }
     }

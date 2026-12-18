@@ -93,7 +93,7 @@ constructor(
                             address = data.address?.address,
                             userName = data.user?.name,
                             jellyfinVersion = null,
-                        )
+                        ),
                 )
             }
             val version =
@@ -138,7 +138,7 @@ constructor(
                     when (target) {
                         ExportTarget.Share -> AboutEvent.ShareDeviceProfile(json)
                         ExportTarget.Clipboard -> AboutEvent.CopyDeviceProfile(json)
-                    }
+                    },
                 )
             } catch (e: CancellationException) {
                 throw e

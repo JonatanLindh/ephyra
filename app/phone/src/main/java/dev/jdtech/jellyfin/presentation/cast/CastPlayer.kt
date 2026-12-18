@@ -188,9 +188,9 @@ fun CastPlayerPanel(state: CastUiState, actions: CastPlayerActions, modifier: Mo
             modifier =
                 Modifier.windowInsetsPadding(
                     WindowInsets.safeDrawing.only(
-                        WindowInsetsSides.Vertical + WindowInsetsSides.End
-                    )
-                )
+                        WindowInsetsSides.Vertical + WindowInsetsSides.End,
+                    ),
+                ),
         ) {
             CastPlayerContent(
                 state = state,
@@ -240,7 +240,7 @@ internal fun CastPlayerContent(
                 modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = MaterialTheme.spacings.default)
+                    .padding(horizontal = MaterialTheme.spacings.default),
         ) {
             if (closeButton) Spacer(Modifier.height(MaterialTheme.spacings.medium))
             Header(state, actions, closeButton)
@@ -376,7 +376,8 @@ private fun Artwork(
                     Modifier.align(Alignment.BottomEnd).padding(MaterialTheme.spacings.small),
                 enter =
                     fadeIn(tween(EphyraMotion.DURATION_SHORT, easing = EphyraMotion.EasingEnter)),
-                exit = fadeOut(tween(EphyraMotion.DURATION_SHORT, easing = EphyraMotion.EasingExit)),
+                exit =
+                    fadeOut(tween(EphyraMotion.DURATION_SHORT, easing = EphyraMotion.EasingExit)),
             ) {
                 FilledTonalButton(onClick = actions.onSkipSegment) {
                     Text(stringResource(state.skipSegmentLabel))
@@ -722,11 +723,11 @@ private fun Transport(state: CastUiState, enabled: Boolean, actions: CastPlayerA
                 Icon(
                     painter =
                         painterResource(
-                            if (isPlaying) CoreR.drawable.ic_pause else CoreR.drawable.ic_play
+                            if (isPlaying) CoreR.drawable.ic_pause else CoreR.drawable.ic_play,
                         ),
                     contentDescription =
                         stringResource(
-                            if (isPlaying) CoreR.string.ce_cast_pause else CoreR.string.play
+                            if (isPlaying) CoreR.string.ce_cast_pause else CoreR.string.play,
                         ),
                     modifier = Modifier.size(28.dp),
                 )
@@ -765,7 +766,7 @@ private fun Volume(volume: Float, isMuted: Boolean, onVolume: (Float) -> Unit) {
                         shown <= 0f -> CoreR.drawable.ic_volume_0
                         shown < 0.5f -> CoreR.drawable.ic_volume_50
                         else -> CoreR.drawable.ic_volume
-                    }
+                    },
                 ),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -855,7 +856,7 @@ private fun ThinSlider(
                         .background(
                             if (enabled) thumbColor else MaterialTheme.colorScheme.onSurfaceVariant,
                             CircleShape,
-                        )
+                        ),
             )
         },
         track = { sliderState ->

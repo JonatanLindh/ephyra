@@ -69,7 +69,7 @@ class ServerAddressSelectTest {
             mapOf(
                 a to Server(a, "Server a", aLan.id, null),
                 b to Server(b, "Server b", bLan.id, null),
-            )
+            ),
         )
 
     private val database =
@@ -114,7 +114,7 @@ class ServerAddressSelectTest {
                 baseUrl = aLan.address,
                 accessToken = "token-a",
                 userId = "alice".toUserId(),
-            )
+            ),
         )
 
     /** Once set, the next server write waits for it after writing: a selection paused there. */

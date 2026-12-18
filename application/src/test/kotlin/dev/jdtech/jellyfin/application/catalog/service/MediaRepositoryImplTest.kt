@@ -106,7 +106,7 @@ class MediaRepositoryImplTest {
                             if (it.id == movie.id) (it as Movie).copy(kind = ItemKind.MUSIC_VIDEO)
                             else it
                         }
-                }
+                },
             )
         val clips =
             stores.repository(clipServer, currentServer = { serverId }, io = io, clock = { NOW })
@@ -239,7 +239,10 @@ class MediaRepositoryImplTest {
             val libraries = repository.getHomeLibraries()
 
             assertTrue(
-                suggestions.fromStore && resume.fromStore && nextUp.fromStore && libraries.fromStore
+                suggestions.fromStore &&
+                    resume.fromStore &&
+                    nextUp.fromStore &&
+                    libraries.fromStore,
             )
             assertEquals(listOf(movie.id), suggestions.items.map { it.id })
             assertEquals(listOf(movie.id), resume.items.map { it.id })

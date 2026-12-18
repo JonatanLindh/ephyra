@@ -43,7 +43,7 @@ class SubtitleStyleViewModel @Inject constructor(private val appPreferences: App
                     appPreferences.getValue(appPreferences.subtitleFontFamily)
                         ?: Constants.SubtitleStyle.FONT_DEFAULT,
                 fontScale = appPreferences.getValue(appPreferences.subtitleFontScale),
-            )
+            ),
         )
     val state = _state.asStateFlow()
 
@@ -77,7 +77,9 @@ class SubtitleStyleViewModel @Inject constructor(private val appPreferences: App
             is SubtitleStyleAction.OnOpenSystemCaptionSettings -> {
                 viewModelScope.launch {
                     eventsChannel.send(
-                        SubtitleStyleEvent.LaunchIntent(Intent(Settings.ACTION_CAPTIONING_SETTINGS))
+                        SubtitleStyleEvent.LaunchIntent(
+                            Intent(Settings.ACTION_CAPTIONING_SETTINGS),
+                        ),
                     )
                 }
             }
@@ -143,11 +145,11 @@ class SubtitleStyleViewModel @Inject constructor(private val appPreferences: App
                                 backendPreference = appPreferences.subtitleOverrideEmbeddedStyles,
                                 value =
                                     appPreferences.getValue(
-                                        appPreferences.subtitleOverrideEmbeddedStyles
+                                        appPreferences.subtitleOverrideEmbeddedStyles,
                                     ),
                             ),
                         ),
-                )
+                ),
             )
 
         _state.update {

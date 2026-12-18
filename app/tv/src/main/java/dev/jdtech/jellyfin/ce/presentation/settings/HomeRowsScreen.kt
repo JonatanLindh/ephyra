@@ -81,7 +81,7 @@ private fun HomeRowsScreenLayout(state: HomeRowsState, onAction: (HomeRowsAction
                     start = TvSafeArea.horizontal,
                     top = TvSafeArea.vertical,
                     end = TvSafeArea.horizontal,
-                )
+                ),
     ) {
         Text(
             text = stringResource(SettingsR.string.home_rows),

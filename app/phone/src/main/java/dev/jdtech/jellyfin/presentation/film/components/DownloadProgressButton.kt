@@ -79,7 +79,7 @@ fun DownloadProgressButton(
                 .clip(CircleShape)
                 .then(
                     if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick)
-                    else Modifier
+                    else Modifier,
                 )
                 .semantics {
                     this.contentDescription = contentDescription

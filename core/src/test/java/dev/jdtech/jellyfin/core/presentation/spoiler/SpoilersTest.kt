@@ -16,15 +16,17 @@ class SpoilersTest {
     fun `an unwatched episode is hidden`() {
         assertTrue(
             on.hides(
-                dummyEpisode.copy(id = UUID.randomUUID().toString().toItemId(), played = false)
-            )
+                dummyEpisode.copy(id = UUID.randomUUID().toString().toItemId(), played = false),
+            ),
         )
     }
 
     @Test
     fun `a watched episode, a movie and nothing are not hidden`() {
         assertFalse(
-            on.hides(dummyEpisode.copy(id = UUID.randomUUID().toString().toItemId(), played = true))
+            on.hides(
+                dummyEpisode.copy(id = UUID.randomUUID().toString().toItemId(), played = true),
+            ),
         )
         assertFalse(on.hides(dummyMovie.copy(played = false)))
         assertFalse(on.hides(null))
@@ -34,8 +36,8 @@ class SpoilersTest {
     fun `nothing is hidden with the setting off`() {
         assertFalse(
             Spoilers.Off.hides(
-                dummyEpisode.copy(id = UUID.randomUUID().toString().toItemId(), played = false)
-            )
+                dummyEpisode.copy(id = UUID.randomUUID().toString().toItemId(), played = false),
+            ),
         )
     }
 

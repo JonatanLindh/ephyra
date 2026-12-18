@@ -57,7 +57,7 @@ class AddServerErrorClearTest {
     private val appPreferences =
         AppPreferences(
             RuntimeEnvironment.getApplication()
-                .getSharedPreferences("add-server-error-clear-test", Context.MODE_PRIVATE)
+                .getSharedPreferences("add-server-error-clear-test", Context.MODE_PRIVATE),
         )
 
     @BeforeEach

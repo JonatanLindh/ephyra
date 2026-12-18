@@ -59,7 +59,7 @@ constructor(
                             }
                             .map { preference ->
                                 withValue(preference, capabilities, dynamicOptions)
-                            }
+                            },
                 )
             }
             .filter { it.preferences.isNotEmpty() }

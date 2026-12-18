@@ -195,7 +195,7 @@ class OrphanSweepHelpersTest {
                 path =
                     "/storage/sdcard1/Android/data/nl.midasvo.findroid.ce/files/downloads/Movie.mkv",
                 mountedRoots = listOf(root),
-            )
+            ),
         )
     }
 

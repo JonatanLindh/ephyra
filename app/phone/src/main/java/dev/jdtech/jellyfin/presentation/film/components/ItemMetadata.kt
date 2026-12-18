@@ -96,7 +96,7 @@ fun WatchHistoryText(playCount: Int, lastPlayedDate: LocalDateTime?) {
                 CoreR.string.item_watch_count_last,
                 playCount,
                 date.format(
-                    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
+                    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale),
                 ),
             )
         } ?: stringResource(CoreR.string.item_watch_count, playCount)

@@ -111,7 +111,7 @@ fun ShowScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     ReloadOnResume(
-        shouldReload = { viewModel.shouldReload(showId, downloadsOnly, stopEventFollows = true) }
+        shouldReload = { viewModel.shouldReload(showId, downloadsOnly, stopEventFollows = true) },
     ) {
         viewModel.loadShow(showId = showId, downloadsOnly = downloadsOnly)
     }
@@ -249,7 +249,7 @@ private fun ShowScreenLayout(
                         Column(
                             modifier =
                                 Modifier.align(Alignment.BottomStart)
-                                    .padding(start = paddingStart, end = paddingEnd)
+                                    .padding(start = paddingStart, end = paddingEnd),
                         ) {
                             Text(
                                 text = show.name,
@@ -403,8 +403,8 @@ private fun ShowScreenLayout(
                                             Modifier.clickable {
                                                 onAction(ShowAction.NavigateToItem(nextUp))
                                             }
-                                        }
-                                    )
+                                        },
+                                    ),
                         ) {
                             ItemPoster(
                                 item = nextUp,

@@ -19,7 +19,7 @@ import dev.jdtech.jellyfin.domain.server.model.User
                 parentColumns = arrayOf("id"),
                 childColumns = arrayOf("serverId"),
                 onDelete = ForeignKey.CASCADE,
-            )
+            ),
         ],
 )
 data class UserEntity(

@@ -390,7 +390,7 @@ internal constructor(
             // (and per pass).
             val sourcesByItem =
                 downloadSources.localSourcesOfItems(
-                    items.filter { it !is Show }.map { it.id } + episodesByShow.values.flatten()
+                    items.filter { it !is Show }.map { it.id } + episodesByShow.values.flatten(),
                 )
 
             fun sizeOf(id: ItemId): Long =

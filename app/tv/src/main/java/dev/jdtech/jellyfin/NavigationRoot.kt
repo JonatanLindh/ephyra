@@ -175,7 +175,7 @@ fun NavigationRoot(
 /** Plays an episode from the CE season page (#130), optionally from the beginning. */
 @Composable
 private fun episodePlayerAction(
-    navigate: (NavKey) -> Unit
+    navigate: (NavKey) -> Unit,
 ): (itemId: ItemId, mediaSourceId: MediaSourceId?, startFromBeginning: Boolean) -> Unit =
     resumedAction { itemId, mediaSourceId, startFromBeginning ->
         navigate(
@@ -184,7 +184,7 @@ private fun episodePlayerAction(
                 itemKind = ItemKind.EPISODE.serialName,
                 mediaSourceId = mediaSourceId,
                 startFromBeginning = startFromBeginning,
-            )
+            ),
         )
     }
 
@@ -209,7 +209,10 @@ private fun watchNextRoutes(link: WatchNextLink): List<NavKey> =
         WatchNextItemType.EPISODE ->
             listOf(
                 EpisodeRoute(episodeId = link.itemId.toItemId()),
-                PlayerRoute(itemId = link.itemId.toItemId(), itemKind = ItemKind.EPISODE.serialName),
+                PlayerRoute(
+                    itemId = link.itemId.toItemId(),
+                    itemKind = ItemKind.EPISODE.serialName,
+                ),
             )
     }
 
@@ -234,7 +237,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
             onContinueClick =
                 dropUnlessResumed {
                     navigate(if (permissionApplicable) PermissionRoute else ServersRoute)
-                }
+                },
         )
     }
     entry<PermissionRoute> {
@@ -297,7 +300,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
                             libraryId = libraryId,
                             libraryName = libraryName,
                             libraryType = libraryType,
-                        )
+                        ),
                     )
                 },
             navigateToMovie = resumedAction { itemId -> navigate(MovieRoute(itemId)) },
@@ -310,7 +313,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
                         CollectionRoute(
                             collectionId = collectionId,
                             collectionName = collectionName,
-                        )
+                        ),
                     )
                 },
         )
@@ -328,7 +331,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
                             libraryId = libraryId,
                             libraryName = libraryName,
                             libraryType = libraryType,
-                        )
+                        ),
                     )
                 },
             navigateToMovie = resumedAction { itemId -> navigate(MovieRoute(itemId)) },
@@ -339,7 +342,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
                         CollectionRoute(
                             collectionId = collectionId,
                             collectionName = collectionName,
-                        )
+                        ),
                     )
                 },
         )
@@ -366,7 +369,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
                             mediaSourceId = mediaSourceId,
                             // CE (#412): Restart on the movie page.
                             startFromBeginning = startFromBeginning,
-                        )
+                        ),
                     )
                 },
             navigateToPerson =
@@ -398,7 +401,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
                             itemId = itemId,
                             itemKind = ItemKind.SERIES.serialName,
                             shuffle = shuffle,
-                        )
+                        ),
                     )
                 },
             navigateToPerson =
@@ -477,7 +480,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
     }
     entry<LicensesRoute> {
         LicensesScreen(
-            navigateToLicense = resumedAction { uniqueId -> navigate(LicenseRoute(uniqueId)) }
+            navigateToLicense = resumedAction { uniqueId -> navigate(LicenseRoute(uniqueId)) },
         )
     }
     entry<LicenseRoute> { key -> LicenseScreen(uniqueId = key.uniqueId) }

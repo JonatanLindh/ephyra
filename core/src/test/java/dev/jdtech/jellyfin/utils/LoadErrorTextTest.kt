@@ -60,7 +60,7 @@ class LoadErrorTextTest {
         // #763: the SDK's own timeout is translated to this in data (SdkErrorsTest).
         val error =
             ServerException.Timeout(
-                ConnectException("Failed to connect to demo.jellyfin.org/203.0.113.7:443")
+                ConnectException("Failed to connect to demo.jellyfin.org/203.0.113.7:443"),
             )
 
         val text = LoadErrorText.reason(error).resource()
@@ -93,7 +93,7 @@ class LoadErrorTextTest {
             IllegalArgumentException(
                 "GET https://example.org/Items?api_key=abc123&userId=1 " +
                     "Authorization: MediaBrowser Client=\"Ephyra\", Token=\"def456\" " +
-                    "X-Emby-Token: ghi789 ApiKey=jkl012"
+                    "X-Emby-Token: ghi789 ApiKey=jkl012",
             )
 
         val shared = LoadErrorText.shareText(error)

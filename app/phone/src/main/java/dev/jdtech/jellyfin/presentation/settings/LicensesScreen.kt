@@ -95,9 +95,9 @@ private fun LicenseDialogBody(library: Library, modifier: Modifier) {
                                 LinkAnnotation.Url(
                                     url,
                                     TextLinkStyles(
-                                        SpanStyle(textDecoration = TextDecoration.Underline)
+                                        SpanStyle(textDecoration = TextDecoration.Underline),
                                     ),
-                                )
+                                ),
                             ) {
                                 append(url)
                             }

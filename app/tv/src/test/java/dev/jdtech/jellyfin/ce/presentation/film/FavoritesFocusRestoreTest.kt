@@ -90,7 +90,7 @@ class FavoritesFocusRestoreTest {
                             name = UiText.StringResource(CoreR.string.episodes_label),
                             items = episodes,
                         ),
-                    )
+                    ),
             )
         setUpFavorites(state)
         waitForIdle()
@@ -114,7 +114,7 @@ class FavoritesFocusRestoreTest {
                             name = UiText.StringResource(CoreR.string.episodes_label),
                             items = episodes,
                         ),
-                    )
+                    ),
             )
         setUpFavorites(state)
         waitForIdle()
@@ -142,8 +142,8 @@ class FavoritesFocusRestoreTest {
         onNode(hasText("You have no favorites")).assertIsDisplayed()
         onNode(
                 hasText(
-                    "Select the heart icon on any movie, show, or episode to add it to your favorites."
-                )
+                    "Select the heart icon on any movie, show, or episode to add it to your favorites.",
+                ),
             )
             .assertIsDisplayed()
     }

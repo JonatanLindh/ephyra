@@ -76,7 +76,7 @@ class SyncWorkerRunTest {
                 currentServerAddressId = ADDRESS_ID,
                 currentUserId = USER_ID,
                 type = type,
-            )
+            ),
         )
         database.insertServerAddress(ServerAddressEntity(ADDRESS_ID, SERVER.toServerId(), ADDRESS))
         database.insertUser(
@@ -85,7 +85,7 @@ class SyncWorkerRunTest {
                 name = "User",
                 serverId = SERVER.toServerId(),
                 accessToken = TOKEN,
-            )
+            ),
         )
     }
 
@@ -106,7 +106,7 @@ class SyncWorkerRunTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
     }
 
@@ -121,7 +121,7 @@ class SyncWorkerRunTest {
                 playbackPositionTicks = LOCAL_POSITION,
                 toBeSynced = true,
                 lastPlayedDate = epochMillisOf(LOCAL_PLAYED),
-            )
+            ),
         )
     }
 
@@ -135,7 +135,7 @@ class SyncWorkerRunTest {
                         favorite = false,
                         playbackPositionTicks = SERVER_POSITION,
                         lastPlayedDate = lastPlayed,
-                    )
+                    ),
             )
     }
 
@@ -162,7 +162,7 @@ class SyncWorkerRunTest {
                                 PlaybackEvents(),
                                 DataChangeEvents(),
                             )
-                    }
+                    },
                 )
                 .build()
         worker.doWork()

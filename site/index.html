@@ -279,6 +279,17 @@
       </div>
 
       <div class="cards reveal">
+        <div class="card" id="fdroid">
+          <h3>F-Droid</h3>
+          <p>Add Ephyra's repository to <a href="https://f-droid.org/">F-Droid</a> once, and F-Droid installs Ephyra and its updates. It has the stable <strong>libre</strong> builds of the latest two releases for phones, tablets and Android TV, the same files as on GitHub. The Ephyra project runs it, not F-Droid.</p>
+          <p class="qr"><a href="https://midasvo.nl/ephyra/fdroid/repo?fingerprint=F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43"><img src="images/fdroid-qr.svg" alt="QR code that adds the Ephyra repository to F-Droid" width="196" height="196"></a></p>
+          <p>On a device with F-Droid, <a href="fdroidrepos://midasvo.nl/ephyra/fdroid/repo?fingerprint=F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43">this link opens F-Droid with the repository filled in</a>. From another screen, scan the QR code with F-Droid's own scanner (<strong>Settings</strong>, <strong>Repositories</strong>, <strong>+</strong>). Or add it by hand there:</p>
+          <table>
+            <tr><th>Address</th><td><code>https://midasvo.nl/ephyra/fdroid/repo</code></td></tr>
+            <tr><th>Fingerprint (SHA-256)</th><td><code>F9E7402317205E310A9A56B005D99B6CD916A9FEE08F6D28067678E2D4BEEC43</code></td></tr>
+          </table>
+          <p>Using Google Cast? Stay with the proprietary APK: an update from this repository is libre and installs over it without Cast. On Android TV, F-Droid picks the TV build by itself.</p>
+        </div>
         <div class="card">
           <h3>Obtainium</h3>
           <p>Add <code>https://github.com/midasvo/ephyra</code> in <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>. Leave <strong>Include prereleases</strong> off and set <strong>Filter APKs by regular expression</strong>. A release has more than one APK, so without a filter Obtainium asks which one to install. On the device itself, <a href="obtainium://add/https://github.com/midasvo/ephyra">this link opens Obtainium with the address filled in</a>.</p>
@@ -296,7 +307,7 @@
         </div>
         <div class="card">
           <h3>Stores</h3>
-          <p><strong>F-Droid:</strong> <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048">submitted</a>, waiting for review. The build is reproducible and verified against the GitHub APKs, so once listed you can switch sources without reinstalling.</p>
+          <p><strong>F-Droid:</strong> through <a href="#fdroid">Ephyra's repository</a>. Ephyra is also <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048">submitted</a> to F-Droid's own catalogue, waiting for review; that build is verified against the GitHub APKs, so it would update the same install.</p>
           <p><strong>Google Play:</strong> in a closed test, and <a href="https://github.com/midasvo/ephyra#testers-wanted-for-google-play">you can join</a>. Google asks for at least 12 testers for 14 days before a public release. Phones get proprietary, Android TV gets libre.</p>
           <p><strong>Amazon Appstore:</strong> coming, with libre.</p>
         </div>
@@ -346,7 +357,7 @@
         </div>
         <div class="card">
           <h3>Is Ephyra on Google Play or F-Droid?</h3>
-          <p>Not publicly yet. On Google Play it is in a closed test that <a href="https://github.com/midasvo/ephyra#testers-wanted-for-google-play">you can join</a>; the F-Droid submission is waiting for review. Until then, install it with Obtainium or from the releases page on GitHub; see <a href="#install">Install</a>.</p>
+          <p>On F-Droid, yes: add <a href="#fdroid">Ephyra's repository</a> and F-Droid installs it and its updates. The submission to F-Droid's own catalogue is still waiting for review. On Google Play it is in a closed test that <a href="https://github.com/midasvo/ephyra#testers-wanted-for-google-play">you can join</a>. Obtainium and the releases page on GitHub work too; see <a href="#install">Install</a>.</p>
         </div>
         <div class="card">
           <h3>Is it free, and what does it collect?</h3>

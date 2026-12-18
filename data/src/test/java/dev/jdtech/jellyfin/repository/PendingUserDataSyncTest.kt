@@ -81,7 +81,7 @@ class PendingUserDataSyncTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         database.insertUserData(userData(movieId, positionTicks, toBeSynced))
     }
@@ -403,7 +403,7 @@ class PendingUserDataSyncTest {
                 status = "",
                 productionYear = null,
                 endDate = null,
-            )
+            ),
         )
         database.insertUserData(userData(showId, 0L, toBeSynced = true))
 

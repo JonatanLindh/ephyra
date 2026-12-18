@@ -144,13 +144,13 @@ class ServerConnectorsTest {
     fun `discovery finds the servers of every connector`() = runBlocking {
         val jellyfin =
             FakeConnector(
-                discovered = listOf(DiscoveredServer("1".toServerId(), "Home", ADDRESS))
+                discovered = listOf(DiscoveredServer("1".toServerId(), "Home", ADDRESS)),
             ) {
                 found("jellyfin")
             }
         val emby =
             FakeConnector(
-                discovered = listOf(DiscoveredServer("2".toServerId(), "Cabin", "http://cabin"))
+                discovered = listOf(DiscoveredServer("2".toServerId(), "Cabin", "http://cabin")),
             ) {
                 found("emby")
             }

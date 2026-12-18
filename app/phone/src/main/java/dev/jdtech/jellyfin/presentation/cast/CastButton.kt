@@ -134,7 +134,7 @@ internal fun CastIcon(
             painter =
                 painterResource(
                     if (state == CastButtonState.CONNECTED) CoreR.drawable.ic_cast_connected
-                    else CoreR.drawable.ic_cast
+                    else CoreR.drawable.ic_cast,
                 ),
             contentDescription = null,
             tint = if (state == CastButtonState.CONNECTED) connectedTint else restingTint,

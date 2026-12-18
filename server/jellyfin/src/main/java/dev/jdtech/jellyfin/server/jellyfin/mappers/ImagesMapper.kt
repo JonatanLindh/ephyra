@@ -50,7 +50,7 @@ internal fun BaseItemDto.toItemImages(baseUrl: String): ItemImages {
             baseUri
                 .buildUpon()
                 .appendEncodedPath(
-                    "items/${parentBackdropItemId ?: seriesId}/Images/${ImageType.BACKDROP}/0"
+                    "items/${parentBackdropItemId ?: seriesId}/Images/${ImageType.BACKDROP}/0",
                 )
                 .appendQueryParameter("tag", tag)
                 .build()
@@ -90,7 +90,7 @@ internal fun BaseItemDto.toItemImages(baseUrl: String): ItemImages {
                 baseUri
                     .buildUpon()
                     .appendEncodedPath(
-                        "items/${parentThumbItemId ?: seriesId}/Images/${ImageType.THUMB}"
+                        "items/${parentThumbItemId ?: seriesId}/Images/${ImageType.THUMB}",
                     )
                     .appendQueryParameter("tag", tag)
                     .build()

@@ -53,8 +53,8 @@ class DolbyVisionBaseLayerTest {
         assertFalse(DolbyVisionBaseLayer.isProfile7(dolbyVision("dvhe.05.06")))
         assertFalse(
             DolbyVisionBaseLayer.isProfile7(
-                profile7.buildUpon().setSampleMimeType(MimeTypes.VIDEO_H265).build()
-            )
+                profile7.buildUpon().setSampleMimeType(MimeTypes.VIDEO_H265).build(),
+            ),
         )
     }
 
@@ -109,7 +109,7 @@ class DolbyVisionBaseLayerTest {
     private fun extract(playsProfile7: Boolean, output: RecordingOutput, video: Format) {
         val factory =
             DolbyVisionBaseLayer.Factory(
-                ExtractorsFactory { arrayOf(FakeExtractor(video, audio)) }
+                ExtractorsFactory { arrayOf(FakeExtractor(video, audio)) },
             ) {
                 playsProfile7
             }

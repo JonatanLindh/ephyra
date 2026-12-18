@@ -131,7 +131,7 @@ class SubtitleOffsetRenderer(
 
     override fun supportsResetPositionWithoutKeyFrameReset(positionUs: Long): Boolean =
         super.supportsResetPositionWithoutKeyFrameReset(
-            adjust(positionUs, subtitleDelayUsProvider())
+            adjust(positionUs, subtitleDelayUsProvider()),
         )
 
     /** Replays the cues that may still be showing at [rendererPositionUs]. */

@@ -106,7 +106,7 @@ internal class JellyfinUserDataSync(
                     itemId = itemId.toUuid(),
                     positionTicks = positionTicks,
                     failed = false,
-                )
+                ),
             )
         }
     }

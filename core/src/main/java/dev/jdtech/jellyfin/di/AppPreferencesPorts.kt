@@ -290,7 +290,7 @@ abstract class AppPreferencesPortsModule {
 
     @Binds
     abstract fun bindCurrentServerSelection(
-        impl: AppPreferencesCurrentServerId
+        impl: AppPreferencesCurrentServerId,
     ): CurrentServerSelection
 
     @Binds abstract fun bindNextUpMaxDays(impl: AppPreferencesNextUpMaxDays): NextUpMaxDays
@@ -299,19 +299,19 @@ abstract class AppPreferencesPortsModule {
 
     @Binds
     abstract fun bindExternalRatingsSettings(
-        impl: AppPreferencesExternalRatingsSettings
+        impl: AppPreferencesExternalRatingsSettings,
     ): ExternalRatingsSettings
 
     @Binds abstract fun bindPlayerSettings(impl: AppPreferencesPlayerSettings): PlayerSettings
 
     @Binds
     abstract fun bindStillWatchingSettings(
-        impl: AppPreferencesStillWatchingSettings
+        impl: AppPreferencesStillWatchingSettings,
     ): StillWatchingSettings
 
     @Binds
     abstract fun bindMediaSegmentSettings(
-        impl: AppPreferencesMediaSegmentSettings
+        impl: AppPreferencesMediaSegmentSettings,
     ): MediaSegmentSettings
 
     @Binds

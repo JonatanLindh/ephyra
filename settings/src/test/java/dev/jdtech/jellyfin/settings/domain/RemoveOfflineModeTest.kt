@@ -68,7 +68,7 @@ class RemoveOfflineModeTest {
                         "contains" -> stored.containsKey(args!![0])
                         else -> error("not expected: ${method.name}")
                     }
-                } as SharedPreferences
+                } as SharedPreferences,
             )
             .removeOfflineMode()
 

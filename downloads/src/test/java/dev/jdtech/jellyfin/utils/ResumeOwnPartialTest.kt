@@ -150,7 +150,7 @@ class ResumeOwnPartialTest {
                         height = null,
                         width = null,
                         videoDoViTitle = null,
-                    )
+                    ),
                 ),
         )
 
@@ -174,7 +174,7 @@ class ResumeOwnPartialTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         for ((source, downloadId) in listOf(firstSource to FIRST_ID, secondSource to SECOND_ID)) {
             database.insertSource(
@@ -188,7 +188,7 @@ class ResumeOwnPartialTest {
                             .apply { writeText("part") }
                             .absolutePath,
                     downloadId = downloadId,
-                )
+                ),
             )
         }
     }
@@ -262,7 +262,7 @@ class ResumeOwnPartialTest {
                         width = null,
                         videoDoViTitle = null,
                         downloadId = downloadId,
-                    )
+                    ),
                 )
             }
             val item = downloader.getActiveDownloads().first().item

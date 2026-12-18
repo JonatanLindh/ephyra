@@ -173,7 +173,7 @@ fun FilmSearchBar(
                                     .fillMaxWidth()
                             } else {
                                 Modifier
-                            }
+                            },
                         )
                         .focusRequester(focusRequester)
                         .onPreviewKeyEvent { event ->

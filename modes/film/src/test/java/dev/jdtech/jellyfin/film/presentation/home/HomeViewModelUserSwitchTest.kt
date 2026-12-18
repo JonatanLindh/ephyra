@@ -403,7 +403,7 @@ class HomeViewModelUserSwitchTest {
                 "getServerInfo" -> throw IOException("not needed here")
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -416,7 +416,7 @@ class HomeViewModelUserSwitchTest {
                 "observeCurrentUser" -> currentUser
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }

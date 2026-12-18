@@ -121,7 +121,7 @@ fun AboutScreen(
                     findroidVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                     findroidBuildType = BuildConfig.BUILD_TYPE,
                     target = ExportTarget.Share,
-                )
+                ),
             )
         },
         onCopyDeviceProfile = {
@@ -130,7 +130,7 @@ fun AboutScreen(
                     findroidVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                     findroidBuildType = BuildConfig.BUILD_TYPE,
                     target = ExportTarget.Clipboard,
-                )
+                ),
             )
         },
     )
@@ -208,7 +208,7 @@ private fun AboutScreenLayout(
                                 title = stringResource(SettingsR.string.about_report_problem),
                                 summary =
                                     stringResource(
-                                        SettingsR.string.about_report_problem_summary_phone
+                                        SettingsR.string.about_report_problem_summary_phone,
                                     ),
                                 onClick = {
                                     openUri(
@@ -216,7 +216,7 @@ private fun AboutScreenLayout(
                                             info = info,
                                             jellyfinVersion = state.server?.jellyfinVersion,
                                             isTv = false,
-                                        )
+                                        ),
                                     )
                                 },
                             )

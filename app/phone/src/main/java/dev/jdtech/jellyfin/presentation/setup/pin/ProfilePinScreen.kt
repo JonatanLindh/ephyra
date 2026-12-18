@@ -117,7 +117,7 @@ private fun ProfilePinLayout(
                     // The settings cap (4-design.md §12), centred as on the Settings screen.
                     .wrapContentWidth()
                     .widthIn(max = Layout.settingsMaxWidth)
-                    .testTag("ce_profile_pin_settings")
+                    .testTag("ce_profile_pin_settings"),
         ) {
             ListItem(
                 headlineContent = {
@@ -128,8 +128,8 @@ private fun ProfilePinLayout(
                                 ProfileLockType.PATTERN ->
                                     SetupR.string.ce_profile_lock_status_pattern
                                 null -> SetupR.string.ce_profile_lock_status_off
-                            }
-                        )
+                            },
+                        ),
                     )
                 },
                 supportingContent = { Text(stringResource(SetupR.string.ce_profile_lock_summary)) },
@@ -139,7 +139,7 @@ private fun ProfilePinLayout(
                         painter =
                             painterResource(
                                 if (lockType != null) CoreR.drawable.ic_lock
-                                else CoreR.drawable.ic_unlock
+                                else CoreR.drawable.ic_unlock,
                             ),
                         contentDescription = null,
                     )
@@ -168,7 +168,7 @@ private fun ProfilePinLayout(
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                 PinActionItem(
                     if (lockType == ProfileLockType.PATTERN) SetupR.string.ce_profile_pattern_change
-                    else SetupR.string.ce_profile_pin_change
+                    else SetupR.string.ce_profile_pin_change,
                 ) {
                     onAction(ProfilePinSettingsAction.OnChangeClick)
                 }
@@ -208,7 +208,7 @@ private fun ProfilePinLayout(
             if (step is PinStep.Current) {
                 stringResource(
                     if (pattern) SetupR.string.ce_profile_pattern_forgot
-                    else SetupR.string.ce_profile_pin_forgot
+                    else SetupR.string.ce_profile_pin_forgot,
                 )
             } else {
                 null
@@ -269,16 +269,16 @@ private fun LockTypeItem(
             Text(
                 stringResource(
                     if (pattern) SetupR.string.ce_profile_lock_type_pattern
-                    else SetupR.string.ce_profile_pin_label
-                )
+                    else SetupR.string.ce_profile_pin_label,
+                ),
             )
         },
         supportingContent = {
             Text(
                 stringResource(
                     if (pattern) SetupR.string.ce_profile_pattern_too_short
-                    else SetupR.string.ce_profile_lock_type_pin_summary
-                )
+                    else SetupR.string.ce_profile_lock_type_pin_summary,
+                ),
             )
         },
         leadingContent = {
@@ -323,7 +323,7 @@ private fun ProfilePinLayoutPreview() {
         ProfilePinLayout(
             state =
                 ProfilePinSettingsState(
-                    user = dummyUser.copy(pinHash = "x", pinSalt = "y", lockType = "pattern")
+                    user = dummyUser.copy(pinHash = "x", pinSalt = "y", lockType = "pattern"),
                 ),
             onAction = {},
         )

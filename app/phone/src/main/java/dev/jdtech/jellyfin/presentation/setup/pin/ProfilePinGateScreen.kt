@@ -142,7 +142,7 @@ private fun PinGateContent(
             text =
                 stringResource(
                     if (pattern) SetupR.string.ce_profile_pattern_forgot
-                    else SetupR.string.ce_profile_pin_forgot
+                    else SetupR.string.ce_profile_pin_forgot,
                 ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

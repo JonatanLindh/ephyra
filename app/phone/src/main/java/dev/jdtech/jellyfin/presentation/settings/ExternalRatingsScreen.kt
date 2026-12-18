@@ -155,7 +155,7 @@ private fun ExternalRatingsScreenLayout(
                         onClick = {
                             // No browser to open it in: the text says where to go anyway.
                             runCatching { uriHandler.openUri(MDBLIST_KEY_URL) }
-                        }
+                        },
                     ) {
                         Text(stringResource(SettingsR.string.ce_external_ratings_get_key))
                     }

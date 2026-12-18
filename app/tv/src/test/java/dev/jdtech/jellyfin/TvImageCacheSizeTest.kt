@@ -17,7 +17,7 @@ class TvImageCacheSizeTest {
     private val preferences =
         AppPreferences(
             ApplicationProvider.getApplicationContext<Application>()
-                .getSharedPreferences("test", Context.MODE_PRIVATE)
+                .getSharedPreferences("test", Context.MODE_PRIVATE),
         )
 
     @Test

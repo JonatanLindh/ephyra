@@ -488,9 +488,9 @@ private fun SeasonBackdrop(season: Season) {
                             MaterialTheme.colorScheme.surface,
                             Color.Black.copy(alpha = .85f),
                             Color.Transparent,
-                        )
-                    )
-                )
+                        ),
+                    ),
+                ),
     )
     Box(
         modifier =
@@ -499,8 +499,8 @@ private fun SeasonBackdrop(season: Season) {
                     Brush.verticalGradient(
                         0.5f to Color.Transparent,
                         1f to Color.Black.copy(alpha = .9f),
-                    )
-                )
+                    ),
+                ),
     )
 }
 
@@ -588,8 +588,8 @@ private fun EpisodeDetails(
                 Text(
                     text =
                         stringResource(
-                            id = if (inProgress) CoreR.string.resume else CoreR.string.play
-                        )
+                            id = if (inProgress) CoreR.string.resume else CoreR.string.play,
+                        ),
                 )
             }
             // CE (#660): a reload on wake can end the progress under Restart.
@@ -619,7 +619,7 @@ private fun EpisodeDetails(
                 onClick = {
                     onAction(
                         if (episode.played) EpisodeAction.UnmarkAsPlayed
-                        else EpisodeAction.MarkAsPlayed
+                        else EpisodeAction.MarkAsPlayed,
                     )
                 },
                 // Watched and Favourite act on the full episode: wait until it's there.
@@ -632,7 +632,7 @@ private fun EpisodeDetails(
                         stringResource(
                             id =
                                 if (episode.played) CoreR.string.unmark_as_played
-                                else CoreR.string.mark_as_played
+                                else CoreR.string.mark_as_played,
                         ),
                     tint =
                         if (episode.played) MaterialTheme.colorScheme.tertiary
@@ -644,7 +644,7 @@ private fun EpisodeDetails(
                 onClick = {
                     onAction(
                         if (episode.favorite) EpisodeAction.UnmarkAsFavorite
-                        else EpisodeAction.MarkAsFavorite
+                        else EpisodeAction.MarkAsFavorite,
                     )
                 },
                 enabled = loaded != null,
@@ -655,13 +655,13 @@ private fun EpisodeDetails(
                         painterResource(
                             id =
                                 if (episode.favorite) CoreR.drawable.ic_heart_filled
-                                else CoreR.drawable.ic_heart
+                                else CoreR.drawable.ic_heart,
                         ),
                     contentDescription =
                         stringResource(
                             id =
                                 if (episode.favorite) CoreR.string.remove_from_favorites
-                                else CoreR.string.add_to_favorites
+                                else CoreR.string.add_to_favorites,
                         ),
                     tint =
                         if (episode.favorite) MaterialTheme.colorScheme.tertiary
@@ -820,7 +820,7 @@ private fun EpisodeRowCard(
                                 .height(4.dp)
                                 .width((EPISODE_CARD_WIDTH - 16.dp) * progress)
                                 .clip(MaterialTheme.shapes.extraSmall)
-                                .background(MaterialTheme.colorScheme.primary)
+                                .background(MaterialTheme.colorScheme.primary),
                     )
                 }
             }

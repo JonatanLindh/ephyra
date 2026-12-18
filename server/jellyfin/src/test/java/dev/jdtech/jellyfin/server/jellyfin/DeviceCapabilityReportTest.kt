@@ -68,7 +68,7 @@ class DeviceCapabilityReportTest {
                                 container = "mp4",
                                 videoCodec = "h264",
                                 audioCodec = "aac",
-                            )
+                            ),
                         ),
                     transcodingProfiles = emptyList(),
                     containerProfiles = emptyList(),
@@ -119,7 +119,7 @@ class DeviceCapabilityReportTest {
                             containerProfiles = emptyList(),
                             codecProfiles = emptyList(),
                             subtitleProfiles = emptyList(),
-                        )
+                        ),
                 )
 
         val json = DeviceCapabilityReportBuilder.toJson(withId)
@@ -196,7 +196,7 @@ class DeviceCapabilityReportTest {
                             videoCodecProfiles = sortedMapOf("hevc" to listOf("Main 10", "Main")),
                             audioCodecs = listOf("ac3", "aac"),
                             dolbyVisionProfiles = emptyMap(),
-                        )
+                        ),
                 )
 
         // Builder.build() sorts inside the report; toJson alone preserves caller
@@ -212,7 +212,7 @@ class DeviceCapabilityReportTest {
                             },
                         audioCodecs = report.probedCodecs.audioCodecs.sorted(),
                         dolbyVisionProfiles = report.probedCodecs.dolbyVisionProfiles,
-                    )
+                    ),
             )
         val json = DeviceCapabilityReportBuilder.toJson(sorted)
 

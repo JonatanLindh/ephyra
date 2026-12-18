@@ -57,7 +57,7 @@ constructor(private val repository: SetupRepository, private val profileLock: Pr
                     serverName = server.name,
                     currentUserId = server.currentUserId,
                     pinPrompt = _state.value.pinPrompt,
-                )
+                ),
             )
 
             // #769: a server type that lists no users is not asked for them.
@@ -80,7 +80,7 @@ constructor(private val repository: SetupRepository, private val profileLock: Pr
                     _state.value.copy(
                         users = refreshed,
                         publicUsers = publicUsers.filterNot { userIds.contains(it.id) },
-                    )
+                    ),
                 )
             } catch (e: CancellationException) {
                 throw e

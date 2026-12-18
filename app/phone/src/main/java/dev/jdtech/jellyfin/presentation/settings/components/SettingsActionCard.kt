@@ -66,7 +66,7 @@ private fun SettingsActionCardPreview() {
                 PreferenceAction(
                     nameStringResource = SettingsR.string.settings_clear_cache_title,
                     descriptionStringRes = SettingsR.string.settings_clear_cache_summary,
-                )
+                ),
         )
     }
 }

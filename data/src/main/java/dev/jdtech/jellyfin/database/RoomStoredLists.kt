@@ -121,7 +121,7 @@ internal class RoomStoredLists(private val database: ServerDatabaseDao) : Stored
                 .values
                 .map { episodes ->
                     episodes.sortedWith(
-                        compareBy<EpisodeEntity>({ it.parentIndexNumber }, { it.indexNumber })
+                        compareBy<EpisodeEntity>({ it.parentIndexNumber }, { it.indexNumber }),
                     )
                 }
         return RoomStoredRows(WatchRows.nextUp(shows) { states[it.id] }) { episodes, user ->

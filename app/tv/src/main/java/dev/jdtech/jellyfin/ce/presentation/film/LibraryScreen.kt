@@ -225,7 +225,7 @@ internal fun LibraryScreenLayout(
                                 painter =
                                     painterResource(
                                         if (state.filterWatched) CoreR.drawable.ic_eye_off
-                                        else CoreR.drawable.ic_eye
+                                        else CoreR.drawable.ic_eye,
                                     ),
                                 contentDescription = stringResource(CoreR.string.toggle_watched),
                                 modifier = Modifier.size(ButtonDefaults.IconSize),
@@ -255,7 +255,7 @@ internal fun LibraryScreenLayout(
                         // Not loaded yet, for example right after a jump.
                         ItemCardSkeleton(
                             modifier =
-                                Modifier.focusPosition(focusPosition, ROW_ITEMS, i).focusable()
+                                Modifier.focusPosition(focusPosition, ROW_ITEMS, i).focusable(),
                         )
                     } else {
                         ItemCard(
@@ -489,7 +489,7 @@ private fun ItemCardSkeleton(modifier: Modifier = Modifier) {
                 Modifier.fillMaxWidth()
                     .aspectRatio(0.66f)
                     .clip(MaterialTheme.shapes.small)
-                    .background(MaterialTheme.colorScheme.surface)
+                    .background(MaterialTheme.colorScheme.surface),
         )
         Spacer(modifier = Modifier.height(MaterialTheme.spacings.small))
         Spacer(modifier = Modifier.height(40.dp))

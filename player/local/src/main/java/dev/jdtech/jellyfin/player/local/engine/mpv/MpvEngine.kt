@@ -50,14 +50,14 @@ constructor(private val application: Application, private val appPreferences: Ap
                 .setTrackSelectionParameters(trackSelector.parameters)
                 .setSeekBackIncrementMs(appPreferences.getValue(appPreferences.playerSeekBackInc))
                 .setSeekForwardIncrementMs(
-                    appPreferences.getValue(appPreferences.playerSeekForwardInc)
+                    appPreferences.getValue(appPreferences.playerSeekForwardInc),
                 )
                 .setPauseAtEndOfMediaItems(true)
                 .setVideoOutput(appPreferences.getValue(appPreferences.playerMpvVo))
                 .setAudioOutput(appPreferences.getValue(appPreferences.playerMpvAo))
                 .setHwDec(hwdec)
                 .setMatchRefreshRate(
-                    appPreferences.getValue(appPreferences.playerTvMatchRefreshRate)
+                    appPreferences.getValue(appPreferences.playerTvMatchRefreshRate),
                 )
                 .setSubtitleOptions(appPreferences.mpvSubtitleOptions())
                 // CE (#711): the subtitle files go over the API's client, as on ExoPlayer.

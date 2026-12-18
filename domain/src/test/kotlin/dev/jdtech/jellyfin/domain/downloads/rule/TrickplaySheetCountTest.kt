@@ -16,7 +16,7 @@ class TrickplaySheetCountTest {
                 thumbnailCount = thumbnails,
                 interval = 10_000,
                 bandwidth = 0,
-            )
+            ),
         )
 
     @Test

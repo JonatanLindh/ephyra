@@ -219,13 +219,12 @@ filed for **re-implement**, the checks, and the PR.
   - `AppPreferences.playerMpvAo` = `audiotrack` (upstream: `aaudio`). Reverting it reintroduces
     the mpv seek/track-switch video freeze — issue #52, upstream #1246, mpv-android#1283 (open).
     `MPVPlayer`'s constructor and Builder defaults mirror it.
-  - The **ktfmt formatter** = `0.62`: `ktfmt-formatter` in `gradle/libs.versions.toml`, forced
-    onto the plugin's `ktfmt` configuration in the root `build.gradle.kts`. The ktfmt Gradle
-    plugin itself is on upstream's `0.27.0` (the first that sees the sources under AGP 9's
-    built-in Kotlin, #661), but its default formatter, 0.64, formats the whole tree differently.
-    Upstream reformatted in `ba318d178` (2026-11-21). Moving Ephyra's formatter is a PR of its
-    own with a tree-wide `ktfmtFormat`, never part of a sync. Plugin 0.28.0 needs ktfmt 0.65 and can't run 0.62. `ktfmtCheckCoverage` (under
-    `ktfmtCheck`) fails if a plugin change leaves Kotlin files unchecked again.
+  - **ktfmt**: Ephyra uses the formatter that the ktfmt Gradle plugin brings (`ktfmt` in
+    `gradle/libs.versions.toml`) and reformatted the tree with plugin 0.29.0. An upstream
+    file that comes in formatted differently gets `ktfmtFormat` in the sync PR. A plugin bump
+    that changes the formatting is a PR of its own with a tree-wide `ktfmtFormat`, never part
+    of a sync. `ktfmtCheckCoverage` (under `ktfmtCheck`) fails if a plugin change leaves Kotlin
+    files unchecked again.
   - **JDK 21** — `Versions.JAVA` = `JavaLanguageVersion.of(21)` in `buildSrc/.../Versions.kt` and
     `java-version: 21` in every `.github/workflows/*` (upstream: 17, since `1d5081d6`). Local dev
     machines only have JDK 21 and toolchain auto-provisioning isn't configured, so taking 17

@@ -413,7 +413,8 @@ private fun HomeRowContent(
             style = MaterialTheme.typography.titleLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.height(ROW_TITLE_HEIGHT).padding(horizontal = TvSafeArea.horizontal),
+            modifier =
+                Modifier.height(ROW_TITLE_HEIGHT).padding(horizontal = TvSafeArea.horizontal),
         )
         Spacer(modifier = Modifier.height(MaterialTheme.spacings.small))
         LazyRow(

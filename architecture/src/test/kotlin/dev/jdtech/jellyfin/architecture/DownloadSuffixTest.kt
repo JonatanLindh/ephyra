@@ -43,7 +43,7 @@ class DownloadSuffixTest {
         assertTrue(SUFFIX_LITERAL.containsMatchIn(code("""val a = path.endsWith(".download")""")))
         assertTrue(SUFFIX_LITERAL.containsMatchIn(code("""val b = "downloads/${'$'}x.download"""")))
         assertTrue(
-            SUFFIX_LITERAL.containsMatchIn(code("""@Query("WHERE path LIKE '%.download'")"""))
+            SUFFIX_LITERAL.containsMatchIn(code("""@Query("WHERE path LIKE '%.download'")""")),
         )
         assertTrue(SUFFIX_LITERAL.containsMatchIn(code("""val c = p.removeSuffix(".download")""")))
         assertEquals(false, SUFFIX_LITERAL.containsMatchIn(code("// path.endsWith(\".download\")")))

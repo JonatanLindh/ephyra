@@ -33,7 +33,7 @@ class PlayQueueNextUpTest {
                 ContractLibrary.items.map {
                     if (it.id == episodeId) {
                         (it as Episode).copy(
-                            chapters = listOf(Chapter(0L, "Opening"), Chapter(60_000L, "Part One"))
+                            chapters = listOf(Chapter(0L, "Opening"), Chapter(60_000L, "Part One")),
                         )
                     } else it
                 }

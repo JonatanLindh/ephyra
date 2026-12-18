@@ -86,7 +86,7 @@ fun TvSelectionDialog(
                                     .then(
                                         if (index == initial)
                                             Modifier.focusRequester(focusRequester)
-                                        else Modifier
+                                        else Modifier,
                                     ),
                         )
                     }

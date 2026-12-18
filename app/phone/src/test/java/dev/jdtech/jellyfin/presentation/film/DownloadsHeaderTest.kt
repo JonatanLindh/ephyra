@@ -48,7 +48,7 @@ class DownloadsHeaderTest {
                     DownloadStageView.FAILED,
                     DownloadStageView.FAILED,
                     DownloadStageView.FAILED,
-                )
+                ),
             )
 
             onNodeWithText("$downloading · 2 · 3 failed").assertIsDisplayed()
@@ -82,12 +82,12 @@ class DownloadsHeaderTest {
                                     ActiveDownload(
                                         item =
                                             dummyEpisode.copy(
-                                                id = UUID.randomUUID().toString().toItemId()
+                                                id = UUID.randomUUID().toString().toItemId(),
                                             ),
                                         progress = DownloadProgress(stage = status),
                                         downloadId = 1L,
                                     )
-                                }
+                                },
                         ),
                     onItemClick = {},
                     onShowClick = {},

@@ -131,7 +131,7 @@ class OtherServersCopyTest {
                 name = "Original",
                 type = ItemSourceType.LOCAL,
                 path = file.absolutePath,
-            )
+            ),
         )
         return file
     }
@@ -152,7 +152,7 @@ class OtherServersCopyTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         return storeSource(movieId)
     }
@@ -171,7 +171,7 @@ class OtherServersCopyTest {
                 status = "Continuing",
                 productionYear = 2018,
                 endDate = null,
-            )
+            ),
         )
         database.insertSeason(
             SeasonEntity(
@@ -181,7 +181,7 @@ class OtherServersCopyTest {
                 seriesName = "Bluey",
                 overview = "",
                 indexNumber = 1,
-            )
+            ),
         )
         database.insertEpisode(
             EpisodeEntity(
@@ -199,7 +199,7 @@ class OtherServersCopyTest {
                 premiereDate = null,
                 communityRating = null,
                 chapters = null,
-            )
+            ),
         )
         return storeSource(id)
     }
@@ -213,7 +213,7 @@ class OtherServersCopyTest {
                 favorite = false,
                 playbackPositionTicks = 1_200_000_000L,
                 toBeSynced = toBeSynced,
-            )
+            ),
         )
 
     @Test

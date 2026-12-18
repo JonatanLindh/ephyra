@@ -119,7 +119,7 @@ class ActiveServerTest {
 
         val MUTABLE_COPY =
             Regex(
-                """(MutableStateFlow|AtomicReference)\s*(<\s*ActiveServer\b|\(\s*ActiveServer\s*\()|\bvar\s+\w+\s*:\s*ActiveServer\b"""
+                """(MutableStateFlow|AtomicReference)\s*(<\s*ActiveServer\b|\(\s*ActiveServer\s*\()|\bvar\s+\w+\s*:\s*ActiveServer\b""",
             )
         val SWITCH = Regex("""\.switchTo\(""")
         /** `type =` as any named argument of a copy, past one level of parentheses. */

@@ -46,7 +46,7 @@ class DownloadSettingsViewModel(
                             supportedDeviceTypes = listOf(DeviceType.PHONE),
                             backendPreference = appPreferences.downloadWhenRoaming,
                         ),
-                    )
+                    ),
             ),
             PreferenceGroup(
                 preferences =
@@ -85,7 +85,7 @@ class DownloadSettingsViewModel(
                             supportedDeviceTypes = listOf(DeviceType.PHONE),
                             backendPreference = appPreferences.downloadTranscodeDolbyVision,
                         ),
-                    )
+                    ),
             ),
         )
 

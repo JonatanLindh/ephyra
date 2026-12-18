@@ -692,7 +692,7 @@ constructor(
                         mediaSourceId = item.mediaSourceId,
                         audioStreamIndex = audioStreamIndex,
                         maxBitrate = capMbpsToBitsPerSecond(maxBitrateMbps),
-                    )
+                    ),
                 )
                 .firstOrNull()
         }
@@ -729,7 +729,7 @@ constructor(
         val mediaMetadata =
             MediaMetadata(
                     if (isEpisode) MediaMetadata.MEDIA_TYPE_TV_SHOW
-                    else MediaMetadata.MEDIA_TYPE_MOVIE
+                    else MediaMetadata.MEDIA_TYPE_MOVIE,
                 )
                 .apply {
                     putString(MediaMetadata.KEY_TITLE, item.name)
@@ -738,7 +738,7 @@ constructor(
                     item.parentIndexNumber?.let { putInt(MediaMetadata.KEY_SEASON_NUMBER, it) }
                     item.artworkUri?.let {
                         addImage(
-                            WebImage(it.toCastOptimizeImageUri(isEpisodeOrBackdrop = isEpisode))
+                            WebImage(it.toCastOptimizeImageUri(isEpisodeOrBackdrop = isEpisode)),
                         )
                     }
                 }
@@ -874,7 +874,7 @@ constructor(
             superviseCastQueue(
                 onFailure = {
                     Timber.e(it, "Failed to queue the neighbours of ${itemId.asString()}")
-                }
+                },
             ) { insert ->
                 val manager =
                     playlistManager ?: playlistManagers.get().also { playlistManager = it }

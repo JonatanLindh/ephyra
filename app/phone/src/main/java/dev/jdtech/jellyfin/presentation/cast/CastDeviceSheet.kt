@@ -98,7 +98,7 @@ internal fun CastDeviceSheetContent(
             modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(bottom = MaterialTheme.spacings.default)
+                .padding(bottom = MaterialTheme.spacings.default),
     ) {
         when {
             state.availability != CastAvailability.AVAILABLE || serverUnreachable ->
@@ -142,8 +142,8 @@ private fun Unavailable(availability: CastAvailability, serverUnreachable: Boole
                     CoreR.string.ce_cast_unavailable_play_services
                 serverUnreachable -> CoreR.string.ce_cast_unavailable_offline
                 else -> CoreR.string.ce_cast_unavailable_play_services
-            }
-        )
+            },
+        ),
     )
 }
 
@@ -304,7 +304,7 @@ private fun Connected(
             CastIcon(
                 state =
                     if (state.isReconnecting) CastButtonState.CONNECTING
-                    else CastButtonState.CONNECTED
+                    else CastButtonState.CONNECTED,
             )
         }
         Column(modifier = Modifier.weight(1f)) {
@@ -320,7 +320,7 @@ private fun Connected(
                 text =
                     stringResource(
                         if (state.isReconnecting) CoreR.string.ce_cast_reconnecting
-                        else CoreR.string.ce_cast_connected
+                        else CoreR.string.ce_cast_connected,
                     ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.labelMedium,

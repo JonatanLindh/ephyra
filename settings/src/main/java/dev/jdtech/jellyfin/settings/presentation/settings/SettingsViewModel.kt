@@ -25,8 +25,8 @@ class SettingsViewModel @Inject constructor(tree: SettingsTree) : SettingsPageVi
                         pageCategory(
                             SettingsPage.LANGUAGE,
                             iconDrawableId = R.drawable.ic_languages,
-                        )
-                    )
+                        ),
+                    ),
             ),
             PreferenceGroup(
                 preferences =
@@ -34,12 +34,12 @@ class SettingsViewModel @Inject constructor(tree: SettingsTree) : SettingsPageVi
                         pageCategory(
                             SettingsPage.INTERFACE,
                             iconDrawableId = R.drawable.ic_layout_dashboard,
-                        )
-                    )
+                        ),
+                    ),
             ),
             PreferenceGroup(
                 preferences =
-                    listOf(pageCategory(SettingsPage.PLAYER, iconDrawableId = R.drawable.ic_play))
+                    listOf(pageCategory(SettingsPage.PLAYER, iconDrawableId = R.drawable.ic_play)),
             ),
             PreferenceGroup(
                 preferences =
@@ -62,7 +62,7 @@ class SettingsViewModel @Inject constructor(tree: SettingsTree) : SettingsPageVi
                             descriptionStringRes = R.string.ce_settings_profile_pin_summary,
                             iconDrawableId = R.drawable.ic_lock,
                         ),
-                    )
+                    ),
             ),
             PreferenceGroup(
                 preferences =
@@ -71,8 +71,8 @@ class SettingsViewModel @Inject constructor(tree: SettingsTree) : SettingsPageVi
                             R.string.settings_category_servers,
                             SettingsEvent.NavigateToServers,
                             iconDrawableId = R.drawable.ic_server,
-                        )
-                    )
+                        ),
+                    ),
             ),
             PreferenceGroup(
                 preferences =
@@ -81,20 +81,20 @@ class SettingsViewModel @Inject constructor(tree: SettingsTree) : SettingsPageVi
                             SettingsPage.DOWNLOADS,
                             iconDrawableId = R.drawable.ic_download,
                             supportedDeviceTypes = listOf(DeviceType.PHONE),
-                        )
-                    )
+                        ),
+                    ),
             ),
             PreferenceGroup(
                 preferences =
                     listOf(
-                        pageCategory(SettingsPage.NETWORK, iconDrawableId = R.drawable.ic_network)
-                    )
+                        pageCategory(SettingsPage.NETWORK, iconDrawableId = R.drawable.ic_network),
+                    ),
             ),
             PreferenceGroup(
                 preferences =
                     listOf(
-                        pageCategory(SettingsPage.CACHE, iconDrawableId = R.drawable.ic_hard_drive)
-                    )
+                        pageCategory(SettingsPage.CACHE, iconDrawableId = R.drawable.ic_hard_drive),
+                    ),
             ),
         ) +
             // Show the Permissions category only if at least one permission applies on this Android
@@ -107,9 +107,9 @@ class SettingsViewModel @Inject constructor(tree: SettingsTree) : SettingsPageVi
                                 pageCategory(
                                     SettingsPage.PERMISSIONS,
                                     iconDrawableId = R.drawable.ic_shield_check,
-                                )
-                            )
-                    )
+                                ),
+                            ),
+                    ),
                 )
             } else {
                 emptyList()
@@ -122,8 +122,8 @@ class SettingsViewModel @Inject constructor(tree: SettingsTree) : SettingsPageVi
                                 R.string.about,
                                 SettingsEvent.NavigateToAbout,
                                 iconDrawableId = R.drawable.ic_info,
-                            )
-                        )
-                )
+                            ),
+                        ),
+                ),
             )
 }

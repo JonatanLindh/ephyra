@@ -105,7 +105,7 @@ class JellyfinUserDataSyncRequestTest {
                     favorite = true,
                     playbackPositionTicks = 1_800_000_000L,
                     lastPlayedDate = LocalDateTime.of(2026, 11, 20, 20, 15, 0),
-                )
+                ),
             )
 
             val write = server.requests.single()
@@ -132,7 +132,7 @@ class JellyfinUserDataSyncRequestTest {
                 favorite = false,
                 playbackPositionTicks = 0L,
                 lastPlayedDate = null,
-            )
+            ),
         )
 
         assertNull(server.requests.single().json().value("LastPlayedDate"))

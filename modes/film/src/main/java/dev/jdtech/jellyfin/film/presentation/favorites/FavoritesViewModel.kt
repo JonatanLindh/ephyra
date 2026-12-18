@@ -170,7 +170,7 @@ internal constructor(
                     sections = sections,
                     downloadsOnly = result.fromStore,
                     userId = user,
-                )
+                ),
             )
             if (serverAwayReload.retriesAfterStore(result.fromStore)) {
                 storeRetryJob = viewModelScope.launch {

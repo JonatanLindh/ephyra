@@ -94,7 +94,7 @@ constructor(
                         override fun onStart(owner: LifecycleOwner) = monitor.onForeground()
 
                         override fun onStop(owner: LifecycleOwner) = monitor.onBackground()
-                    }
+                    },
                 )
         }
 

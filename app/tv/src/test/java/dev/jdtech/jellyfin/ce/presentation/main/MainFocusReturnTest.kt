@@ -62,7 +62,7 @@ class MainFocusReturnTest {
                         Modifier.size(100.dp)
                             .focusPosition(position, 0, column)
                             .testTag("${prefix}_$column")
-                            .focusable()
+                            .focusable(),
                     )
                 }
             }

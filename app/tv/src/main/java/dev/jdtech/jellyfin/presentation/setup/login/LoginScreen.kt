@@ -186,8 +186,8 @@ internal fun LoginScreenLayout(
                     Text(
                         text =
                             stringResource(
-                                id = dev.jdtech.jellyfin.setup.R.string.edit_text_username_hint
-                            )
+                                id = dev.jdtech.jellyfin.setup.R.string.edit_text_username_hint,
+                            ),
                     )
                 },
                 singleLine = true,
@@ -203,7 +203,7 @@ internal fun LoginScreenLayout(
                         onNext = {
                             passwordEditing.startEditing()
                             defaultKeyboardAction(ImeAction.Next)
-                        }
+                        },
                     ),
                 readOnly = !usernameEditing.editing, // CE
                 isError = state.error != null,
@@ -227,8 +227,8 @@ internal fun LoginScreenLayout(
                     Text(
                         text =
                             stringResource(
-                                id = dev.jdtech.jellyfin.setup.R.string.edit_text_password_hint
-                            )
+                                id = dev.jdtech.jellyfin.setup.R.string.edit_text_password_hint,
+                            ),
                     )
                 },
                 singleLine = true,
@@ -273,7 +273,7 @@ internal fun LoginScreenLayout(
                         Text(
                             text =
                                 stringResource(
-                                    id = dev.jdtech.jellyfin.setup.R.string.login_btn_login
+                                    id = dev.jdtech.jellyfin.setup.R.string.login_btn_login,
                                 ),
                             modifier = Modifier.align(Alignment.Center),
                         )
@@ -288,7 +288,7 @@ internal fun LoginScreenLayout(
                         modifier = Modifier.width(360.dp),
                     ) {
                         HorizontalDivider(
-                            modifier = Modifier.weight(1f).padding(horizontal = 12.dp)
+                            modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
                         )
                         Text(
                             text = stringResource(dev.jdtech.jellyfin.setup.R.string.or),
@@ -296,7 +296,7 @@ internal fun LoginScreenLayout(
                             style = MaterialTheme.typography.bodySmall,
                         )
                         HorizontalDivider(
-                            modifier = Modifier.weight(1f).padding(horizontal = 12.dp)
+                            modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
                         )
                     }
                     Spacer(modifier = Modifier.height(MaterialTheme.spacings.medium))
@@ -310,7 +310,8 @@ internal fun LoginScreenLayout(
                                 if (state.quickConnectCode != null) {
                                     CircularProgressIndicator(
                                         color = LocalContentColor.current,
-                                        modifier = Modifier.size(24.dp).align(Alignment.CenterStart),
+                                        modifier =
+                                            Modifier.size(24.dp).align(Alignment.CenterStart),
                                     )
                                 }
                                 Text(
@@ -320,7 +321,7 @@ internal fun LoginScreenLayout(
                                         } else {
                                             stringResource(
                                                 dev.jdtech.jellyfin.setup.R.string
-                                                    .login_btn_quick_connect
+                                                    .login_btn_quick_connect,
                                             )
                                         },
                                     modifier = Modifier.align(Alignment.Center),

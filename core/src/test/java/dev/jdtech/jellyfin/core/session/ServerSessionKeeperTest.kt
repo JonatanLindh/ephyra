@@ -101,7 +101,7 @@ class ServerSessionKeeperTest {
                 name = "Home",
                 currentServerAddressId = ADDRESS_ID,
                 currentUserId = USER_ID,
-            )
+            ),
         )
         database.insertServerAddress(ServerAddressEntity(ADDRESS_ID, SERVER.toServerId(), ADDRESS))
         database.insertUser(
@@ -110,7 +110,7 @@ class ServerSessionKeeperTest {
                 name = "User",
                 serverId = SERVER.toServerId(),
                 accessToken = TOKEN,
-            )
+            ),
         )
     }
 
@@ -204,7 +204,7 @@ class ServerSessionKeeperTest {
                 name = "Other",
                 serverId = SERVER.toServerId(),
                 accessToken = "other-token",
-            )
+            ),
         )
         database.updateServerCurrentUser(SERVER.toServerId(), other)
         session.tokenCheck = { false }

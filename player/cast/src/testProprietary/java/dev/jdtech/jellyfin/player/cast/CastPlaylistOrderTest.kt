@@ -338,7 +338,7 @@ class CastPlaylistOrderTest {
                 },
                 isCurrentPlaylist = { false },
                 onNextLoaded = { error("A stale next result must not be published") },
-            )
+            ),
         )
         assertFalse(previousCalled)
         assertNull(order.next(episode2.itemId))
@@ -359,7 +359,7 @@ class CastPlaylistOrderTest {
                     episode1
                 },
                 isCurrentPlaylist = { current },
-            )
+            ),
         )
         assertNull(order.next(episode2.itemId))
         assertNull(order.previous(episode2.itemId))
@@ -427,7 +427,7 @@ class CastPlaylistOrderTest {
                     order.restart(movie)
                     current = false
                 },
-            )
+            ),
         )
         assertFalse(previousCalled)
         assertNull(order.next(episode2.itemId))

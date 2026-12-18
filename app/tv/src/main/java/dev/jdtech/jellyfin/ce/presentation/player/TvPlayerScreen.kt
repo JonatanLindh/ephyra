@@ -473,7 +473,7 @@ fun TvPlayerScreen(
                     )
                 }
                 .focusRequester(rootFocus)
-                .focusable()
+                .focusable(),
     ) {
         AndroidView(
             factory = { context ->
@@ -488,7 +488,7 @@ fun TvPlayerScreen(
                         shuffle = shuffle,
                     )
                     playerView.setBackgroundColor(
-                        context.resources.getColor(android.R.color.black, context.theme)
+                        context.resources.getColor(android.R.color.black, context.theme),
                     )
                     // PlayerView creates its own SubtitleView when useController = false.
                     playerView.subtitleView?.applySubtitleStyle(appPreferences)
@@ -864,7 +864,7 @@ private fun PlayerControls(
                 .padding(
                     horizontal = MaterialTheme.spacings.default * 2,
                     vertical = MaterialTheme.spacings.large,
-                )
+                ),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.small)) {
             if (!seriesName.isNullOrBlank()) {
@@ -1229,8 +1229,8 @@ private fun Clock() {
             Modifier.fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color.Black.copy(alpha = 0.6f), Color.Transparent)
-                    )
+                        listOf(Color.Black.copy(alpha = 0.6f), Color.Transparent),
+                    ),
                 )
                 .padding(
                     horizontal = MaterialTheme.spacings.default * 2,
@@ -1384,7 +1384,7 @@ private fun SeekIndicatorView(indicator: SeekIndicator, durationMs: Long, modifi
             painter =
                 painterResource(
                     if (indicator.forward) CoreR.drawable.ic_fast_forward
-                    else CoreR.drawable.ic_rewind
+                    else CoreR.drawable.ic_rewind,
                 ),
             contentDescription = null,
             tint = Color.White,

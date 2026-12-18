@@ -91,7 +91,7 @@ constructor(private val lists: ItemLists, private val account: CurrentAccount) :
                             loading = false,
                             downloadsOnly = result.fromStore,
                             userId = user,
-                        )
+                        ),
                     )
                     // CE (#779): one more try when Room answered before the server was known to be
                     // away; the next keystroke or a change of state cancels it with this job.
@@ -113,7 +113,7 @@ constructor(private val lists: ItemLists, private val account: CurrentAccount) :
                         error = e,
                         // CE (#866): an unknown user keeps the owner of what is already there.
                         userId = user ?: _state.value.userId,
-                    )
+                    ),
                 )
             }
         }

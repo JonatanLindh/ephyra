@@ -66,7 +66,7 @@ class UserDataReportTest {
                 productionYear = null,
                 endDate = null,
                 chapters = null,
-            )
+            ),
         )
         database.insertUserData(
             UserDataEntity(
@@ -76,7 +76,7 @@ class UserDataReportTest {
                 favorite = false,
                 playbackPositionTicks = positionTicks,
                 toBeSynced = toBeSynced,
-            )
+            ),
         )
     }
 

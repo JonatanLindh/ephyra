@@ -22,8 +22,8 @@ class LanguageSettingsViewModel @Inject constructor(tree: SettingsTree) :
                             nameStringResource = R.string.app_language,
                             iconDrawableId = R.drawable.ic_languages,
                             enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
-                        )
-                    )
+                        ),
+                    ),
             ),
             PreferenceGroup(
                 preferences =
@@ -44,7 +44,7 @@ class LanguageSettingsViewModel @Inject constructor(tree: SettingsTree) :
                             optionValues = R.array.languages_values,
                             optionsIncludeNull = true,
                         ),
-                    )
+                    ),
             ),
         )
 }

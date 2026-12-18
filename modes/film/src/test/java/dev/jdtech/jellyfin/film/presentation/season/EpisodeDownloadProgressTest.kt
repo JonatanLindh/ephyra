@@ -54,7 +54,7 @@ class EpisodeDownloadProgressTest {
         val local =
             episode.copy(
                 sources =
-                    episode.sources.map { it.copy(type = ItemSourceType.LOCAL, path = "/x.mkv") }
+                    episode.sources.map { it.copy(type = ItemSourceType.LOCAL, path = "/x.mkv") },
             )
 
         assertEquals(

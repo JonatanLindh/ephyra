@@ -27,7 +27,7 @@ class HeroImagesTest {
     private val base = "https://demo.example/items/abc/Images"
     private val movie =
         dummyMovie.copy(
-            images = ItemImages(backdrop = "$base/Backdrop/0?tag=b", logo = "$base/Logo?tag=l")
+            images = ItemImages(backdrop = "$base/Backdrop/0?tag=b", logo = "$base/Logo?tag=l"),
         )
     private val context = ApplicationProvider.getApplicationContext<Application>()
     private val images = HeroImages(context, ImageLoader(context), 1344, 480, 120)
@@ -109,7 +109,7 @@ class HeroImagesTest {
                         backdrop = "$base/Backdrop/0?tag=episode",
                         showBackdrop = "$base/Backdrop/0?tag=show",
                         showLogo = "$base/Logo?tag=show",
-                    )
+                    ),
             )
         assertEquals(
             "$base/Backdrop/0?tag=show&fillWidth=1920&quality=90",
@@ -125,8 +125,9 @@ class HeroImagesTest {
             dummyEpisode.copy(
                 images =
                     ItemImages(
-                        primary = "$server/items/${dummyEpisode.id.asString()}/Images/Primary?tag=p"
-                    )
+                        primary =
+                            "$server/items/${dummyEpisode.id.asString()}/Images/Primary?tag=p",
+                    ),
             )
         assertEquals(
             listOf(
@@ -161,12 +162,12 @@ class HeroImagesTest {
                 images =
                     ItemImages(
                         primary =
-                            ("https://demo.example/items/${dummyEpisode.id.asString()}/Images/Primary?tag=p")
-                    )
+                            ("https://demo.example/items/${dummyEpisode.id.asString()}/Images/Primary?tag=p"),
+                    ),
             )
         assertEquals(
             listOf(
-                "https://demo.example/items/${dummyEpisode.id.asString()}/Images/Primary?tag=p&fillWidth=1920&quality=90"
+                "https://demo.example/items/${dummyEpisode.id.asString()}/Images/Primary?tag=p&fillWidth=1920&quality=90",
             ),
             heroBackdropUrls(episode, 1344, seasonBackdropUrl = { null }),
         )

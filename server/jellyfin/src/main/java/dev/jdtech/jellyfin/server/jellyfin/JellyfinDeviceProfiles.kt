@@ -333,7 +333,7 @@ class JellyfinDeviceProfiles {
                                 "DOVIWithHLG",
                                 "DOVIWithSDR",
                                 "DOVIWithHDR10Plus",
-                            )
+                            ),
                     ),
             )
 
@@ -461,7 +461,7 @@ class JellyfinDeviceProfiles {
                             type = DlnaProfileType.VIDEO,
                             container = container,
                             conditions = emptyList(),
-                        )
+                        ),
                     )
                     directPlayProfiles.add(
                         DirectPlayProfile(
@@ -469,7 +469,7 @@ class JellyfinDeviceProfiles {
                             container = container,
                             videoCodec = videoCodecs.joinToString(","),
                             audioCodec = audioCodecs.joinToString(","),
-                        )
+                        ),
                     )
                     for (videoCodec in videoCodecs) {
                         val dolbyVision =
@@ -498,14 +498,14 @@ class JellyfinDeviceProfiles {
                             type = DlnaProfileType.AUDIO,
                             container = container,
                             conditions = emptyList(),
-                        )
+                        ),
                     )
                     directPlayProfiles.add(
                         DirectPlayProfile(
                             type = DlnaProfileType.AUDIO,
                             container = container,
                             audioCodec = audioCodecs.joinToString(","),
-                        )
+                        ),
                     )
                 }
             }
@@ -533,7 +533,7 @@ class JellyfinDeviceProfiles {
                         codec = HLS_ENCODE_VIDEO_CODEC,
                         applyConditions = emptyList(),
                         conditions = listOf(videoLevelCondition(level)),
-                    )
+                    ),
                 )
             }
 
@@ -623,7 +623,7 @@ class JellyfinDeviceProfiles {
                             property = ProfileConditionValue.VIDEO_PROFILE,
                             value = profilesSet.joinToString("|"),
                             isRequired = false,
-                        )
+                        ),
                     )
                 }
                 if (maxBitDepth != null) {
@@ -633,7 +633,7 @@ class JellyfinDeviceProfiles {
                             property = ProfileConditionValue.VIDEO_BIT_DEPTH,
                             value = maxBitDepth.toString(),
                             isRequired = false,
-                        )
+                        ),
                     )
                 }
                 if (maxLevel != null) {
@@ -648,7 +648,7 @@ class JellyfinDeviceProfiles {
                                 (listOf(DIRECT_PLAY_VIDEO_RANGE_TYPES) + dolbyVisionRangeTypes)
                                     .joinToString("|"),
                             isRequired = false,
-                        )
+                        ),
                     )
                 }
             }
@@ -697,7 +697,7 @@ class JellyfinDeviceProfiles {
                             property = ProfileConditionValue.VIDEO_RANGE_TYPE,
                             value = rangeTypes.joinToString("|"),
                             isRequired = true,
-                        )
+                        ),
                     ),
                 conditions =
                     listOf(
@@ -791,7 +791,7 @@ class JellyfinDeviceProfiles {
                     audioCodec = "aac,ac3,eac3,mp3",
                     protocol = MediaStreamProtocol.HTTP,
                     conditions = emptyList(),
-                )
+                ),
             )
 
         /**
@@ -826,9 +826,9 @@ class JellyfinDeviceProfiles {
                                         property = ProfileConditionValue.VIDEO_RANGE_TYPE,
                                         value = DIRECT_PLAY_VIDEO_RANGE_TYPES,
                                         isRequired = false,
-                                    )
+                                    ),
                                 ),
-                        )
+                        ),
                     ),
                 subtitleProfiles = SIDECAR_SUBTITLE_PROFILES,
             )

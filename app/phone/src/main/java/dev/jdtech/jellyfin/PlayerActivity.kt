@@ -405,7 +405,7 @@ class PlayerActivity : BasePlayerActivity() {
                     // CE (#618): the other episodes hide what they give away, as in the app.
                     CompositionLocalProvider(
                         LocalSpoilers provides
-                            Spoilers(appPreferences.getValue(appPreferences.hideSpoilers))
+                            Spoilers(appPreferences.getValue(appPreferences.hideSpoilers)),
                     ) {
                         PlayerEpisodeSheet(
                             visibleState = episodeSheetVisible,
@@ -437,7 +437,9 @@ class PlayerActivity : BasePlayerActivity() {
                                     requested = episodeSheetWantsFocus.value,
                                     sheetOpen = episodeSheetBackCallback.isEnabled,
                                     focusParked =
-                                        currentFocus.let { it == null || it === binding.playerView },
+                                        currentFocus.let {
+                                            it == null || it === binding.playerView
+                                        },
                                 )
                             },
                             onFocusSettled = { focused ->
@@ -698,7 +700,7 @@ class PlayerActivity : BasePlayerActivity() {
                         null
                     }
                 updateSkipSegmentButton(viewModel.uiState.value)
-            }
+            },
         )
 
         // CE (#448): Android also focuses a control by itself: the first control when a key ends
@@ -788,7 +790,7 @@ class PlayerActivity : BasePlayerActivity() {
                 // CE (#856): the card hides the next episode as the episode list does.
                 CompositionLocalProvider(
                     LocalSpoilers provides
-                        Spoilers(appPreferences.getValue(appPreferences.hideSpoilers))
+                        Spoilers(appPreferences.getValue(appPreferences.hideSpoilers)),
                 ) {
                     PlayerUpNextCard(
                         state = upNext,
@@ -938,7 +940,7 @@ class PlayerActivity : BasePlayerActivity() {
                                     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                                 } else {
                                     window.clearFlags(
-                                        WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                                        WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
                                     )
                                 }
 
@@ -983,7 +985,7 @@ class PlayerActivity : BasePlayerActivity() {
                     viewModel.sleepTimerState.collect { state ->
                         val active = state.option != SleepTimerOption.Off
                         sleepTimerButton.setImageResource(
-                            if (active) CoreR.drawable.ic_moon_star else CoreR.drawable.ic_moon
+                            if (active) CoreR.drawable.ic_moon_star else CoreR.drawable.ic_moon,
                         )
                         sleepTimerButton.setColorFilter(if (active) activeTint else Color.WHITE)
                         val remainingMs = state.remainingMs
@@ -1309,7 +1311,7 @@ class PlayerActivity : BasePlayerActivity() {
                     if (!controlFocused) {
                         changeVolume(
                             if (keyCode == KeyEvent.KEYCODE_DPAD_UP) AudioManager.ADJUST_RAISE
-                            else AudioManager.ADJUST_LOWER
+                            else AudioManager.ADJUST_LOWER,
                         )
                     }
                     !controlFocused
@@ -1444,7 +1446,7 @@ class PlayerActivity : BasePlayerActivity() {
         val target = player.currentPosition + if (forward) keySeekForwardMs else -keySeekBackMs
         player.seekTo(
             if (duration != C.TIME_UNSET && duration > 0) target.coerceIn(0L, duration)
-            else target.coerceAtLeast(0L)
+            else target.coerceAtLeast(0L),
         )
     }
 
@@ -1547,7 +1549,7 @@ class PlayerActivity : BasePlayerActivity() {
     private fun finishPlayback() {
         try {
             viewModel.player.clearVideoSurfaceView(
-                binding.playerView.videoSurfaceView as SurfaceView
+                binding.playerView.videoSurfaceView as SurfaceView,
             )
         } catch (e: Exception) {
             Timber.e(e)

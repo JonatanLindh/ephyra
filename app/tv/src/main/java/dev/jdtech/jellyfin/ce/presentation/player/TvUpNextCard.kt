@@ -72,7 +72,7 @@ internal fun TvUpNextCard(
         shape = RoundedCornerShape(16.dp),
         colors =
             SurfaceDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
+                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
             ),
     ) {
         Column(modifier = Modifier.padding(MaterialTheme.spacings.medium)) {
@@ -81,7 +81,7 @@ internal fun TvUpNextCard(
                     modifier =
                         Modifier.size(width = 192.dp, height = 108.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     AsyncImage(
                         model = state.imageUri,
@@ -174,6 +174,6 @@ private fun CountdownBar(fraction: Float, modifier: Modifier = Modifier) {
         )
     Box(
         modifier =
-            modifier.fillMaxWidth(shown).height(4.dp).background(MaterialTheme.colorScheme.primary)
+            modifier.fillMaxWidth(shown).height(4.dp).background(MaterialTheme.colorScheme.primary),
     )
 }

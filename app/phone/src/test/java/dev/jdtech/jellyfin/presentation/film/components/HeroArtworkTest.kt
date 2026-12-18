@@ -68,7 +68,7 @@ class HeroArtworkTest {
                         backdrop = backdrop,
                         showPrimary = showPoster,
                         showBackdrop = showBackdrop,
-                    )
+                    ),
             )
 
         assertEquals(
@@ -91,7 +91,7 @@ class HeroArtworkTest {
                         primary = still,
                         showPrimary = showPoster,
                         showBackdrop = showBackdrop,
-                    )
+                    ),
             )
 
         assertEquals(
@@ -122,7 +122,12 @@ class HeroArtworkTest {
         // The hero has the still beside the text and a Suggestions card is about the episode.
         assertEquals(
             listOf(ArtworkSource(showBackdrop), ArtworkSource(still)),
-            artworkSources(episode, ArtworkPlacement.Hero, canBlur = true, episodeImageFirst = true),
+            artworkSources(
+                episode,
+                ArtworkPlacement.Hero,
+                canBlur = true,
+                episodeImageFirst = true,
+            ),
         )
         assertEquals(
             listOf(ArtworkSource(still), ArtworkSource(showBackdrop)),

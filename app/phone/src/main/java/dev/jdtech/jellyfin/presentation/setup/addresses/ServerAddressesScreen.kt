@@ -179,7 +179,7 @@ fun ServerAddressesLayout(state: ServerAddressesState, onAction: (ServerAddresse
                                     },
                                 )
                                 .semantics { selected = current }
-                                .padding(MaterialTheme.spacings.small)
+                                .padding(MaterialTheme.spacings.small),
                     ) {
                         // The mark of the server sheet's current address (ServerSelectionItem).
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -189,8 +189,8 @@ fun ServerAddressesLayout(state: ServerAddressesState, onAction: (ServerAddresse
                                         .clip(CircleShape)
                                         .background(
                                             if (current) MaterialTheme.colorScheme.primaryContainer
-                                            else Color.Transparent
-                                        )
+                                            else Color.Transparent,
+                                        ),
                             )
                             Spacer(modifier = Modifier.width(MaterialTheme.spacings.medium))
                             Text(address.address)

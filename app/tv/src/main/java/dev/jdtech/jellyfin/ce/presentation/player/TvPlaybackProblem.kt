@@ -110,7 +110,7 @@ internal fun TvPlaybackProblemDialog(
                                 PlayerR.string.ce_player_connection_lost
                             } else {
                                 PlayerR.string.player_error_title
-                            }
+                            },
                         ),
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurface,

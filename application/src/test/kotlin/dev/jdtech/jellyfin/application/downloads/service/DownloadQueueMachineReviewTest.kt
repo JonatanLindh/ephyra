@@ -168,7 +168,12 @@ class DownloadQueueMachineReviewTest {
                             maxBitrate = null,
                             smartQueued = false,
                         ),
-                        Downloader.ActiveDownload(first, 2L, maxBitrate = null, smartQueued = false),
+                        Downloader.ActiveDownload(
+                            first,
+                            2L,
+                            maxBitrate = null,
+                            smartQueued = false,
+                        ),
                     )
             }
         val queue =

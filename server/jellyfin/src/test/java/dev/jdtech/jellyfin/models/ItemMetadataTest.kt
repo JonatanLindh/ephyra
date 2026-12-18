@@ -57,7 +57,7 @@ class ItemMetadataTest {
                 studios = listOf(NameGuidPair(name = "Brandywine", id = UUID.randomUUID())),
                 externalUrls =
                     listOf(
-                        ExternalUrl(name = "IMDb", url = "https://www.imdb.com/title/tt0078748")
+                        ExternalUrl(name = "IMDb", url = "https://www.imdb.com/title/tt0078748"),
                     ),
                 remoteTrailers =
                     listOf(
@@ -225,7 +225,7 @@ class ItemMetadataTest {
                 .copy(status = status, airDays = days, airTime = time)
 
         assertNull(
-            show("Ended", listOf(DayOfWeek.MONDAY), "20:00").airSchedule(Locale.ENGLISH, "daily")
+            show("Ended", listOf(DayOfWeek.MONDAY), "20:00").airSchedule(Locale.ENGLISH, "daily"),
         )
         assertNull(show("Continuing", emptyList(), null).airSchedule(Locale.ENGLISH, "daily"))
         assertEquals(

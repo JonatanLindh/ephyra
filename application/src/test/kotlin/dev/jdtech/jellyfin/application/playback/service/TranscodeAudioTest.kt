@@ -102,7 +102,8 @@ class TranscodeAudioTest {
             // The pick wins over the playing track and the saved choice.
             assertEquals(
                 DUTCH,
-                choose(playing = StoredChoice("eng", "English", 0), picked = DUTCH).audioStreamIndex,
+                choose(playing = StoredChoice("eng", "English", 0), picked = DUTCH)
+                    .audioStreamIndex,
             )
             // The playing track wins over the saved choice.
             assertEquals(

@@ -23,6 +23,6 @@ fun TopContentScrim(height: Dp, modifier: Modifier = Modifier) {
             modifier
                 .fillMaxWidth()
                 .height(height)
-                .background(Brush.verticalGradient(0.8f to color, 1f to Color.Transparent))
+                .background(Brush.verticalGradient(0.8f to color, 1f to Color.Transparent)),
     )
 }

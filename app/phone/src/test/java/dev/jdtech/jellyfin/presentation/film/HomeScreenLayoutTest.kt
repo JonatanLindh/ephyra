@@ -66,7 +66,7 @@ class HomeScreenLayoutTest {
     @Test
     fun aReloadShowsOneLoadingIndicator() = composeTest {
         setLayout(
-            HomeState(server = dummyServer, resumeSection = dummyHomeSection, isLoading = true)
+            HomeState(server = dummyServer, resumeSection = dummyHomeSection, isLoading = true),
         )
 
         onAllNodes(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate)).assertCountEquals(1)
@@ -114,7 +114,7 @@ class HomeScreenLayoutTest {
                         id = UUID.randomUUID().toString().toItemId(),
                         name = UiText.DynamicString("Alice's row"),
                         items = dummyMovies,
-                    )
+                    ),
                 ),
             isLoading = false,
         )
@@ -124,7 +124,7 @@ class HomeScreenLayoutTest {
      * Returns what the profile sheet's switch calls.
      */
     private fun AndroidComposeUiTest<ComponentActivity>.setHomeOfSession(
-        session: ServerSession
+        session: ServerSession,
     ): () -> Unit {
         var recheck: () -> Unit = {}
         setContent {

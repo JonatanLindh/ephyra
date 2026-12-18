@@ -140,7 +140,7 @@ private fun QuickConnectApproveDialogPreview() {
                     code = "123456",
                     status =
                         QuickConnectApproveStatus.Failed(
-                            UiText.StringResource(SetupR.string.ce_quick_connect_approve_unknown)
+                            UiText.StringResource(SetupR.string.ce_quick_connect_approve_unknown),
                         ),
                 ),
             onAction = {},

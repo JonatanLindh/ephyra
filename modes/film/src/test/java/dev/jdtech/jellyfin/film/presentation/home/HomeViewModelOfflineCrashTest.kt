@@ -79,7 +79,7 @@ class HomeViewModelOfflineCrashTest {
                         AppPreferencesHomeSettings(AppPreferences(defaultsOnlySharedPreferences())),
                     currentServer =
                         AppPreferencesCurrentServerId(
-                            AppPreferences(defaultsOnlySharedPreferences())
+                            AppPreferences(defaultsOnlySharedPreferences()),
                         ),
                     homeRowsStore =
                         HomeRowsStore(
@@ -142,7 +142,7 @@ class HomeViewModelOfflineCrashTest {
     private val unusedDao: FakeRoles =
         FakeRoles(StoredServers::class, StoredUsers::class) { _, method, _ ->
             throw NotImplementedError(
-                "${method.declaringClass.simpleName}.${method.kotlinName} not expected in this test"
+                "${method.declaringClass.simpleName}.${method.kotlinName} not expected in this test",
             )
         }
 

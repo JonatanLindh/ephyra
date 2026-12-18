@@ -130,12 +130,12 @@ constructor(
                             ::playsDolbyVisionProfile7,
                         ),
                         config.subtitleDelayUsFor,
-                    )
+                    ),
                 )
                 .setTrackSelector(trackSelector)
                 .setSeekBackIncrementMs(appPreferences.getValue(appPreferences.playerSeekBackInc))
                 .setSeekForwardIncrementMs(
-                    appPreferences.getValue(appPreferences.playerSeekForwardInc)
+                    appPreferences.getValue(appPreferences.playerSeekForwardInc),
                 )
                 .setPauseAtEndOfMediaItems(true)
                 .build()
@@ -144,7 +144,7 @@ constructor(
                 tunnelingEnabled = { trackSelector.parameters.tunnelingEnabled },
                 setTunnelingEnabled = { enabled ->
                     trackSelector.setParameters(
-                        trackSelector.buildUponParameters().setTunnelingEnabled(enabled)
+                        trackSelector.buildUponParameters().setTunnelingEnabled(enabled),
                     )
                 },
             )
@@ -174,7 +174,7 @@ private class ExoEnginePlayer(
                 override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                     tunnelingFallback.onMediaItemTransition(mediaItem?.mediaId)
                 }
-            }
+            },
         )
     }
 

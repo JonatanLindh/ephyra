@@ -156,7 +156,7 @@ class FavoritesViewModelUserSwitchTest {
                     else ItemsResult(if (sessionUser == bob) bobFavorites else aliceFavorites)
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }

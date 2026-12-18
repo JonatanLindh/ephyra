@@ -110,7 +110,7 @@ class WakeReloadFocusTest {
                 episodes = episodes,
                 seriesSeasons = listOf(dummySeason),
                 isLoading = false,
-            )
+            ),
         )
     private var full by mutableStateOf<Episode?>(null)
     private val selection = EpisodeSelection(null)
@@ -137,7 +137,7 @@ class WakeReloadFocusTest {
     /** What the reload brings: [episodes] with [changed] applied to episode [index]. */
     private fun reloaded(index: Int, changed: (Episode) -> Episode) =
         season.copy(
-            episodes = season.episodes.mapIndexed { i, e -> if (i == index) changed(e) else e }
+            episodes = season.episodes.mapIndexed { i, e -> if (i == index) changed(e) else e },
         )
 
     @Test

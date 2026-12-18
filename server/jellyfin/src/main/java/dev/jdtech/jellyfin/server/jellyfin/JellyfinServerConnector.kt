@@ -112,7 +112,7 @@ class JellyfinServerConnector(private val api: JellyfinApi) : ServerConnector {
         call(address) { client ->
             client.authenticationApi
                 .authenticateUserByName(
-                    data = AuthenticateUserByName(username = username, pw = password)
+                    data = AuthenticateUserByName(username = username, pw = password),
                 )
                 .content
                 .toAuthenticatedUser()

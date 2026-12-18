@@ -17,7 +17,7 @@ class PermissionsSettingsViewModel @Inject constructor(tree: SettingsTree) :
                 preferences =
                     PermissionDefinitions.all.map { permission ->
                         PreferencePermission(permission = permission)
-                    }
-            )
+                    },
+            ),
         )
 }

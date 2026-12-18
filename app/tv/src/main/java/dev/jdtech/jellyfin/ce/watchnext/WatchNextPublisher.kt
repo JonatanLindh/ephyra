@@ -48,7 +48,7 @@ class WatchNextPublisher @Inject constructor(@ApplicationContext private val con
                             itemId = program.internalProviderId,
                             browsable = program.isBrowsable,
                             entry = decode(program.internalProviderDataByteArray),
-                        )
+                        ),
                     )
                 }
             }
@@ -135,7 +135,7 @@ class WatchNextPublisher @Inject constructor(@ApplicationContext private val con
                             TvContractCompat.WatchNextPrograms.WATCH_NEXT_TYPE_CONTINUE
                         WatchNextKind.NEXT ->
                             TvContractCompat.WatchNextPrograms.WATCH_NEXT_TYPE_NEXT
-                    }
+                    },
                 )
                 .setLastEngagementTimeUtcMillis(lastEngagementMs ?: System.currentTimeMillis())
                 .setTitle(title)
@@ -145,12 +145,12 @@ class WatchNextPublisher @Inject constructor(@ApplicationContext private val con
                     Uri.parse(
                         WatchNextLink(itemId, itemType, userId)
                             .toIntent(context)
-                            .toUri(Intent.URI_INTENT_SCHEME)
-                    )
+                            .toUri(Intent.URI_INTENT_SCHEME),
+                    ),
                 )
                 .setInternalProviderId(itemId)
         builder.setInternalProviderData(
-            json.encodeToString(WatchNextEntry.serializer(), this).toByteArray()
+            json.encodeToString(WatchNextEntry.serializer(), this).toByteArray(),
         )
         if (kind == WatchNextKind.CONTINUE) {
             builder.setLastPlaybackPositionMillis(positionMs.toIntMillis())
@@ -160,7 +160,7 @@ class WatchNextPublisher @Inject constructor(@ApplicationContext private val con
                 .setPosterArtUri(Uri.parse(it))
                 .setPosterArtAspectRatio(
                     if (posterIsPortrait) TvContractCompat.PreviewProgramColumns.ASPECT_RATIO_2_3
-                    else TvContractCompat.PreviewProgramColumns.ASPECT_RATIO_16_9
+                    else TvContractCompat.PreviewProgramColumns.ASPECT_RATIO_16_9,
                 )
         }
         when (itemType) {

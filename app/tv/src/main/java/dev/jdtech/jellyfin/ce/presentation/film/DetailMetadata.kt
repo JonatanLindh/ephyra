@@ -167,7 +167,7 @@ fun TvWatchHistory(playCount: Int, lastPlayedDate: LocalDateTime?) {
                 CoreR.string.item_watch_count_last,
                 playCount,
                 date.format(
-                    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
+                    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale),
                 ),
             )
         } ?: stringResource(CoreR.string.item_watch_count, playCount)
@@ -221,8 +221,11 @@ data class RelatedRow(
  * The LazyColumn index of focus row [row] when it is one of these related rows, which follow each
  * other from [firstIndex]; null for any other row.
  */
-fun List<RelatedRow>.relatedLazyIndex(row: Int, firstIndex: Int): Int? =
-    indexOfFirst { it.row == row }.takeIf { it >= 0 }?.let { firstIndex + it }
+fun List<RelatedRow>.relatedLazyIndex(row: Int, firstIndex: Int): Int? = indexOfFirst {
+    it.row == row
+}
+    .takeIf { it >= 0 }
+    ?.let { firstIndex + it }
 
 /**
  * A titled row of cards at the bottom of a detail page (extras, collections, "More like this"), as

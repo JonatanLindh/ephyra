@@ -59,7 +59,7 @@ fun ErrorDialog(exception: Throwable, onDismissRequest: () -> Unit, onRetry: (()
                     onClick = {
                         onDismissRequest()
                         request()
-                    }
+                    },
                 ) {
                     Text(stringResource(SetupR.string.ce_local_network_allow))
                 }
@@ -68,7 +68,7 @@ fun ErrorDialog(exception: Throwable, onDismissRequest: () -> Unit, onRetry: (()
                     onClick = {
                         onDismissRequest()
                         onRetry()
-                    }
+                    },
                 ) {
                     Text(stringResource(CoreR.string.retry))
                 }

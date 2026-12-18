@@ -184,7 +184,7 @@ internal fun DownloadsScreenLayout(
     LaunchedEffect(state.queueItems, state.sections) {
         undo.retainHidden(
             state.queueItems.map { it.item.id }.toSet() +
-                state.sections.flatMap { section -> section.items.map { it.id } }
+                state.sections.flatMap { section -> section.items.map { it.id } },
         )
     }
     val hiddenIds = undo.hiddenIds
@@ -242,7 +242,7 @@ internal fun DownloadsScreenLayout(
                 Text(
                     if (selecting) {
                         stringResource(CoreR.string.downloads_selected_count, selectedIds.size)
-                    } else stringResource(CoreR.string.title_download)
+                    } else stringResource(CoreR.string.title_download),
                 )
             }
             val navigationIcon: @Composable () -> Unit = {
@@ -487,7 +487,7 @@ private fun LazyGridScope.downloadingSection(
                     ) {
                         Text(
                             if (showAll) stringResource(CoreR.string.downloads_show_less)
-                            else stringResource(CoreR.string.downloads_show_all, queueItems.size)
+                            else stringResource(CoreR.string.downloads_show_all, queueItems.size),
                         )
                     }
                 }
@@ -563,31 +563,30 @@ private fun LibraryRow(
         if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) onRemove()
     }
 
-    val meta =
-        buildList {
-                when (item) {
-                    is Show ->
-                        episodeCount?.let {
-                            add(
-                                pluralStringResource(CoreR.plurals.downloaded_episode_count, it, it)
-                            )
-                        }
-                    is Movie -> {
-                        item.productionYear?.let { add(it.toString()) }
-                        if (item.runtimeTicks > 0) {
-                            add(
-                                stringResource(
-                                    CoreR.string.runtime_minutes,
-                                    Ticks.toMinutes(item.runtimeTicks).toInt(),
-                                )
-                            )
-                        }
-                    }
-                    else -> Unit
+    val meta = buildList {
+        when (item) {
+            is Show ->
+                episodeCount?.let {
+                    add(
+                        pluralStringResource(CoreR.plurals.downloaded_episode_count, it, it),
+                    )
                 }
-                sizeBytes?.let { add(downloadRowSize(context, it)) }
+            is Movie -> {
+                item.productionYear?.let { add(it.toString()) }
+                if (item.runtimeTicks > 0) {
+                    add(
+                        stringResource(
+                            CoreR.string.runtime_minutes,
+                            Ticks.toMinutes(item.runtimeTicks).toInt(),
+                        ),
+                    )
+                }
             }
-            .joinToString(" · ")
+            else -> Unit
+        }
+        sizeBytes?.let { add(downloadRowSize(context, it)) }
+    }
+        .joinToString(" · ")
     val (title, supporting) = downloadTitles(item)
 
     SwipeToDismissBox(
@@ -659,7 +658,7 @@ private fun SortMenu(sortOrder: DownloadSortOrder, onSortOrderChange: (DownloadS
                                     stringResource(CoreR.string.sort_recently_downloaded)
                                 DownloadSortOrder.NAME -> stringResource(CoreR.string.sort_name)
                                 DownloadSortOrder.SIZE -> stringResource(CoreR.string.sort_size)
-                            }
+                            },
                         )
                     },
                     trailingIcon = {
@@ -718,7 +717,7 @@ private fun DownloadsScreenLayoutPreview() {
                                 bytesDownloaded = 164_000_000L,
                                 totalBytes = 498_000_000L,
                                 bytesPerSecond = 6_400_000L,
-                            )
+                            ),
                         ),
                     sections =
                         listOf(
@@ -726,7 +725,7 @@ private fun DownloadsScreenLayoutPreview() {
                                 id = Constants.FAVORITE_TYPE_MOVIES,
                                 name = UiText.StringResource(CoreR.string.movies_label),
                                 items = dummyMovies,
-                            )
+                            ),
                         ),
                     sectionBytes = mapOf(Constants.FAVORITE_TYPE_MOVIES to 1_500_000_000L),
                     storageUsedBytes = 1_500_000_000L,
@@ -782,7 +781,7 @@ private fun DownloadsScreenLayoutTabletPreview() {
                                 id = Constants.FAVORITE_TYPE_MOVIES,
                                 name = UiText.StringResource(CoreR.string.movies_label),
                                 items = movies,
-                            )
+                            ),
                         ),
                     sectionBytes = mapOf(Constants.FAVORITE_TYPE_MOVIES to 9_000_000_000L),
                     storageUsedBytes = 9_000_000_000L,

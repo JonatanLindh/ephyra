@@ -32,7 +32,7 @@ fun itemInfoLine(item: Item): String {
                         CoreR.string.season_episode_number,
                         item.parentIndexNumber,
                         item.indexNumber,
-                    )
+                    ),
                 )
                 item.premiereDate?.let { add(it.format(locale)) }
             }
@@ -53,7 +53,7 @@ fun itemInfoLine(item: Item): String {
                 stringResource(
                     CoreR.string.ends_at,
                     DateFormat.getTimeFormat(context).format(endsAt),
-                )
+                ),
             )
         }
     }

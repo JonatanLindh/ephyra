@@ -52,7 +52,7 @@ internal class StandInServer(
 ) : Closeable {
     /** A JSON body with 200, or 204 when [answer] gives `null`, one request after the other. */
     constructor(
-        answer: (Request) -> String? = { null }
+        answer: (Request) -> String? = { null },
     ) : this(
         concurrent = false,
         respond = { request ->

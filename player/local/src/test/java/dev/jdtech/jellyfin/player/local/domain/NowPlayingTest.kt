@@ -112,7 +112,7 @@ class NowPlayingTest {
                     cap = 0,
                     sourceBitrate = 3_105_229,
                     transcodeBitrate = 1_000_000_000,
-                )
+                ),
             ),
         )
         assertEquals(

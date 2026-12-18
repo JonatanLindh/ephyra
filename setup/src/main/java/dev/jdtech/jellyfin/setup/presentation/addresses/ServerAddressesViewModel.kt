@@ -52,7 +52,7 @@ constructor(
                 ServerAddressesState(
                     addresses = repository.getAddresses(serverId),
                     currentAddressId = repository.getCurrentAddress(serverId)?.id,
-                )
+                ),
             )
         } catch (e: Exception) {
             Timber.e(e)
@@ -110,7 +110,7 @@ constructor(
                                 SetupR.string.ce_add_server_error_local_network
                             } else {
                                 SetupR.string.add_server_error_not_found
-                            }
+                            },
                         )
                     // CE (#390): the dialog has closed, so say why nothing was added.
                     AddressRejected.Reason.ALREADY_SAVED ->

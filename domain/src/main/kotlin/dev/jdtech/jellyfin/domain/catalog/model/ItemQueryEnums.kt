@@ -2,7 +2,7 @@ package dev.jdtech.jellyfin.domain.catalog.model
 
 /** Narrows a list of items. */
 enum class ItemFilter {
-    IS_UNPLAYED
+    IS_UNPLAYED,
 }
 
 /**

@@ -15,7 +15,7 @@ class IntPreferenceBoundsTest {
                 _,
                 _ ->
                 error("not used")
-            } as SharedPreferences
+            } as SharedPreferences,
         )
 
     @Test

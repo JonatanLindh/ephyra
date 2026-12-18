@@ -101,7 +101,7 @@ internal fun PlayerQualityPicker(
         Spacer(
             Modifier.fillMaxSize()
                 .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.6f))
-                .pointerInput(onDismiss) { detectTapGestures { onDismiss() } }
+                .pointerInput(onDismiss) { detectTapGestures { onDismiss() } },
         )
         Surface(
             modifier =

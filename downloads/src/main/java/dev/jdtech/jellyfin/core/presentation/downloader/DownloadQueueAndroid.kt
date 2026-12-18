@@ -52,7 +52,7 @@ class DownloadFailureNotification(
                     FAILURE_CHANNEL_ID,
                     context.getString(DownloadsR.string.download_failures_channel_name),
                     NotificationManager.IMPORTANCE_DEFAULT,
-                )
+                ),
             )
         }
         val title =

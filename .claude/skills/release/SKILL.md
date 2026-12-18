@@ -188,10 +188,24 @@ Once the APKs are on the release, point the F-Droid inclusion merge request at i
 `fdroid-update` skill (`python3 .claude/skills/fdroid-update/scripts/update-mr.py`). Its
 pipeline takes a while; don't wait for it, report its link.
 
+### 5b. Ephyra's F-Droid repository
+
+When `release.yml` succeeds, `pages.yml` deploys the site again with the new APKs in Ephyra's own
+F-Droid repository. Wait for that run, then check that the published index has the version:
+
+```bash
+gh run list --repo midasvo/ephyra --workflow pages.yml --limit 1
+python3 .github/scripts/fdroid-repo/build.py --check-live <version>
+```
+
+Right after a green run the Pages cache can still serve the old index for a few minutes: run the
+check again before calling it a failure. A failed run keeps the previous repository live. Its summary says why; the retry and the skip
+list are in `docs/areas/releases.md` ("Ephyra's F-Droid repository").
+
 ### 6. Report
 
 Tell the user the version, a link to the release, the APK count, the state of the F-Droid merge
-request, the result of the Google Play run, and anything that needs a follow-up (a Play draft to
+request, whether Ephyra's F-Droid repository has the version, the result of the Google Play run, and anything that needs a follow-up (a Play draft to
 roll out in the Play Console, a known issue).
 
 ## Hard rules

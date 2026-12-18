@@ -149,7 +149,7 @@ fun rememberArtworkState(
                     )
                 }
                 .orEmpty()
-                .map { it.copy(uri = it.uri.resolveIn(context).toString()) }
+                .map { it.copy(uri = it.uri.resolveIn(context).toString()) },
         )
     }
 }

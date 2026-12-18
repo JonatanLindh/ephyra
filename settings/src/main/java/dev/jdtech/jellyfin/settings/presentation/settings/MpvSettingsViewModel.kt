@@ -35,7 +35,7 @@ class MpvSettingsViewModel @Inject constructor(tree: SettingsTree) : SettingsPag
                             options = R.array.mpv_aos,
                             optionValues = R.array.mpv_aos,
                         ),
-                    )
+                    ),
             ),
             PreferenceGroup(
                 nameStringResource = R.string.advanced,

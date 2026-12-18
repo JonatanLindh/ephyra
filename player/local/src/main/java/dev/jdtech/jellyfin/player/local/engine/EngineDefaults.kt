@@ -25,11 +25,11 @@ internal object EngineDefaults {
                 .buildUponParameters()
                 .setTunnelingEnabled(true)
                 .setPreferredAudioLanguage(
-                    appPreferences.getValue(appPreferences.preferredAudioLanguage)
+                    appPreferences.getValue(appPreferences.preferredAudioLanguage),
                 )
                 .setPreferredTextLanguage(
-                    appPreferences.getValue(appPreferences.preferredSubtitleLanguage)
-                )
+                    appPreferences.getValue(appPreferences.preferredSubtitleLanguage),
+                ),
         )
         return trackSelector
     }

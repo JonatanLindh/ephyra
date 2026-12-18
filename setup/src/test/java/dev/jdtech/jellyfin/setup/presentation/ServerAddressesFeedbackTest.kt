@@ -103,7 +103,7 @@ class ServerAddressesFeedbackTest {
         FakeServerConnector(
             onFindAddress = { address, id ->
                 address.trimEnd('/').takeIf { it == stubAddress && id.asString() == serverId }
-            }
+            },
         )
 
     private val localNetworkAccess = FakeLocalNetworkAccess()

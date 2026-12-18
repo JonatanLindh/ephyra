@@ -14,7 +14,7 @@ val dummyHomeSection =
             id = randomItemId(),
             name = UiText.DynamicString("Continue watching"),
             items = dummyMovies + dummyEpisodes,
-        )
+        ),
     )
 
 val dummyHomeView =
@@ -24,5 +24,5 @@ val dummyHomeView =
             name = "Movies",
             items = dummyMovies,
             type = CollectionType.Movies,
-        )
+        ),
     )

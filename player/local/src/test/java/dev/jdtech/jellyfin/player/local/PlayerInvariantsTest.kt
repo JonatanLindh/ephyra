@@ -63,7 +63,7 @@ class PlayerInvariantsTest {
         val setMediaItems =
             Regex(
                     """override fun setMediaItems\(\s*mediaItems: MutableList<MediaItem>,\s*""" +
-                        """startWindowIndex: Int,[\s\S]*?\n    }"""
+                        """startWindowIndex: Int,[\s\S]*?\n    }""",
                 )
                 .find(mpvPlayer)
         assertTrue(
@@ -238,7 +238,7 @@ class PlayerInvariantsTest {
         // reports it anyway.
         assertTrue(
             endFile.value.contains(
-                "handler.postDelayed(loadErrorHoldTimeout, MpvLoadState.HOLD_MS)"
+                "handler.postDelayed(loadErrorHoldTimeout, MpvLoadState.HOLD_MS)",
             ) && mpvPlayer.contains("if (!released && loadState.holdTimedOut()) onLoadError("),
             message =
                 "A failure held for its error line must be reported when the timer runs out (#576)",
@@ -301,7 +301,8 @@ class PlayerInvariantsTest {
         assertTrue(handled != null, message = "PlaybackReporter.onTransitionHandled not found")
         assertTrue(
             Regex("""startGate\s*\.onTransition\(""").containsMatchIn(handled!!.value),
-            message = "PlaybackReporter.onTransitionHandled must hand the start to startGate (#601)",
+            message =
+                "PlaybackReporter.onTransitionHandled must hand the start to startGate (#601)",
         )
         val ready = Regex("""ExoPlayer\.STATE_READY -> \{[\s\S]*?\n {12}}""").find(viewModel)
         assertTrue(ready != null, message = "PlayerViewModel's STATE_READY branch not found")
@@ -365,7 +366,7 @@ class PlayerInvariantsTest {
         // testDebugUnitTest task, so this checks its source from here.
         val file =
             File(
-                "../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/player/TvPlayerScreen.kt"
+                "../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/player/TvPlayerScreen.kt",
             )
         assertTrue(file.isFile, message = "missing ${file.absolutePath}")
         val screen = file.readText()
@@ -386,7 +387,7 @@ class PlayerInvariantsTest {
         // app/tv's own tests (TvPlayerKeyHandlerTest) are not part of the root task.
         val file =
             File(
-                "../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/player/TvPlayerKeyHandler.kt"
+                "../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/player/TvPlayerKeyHandler.kt",
             )
         assertTrue(file.isFile, message = "missing ${file.absolutePath}")
         val handler = file.readText()
@@ -407,7 +408,7 @@ class PlayerInvariantsTest {
         // (TvResumeOnReturnTest) are not part of the root task.
         val file =
             File(
-                "../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/player/TvPlayerScreen.kt"
+                "../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/player/TvPlayerScreen.kt",
             )
         assertTrue(file.isFile, message = "missing ${file.absolutePath}")
         val screen = file.readText()

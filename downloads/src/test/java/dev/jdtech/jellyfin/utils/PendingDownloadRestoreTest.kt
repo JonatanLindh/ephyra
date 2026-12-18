@@ -162,7 +162,7 @@ class PendingDownloadRestoreTest {
                     }
                     else ->
                         throw IllegalStateException(
-                            "${method.declaringClass.simpleName}.${method.kotlinName}"
+                            "${method.declaringClass.simpleName}.${method.kotlinName}",
                         )
                 }
             }

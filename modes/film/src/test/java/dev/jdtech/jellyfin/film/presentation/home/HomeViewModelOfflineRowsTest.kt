@@ -93,7 +93,7 @@ class HomeViewModelOfflineRowsTest {
                         id = UUID.randomUUID().toString().toItemId(),
                         name = UiText.StringResource(FilmR.string.ce_continue_watching),
                         items = listOf(cachedItem),
-                    )
+                    ),
                 ),
             nextUp =
                 HomeItem.Section(
@@ -101,7 +101,7 @@ class HomeViewModelOfflineRowsTest {
                         id = UUID.randomUUID().toString().toItemId(),
                         name = UiText.StringResource(FilmR.string.next_up),
                         items = listOf(cachedItem),
-                    )
+                    ),
                 ),
             views =
                 listOf(
@@ -111,8 +111,8 @@ class HomeViewModelOfflineRowsTest {
                             name = library.name,
                             items = listOf(cachedItem),
                             type = library.type,
-                        )
-                    )
+                        ),
+                    ),
                 ),
             rowOrder = listOf("suggestions", "resume", "nextup", library.id.toString()),
         )
@@ -350,7 +350,7 @@ class HomeViewModelOfflineRowsTest {
                 "getServerInfo" -> ServerInfo(serverId, "Demo", null, null)
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -363,7 +363,7 @@ class HomeViewModelOfflineRowsTest {
                 "observeCurrentUser" -> flowOf(user)
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }

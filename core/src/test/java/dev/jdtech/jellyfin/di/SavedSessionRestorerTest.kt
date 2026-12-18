@@ -60,7 +60,7 @@ class SavedSessionRestorerTest {
                 currentServerAddressId = ADDRESS_ID,
                 currentUserId = USER_ID,
                 type = type,
-            )
+            ),
         )
         database.insertServerAddress(ServerAddressEntity(ADDRESS_ID, SERVER.toServerId(), ADDRESS))
         database.insertUser(
@@ -69,7 +69,7 @@ class SavedSessionRestorerTest {
                 name = "User",
                 serverId = SERVER.toServerId(),
                 accessToken = token,
-            )
+            ),
         )
         preferences.setValue(preferences.currentServer, SERVER)
     }
@@ -100,7 +100,7 @@ class SavedSessionRestorerTest {
     fun `without a copy for this server Room is read before restore returns`() {
         storeServer()
         preferences.saveApiSession(
-            ApiSession("other-server".toServerId(), "http://other", "x", null)
+            ApiSession("other-server".toServerId(), "http://other", "x", null),
         )
 
         restorer.restore(session.active)
@@ -165,7 +165,7 @@ class SavedSessionRestorerTest {
     fun `without a copy for this server the type is read from Room and copied`() {
         storeServer(type = "emby")
         preferences.saveApiSession(
-            ApiSession("other-server".toServerId(), "http://other", "x", null)
+            ApiSession("other-server".toServerId(), "http://other", "x", null),
         )
 
         restorer.restore(session.active)

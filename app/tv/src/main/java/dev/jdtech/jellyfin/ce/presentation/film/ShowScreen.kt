@@ -214,7 +214,7 @@ private fun ShowScreenContent(
                 modifier =
                     Modifier.fillMaxSize().onGloballyPositioned { coordinates ->
                         size = coordinates.size.toSize()
-                    }
+                    },
             ) {
                 AsyncImage(
                     model = rememberDetailBackdrop(show.images.backdrop),
@@ -234,8 +234,8 @@ private fun ShowScreenContent(
                                         ),
                                         center = Offset(size.width, 0f),
                                         radius = size.width * .8f,
-                                    )
-                                )
+                                    ),
+                                ),
                     )
                 }
                 LazyColumn(
@@ -253,7 +253,7 @@ private fun ShowScreenContent(
                                         start = MaterialTheme.spacings.default * 2,
                                         end = MaterialTheme.spacings.default * 2,
                                     )
-                                    .onFocusChanged { if (it.hasFocus) scrollToRow(ROW_BUTTONS) }
+                                    .onFocusChanged { if (it.hasFocus) scrollToRow(ROW_BUTTONS) },
                         ) {
                             Text(text = show.name, style = MaterialTheme.typography.displayMedium)
                             if (show.originalTitle != show.name) {
@@ -267,7 +267,7 @@ private fun ShowScreenContent(
                             Spacer(modifier = Modifier.height(MaterialTheme.spacings.small))
                             Row(
                                 horizontalArrangement =
-                                    Arrangement.spacedBy(MaterialTheme.spacings.small)
+                                    Arrangement.spacedBy(MaterialTheme.spacings.small),
                             ) {
                                 Text(
                                     text = getShowDateString(show),
@@ -294,7 +294,7 @@ private fun ShowScreenContent(
                                         )
                                         Spacer(
                                             modifier =
-                                                Modifier.width(MaterialTheme.spacings.extraSmall)
+                                                Modifier.width(MaterialTheme.spacings.extraSmall),
                                         )
                                         Text(
                                             text = String.format(locale, "%.1f", it),
@@ -309,7 +309,7 @@ private fun ShowScreenContent(
                                 ?.let { schedule ->
                                     Spacer(
                                         modifier =
-                                            Modifier.height(MaterialTheme.spacings.extraSmall)
+                                            Modifier.height(MaterialTheme.spacings.extraSmall),
                                     )
                                     Text(
                                         text = stringResource(CoreR.string.item_airs, schedule),
@@ -341,7 +341,8 @@ private fun ShowScreenContent(
                                 Button(
                                     border = ephyraButtonBorder(),
                                     onClick = { onAction(ShowAction.Play()) },
-                                    modifier = Modifier.focusPosition(focusPosition, ROW_BUTTONS, 0),
+                                    modifier =
+                                        Modifier.focusPosition(focusPosition, ROW_BUTTONS, 0),
                                 ) {
                                     Icon(
                                         painter = painterResource(id = CoreR.drawable.ic_play),
@@ -353,7 +354,8 @@ private fun ShowScreenContent(
                                 Button(
                                     border = ephyraButtonBorder(),
                                     onClick = { onAction(ShowAction.Shuffle) },
-                                    modifier = Modifier.focusPosition(focusPosition, ROW_BUTTONS, 1),
+                                    modifier =
+                                        Modifier.focusPosition(focusPosition, ROW_BUTTONS, 1),
                                 ) {
                                     Icon(
                                         painter = painterResource(id = CoreR.drawable.ic_shuffle),
@@ -385,7 +387,8 @@ private fun ShowScreenContent(
                                             false -> onAction(ShowAction.MarkAsPlayed)
                                         }
                                     },
-                                    modifier = Modifier.focusPosition(focusPosition, ROW_BUTTONS, 3),
+                                    modifier =
+                                        Modifier.focusPosition(focusPosition, ROW_BUTTONS, 3),
                                 ) {
                                     Icon(
                                         painter = painterResource(id = CoreR.drawable.ic_check),
@@ -400,8 +403,8 @@ private fun ShowScreenContent(
                                             stringResource(
                                                 id =
                                                     if (show.played) CoreR.string.unmark_as_played
-                                                    else CoreR.string.mark_as_played
-                                            )
+                                                    else CoreR.string.mark_as_played,
+                                            ),
                                     )
                                 }
                                 Button(
@@ -412,7 +415,8 @@ private fun ShowScreenContent(
                                             false -> onAction(ShowAction.MarkAsFavorite)
                                         }
                                     },
-                                    modifier = Modifier.focusPosition(focusPosition, ROW_BUTTONS, 4),
+                                    modifier =
+                                        Modifier.focusPosition(focusPosition, ROW_BUTTONS, 4),
                                 ) {
                                     Icon(
                                         painter =
@@ -420,7 +424,7 @@ private fun ShowScreenContent(
                                                 id =
                                                     if (show.favorite)
                                                         CoreR.drawable.ic_heart_filled
-                                                    else CoreR.drawable.ic_heart
+                                                    else CoreR.drawable.ic_heart,
                                             ),
                                         contentDescription = null,
                                         tint =
@@ -434,8 +438,8 @@ private fun ShowScreenContent(
                                                 id =
                                                     if (show.favorite)
                                                         CoreR.string.remove_from_favorites
-                                                    else CoreR.string.add_to_favorites
-                                            )
+                                                    else CoreR.string.add_to_favorites,
+                                            ),
                                     )
                                 }
                             }
@@ -450,7 +454,7 @@ private fun ShowScreenContent(
                                         state.writers.joinToString { it.name },
                                     stringResource(CoreR.string.item_networks) to
                                         show.studios.joinToString(),
-                                )
+                                ),
                             )
                             if (state.seasons.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(MaterialTheme.spacings.large))
@@ -469,7 +473,7 @@ private fun ShowScreenContent(
                                         Arrangement.spacedBy(MaterialTheme.spacings.default),
                                     contentPadding =
                                         PaddingValues(
-                                            horizontal = MaterialTheme.spacings.default * 2
+                                            horizontal = MaterialTheme.spacings.default * 2,
                                         ),
                                     // #1159: the baseline profile journey finds the seasons by
                                     // this tag.
@@ -512,7 +516,7 @@ private fun ShowScreenContent(
                                     style = MaterialTheme.typography.headlineMedium,
                                     modifier =
                                         Modifier.padding(
-                                            horizontal = MaterialTheme.spacings.default * 2
+                                            horizontal = MaterialTheme.spacings.default * 2,
                                         ),
                                 )
                                 Spacer(modifier = Modifier.height(MaterialTheme.spacings.small))
@@ -522,13 +526,13 @@ private fun ShowScreenContent(
                                             Arrangement.spacedBy(MaterialTheme.spacings.default),
                                         contentPadding =
                                             PaddingValues(
-                                                horizontal = MaterialTheme.spacings.default * 2
+                                                horizontal = MaterialTheme.spacings.default * 2,
                                             ),
                                         modifier =
                                             Modifier.focusRestorer().onFocusChanged {
                                                 if (it.hasFocus) {
                                                     scrollToRow(
-                                                        if (state.seasons.isNotEmpty()) 2 else 1
+                                                        if (state.seasons.isNotEmpty()) 2 else 1,
                                                     )
                                                 }
                                             },
@@ -575,7 +579,7 @@ private fun ShowScreenContent(
                                 onClick = { item ->
                                     onAction(
                                         if (related.row == ROW_EXTRAS) ShowAction.PlayExtra(item.id)
-                                        else ShowAction.NavigateToItem(item)
+                                        else ShowAction.NavigateToItem(item),
                                     )
                                 },
                             )

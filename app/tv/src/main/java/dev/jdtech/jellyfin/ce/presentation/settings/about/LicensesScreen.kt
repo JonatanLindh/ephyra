@@ -90,7 +90,7 @@ internal fun LicensesLayout(
                     start = TvSafeArea.horizontal,
                     top = TvSafeArea.vertical,
                     end = TvSafeArea.horizontal,
-                )
+                ),
     ) {
         Text(
             text = stringResource(SettingsR.string.about_licenses),
@@ -211,7 +211,7 @@ fun LicenseScreen(uniqueId: String) {
                         true
                     }
                     .focusable(interactionSource = interactionSource)
-                    .verticalScroll(scrollState)
+                    .verticalScroll(scrollState),
         ) {
             Text(
                 text = text,

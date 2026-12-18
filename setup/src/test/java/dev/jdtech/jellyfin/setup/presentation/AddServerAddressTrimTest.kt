@@ -61,7 +61,7 @@ class AddServerAddressTrimTest {
     private val appPreferences =
         AppPreferences(
             RuntimeEnvironment.getApplication()
-                .getSharedPreferences("add-server-trim-test", Context.MODE_PRIVATE)
+                .getSharedPreferences("add-server-trim-test", Context.MODE_PRIVATE),
         )
 
     @BeforeEach

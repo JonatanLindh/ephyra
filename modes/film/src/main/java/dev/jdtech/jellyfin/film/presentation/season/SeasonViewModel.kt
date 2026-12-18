@@ -156,7 +156,7 @@ constructor(
                     error = null,
                     isLoading = true,
                     cappedDownloads = capabilities.get().cappedDownloadTranscode,
-                )
+                ),
             )
             // Another season of the same series (TV season chips) shares the series id.
             val knownSeriesId =
@@ -226,7 +226,7 @@ constructor(
                                     downloadQueue.queueEntries.value,
                                 ),
                             isLoading = false,
-                        )
+                        ),
                     )
                 }
                 reloadPolicy.complete(token)
@@ -355,7 +355,7 @@ constructor(
 
         downloadQueue.enqueueAll(toQueue, maxBitrate)
         eventsChannel.send(
-            SeasonEvent.DownloadResult(started = toQueue.size, skipped = skipped, failed = 0)
+            SeasonEvent.DownloadResult(started = toQueue.size, skipped = skipped, failed = 0),
         )
     }
 

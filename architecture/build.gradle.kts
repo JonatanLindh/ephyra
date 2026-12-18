@@ -28,7 +28,7 @@ tasks.test {
             rootProject.fileTree(rootProject.projectDir) {
                 include("**/*.kt", "**/*.java", "**/build.gradle.kts", "gradle/libs.versions.toml")
                 exclude("**/build/**", "buildSrc/**", ".claude/**", ".gradle/**")
-            }
+            },
         )
         .withPathSensitivity(PathSensitivity.RELATIVE)
     // GeneratedDocsTest compares these with the tree: a hand edit must rerun it, not come from the

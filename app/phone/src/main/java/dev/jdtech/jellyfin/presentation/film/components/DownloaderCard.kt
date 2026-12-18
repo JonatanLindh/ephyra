@@ -52,7 +52,7 @@ fun DownloaderCard(state: DownloaderState, onCancelClick: () -> Unit, onRetryCli
     val statusText =
         stringResource(
             downloadStageTextRes(state.stage, onItemPage = true)
-                ?: CoreR.string.download_downloading
+                ?: CoreR.string.download_downloading,
         )
 
     val progressIndicatorColor =

@@ -329,7 +329,7 @@ class DownloadFinalizeFailureTest {
                 destFile = File(path),
                 allowMetered = true,
                 allowRoaming = true,
-            )
+            ),
         )
         val deadline = System.currentTimeMillis() + 5_000
         while (engine.snapshot(id)?.status != EngineStatus.SUCCEEDED) {
@@ -403,7 +403,7 @@ class DownloadFinalizeFailureTest {
                     "getUserId" -> USER_ID
                     else ->
                         throw IllegalStateException(
-                            "${method.declaringClass.simpleName}.${method.kotlinName}"
+                            "${method.declaringClass.simpleName}.${method.kotlinName}",
                         )
                 }
             }

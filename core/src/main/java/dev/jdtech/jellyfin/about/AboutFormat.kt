@@ -14,7 +14,7 @@ fun channelText(channel: ReleaseChannel): String =
             ReleaseChannel.STABLE -> SettingsR.string.about_channel_stable
             ReleaseChannel.BETA -> SettingsR.string.about_channel_beta
             ReleaseChannel.DEBUG -> SettingsR.string.about_channel_debug
-        }
+        },
     )
 
 @Composable
@@ -71,12 +71,11 @@ fun codecName(codec: String): String =
 
 /** `H.264, HEVC, AV1, Dolby Vision 5/8`. */
 @Composable
-fun decodersText(info: AboutInfo): String =
-    buildList {
-            addAll(info.videoDecoders.map(::codecName))
-            if (info.dolbyVisionProfiles.isNotEmpty()) {
-                add("Dolby Vision ${info.dolbyVisionProfiles.joinToString("/")}")
-            }
-        }
-        .joinToString(", ")
-        .ifEmpty { stringResource(SettingsR.string.about_none) }
+fun decodersText(info: AboutInfo): String = buildList {
+    addAll(info.videoDecoders.map(::codecName))
+    if (info.dolbyVisionProfiles.isNotEmpty()) {
+        add("Dolby Vision ${info.dolbyVisionProfiles.joinToString("/")}")
+    }
+}
+    .joinToString(", ")
+    .ifEmpty { stringResource(SettingsR.string.about_none) }

@@ -33,14 +33,6 @@
       ]
     },
     {
-      "description": "Ignore ktfmt updates until repository formatting is updated",
-      "matchPackageNames": [
-        "com.ncorti.ktfmt.gradle",
-        "com.facebook:ktfmt"
-      ],
-      "enabled": false
-    },
-    {
       "description": "Ignore Java version updates in GitHub Actions (pinned to JDK 21 LTS)",
       "matchPackageNames": [
         "java-jdk"

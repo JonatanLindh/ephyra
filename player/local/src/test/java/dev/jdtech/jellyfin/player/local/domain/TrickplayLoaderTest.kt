@@ -305,7 +305,7 @@ class TrickplayLoaderTest {
                     crops++
                     if (crops == 1) throw OutOfMemoryError("crop")
                     Bitmap.createBitmap(sheet, x, y, w, h)
-                }
+                },
             )
 
         assertNull(loader.tileAt(0))

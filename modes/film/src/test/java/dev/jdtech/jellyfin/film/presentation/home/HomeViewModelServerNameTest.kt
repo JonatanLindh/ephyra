@@ -122,7 +122,7 @@ class HomeViewModelServerNameTest {
                 "getHomeLibraries" -> ItemsResult(emptyList<Any>())
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -136,7 +136,7 @@ class HomeViewModelServerNameTest {
                     renamed.add(args!![0].asServerId() to args[1] as String).let { Unit }
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }

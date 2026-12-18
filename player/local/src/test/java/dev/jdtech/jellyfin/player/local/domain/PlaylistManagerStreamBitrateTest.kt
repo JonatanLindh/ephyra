@@ -45,7 +45,7 @@ class PlaylistManagerStreamBitrateTest {
         val item =
             playerItem(
                 remote(bitrate = 12_042_147, videoBitrate = null)
-                    .copy(transcoded = true, transcodeBitrate = 4_000_000)
+                    .copy(transcoded = true, transcodeBitrate = 4_000_000),
             )
 
         assertEquals(12_042_147, item.sourceBitrate)

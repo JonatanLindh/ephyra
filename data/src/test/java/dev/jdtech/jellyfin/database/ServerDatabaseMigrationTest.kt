@@ -143,7 +143,7 @@ class ServerDatabaseMigrationTest {
                 assertEquals(
                     listOf(USER to ADDRESS_ID, SECOND_USER to SECOND_ADDRESS_ID),
                     rows(
-                        "SELECT currentUserId, currentServerAddressId FROM servers ORDER BY currentUserId"
+                        "SELECT currentUserId, currentServerAddressId FROM servers ORDER BY currentUserId",
                     ),
                 )
                 assertEquals(
@@ -203,7 +203,7 @@ class ServerDatabaseMigrationTest {
     fun `schema 22 pending downloads keep their queue and expiry times`() = runBlocking {
         helper.createDatabase(22).apply {
             execSQL(
-                "INSERT INTO pending_downloads (itemId, itemKind, addedAt) VALUES ('$EPISODE', 'EPISODE', 1000)"
+                "INSERT INTO pending_downloads (itemId, itemKind, addedAt) VALUES ('$EPISODE', 'EPISODE', 1000)",
             )
             close()
         }
@@ -344,14 +344,14 @@ class ServerDatabaseMigrationTest {
                         id = NEW_USER.toUserId(),
                         name = "Bob",
                         serverId = SERVER.toServerId(),
-                    )
+                    ),
                 )
                 dao.insertPendingDownload(
                     PendingDownloadDto(
                         itemId = NEW_ITEM.toItemId(),
                         itemKind = "Movie",
                         addedAt = 1L,
-                    )
+                    ),
                 )
             } finally {
                 database.close()
@@ -382,22 +382,22 @@ class ServerDatabaseMigrationTest {
             helper.createDatabase(21).apply {
                 insertRows(21)
                 execSQL(
-                    "INSERT INTO servers (id, name, currentServerAddressId, currentUserId) VALUES ('$JELLYFIN_SERVER', 'Jellyfin', NULL, NULL)"
+                    "INSERT INTO servers (id, name, currentServerAddressId, currentUserId) VALUES ('$JELLYFIN_SERVER', 'Jellyfin', NULL, NULL)",
                 )
                 execSQL(
-                    "INSERT INTO movies (id, serverId, name, overview, runtimeTicks, status) VALUES ('$SECOND_MOVIE', '$JELLYFIN_SERVER', 'Other movie', '', 72000000000, 'Released')"
+                    "INSERT INTO movies (id, serverId, name, overview, runtimeTicks, status) VALUES ('$SECOND_MOVIE', '$JELLYFIN_SERVER', 'Other movie', '', 72000000000, 'Released')",
                 )
                 execSQL(
-                    "INSERT INTO sources (id, itemId, name, type, path) VALUES ('$DASHLESS_SOURCE', '$SECOND_MOVIE', 'Own', 'LOCAL', '$PATH.own')"
+                    "INSERT INTO sources (id, itemId, name, type, path) VALUES ('$DASHLESS_SOURCE', '$SECOND_MOVIE', 'Own', 'LOCAL', '$PATH.own')",
                 )
                 execSQL(
-                    "INSERT INTO sources (id, itemId, name, type, path) VALUES ('$DASHED_SOURCE', '$SECOND_MOVIE', 'Other', 'LOCAL', '$PATH.other')"
+                    "INSERT INTO sources (id, itemId, name, type, path) VALUES ('$DASHED_SOURCE', '$SECOND_MOVIE', 'Other', 'LOCAL', '$PATH.other')",
                 )
                 execSQL(
-                    "INSERT INTO mediastreams (id, sourceId, title, language, type, codec, isExternal, path) VALUES ('$STREAM_ID', '$DASHLESS_SOURCE', 'English', 'eng', 'SUBTITLE', 'srt', 1, '$PATH.srt')"
+                    "INSERT INTO mediastreams (id, sourceId, title, language, type, codec, isExternal, path) VALUES ('$STREAM_ID', '$DASHLESS_SOURCE', 'English', 'eng', 'SUBTITLE', 'srt', 1, '$PATH.srt')",
                 )
                 execSQL(
-                    "INSERT INTO trickplayInfos (sourceId, width, height, tileWidth, tileHeight, thumbnailCount, interval, bandwidth) VALUES ('$DASHED_SOURCE', 320, 180, 10, 10, 9, 10000, 892)"
+                    "INSERT INTO trickplayInfos (sourceId, width, height, tileWidth, tileHeight, thumbnailCount, interval, bandwidth) VALUES ('$DASHED_SOURCE', 320, 180, 10, 10, 9, 10000, 892)",
                 )
                 close()
             }
@@ -417,7 +417,9 @@ class ServerDatabaseMigrationTest {
                 assertEquals(server, dao.getMoviesByServerId(server).single().serverId)
                 assertEquals(
                     listOf(DASHLESS_SOURCE.toMediaSourceId(), DASHED_SOURCE.toMediaSourceId()),
-                    dao.getSources(SECOND_MOVIE.toItemId()).map { it.id }.sortedBy { it.asString() },
+                    dao.getSources(SECOND_MOVIE.toItemId())
+                        .map { it.id }
+                        .sortedBy { it.asString() },
                 )
                 assertEquals(
                     DASHLESS_SOURCE.toMediaSourceId(),
@@ -438,7 +440,7 @@ class ServerDatabaseMigrationTest {
                         name = "New",
                         currentServerAddressId = null,
                         currentUserId = null,
-                    )
+                    ),
                 )
                 dao.insertSource(
                     ItemSourceEntity(
@@ -447,7 +449,7 @@ class ServerDatabaseMigrationTest {
                         name = "New",
                         type = ItemSourceType.LOCAL,
                         path = "$PATH.new",
-                    )
+                    ),
                 )
             } finally {
                 database.close()
@@ -465,7 +467,7 @@ class ServerDatabaseMigrationTest {
                         NEW_SOURCE to "text",
                     ),
                     rows(
-                        "SELECT id, typeof(id) FROM sources WHERE itemId = '$SECOND_MOVIE' ORDER BY id"
+                        "SELECT id, typeof(id) FROM sources WHERE itemId = '$SECOND_MOVIE' ORDER BY id",
                     ),
                 )
                 close()
@@ -484,7 +486,7 @@ class ServerDatabaseMigrationTest {
             helper.createDatabase(21).apply {
                 insertRows(21)
                 execSQL(
-                    "INSERT INTO mediastreams (id, sourceId, title, language, type, codec, isExternal, path) VALUES ('$STREAM_ID', 'source', 'English', 'eng', 'SUBTITLE', 'srt', 1, '$PATH.srt.download')"
+                    "INSERT INTO mediastreams (id, sourceId, title, language, type, codec, isExternal, path) VALUES ('$STREAM_ID', 'source', 'English', 'eng', 'SUBTITLE', 'srt', 1, '$PATH.srt.download')",
                 )
                 close()
             }
@@ -506,12 +508,12 @@ class ServerDatabaseMigrationTest {
                 )
                 assertTrue(
                     STREAM_ID.toMediaStreamId() in
-                        dao.getMediaStreamsBySourceId("source".toMediaSourceId()).map { it.id }
+                        dao.getMediaStreamsBySourceId("source".toMediaSourceId()).map { it.id },
                 )
                 dao.setMediaStreamPath(STREAM_ID.toMediaStreamId(), "$PATH.srt")
 
                 dao.insertServerAddress(
-                    ServerAddressEntity(NEW_ADDRESS_ID.toServerAddressId(), server.id, "http://a")
+                    ServerAddressEntity(NEW_ADDRESS_ID.toServerAddressId(), server.id, "http://a"),
                 )
                 dao.insertServerAddress(ServerAddressEntity(randomAddress, server.id, "http://b"))
                 dao.updateServerCurrentAddress(server.id, randomAddress)
@@ -616,55 +618,55 @@ class ServerDatabaseMigrationTest {
     /** Rows in the columns schema 12 has; later schemas only add columns with defaults. */
     private fun SQLiteConnection.insertRows(version: Int) {
         execSQL(
-            "INSERT INTO servers (id, name, currentServerAddressId, currentUserId) VALUES ('$SERVER', 'Home', '$ADDRESS_ID', '$USER')"
+            "INSERT INTO servers (id, name, currentServerAddressId, currentUserId) VALUES ('$SERVER', 'Home', '$ADDRESS_ID', '$USER')",
         )
         execSQL(
-            "INSERT INTO serverAddresses (id, serverId, address) VALUES ('$ADDRESS_ID', '$SERVER', '$ADDRESS')"
+            "INSERT INTO serverAddresses (id, serverId, address) VALUES ('$ADDRESS_ID', '$SERVER', '$ADDRESS')",
         )
         execSQL(
-            "INSERT INTO users (id, name, serverId, accessToken) VALUES ('$USER', 'Alice', '$SERVER', '$TOKEN')"
+            "INSERT INTO users (id, name, serverId, accessToken) VALUES ('$USER', 'Alice', '$SERVER', '$TOKEN')",
         )
         execSQL(
-            "INSERT INTO movies (id, serverId, name, overview, runtimeTicks, status) VALUES ('$MOVIE', '$SERVER', 'Movie', '', 72000000000, 'Released')"
+            "INSERT INTO movies (id, serverId, name, overview, runtimeTicks, status) VALUES ('$MOVIE', '$SERVER', 'Movie', '', 72000000000, 'Released')",
         )
         execSQL(
-            "INSERT INTO shows (id, serverId, name, overview, runtimeTicks, status) VALUES ('$SHOW', '$SERVER', 'Show', '', 0, 'Continuing')"
+            "INSERT INTO shows (id, serverId, name, overview, runtimeTicks, status) VALUES ('$SHOW', '$SERVER', 'Show', '', 0, 'Continuing')",
         )
         execSQL(
-            "INSERT INTO seasons (id, seriesId, name, seriesName, overview, indexNumber) VALUES ('$SEASON', '$SHOW', 'Season 1', 'Show', '', 1)"
+            "INSERT INTO seasons (id, seriesId, name, seriesName, overview, indexNumber) VALUES ('$SEASON', '$SHOW', 'Season 1', 'Show', '', 1)",
         )
         execSQL(
-            "INSERT INTO episodes (id, serverId, seasonId, seriesId, name, seriesName, overview, indexNumber, parentIndexNumber, runtimeTicks) VALUES ('$EPISODE', '$SERVER', '$SEASON', '$SHOW', 'Episode 1', 'Show', '', 1, 1, 13000000000)"
+            "INSERT INTO episodes (id, serverId, seasonId, seriesId, name, seriesName, overview, indexNumber, parentIndexNumber, runtimeTicks) VALUES ('$EPISODE', '$SERVER', '$SEASON', '$SHOW', 'Episode 1', 'Show', '', 1, 1, 13000000000)",
         )
         execSQL(
-            "INSERT INTO sources (id, itemId, name, type, path, downloadId, downloadMaxBitrate) VALUES ('source', '$MOVIE', 'Movie', 'LOCAL', '$PATH', 42, 8000000)"
+            "INSERT INTO sources (id, itemId, name, type, path, downloadId, downloadMaxBitrate) VALUES ('source', '$MOVIE', 'Movie', 'LOCAL', '$PATH', 42, 8000000)",
         )
         execSQL(
-            "INSERT INTO mediastreams (id, sourceId, title, language, type, codec, isExternal, path) VALUES ('stream', 'source', 'English', 'eng', 'AUDIO', 'aac', 0, '$PATH')"
+            "INSERT INTO mediastreams (id, sourceId, title, language, type, codec, isExternal, path) VALUES ('stream', 'source', 'English', 'eng', 'AUDIO', 'aac', 0, '$PATH')",
         )
         execSQL(
-            "INSERT INTO userdata (userId, itemId, played, favorite, playbackPositionTicks, toBeSynced) VALUES ('$USER', '$MOVIE', 0, 1, $POSITION, 1)"
+            "INSERT INTO userdata (userId, itemId, played, favorite, playbackPositionTicks, toBeSynced) VALUES ('$USER', '$MOVIE', 0, 1, $POSITION, 1)",
         )
         execSQL(
-            "INSERT INTO pending_downloads (itemId, itemKind, addedAt) VALUES ('$EPISODE', 'Episode', 1700000000)"
+            "INSERT INTO pending_downloads (itemId, itemKind, addedAt) VALUES ('$EPISODE', 'Episode', 1700000000)",
         )
         execSQL(
-            "INSERT INTO segments (itemId, type, startTicks, endTicks) VALUES ('$MOVIE', 'INTRO', 0, 300000000)"
+            "INSERT INTO segments (itemId, type, startTicks, endTicks) VALUES ('$MOVIE', 'INTRO', 0, 300000000)",
         )
         // Left behind by a deleted download, which #693 (schema 20) cleans up and prevents.
         if (version < 20) {
             execSQL(
-                "INSERT INTO segments (itemId, type, startTicks, endTicks) VALUES ('$EPISODE', 'OUTRO', 0, 300000000)"
+                "INSERT INTO segments (itemId, type, startTicks, endTicks) VALUES ('$EPISODE', 'OUTRO', 0, 300000000)",
             )
         }
         if (version >= 14) {
             execSQL(
-                "INSERT INTO seriesTrackPreferences (userId, seriesId, trackType, disabled, language, title, positionInLanguage) VALUES ('$USER', '$SHOW', 1, 0, 'eng', NULL, 0)"
+                "INSERT INTO seriesTrackPreferences (userId, seriesId, trackType, disabled, language, title, positionInLanguage) VALUES ('$USER', '$SHOW', 1, 0, 'eng', NULL, 0)",
             )
         }
         if (version >= 17) {
             execSQL(
-                "UPDATE users SET pinHash = 'hash', pinSalt = 'salt', pinOnStart = 0 WHERE id = '$USER'"
+                "UPDATE users SET pinHash = 'hash', pinSalt = 'salt', pinOnStart = 0 WHERE id = '$USER'",
             )
         }
         if (version >= 18) {
@@ -718,22 +720,22 @@ class ServerDatabaseMigrationTest {
     /** CE (#770): a second server with its own address, user, download and offline position. */
     private fun SQLiteConnection.insertSecondServer() {
         execSQL(
-            "INSERT INTO servers (id, name, currentServerAddressId, currentUserId) VALUES ('$SECOND_SERVER', 'Cabin', '$SECOND_ADDRESS_ID', '$SECOND_USER')"
+            "INSERT INTO servers (id, name, currentServerAddressId, currentUserId) VALUES ('$SECOND_SERVER', 'Cabin', '$SECOND_ADDRESS_ID', '$SECOND_USER')",
         )
         execSQL(
-            "INSERT INTO serverAddresses (id, serverId, address) VALUES ('$SECOND_ADDRESS_ID', '$SECOND_SERVER', 'http://192.168.1.20:8096')"
+            "INSERT INTO serverAddresses (id, serverId, address) VALUES ('$SECOND_ADDRESS_ID', '$SECOND_SERVER', 'http://192.168.1.20:8096')",
         )
         execSQL(
-            "INSERT INTO users (id, name, serverId, accessToken) VALUES ('$SECOND_USER', 'Bob', '$SECOND_SERVER', '$SECOND_TOKEN')"
+            "INSERT INTO users (id, name, serverId, accessToken) VALUES ('$SECOND_USER', 'Bob', '$SECOND_SERVER', '$SECOND_TOKEN')",
         )
         execSQL(
-            "INSERT INTO movies (id, serverId, name, overview, runtimeTicks, status) VALUES ('$SECOND_MOVIE', '$SECOND_SERVER', 'Other movie', '', 72000000000, 'Released')"
+            "INSERT INTO movies (id, serverId, name, overview, runtimeTicks, status) VALUES ('$SECOND_MOVIE', '$SECOND_SERVER', 'Other movie', '', 72000000000, 'Released')",
         )
         execSQL(
-            "INSERT INTO sources (id, itemId, name, type, path, downloadId, downloadMaxBitrate) VALUES ('second-source', '$SECOND_MOVIE', 'Other movie', 'LOCAL', '$PATH.2', 43, 8000000)"
+            "INSERT INTO sources (id, itemId, name, type, path, downloadId, downloadMaxBitrate) VALUES ('second-source', '$SECOND_MOVIE', 'Other movie', 'LOCAL', '$PATH.2', 43, 8000000)",
         )
         execSQL(
-            "INSERT INTO userdata (userId, itemId, played, favorite, playbackPositionTicks, toBeSynced) VALUES ('$SECOND_USER', '$SECOND_MOVIE', 1, 0, 0, 1)"
+            "INSERT INTO userdata (userId, itemId, played, favorite, playbackPositionTicks, toBeSynced) VALUES ('$SECOND_USER', '$SECOND_MOVIE', 1, 0, 0, 1)",
         )
     }
 
@@ -762,7 +764,7 @@ class ServerDatabaseMigrationTest {
                     rowsOf("PRAGMA index_list(`$table`)", listOf(1, 2, 3)).map { index ->
                         val indexColumns =
                             rowsOf("PRAGMA index_info(`${index[0]}`)", listOf(2)).joinToString(
-                                ","
+                                ",",
                             ) {
                                 it.single().toString()
                             }

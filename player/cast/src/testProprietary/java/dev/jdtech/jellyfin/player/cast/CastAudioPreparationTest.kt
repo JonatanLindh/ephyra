@@ -68,7 +68,7 @@ class CastAudioPreparationTest {
         preparation.begin(item("same", 0))
         preparation.begin(item("same", 1))
         assertFalse(
-            preparation.submit({ false }, { error("stale announcement") }, { error("stale LOAD") })
+            preparation.submit({ false }, { error("stale announcement") }, { error("stale LOAD") }),
         )
         val tracks = preparation.begin(item("same", 2))
         assertEquals(0, tracks.single { it.selected }.id)
@@ -88,7 +88,7 @@ class CastAudioPreparationTest {
                     ownsLoad = false
                 },
                 send = { sent = true },
-            )
+            ),
         )
         assertFalse(sent)
         assertEquals(0, preparation.begin(item("same", 2)).single { it.selected }.id)

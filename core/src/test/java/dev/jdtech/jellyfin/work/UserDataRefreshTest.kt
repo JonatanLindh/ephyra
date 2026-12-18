@@ -21,7 +21,7 @@ class UserDataRefreshTest {
     @Test
     fun `a refresh is due again only after the interval`() {
         assertFalse(
-            refreshDue(lastAt = 1_000L, now = 1_000L + INTERVAL - 1, intervalMillis = INTERVAL)
+            refreshDue(lastAt = 1_000L, now = 1_000L + INTERVAL - 1, intervalMillis = INTERVAL),
         )
         assertTrue(refreshDue(lastAt = 1_000L, now = 1_000L + INTERVAL, intervalMillis = INTERVAL))
     }
@@ -33,7 +33,7 @@ class UserDataRefreshTest {
             refreshesDownloads(
                 hasDownloads = true,
                 playingHere = UUID.randomUUID().toString().toItemId(),
-            )
+            ),
         )
         assertFalse(refreshesDownloads(hasDownloads = false, playingHere = null))
     }

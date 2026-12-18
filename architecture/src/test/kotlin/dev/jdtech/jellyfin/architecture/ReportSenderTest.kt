@@ -58,7 +58,7 @@ class ReportSenderTest {
                         "$path calls ${names.joinToString()}. Send playback reports through the " +
                             "reports service, PlaybackReporter: the local player through its " +
                             "events, a player that decides its reports itself (Cast) through " +
-                            "sendDecidedStart, sendDecidedProgress and sendDecidedStop."
+                            "sendDecidedStart, sendDecidedProgress and sendDecidedStop.",
                     )
                 }
             files
@@ -71,7 +71,7 @@ class ReportSenderTest {
                     add(
                         "$path calls ${names.joinToString()} of the playback port. Send playback " +
                             "reports through PlaybackReporter, which goes through the " +
-                            "PlaybackReports role."
+                            "PlaybackReports role.",
                     )
                 }
         }
@@ -105,7 +105,7 @@ class ReportSenderTest {
             reportCalls(
                 "scope.launch { repository.postPlaybackStop(id, 0L, null) }\n" +
                     "val send = reports::postPlaybackStart\n" +
-                    "postPlaybackStop (id, 0L, 1)"
+                    "postPlaybackStop (id, 0L, 1)",
             ),
         )
         assertEquals(emptyList(), reportCalls("override suspend fun  postPlaybackStop(i: ItemId)"))
@@ -115,7 +115,7 @@ class ReportSenderTest {
             reportCalls(
                 "suspend fun PlaybackReports.postPlaybackStop(i: ItemId) {}\n" +
                     "fun <T> Box<T>.postPlaybackStart() {}\n" +
-                    "fun dev.jdtech.Reports?.postPlaybackProgress() {}"
+                    "fun dev.jdtech.Reports?.postPlaybackProgress() {}",
             ),
         )
         // A `//` inside a string starts no comment: the call after it on the line counts.
@@ -133,13 +133,13 @@ class ReportSenderTest {
             portCalls(
                 "server.playback.reportStart(report)\n" +
                     "mediaServer.playback?.reportStopped(report)\n" +
-                    "// server.playback.reportProgress(report)"
+                    "// server.playback.reportProgress(report)",
             ),
         )
         assertEquals(
             listOf("reportProgress"),
             portCalls(
-                "class A(private val port: PlaybackPort) { suspend fun f() = port.reportProgress(r) }"
+                "class A(private val port: PlaybackPort) { suspend fun f() = port.reportProgress(r) }",
             ),
         )
         assertEquals(
@@ -151,7 +151,7 @@ class ReportSenderTest {
             portCalls(
                 "playbackReporter.reportStopped(it)\n" +
                     "port.reportStopped(row.itemId, ticks)\n" +
-                    "reportProgress(seq = 1, onlyIfToldPaused = false)"
+                    "reportProgress(seq = 1, onlyIfToldPaused = false)",
             ),
         )
         assertEquals(
@@ -160,7 +160,7 @@ class ReportSenderTest {
                 "object : PlaybackPort {\n" +
                     "    override suspend fun reportStart(report: PlaybackReport) = unsupported()\n" +
                     "    override suspend fun reportStopped(report: PlaybackReport) = Unit\n" +
-                    "}"
+                    "}",
             ),
         )
     }

@@ -191,13 +191,13 @@ fun CastMiniPlayer(
                         modifier =
                             Modifier.fillMaxWidth()
                                 .height(2.dp)
-                                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                     ) {
                         Box(
                             modifier =
                                 Modifier.fillMaxWidth(fraction)
                                     .height(2.dp)
-                                    .background(MaterialTheme.colorScheme.primary)
+                                    .background(MaterialTheme.colorScheme.primary),
                         )
                     }
                 }
@@ -306,7 +306,7 @@ internal class CastMiniStateProvider : PreviewParameterProvider<CastUiState> {
 @Preview(showBackground = true, widthDp = 380, fontScale = 2f)
 @Composable
 private fun CastMiniPlayerPreview(
-    @PreviewParameter(CastMiniStateProvider::class) state: CastUiState
+    @PreviewParameter(CastMiniStateProvider::class) state: CastUiState,
 ) {
     FindroidTheme {
         CastMiniPlayer(

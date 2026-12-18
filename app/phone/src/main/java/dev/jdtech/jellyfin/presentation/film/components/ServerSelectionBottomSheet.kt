@@ -122,8 +122,8 @@ private fun ServerSelectionBottomSheetPreview() {
                                 server = dummyServer,
                                 addresses = listOf(dummyServerAddress),
                                 user = null,
-                            )
-                        )
+                            ),
+                        ),
                 ),
             onManage = {},
             onAction = {},

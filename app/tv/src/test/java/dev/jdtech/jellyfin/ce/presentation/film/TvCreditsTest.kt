@@ -48,7 +48,7 @@ class TvCreditsTest {
                 "Director" to "Howard Hawks",
                 "Writers" to longWriters,
                 "Studios" to "Columbia Pictures",
-            )
+            ),
         )
 
         val studios = onNodeWithText("Columbia Pictures").assertIsDisplayed()
@@ -68,7 +68,7 @@ class TvCreditsTest {
                 "Genres" to "Action, Science Fiction",
                 "Director" to "Lana Wachowski",
                 "Writers" to "Lana Wachowski, Lilly Wachowski",
-            )
+            ),
         )
 
         val genres = onNodeWithText("Action, Science Fiction").getBoundsInRoot()

@@ -32,7 +32,7 @@ object PermissionModule {
                         appPreferences,
                         appPreferences.localNetworkPermissionDecided,
                     ),
-            )
+            ),
         )
 
     /** CE (#376): the state of the local network permission, for the setup screens. */

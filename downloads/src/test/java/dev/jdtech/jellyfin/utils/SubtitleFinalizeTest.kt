@@ -83,7 +83,7 @@ class SubtitleFinalizeTest {
                         .body(
                             if (code == 200)
                                 "1\n00:00:00,000 --> 00:00:01,000\nHallo\n".toResponseBody()
-                            else "".toResponseBody()
+                            else "".toResponseBody(),
                         )
                         .build()
                 }
@@ -341,7 +341,7 @@ class SubtitleFinalizeTest {
                 destFile = File(dest),
                 allowMetered = true,
                 allowRoaming = true,
-            )
+            ),
         )
 
     private fun awaitStatus(id: Long, status: EngineStatus) = awaitCondition {
@@ -409,7 +409,7 @@ class SubtitleFinalizeTest {
                     // The server is not there: a failed subtitle cannot be started again.
                     else ->
                         throw IllegalStateException(
-                            "${method.declaringClass.simpleName}.${method.kotlinName}"
+                            "${method.declaringClass.simpleName}.${method.kotlinName}",
                         )
                 }
             }

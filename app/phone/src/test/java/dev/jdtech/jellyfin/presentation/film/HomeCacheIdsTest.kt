@@ -59,7 +59,7 @@ class HomeCacheIdsTest {
             "server".toServerId(),
             USER.toUserId(),
             HomeState(
-                suggestionsSection = HomeItem.Suggestions(SECTION.toItemId(), listOf(episode))
+                suggestionsSection = HomeItem.Suggestions(SECTION.toItemId(), listOf(episode)),
             ),
         )
 
@@ -79,7 +79,7 @@ class HomeCacheIdsTest {
                 "server".toServerId(),
                 USER.toUserId(),
                 HomeState(
-                    suggestionsSection = HomeItem.Suggestions(SECTION.toItemId(), listOf(clip))
+                    suggestionsSection = HomeItem.Suggestions(SECTION.toItemId(), listOf(clip)),
                 ),
             )
             val read = cache.read("server".toServerId(), USER.toUserId())!!

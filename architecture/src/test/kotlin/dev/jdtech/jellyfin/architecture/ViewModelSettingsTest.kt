@@ -87,7 +87,7 @@ class ViewModelSettingsTest {
             listOf("Context", "ApplicationContext"),
             forbiddenNames(
                 "import android.content.Context\n" +
-                    "class D(@ApplicationContext private val context: Context) : ViewModel()\n"
+                    "class D(@ApplicationContext private val context: Context) : ViewModel()\n",
             ),
         )
         assertEquals(
@@ -96,14 +96,14 @@ class ViewModelSettingsTest {
                 "// AppPreferences and Context in a comment\n" +
                     "/** Read from [AppPreferences] before #969. */\n" +
                     "val a = withContext(Dispatchers.IO) { CoroutineContext.Key }\n" +
-                    "class AppPreferencesHomeSettings\nval flags = ApplicationInfo.FLAG_DEBUGGABLE\n"
+                    "class AppPreferencesHomeSettings\nval flags = ApplicationInfo.FLAG_DEBUGGABLE\n",
             ),
         )
         assertEquals(
             emptyList(),
             forbiddenNames(
                 "Timber.w(\"Application not ready, no Context yet\")\n" +
-                    "val s = \"\"\"AppPreferences\"\"\"\n"
+                    "val s = \"\"\"AppPreferences\"\"\"\n",
             ),
         )
         assertEquals(listOf("Context"), forbiddenNames("val m = \"a \\\" b\"; val c: Context\n"))
@@ -115,7 +115,7 @@ class ViewModelSettingsTest {
             true,
             declaresViewModel(
                 "class P(private val context: android.content.Context) : " +
-                    "androidx.lifecycle.ViewModel()\n"
+                    "androidx.lifecycle.ViewModel()\n",
             ),
         )
     }

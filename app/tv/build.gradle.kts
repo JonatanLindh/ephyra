@@ -35,7 +35,7 @@ aboutLibraries {
 
 composeCompiler {
     stabilityConfigurationFiles.add(
-        rootProject.layout.projectDirectory.file("compose_stability.conf")
+        rootProject.layout.projectDirectory.file("compose_stability.conf"),
     )
 }
 
@@ -156,7 +156,7 @@ androidComponents {
                     ?.identifier
             // CE-owned: the phone name plus "-tv", so the TV APK says what it is (ADR 0006).
             output.outputFileName.set(
-                "ephyra-v${output.versionName.get()}-${variant.flavorName}-tv-$abi.apk"
+                "ephyra-v${output.versionName.get()}-${variant.flavorName}-tv-$abi.apk",
             )
         }
     }

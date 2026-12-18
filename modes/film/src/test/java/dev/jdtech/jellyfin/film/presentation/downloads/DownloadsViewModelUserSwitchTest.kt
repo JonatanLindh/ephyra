@@ -142,7 +142,7 @@ class DownloadsViewModelUserSwitchTest {
             DownloadsState(
                 sections =
                     listOf(
-                        CollectionSection(0, UiText.DynamicString("Movies"), listOf(aliceMovie))
+                        CollectionSection(0, UiText.DynamicString("Movies"), listOf(aliceMovie)),
                     ),
                 storageUsedBytes = 7,
                 userId = alice,
@@ -195,7 +195,7 @@ class DownloadsViewModelUserSwitchTest {
                     }
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -216,12 +216,12 @@ class DownloadsViewModelUserSwitchTest {
                                     path = "/nowhere/$id.mkv",
                                     size = 0,
                                     mediaStreams = emptyList(),
-                                )
+                                ),
                             )
                     }
                 else ->
                     throw NotImplementedError(
-                        "${method.declaringClass.simpleName}.${method.kotlinName}"
+                        "${method.declaringClass.simpleName}.${method.kotlinName}",
                     )
             }
         }
@@ -241,7 +241,7 @@ class DownloadsViewModelUserSwitchTest {
                     "getStringSet" -> args!![1]
                     else ->
                         throw UnsupportedOperationException(
-                            "SharedPreferences.${method.kotlinName}"
+                            "SharedPreferences.${method.kotlinName}",
                         )
                 }
             }

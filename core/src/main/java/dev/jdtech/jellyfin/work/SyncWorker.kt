@@ -183,7 +183,7 @@ constructor(
         leftPlaying: ItemId?,
     ): Boolean {
         Timber.d(
-            "Item ${row.itemId.asString()} was played later elsewhere, keeping the server's progress"
+            "Item ${row.itemId.asString()} was played later elsewhere, keeping the server's progress",
         )
         val stored = merge.stored
         if (endsStaleSession(row.itemId, leftPlaying, playbackEvents.playingItemId.value)) {
@@ -259,7 +259,7 @@ constructor(
                     // End it with the real position, or the server's idle check ends it minutes
                     // later with the last position it heard, over what is written below (#584).
                     Timber.d(
-                        "Ending the server's playback session of ${userData.itemId.asString()}"
+                        "Ending the server's playback session of ${userData.itemId.asString()}",
                     )
                     port.reportStopped(userData.itemId, send.state.positionTicks)
                 }
@@ -273,7 +273,7 @@ constructor(
                         // CE (#633): moves the item up in Continue Watching on every device. Null
                         // leaves the server's date as it is.
                         lastPlayedDate = send.lastPlayedMillisToSend?.let(::localDateTimeOf),
-                    )
+                    ),
                 )
                 sent++
 
@@ -295,7 +295,7 @@ constructor(
                         // The item is gone from the server: there is nothing to send, ever.
                         // Without this the row of a deleted download would be retried for good.
                         Timber.w(
-                            "Item ${userData.itemId.asString()} is gone from the server, dropping it"
+                            "Item ${userData.itemId.asString()} is gone from the server, dropping it",
                         )
                         store.dropToBeSynced(account, userData.itemId)
                         store.deleteIfOrphaned(account, userData.itemId)

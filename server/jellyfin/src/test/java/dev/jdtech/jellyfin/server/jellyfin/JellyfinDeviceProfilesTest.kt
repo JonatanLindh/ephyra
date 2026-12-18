@@ -120,7 +120,7 @@ class JellyfinDeviceProfilesTest {
     fun `out-of-spec dolby vision is never direct-played`() {
         val profile =
             JellyfinDeviceProfiles.buildDeviceProfile(
-                probedWithDolbyVision(5 to uhd60, 7 to uhd60, 8 to uhd60, 10 to uhd60)
+                probedWithDolbyVision(5 to uhd60, 7 to uhd60, 8 to uhd60, 10 to uhd60),
             )
 
         assertFalse("DOVIInvalid" in rangeTypes(profile, "hevc"))
@@ -147,7 +147,7 @@ class JellyfinDeviceProfilesTest {
             mapOf(
                 "a Dolby Vision decoder" to
                     JellyfinDeviceProfiles.buildDeviceProfile(
-                        probedWithDolbyVision(5 to uhd60, 7 to uhd60, 8 to uhd60)
+                        probedWithDolbyVision(5 to uhd60, 7 to uhd60, 8 to uhd60),
                     ),
                 "the profile 7 base layer" to
                     JellyfinDeviceProfiles.buildDeviceProfile(
@@ -257,7 +257,7 @@ class JellyfinDeviceProfilesTest {
                 probedWithDolbyVision(
                     5 to DolbyVisionLimit(1920, 1080, 60),
                     8 to DolbyVisionLimit(3840, 2160, 24),
-                )
+                ),
             )
 
         val limits =
@@ -381,7 +381,7 @@ class JellyfinDeviceProfilesTest {
                 ProbedCodecs(
                     videoCodecProfiles = mapOf("h264" to setOf("high")),
                     audioCodecs = setOf("aac"),
-                )
+                ),
             )
 
         for (container in listOf("mp4", "fmp4", "mkv", "mpegts")) {
@@ -406,7 +406,7 @@ class JellyfinDeviceProfilesTest {
                     videoCodecProfiles =
                         mapOf("h264" to setOf("high"), "hevc" to setOf("Main", "Main 10")),
                     audioCodecs = setOf("aac"),
-                )
+                ),
             )
 
         // The server encodes to the first codec and copies any codec in the list.
@@ -420,7 +420,7 @@ class JellyfinDeviceProfilesTest {
                 ProbedCodecs(
                     videoCodecProfiles = mapOf("h264" to setOf("high")),
                     audioCodecs = setOf("aac"),
-                )
+                ),
             )
 
         assertEquals("h264", hlsProfile(profile).videoCodec)
@@ -730,7 +730,7 @@ class JellyfinDeviceProfilesTest {
                         ),
                     audioCodecs = setOf("aac"),
                     videoCodecLevels = mapOf("h264" to 52, "hevc" to 153, "av1" to 13),
-                )
+                ),
             )
 
         val expected = mapOf("h264" to "52", "hevc" to "153", "av1" to "13")
@@ -760,7 +760,7 @@ class JellyfinDeviceProfilesTest {
                         mapOf("h264" to setOf("high"), "vp9" to setOf("Profile 0")),
                     audioCodecs = setOf("aac"),
                     videoCodecLevels = emptyMap(),
-                )
+                ),
             )
 
         for (codec in listOf("h264", "vp9")) {
@@ -777,7 +777,7 @@ class JellyfinDeviceProfilesTest {
                     videoCodecProfiles = mapOf("h264" to emptySet()),
                     audioCodecs = setOf("aac"),
                     videoCodecLevels = mapOf("h264" to 41),
-                )
+                ),
             )
 
         val h264 = profile.codecProfiles.single { it.codec == "h264" && it.container == "mp4" }

@@ -25,5 +25,5 @@ internal fun selectedVideoFrameRate(tracks: Tracks): Float? =
                 (0 until group.length).map { i ->
                     VideoTrackCandidate(group.isTrackSelected(i), group.getTrackFormat(i).frameRate)
                 }
-            }
+            },
     )
