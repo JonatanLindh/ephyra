@@ -518,11 +518,59 @@ class ServerReachabilityMonitorTest {
         runCurrent()
         assertEquals(4, probes)
 
-        probe = { true }
+        // The quick retry fails too: the usual steps follow from the first, 5 s and then 10 s.
         advanceTimeBy(1_001)
         runCurrent()
         assertEquals(5, probes)
+        advanceTimeBy(4_997)
+        runCurrent()
+        assertEquals(5, probes)
+        advanceTimeBy(2)
+        runCurrent()
+        assertEquals(6, probes)
+        advanceTimeBy(9_998)
+        runCurrent()
+        assertEquals(6, probes)
+
+        probe = { true }
+        advanceTimeBy(2)
+        runCurrent()
+        assertEquals(7, probes)
         assertEquals(Reachability.Reachable, monitor.reachability)
+    }
+
+    @Test
+    fun `an answer after a gap the grace period hid is passed on once (#1168)`() = runTest {
+        val monitor = monitor()
+        var confirmed = 0
+        backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, confirmed)
+
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(1_000)
+        runCurrent()
+
+        // The first probe on the new network hangs, and a request of the app is answered meanwhile.
+        probe = { awaitCancellation() }
+        network = true
+        monitor.onNetworkChanged()
+        advanceTimeBy(251)
+        runCurrent()
+        monitor.onStarted()
+        monitor.onAnswered()
+        runCurrent()
+        assertEquals(2, confirmed, message = "the sync starts over as it did when the gap showed")
+
+        // The probe times out and is dropped; later answers say nothing new.
+        advanceTimeBy(3_000)
+        monitor.onStarted()
+        monitor.onAnswered()
+        runCurrent()
+        assertEquals(Reachability.Reachable, monitor.reachability)
+        assertEquals(2, confirmed)
     }
 
     @Test

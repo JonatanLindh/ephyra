@@ -235,4 +235,19 @@ class ServerReachabilityTrackerTest {
         assertTrue(tracker.wantsProbe())
         assertEquals(5_000L, tracker.nextRetryDelayMs())
     }
+
+    @Test
+    fun `starting the retry steps again changes nothing else (#1168)`() {
+        fail()
+        tracker.onProbe(reached = false, startedAt = clock)
+        tracker.nextRetryDelayMs()
+        tracker.nextRetryDelayMs()
+        val before = tracker.state
+
+        tracker.resetRetrySteps()
+
+        assertEquals(before, tracker.state)
+        assertTrue(tracker.state.confirmedUnreachable)
+        assertEquals(5_000L, tracker.nextRetryDelayMs())
+    }
 }

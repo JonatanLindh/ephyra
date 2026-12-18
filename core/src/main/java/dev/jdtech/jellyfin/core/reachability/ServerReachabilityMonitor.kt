@@ -75,6 +75,12 @@ class ServerReachabilityMonitor(
     private var quickRetryArmed = false
     private var graceJob: Job? = null
 
+    /**
+     * The grace period hid a moment without a network. Until the server answers again, the next
+     * answer is passed on in [serverConfirmed] as if the server had counted as unreachable.
+     */
+    private var noNetworkHidden = false
+
     override fun onStarted() {
         synchronized(lock) {
             tracker.onRequestStarted()
@@ -87,7 +93,8 @@ class ServerReachabilityMonitor(
     override fun onAnswered() {
         val returned =
             synchronized(lock) {
-                val wasUnreachable = tracker.state.unreachable
+                val wasUnreachable = tracker.state.unreachable || noNetworkHidden
+                noNetworkHidden = false
                 tracker.onRequestAnswered()
                 publish()
                 wasUnreachable
@@ -219,6 +226,7 @@ class ServerReachabilityMonitor(
             synchronized(lock) {
                 val graceLeft = networkChangedAt?.let { it + noNetworkGraceMs - now() } ?: 0
                 if (graceLeft > 0) {
+                    noNetworkHidden = true
                     // Maybe a gap in a handoff: look again when the grace period ends. The state
                     // stays what it was until then, unreachable included.
                     if (graceJob?.isActive != true) {
@@ -229,6 +237,8 @@ class ServerReachabilityMonitor(
                     }
                     return
                 }
+                // Unreachable now: the next answer is passed on for that.
+                noNetworkHidden = false
                 tracker.onNoNetwork()
                 publish()
             }
@@ -259,7 +269,10 @@ class ServerReachabilityMonitor(
                 tracker.reset()
             } else {
                 tracker.onProbe(reached, startedAt)
-                if (reached) _serverConfirmed.tryEmit(Unit)
+                if (reached) {
+                    noNetworkHidden = false
+                    _serverConfirmed.tryEmit(Unit)
+                }
             }
             publish(quickRetry = firstOnNewNetwork && reached == false)
         }
@@ -276,7 +289,14 @@ class ServerReachabilityMonitor(
             retryJob?.cancel()
             retryJob = null
         } else if (foreground && (quickRetry || retryJob?.isActive != true)) {
-            val delayMs = if (quickRetry) quickRetryMs else tracker.nextRetryDelayMs()
+            val delayMs =
+                if (quickRetry) {
+                    // The usual steps start again after the quick retry, from the first one.
+                    tracker.resetRetrySteps()
+                    quickRetryMs
+                } else {
+                    tracker.nextRetryDelayMs()
+                }
             retryJob?.cancel()
             retryJob = scope.launch {
                 delay(delayMs)
