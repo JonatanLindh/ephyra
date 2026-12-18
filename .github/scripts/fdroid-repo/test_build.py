@@ -134,6 +134,19 @@ class SumsTest(unittest.TestCase):
         self.assertEqual(build.parse_sums("ABC  a.apk\ndef *b.apk\n\n"), {"a.apk": "abc", "b.apk": "def"})
 
 
+class AbiOrderTest(unittest.TestCase):
+    @staticmethod
+    def versions(*entries):
+        return {str(i): {"manifest": {"versionCode": code, "nativecode": [abi]}} for i, (code, abi) in enumerate(entries)}
+
+    def test_arm64_first_passes(self):
+        build.check_abi_order(self.versions((2, "arm64-v8a"), (2, "armeabi-v7a"), (2, "x86"), (1, "arm64-v8a"), (1, "armeabi-v7a"), (3, "armeabi-v7a")))
+
+    def test_armeabi_first_fails(self):
+        with self.assertRaises(build.RepoError):
+            build.check_abi_order(self.versions((2, "armeabi-v7a"), (2, "arm64-v8a")))
+
+
 class SizeTest(unittest.TestCase):
     def test_over_the_limit_fails(self):
         with tempfile.TemporaryDirectory() as tmp:

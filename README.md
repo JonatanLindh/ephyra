@@ -60,7 +60,7 @@ Android 10 or newer (Android 9 on TV).
 | | How | Updates |
 |---|---|---|
 | **Obtainium** | Add `https://github.com/midasvo/ephyra` and set the APK filter for your device | Obtainium finds them; you confirm the install |
-| **F-Droid, Ephyra's repository** | Phones and tablets, libre: add [the repository](https://midasvo.nl/ephyra/guide/install/#ephyras-f-droid-repository) in F-Droid | F-Droid finds them |
+| **F-Droid, Ephyra's repository** | Libre, phones, tablets and TV: add [the repository](https://midasvo.nl/ephyra/guide/install/#ephyras-f-droid-repository) in F-Droid | F-Droid finds them |
 | **Releases** | Download the APK from [Releases](https://github.com/midasvo/ephyra/releases/latest) | By hand |
 | **Google Play** | Closed test for now: [join as a tester](#testers-wanted-for-google-play) | The Play Store |
 | **F-Droid, main catalogue** | Not yet: [submitted](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56048), waiting for review | |
