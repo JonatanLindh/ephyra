@@ -159,7 +159,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 .github/scripts/fdroid-repo/build.py "$RUNNER_TEMP/pages/fdroid" \
-            --platforms "${{ vars.FDROID_PLATFORMS || 'phone' }}" --skip-tags "${{ vars.FDROID_SKIP_TAGS }}" --throwaway-key
+            --platforms "${{ vars.FDROID_PLATFORMS || 'phone,tv' }}" --skip-tags "${{ vars.FDROID_SKIP_TAGS }}" --throwaway-key
 
       - name: Build the F-Droid repository
         if: steps.fdroid.outputs.mode == 'signed'
@@ -172,7 +172,7 @@ jobs:
           export FDROID_REPO_KEYSTORE="$RUNNER_TEMP/fdroid-repo.p12"
           echo "$KEYSTORE_BASE64" | base64 --decode > "$FDROID_REPO_KEYSTORE"
           python3 .github/scripts/fdroid-repo/build.py "$RUNNER_TEMP/pages/fdroid" \
-            --platforms "${{ vars.FDROID_PLATFORMS || 'phone' }}" --skip-tags "${{ vars.FDROID_SKIP_TAGS }}"
+            --platforms "${{ vars.FDROID_PLATFORMS || 'phone,tv' }}" --skip-tags "${{ vars.FDROID_SKIP_TAGS }}"
           rm -f "$FDROID_REPO_KEYSTORE"
 
       - name: Check the size of the site

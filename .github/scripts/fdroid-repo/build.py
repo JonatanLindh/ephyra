@@ -381,6 +381,25 @@ def make_repo(work, apks):
         raise RepoError("fdroid update failed")
 
 
+def check_abi_order(versions):
+    """Checks that, per versionCode, the 64-bit ARM APK comes before the 32-bit one in the index.
+
+    All ABIs of one release share a versionCode. The F-Droid client sorts by versionCode and takes
+    the first compatible APK in index order, which fdroidserver keeps from the file names. An arm64
+    phone also runs armeabi-v7a, so the order decides which one it installs.
+    """
+    seen = {}
+    for entry in versions.values():
+        manifest = entry["manifest"]
+        seen.setdefault(manifest["versionCode"], []).extend(manifest.get("nativecode") or [])
+    for code, abis in seen.items():
+        if "arm64-v8a" in abis and "armeabi-v7a" in abis and abis.index("armeabi-v7a") < abis.index("arm64-v8a"):
+            raise RepoError(
+                f"versionCode {code}: armeabi-v7a comes before arm64-v8a in the index, "
+                "so F-Droid would install the 32-bit build on 64-bit phones"
+            )
+
+
 def verify_repo(repo, apks, keystore_fingerprint, expect_fingerprint):
     """Checks the generated index against the APKs that went in, and the index's signature."""
     index = json.loads((repo / "index-v2.json").read_text())
@@ -399,6 +418,7 @@ def verify_repo(repo, apks, keystore_fingerprint, expect_fingerprint):
     others = [p.name for p in repo.glob("*.apk") if p.name not in wanted]
     if others:
         raise RepoError(f"unexpected APKs in the repository: {others}")
+    check_abi_order(versions)
     with zipfile.ZipFile(repo / "entry.jar") as jar:
         if "entry.json" not in jar.namelist():
             raise RepoError("entry.jar has no entry.json")
@@ -496,7 +516,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("out", nargs="?", type=Path, help="folder that gets repo/")
     parser.add_argument("--cache", type=Path, default=Path(".fdroid-apk-cache"))
-    parser.add_argument("--platforms", default="phone")
+    parser.add_argument("--platforms", default="phone,tv")
     parser.add_argument("--keep", type=int, default=2)
     parser.add_argument("--throwaway-key", action="store_true")
     parser.add_argument("--releases-json", type=Path, help="use this release list (tests)")
