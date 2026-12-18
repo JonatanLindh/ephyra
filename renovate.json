@@ -33,9 +33,9 @@
       ]
     },
     {
-      "description": "Ignore ktfmt updates until repository formatting is updated",
+      "description": "Ignore ktfmt updates until repository formatting is updated. A Gradle plugin's package name is its Maven marker, <id>:<id>.gradle.plugin, not the plugin id",
       "matchPackageNames": [
-        "com.ncorti.ktfmt.gradle",
+        "com.ncorti.ktfmt.gradle:com.ncorti.ktfmt.gradle.gradle.plugin",
         "com.facebook:ktfmt"
       ],
       "enabled": false
