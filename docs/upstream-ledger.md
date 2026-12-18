@@ -40,7 +40,7 @@ in `5365d05b7`.
 
 | Commit | Date | Kind | What it does | Verdict | Where |
 |---|---|---|---|---|---|
-| [`956574081`](https://github.com/jarnedemeulemeester/findroid/commit/956574081) | 2026-11-30 | dependency | ktfmt Gradle plugin 0.29.0 | skipped | As 0.28.0 in the sync of 2026-11-22: it cannot run the 0.62 formatter Ephyra formats with |
+| [`956574081`](https://github.com/jarnedemeulemeester/findroid/commit/956574081) | 2026-11-30 | dependency | ktfmt Gradle plugin 0.29.0 | re-implemented | #1218: Ephyra moved to plugin 0.29.0 and its formatter together with a reformat of the whole tree (skipped before: it could not run the 0.62 formatter) |
 | [`341e1bbe2`](https://github.com/jarnedemeulemeester/findroid/commit/341e1bbe2) | 2026-11-29 | CI/metadata | Version 1.2.1 (code 35) and its store changelog | skipped | Ephyra's version is `EphyraVersion`; Findroid's `APP_NAME` and `APP_CODE` are unused, and the changelog is of a version code Ephyra never ships |
 | [`ae8f50547`](https://github.com/jarnedemeulemeester/findroid/commit/ae8f50547) | 2026-11-29 | dependency | fastlane 2.242.0 | covered | Ephyra's own Renovate had it already |
 | [`817885987`](https://github.com/jarnedemeulemeester/findroid/commit/817885987) | 2026-11-29 | feature | Logs INFO and up in release builds (a `ReleaseTree` in both apps), asks mpv for info and up there, and stops logging the stream URL | skipped | Ephyra's phone release build plants no log tree, the TV app logs warnings and up, and mpv is asked for warnings only, so a release build logs no stream URL. What a release build should record for a bug report is #961 |
@@ -64,9 +64,9 @@ in `5365d05b7`.
 
 | Commit | Date | Kind | What it does | Verdict | Where |
 |---|---|---|---|---|---|
-| [`ba318d178`](https://github.com/jarnedemeulemeester/findroid/commit/ba318d178) | 2026-11-21 | refactoring | Reformats 115 Kotlin files with trailing commas (a newer ktfmt) | skipped | Ephyra formats with ktfmt 0.62. Moving to Findroid's formatter reformats the whole tree and is its own change |
+| [`ba318d178`](https://github.com/jarnedemeulemeester/findroid/commit/ba318d178) | 2026-11-21 | refactoring | Reformats 115 Kotlin files with trailing commas (a newer ktfmt) | re-implemented | #1218 reformatted Ephyra's whole tree with the same formatter (skipped before, while Ephyra formatted with ktfmt 0.62) |
 | [`c83c0d964`](https://github.com/jarnedemeulemeester/findroid/commit/c83c0d964) | 2026-11-21 | dependency | Ruby 4.0.10 | taken | |
-| [`2258aa9f0`](https://github.com/jarnedemeulemeester/findroid/commit/2258aa9f0) | 2026-11-21 | dependency | ktfmt Gradle plugin 0.28.0 | skipped | 0.28.0 cannot run the 0.62 formatter. Goes with the reformat above |
+| [`2258aa9f0`](https://github.com/jarnedemeulemeester/findroid/commit/2258aa9f0) | 2026-11-21 | dependency | ktfmt Gradle plugin 0.28.0 | re-implemented | #1218 went straight to 0.29.0 with the reformat above |
 | [`17ae155b1`](https://github.com/jarnedemeulemeester/findroid/commit/17ae155b1) | 2026-11-21 | dependency | libmpv 1.1.0 | covered | Ephyra builds its own `io.github.midasvo:libmpv`, at 1.5.1 |
 | [`bf4236a3c`](https://github.com/jarnedemeulemeester/findroid/commit/bf4236a3c) | 2026-11-20 | dependency | Android Gradle Plugin 9.5.2, lifecycle 2.11.1, navigation3 1.2.2, Gradle 9.9.2 | taken | |
 | [`951eb51af`](https://github.com/jarnedemeulemeester/findroid/commit/951eb51af) | 2026-11-16 | dependency | Gradle 9.9.1 | taken | Superseded by 9.9.2 |
