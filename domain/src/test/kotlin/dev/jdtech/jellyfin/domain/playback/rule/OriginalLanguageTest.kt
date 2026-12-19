@@ -1,5 +1,10 @@
 package dev.jdtech.jellyfin.domain.playback.rule
 
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
+import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import org.junit.jupiter.api.Test
@@ -38,4 +43,44 @@ class OriginalLanguageTest {
     fun `TMDB's own code for Cantonese is Cantonese`() {
         assertEquals("yue", originalLanguageCode("cn"))
     }
+
+    @Test
+    fun `a download keeps the marked stream's language when the metadata is no language`() {
+        val marked = listOf(sourceWith(audio("eng"), audio("jpn", original = true)))
+
+        assertEquals("ja", storedOriginalLanguage("ja", marked))
+        assertEquals("jpn", storedOriginalLanguage("N/A", marked))
+        assertEquals("jpn", storedOriginalLanguage(null, marked, series = "xx"))
+        assertNull(storedOriginalLanguage(null, marked, series = "Japanese"))
+        assertNull(storedOriginalLanguage("N/A", emptyList()))
+    }
+
+    private fun sourceWith(vararg streams: MediaStream) =
+        ItemSource(
+            id = "source".toMediaSourceId(),
+            name = "Original",
+            type = ItemSourceType.REMOTE,
+            path = "http://server/stream",
+            size = 0L,
+            mediaStreams = streams.toList(),
+            transcoded = false,
+        )
+
+    private fun audio(language: String, original: Boolean = false) =
+        MediaStream(
+            title = "",
+            displayTitle = null,
+            language = language,
+            type = MediaStreamType.AUDIO,
+            codec = "aac",
+            profile = null,
+            isExternal = false,
+            path = null,
+            channelLayout = null,
+            videoRangeType = null,
+            height = null,
+            width = null,
+            videoDoViTitle = null,
+            isOriginal = original,
+        )
 }

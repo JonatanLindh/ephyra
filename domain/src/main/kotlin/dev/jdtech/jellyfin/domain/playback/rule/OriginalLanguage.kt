@@ -4,18 +4,18 @@ import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
 import java.util.Locale
 
-/**
- * CE (#1215): the language code of an item's original language as the server's metadata has it,
- * normalized as [normalizeLanguage] does, or null when there is none or it is no language. TMDB
- * gives a code ("en", "ja"), OMDb the names of the languages spoken ("English, Spanish"): the first
- * one is the original, as the server takes it, and a name is looked up in English.
- */
 /** Values that say there is no language, or that it is unknown: TMDB's "xx", OMDb's "N/A". */
 private val NO_LANGUAGE = setOf("xx", "zxx", "und", "mis", "mul", "n/a", "none")
 
 /** TMDB's codes that are no ISO 639 code: "cn" is Cantonese. */
 private val TMDB_CODES = mapOf("cn" to "yue")
 
+/**
+ * CE (#1215): the language code of an item's original language as the server's metadata has it,
+ * normalized as [normalizeLanguage] does, or null when there is none or it is no language. TMDB
+ * gives a code ("en", "ja"), OMDb the names of the languages spoken ("English, Spanish"): the first
+ * one is the original, as the server takes it, and a name is looked up in English.
+ */
 fun originalLanguageCode(value: String?): String? {
     val first = value?.substringBefore(',')?.trim().orEmpty()
     if (first.isEmpty()) return null
@@ -40,3 +40,17 @@ fun markedOriginalAudioLanguage(sources: List<ItemSource>): String? =
         .firstOrNull { it.type == MediaStreamType.AUDIO && it.isOriginal }
         ?.language
         ?.takeIf { it.isNotBlank() }
+
+/**
+ * CE (#1215): the original language a download keeps for an item, which keeps no rows for its
+ * embedded audio: the item's own metadata value ([own]) when it is a language, else the language of
+ * the audio stream of [sources] marked original, unless the series' value ([series]) is a language,
+ * which comes first for an episode.
+ */
+fun storedOriginalLanguage(
+    own: String?,
+    sources: List<ItemSource>,
+    series: String? = null,
+): String? =
+    own.takeIf { originalLanguageCode(it) != null }
+        ?: markedOriginalAudioLanguage(sources).takeIf { originalLanguageCode(series) == null }

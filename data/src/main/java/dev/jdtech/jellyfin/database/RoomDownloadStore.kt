@@ -34,7 +34,8 @@ import dev.jdtech.jellyfin.domain.common.model.MediaStreamId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
 import dev.jdtech.jellyfin.domain.common.model.UserId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
-import dev.jdtech.jellyfin.domain.playback.rule.markedOriginalAudioLanguage
+import dev.jdtech.jellyfin.domain.playback.rule.originalLanguageCode
+import dev.jdtech.jellyfin.domain.playback.rule.storedOriginalLanguage
 import dev.jdtech.jellyfin.domain.server.model.AccountKey
 import dev.jdtech.jellyfin.domain.userdata.model.PlayState
 import dev.jdtech.jellyfin.models.ItemSourceEntity
@@ -170,9 +171,8 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
     }
 
     override suspend fun insertMovie(movie: Movie, serverId: ServerId?) {
-        // CE (#1215): a download keeps only the files next to the video, not the video's own audio
-        // streams, so the language of the stream marked original is kept with the movie.
-        val language = movie.originalLanguage ?: markedOriginalAudioLanguage(movie.sources)
+        // CE (#1215): see storedOriginalLanguage.
+        val language = storedOriginalLanguage(movie.originalLanguage, movie.sources)
         database.insertMovie(movie.toMovieEntity(serverId).copy(originalLanguage = language))
         language?.let { database.setMovieOriginalLanguage(movie.id, it) }
     }
@@ -184,14 +184,14 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
         serverId: ServerId?,
     ) {
         database.insertShow(show.toShowEntity(serverId))
-        show.originalLanguage?.let { database.setShowOriginalLanguage(show.id, it) }
+        show.originalLanguage
+            ?.takeIf { originalLanguageCode(it) != null }
+            ?.let { database.setShowOriginalLanguage(show.id, it) }
         database.insertSeason(season.toSeasonEntity())
-        // CE (#1215): as for a movie, the marked stream's language; only when neither the episode
-        // nor its series has one, since theirs come first.
+        // CE (#1215): see storedOriginalLanguage. A series that gets a language with a later
+        // download does not take the place of the marked stream's language stored here then.
         val language =
-            episode.originalLanguage
-                ?: if (show.originalLanguage == null) markedOriginalAudioLanguage(episode.sources)
-                else null
+            storedOriginalLanguage(episode.originalLanguage, episode.sources, show.originalLanguage)
         database.insertEpisode(episode.toEpisodeEntity(serverId).copy(originalLanguage = language))
         language?.let { database.setEpisodeOriginalLanguage(episode.id, it) }
     }
