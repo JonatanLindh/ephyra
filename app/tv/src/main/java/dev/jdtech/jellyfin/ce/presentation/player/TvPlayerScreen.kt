@@ -305,6 +305,9 @@ fun TvPlayerScreen(
     var trackLabel by remember { mutableStateOf<TrackLabel?>(null) }
     // CE (#1216): the audio track the cycle button is on, switched to once the presses stop.
     var pendingAudio by remember { mutableStateOf<Int?>(null) }
+    // CE (#1216): the audio track last asked for. During a transcode the player reports it only
+    // once the server's new stream is in, so the next press counts on from this one until then.
+    var requestedAudio by remember { mutableStateOf<Int?>(null) }
     // CE (#1216): the subtitle that was on before the toggle turned subtitles off.
     var lastSubtitle by remember { mutableStateOf<String?>(null) }
     // CE (#486): the player's state, for the buffering indicator and the play/pause button.
@@ -351,13 +354,22 @@ fun TvPlayerScreen(
     }
     // CE (#1216): during a transcode each audio switch asks the server for a new stream, so a run
     // of presses switches once, to the track the last press showed.
+    fun switchAudio(index: Int) {
+        pendingAudio = null
+        if (index != viewModel.trackChoices(C.TRACK_TYPE_AUDIO).selected) {
+            requestedAudio = index
+            viewModel.switchToTrack(C.TRACK_TYPE_AUDIO, index)
+        }
+    }
     LaunchedEffect(pendingAudio) {
         val index = pendingAudio ?: return@LaunchedEffect
         delay(AUDIO_CYCLE_SETTLE_MS)
-        if (index != viewModel.trackChoices(C.TRACK_TYPE_AUDIO).selected) {
-            viewModel.switchToTrack(C.TRACK_TYPE_AUDIO, index)
-        }
+        switchAudio(index)
+    }
+    // A track position of one item means nothing for the next.
+    LaunchedEffect(uiState.currentItemId) {
         pendingAudio = null
+        requestedAudio = null
     }
     // Focus follows the controls: the play button when they show, the screen (or the skip
     // button) when they hide, so the key handler always gets the keys.
@@ -450,6 +462,9 @@ fun TvPlayerScreen(
             override fun stop() = navigateBack()
 
             override fun openAudioDialog() {
+                // CE (#1216): a cycle still waiting switches now, so the menu doesn't undo a pick.
+                pendingAudio?.let { switchAudio(it) }
+                requestedAudio = null
                 dialog = PlayerDialog.AUDIO
             }
 
@@ -459,8 +474,12 @@ fun TvPlayerScreen(
 
             override fun cycleAudio() {
                 val choices = viewModel.trackChoices(C.TRACK_TYPE_AUDIO)
+                if (requestedAudio == choices.selected) requestedAudio = null
                 val next =
-                    TrackCycle.nextAudio(choices.names.size, pendingAudio ?: choices.selected)
+                    TrackCycle.nextAudio(
+                        choices.names.size,
+                        pendingAudio ?: requestedAudio ?: choices.selected,
+                    )
                 if (next != null) pendingAudio = next
                 val name = next?.let { choices.names[it] } ?: context.getString(PlayerR.string.none)
                 trackLabel = TrackLabel(context.getString(PlayerR.string.ce_tv_track_audio, name))

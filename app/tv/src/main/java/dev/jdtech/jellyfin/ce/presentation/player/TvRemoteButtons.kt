@@ -39,7 +39,8 @@ data class TvRemoteButtons(private val actions: Map<Int, TvRemoteAction> = empty
 
         /**
          * Whether a button may be assigned to an action: not the keys the player and the navigation
-         * use (D-pad, OK, Back, Home, the media keys) and not an unknown key.
+         * use (D-pad, OK, Back, Home, the media keys), not the volume keys, which the TV itself
+         * needs, and not an unknown key.
          */
         fun isAssignable(keyCode: Int): Boolean =
             keyCode > KeyEvent.KEYCODE_UNKNOWN && keyCode !in RESERVED
@@ -59,7 +60,13 @@ data class TvRemoteButtons(private val actions: Map<Int, TvRemoteAction> = empty
                 KeyEvent.KEYCODE_NUMPAD_ENTER,
                 KeyEvent.KEYCODE_BACK,
                 KeyEvent.KEYCODE_ESCAPE,
+                KeyEvent.KEYCODE_BUTTON_A,
+                KeyEvent.KEYCODE_BUTTON_B,
                 KeyEvent.KEYCODE_HOME,
+                KeyEvent.KEYCODE_VOLUME_UP,
+                KeyEvent.KEYCODE_VOLUME_DOWN,
+                KeyEvent.KEYCODE_VOLUME_MUTE,
+                KeyEvent.KEYCODE_MUTE,
                 KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
                 KeyEvent.KEYCODE_HEADSETHOOK,
                 KeyEvent.KEYCODE_MEDIA_PLAY,

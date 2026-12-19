@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.ce.presentation.player
 
 import android.view.KeyEvent.KEYCODE_BACK
+import android.view.KeyEvent.KEYCODE_BUTTON_A
 import android.view.KeyEvent.KEYCODE_CAPTIONS
 import android.view.KeyEvent.KEYCODE_CHANNEL_UP
 import android.view.KeyEvent.KEYCODE_DPAD_CENTER
@@ -10,6 +11,9 @@ import android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
 import android.view.KeyEvent.KEYCODE_PROG_GREEN
 import android.view.KeyEvent.KEYCODE_PROG_RED
 import android.view.KeyEvent.KEYCODE_UNKNOWN
+import android.view.KeyEvent.KEYCODE_VOLUME_DOWN
+import android.view.KeyEvent.KEYCODE_VOLUME_MUTE
+import android.view.KeyEvent.KEYCODE_VOLUME_UP
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
@@ -60,8 +64,18 @@ class TvRemoteButtonsTest {
     }
 
     @Test
-    fun `navigation and media keys cannot be assigned, other buttons can`() {
-        listOf(KEYCODE_DPAD_CENTER, KEYCODE_ENTER, KEYCODE_BACK, KEYCODE_MEDIA_PLAY_PAUSE, 0)
+    fun `navigation, media and volume keys cannot be assigned, other buttons can`() {
+        listOf(
+                KEYCODE_DPAD_CENTER,
+                KEYCODE_ENTER,
+                KEYCODE_BACK,
+                KEYCODE_MEDIA_PLAY_PAUSE,
+                KEYCODE_VOLUME_UP,
+                KEYCODE_VOLUME_DOWN,
+                KEYCODE_VOLUME_MUTE,
+                KEYCODE_BUTTON_A,
+                0,
+            )
             .forEach { assertFalse(TvRemoteButtons.isAssignable(it), "key $it") }
         listOf(KEYCODE_PROG_RED, KEYCODE_CHANNEL_UP, KEYCODE_CAPTIONS).forEach {
             assertTrue(TvRemoteButtons.isAssignable(it), "key $it")
