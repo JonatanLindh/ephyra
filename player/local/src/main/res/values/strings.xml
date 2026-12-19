@@ -73,4 +73,7 @@
     <string name="ce_now_playing_download">Playing the download</string>
     <!-- CE (#1016): the most a stream converted by the server carries, such as "up to 4 Mbps". -->
     <string name="ce_now_playing_up_to">up to %1$s</string>
+    <!-- CE (#1216): shown for a moment when a remote button switches the track in the TV player ("Audio: English - AAC stereo"). -->
+    <string name="ce_tv_track_audio">Audio: %1$s</string>
+    <string name="ce_tv_track_subtitles">Subtitles: %1$s</string>
 </resources>

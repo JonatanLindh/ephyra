@@ -20,8 +20,9 @@ abstract class BasePlayerActivity : AppCompatActivity() {
     abstract val sessionStore: PlaybackSessionStore
 
     /**
-     * The subtitle sheet's tab used last, so it opens there again in this playback (#1223). Kept
-     * across a recreated activity; a new playback starts on the track list.
+     * The subtitle sheet's tab used last, so it opens there again while this player screen lives
+     * (#1223). Kept across a recreated activity; a new playback starts on the track list, and so
+     * does a new player screen on a playback that went on in the background.
      */
     var subtitleSheetTab: SubtitleSheetTab = SubtitleSheetTab.TRACKS
 

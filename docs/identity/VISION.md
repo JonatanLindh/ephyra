@@ -100,7 +100,7 @@ Values are final. They map one to one onto `androidx.compose.material3.ColorSche
 
 ### 3.3 Brand tokens outside the Material scheme
 
-Defined in a CE-owned `EphyraColors` object next to `ColorDark`/`ColorLight` (same file or
+Defined in a CE-owned `EphyraColor` object next to `ColorDark`/`ColorLight` (same file or
 `EphyraColor.kt` in `core/.../presentation/theme/`).
 
 | Token | Value | Use |
@@ -145,7 +145,7 @@ never the only carrier of a state: a tick, ring or icon always accompanies it.
 ## 4. Typography
 
 **Display face: Outfit** (SIL OFL, variable, bundled as `core/src/main/res/font/outfit.ttf`, about
-90 KB, weights 500–700 used). **Body face: Roboto** (system default, unchanged), so upstream text
+110 KB, weights 500–700 used). **Body face: Roboto** (system default, unchanged), so upstream text
 keeps its metrics and nothing reflows on sync.
 
 | M3 role | Face | Weight | Phone size | TV size | Where |

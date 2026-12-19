@@ -45,4 +45,6 @@
     <string name="ce_now_playing_converted">Convertit pel servidor</string>
     <string name="ce_now_playing_download">Reproduint la baixada</string>
     <string name="ce_now_playing_up_to">fins a %1$s</string>
+    <string name="ce_tv_track_audio">Àudio: %1$s</string>
+    <string name="ce_tv_track_subtitles">Subtítols: %1$s</string>
 </resources>

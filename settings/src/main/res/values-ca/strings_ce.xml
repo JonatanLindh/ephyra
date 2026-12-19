@@ -229,4 +229,24 @@
     <string name="ce_pref_player_quality_mobile">Amb dades mòbils</string>
     <string name="ce_pref_player_quality_mobile_summary">Dades mòbils i altres xarxes d\'ús mesurat, com el punt d\'accés d\'un telèfon o una xarxa marcada com a d\'ús mesurat. Els fitxers per sota del límit es reprodueixen sense canvis quan el dispositiu els admet</string>
     <string name="ce_pref_player_quality_original">Qualitat original</string>
+    <string name="ce_pref_player_tv_buttons">Botons del comandament</string>
+    <string name="ce_pref_player_tv_button_next_audio">Pista d\'àudio següent</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Subtítols següents</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Activa o desactiva els subtítols</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Menú d\'àudio</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Menú de subtítols</string>
+    <string name="ce_pref_player_tv_button_summary">Premeu OK i després el botó del comandament que ha de fer això durant la reproducció. No es poden fer servir les fletxes, OK, Enrere ni les tecles multimèdia.</string>
+    <string name="ce_tv_button_press">Premeu un botó del comandament</string>
+    <string name="ce_tv_button_reserved">El reproductor ja fa servir aquest botó. Premeu-ne un altre.</string>
+    <string name="ce_tv_button_in_use">%1$s ja fa «%2$s». Premeu-lo de nou per fer-lo servir aquí.</string>
+    <string name="ce_tv_button_clear">Esborra</string>
+    <string name="ce_tv_button_red">Botó vermell</string>
+    <string name="ce_tv_button_green">Botó verd</string>
+    <string name="ce_tv_button_yellow">Botó groc</string>
+    <string name="ce_tv_button_blue">Botó blau</string>
+    <string name="ce_tv_button_channel_up">Canal següent</string>
+    <string name="ce_tv_button_channel_down">Canal anterior</string>
+    <string name="ce_tv_button_audio_track">Botó de pista d\'àudio</string>
+    <string name="ce_tv_button_captions">Botó de subtítols</string>
+    <string name="ce_tv_button_other">Botó %1$s</string>
 </resources>

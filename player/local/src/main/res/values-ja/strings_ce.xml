@@ -43,4 +43,6 @@
     <string name="ce_now_playing_converted">サーバーで変換済み</string>
     <string name="ce_now_playing_download">ダウンロード版を再生中</string>
     <string name="ce_now_playing_up_to">最大 %1$s</string>
+    <string name="ce_tv_track_audio">音声: %1$s</string>
+    <string name="ce_tv_track_subtitles">字幕: %1$s</string>
 </resources>

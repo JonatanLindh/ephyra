@@ -119,7 +119,7 @@ Add `:app:phone:compileProprietaryDebugKotlin` when Cast's `Track` or `TrackForm
 - [#612](https://github.com/midasvo/ephyra/issues/612): mpv's capped profile never lets the server burn in a subtitle.
 - [#617](https://github.com/midasvo/ephyra/issues/617), [#711](https://github.com/midasvo/ephyra/issues/711): subtitle files load off the main thread and only when wanted.
 - [#619](https://github.com/midasvo/ephyra/issues/619), [#650](https://github.com/midasvo/ephyra/issues/650): subtitle delay and sync sheet; cues after a seek with a delay.
-- [#1223](https://github.com/midasvo/ephyra/issues/1223): the phone's subtitle sheet opens on the track list, or on the tab used last in this playback (`BasePlayerActivity.subtitleSheetTab`; the sync tab only while a subtitle plays). Picking a track stays on the list; it used to jump to the sync tab and open there next time.
+- [#1223](https://github.com/midasvo/ephyra/issues/1223): the phone's subtitle sheet opens on the track list, or on the tab used last while the player screen lives (`BasePlayerActivity.subtitleSheetTab`; a player screen opened again from the notification starts on the list; the sync tab only while a subtitle plays). Picking a track stays on the list; it used to jump to the sync tab and open there next time.
 - [#833](https://github.com/midasvo/ephyra/issues/833): toggling the ASS override during mpv playback.
 - [#750](https://github.com/midasvo/ephyra/issues/750): the series choice through the repository, not the DAO. [ADR 0001](../architecture/adr/0001-ports-and-adapters.md), [ADR 0002](../architecture/adr/0002-hexagonal-ddd.md).
 - [TV ADR 0004](../tv-research/adr/0004-tv-player-ui.md): TV track dialogs call the shared `switchToTrack()`.

@@ -45,4 +45,6 @@
     <string name="ce_now_playing_converted">Sunucu tarafından dönüştürüldü</string>
     <string name="ce_now_playing_download">İndirilen dosya oynatılıyor</string>
     <string name="ce_now_playing_up_to">en fazla %1$s</string>
+    <string name="ce_tv_track_audio">Ses: %1$s</string>
+    <string name="ce_tv_track_subtitles">Altyazı: %1$s</string>
 </resources>

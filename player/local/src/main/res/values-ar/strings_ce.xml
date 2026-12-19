@@ -53,4 +53,6 @@
     <string name="ce_now_playing_converted">تم التحويل بواسطة الخادم</string>
     <string name="ce_now_playing_download">تشغيل الملف المُنزَّل</string>
     <string name="ce_now_playing_up_to">حتى %1$s</string>
+    <string name="ce_tv_track_audio">الصوت: %1$s</string>
+    <string name="ce_tv_track_subtitles">الترجمة: %1$s</string>
 </resources>

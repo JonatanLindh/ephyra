@@ -229,4 +229,24 @@
     <string name="ce_pref_player_quality_mobile">Con datos móviles</string>
     <string name="ce_pref_player_quality_mobile_summary">Datos móviles y otras redes de uso medido, como el hotspot de un teléfono o una red marcada como de uso medido. Los archivos por debajo del límite se reproducen sin cambios cuando tu dispositivo los admite</string>
     <string name="ce_pref_player_quality_original">Calidad original</string>
+    <string name="ce_pref_player_tv_buttons">Botones del control remoto</string>
+    <string name="ce_pref_player_tv_button_next_audio">Siguiente pista de audio</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Siguientes subtítulos</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Activar o desactivar subtítulos</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Menú de audio</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Menú de subtítulos</string>
+    <string name="ce_pref_player_tv_button_summary">Presiona OK y luego el botón del control remoto que debe hacer esto durante la reproducción. No se pueden usar las flechas, OK, Atrás ni las teclas multimedia.</string>
+    <string name="ce_tv_button_press">Presiona un botón del control remoto</string>
+    <string name="ce_tv_button_reserved">El reproductor ya usa este botón. Presiona otro.</string>
+    <string name="ce_tv_button_in_use">%1$s ya hace “%2$s”. Presiónalo de nuevo para usarlo aquí.</string>
+    <string name="ce_tv_button_clear">Borrar</string>
+    <string name="ce_tv_button_red">Botón rojo</string>
+    <string name="ce_tv_button_green">Botón verde</string>
+    <string name="ce_tv_button_yellow">Botón amarillo</string>
+    <string name="ce_tv_button_blue">Botón azul</string>
+    <string name="ce_tv_button_channel_up">Canal siguiente</string>
+    <string name="ce_tv_button_channel_down">Canal anterior</string>
+    <string name="ce_tv_button_audio_track">Botón de pista de audio</string>
+    <string name="ce_tv_button_captions">Botón de subtítulos</string>
+    <string name="ce_tv_button_other">Botón %1$s</string>
 </resources>

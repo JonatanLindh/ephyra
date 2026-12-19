@@ -227,4 +227,24 @@
     <string name="ce_pref_player_quality_mobile">Khi dùng dữ liệu di động</string>
     <string name="ce_pref_player_quality_mobile_summary">Dữ liệu di động và các mạng đo lượng dữ liệu khác, như điểm phát sóng của điện thoại hoặc mạng được đánh dấu là mạng đo lượng dữ liệu. Các tệp dưới mức giới hạn sẽ phát nguyên bản khi thiết bị hỗ trợ</string>
     <string name="ce_pref_player_quality_original">Chất lượng gốc</string>
+    <string name="ce_pref_player_tv_buttons">Nút điều khiển từ xa</string>
+    <string name="ce_pref_player_tv_button_next_audio">Bản âm thanh tiếp theo</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Phụ đề tiếp theo</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Bật hoặc tắt phụ đề</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Menu âm thanh</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Menu phụ đề</string>
+    <string name="ce_pref_player_tv_button_summary">Nhấn OK, rồi nhấn nút trên điều khiển sẽ làm việc này khi phát. Không thể dùng phím điều hướng, OK, Quay lại và các phím đa phương tiện.</string>
+    <string name="ce_tv_button_press">Nhấn một nút trên điều khiển</string>
+    <string name="ce_tv_button_reserved">Trình phát đã dùng nút này. Hãy nhấn nút khác.</string>
+    <string name="ce_tv_button_in_use">%1$s đã làm “%2$s”. Nhấn lại để dùng nó ở đây thay thế.</string>
+    <string name="ce_tv_button_clear">Xóa</string>
+    <string name="ce_tv_button_red">Nút đỏ</string>
+    <string name="ce_tv_button_green">Nút xanh lá</string>
+    <string name="ce_tv_button_yellow">Nút vàng</string>
+    <string name="ce_tv_button_blue">Nút xanh dương</string>
+    <string name="ce_tv_button_channel_up">Kênh tiếp theo</string>
+    <string name="ce_tv_button_channel_down">Kênh trước</string>
+    <string name="ce_tv_button_audio_track">Nút bản âm thanh</string>
+    <string name="ce_tv_button_captions">Nút phụ đề</string>
+    <string name="ce_tv_button_other">Nút %1$s</string>
 </resources>
