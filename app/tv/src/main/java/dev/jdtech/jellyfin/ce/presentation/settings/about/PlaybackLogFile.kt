@@ -37,12 +37,15 @@ internal fun savePlaybackLog(context: Context, text: String): String? {
             try {
                 resolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) }
                     ?: throw IOException("No output stream for $uri")
-                resolver.update(
-                    uri,
-                    ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) },
-                    null,
-                    null,
-                )
+                val published =
+                    resolver.update(
+                        uri,
+                        ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) },
+                        null,
+                        null,
+                    )
+                // A pending row stays hidden from file managers: that is no saved file.
+                if (published < 1) throw IOException("Could not publish $uri")
             } catch (e: Exception) {
                 // No empty or half-written file left behind in Downloads.
                 resolver.delete(uri, null, null)

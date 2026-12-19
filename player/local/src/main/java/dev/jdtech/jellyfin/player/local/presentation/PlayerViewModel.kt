@@ -711,7 +711,7 @@ constructor(
         mediaSourceId: MediaSourceId? = null,
         shuffle: Boolean = false,
     ) {
-        playbackLog.describe(listOf("Item: $itemKind ${itemId.asString()}"))
+        playbackLog.startItem(listOf("Item: $itemKind ${itemId.asString()}"))
         player.addListener(this)
 
         viewModelScope.launch {

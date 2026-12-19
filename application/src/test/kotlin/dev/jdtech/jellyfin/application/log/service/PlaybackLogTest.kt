@@ -94,18 +94,23 @@ class PlaybackLogTest {
     }
 
     @Test
-    fun `describe adds to the open attempt's header, and to nothing when none is open`() {
+    fun `the first item joins the attempt begun before the engine, a later one begins anew`() {
         val log = log()
-        log.describe(listOf("Item: lost"))
-        log.begin(listOf("Player: mpv"))
+        log.startItem(listOf("Item: before any attempt"))
+        log.begin()
         log.record('D', null, "engine built")
-        log.describe(listOf("Item: Movie 1"))
+        log.startItem(listOf("Item: Episode 1"))
+        log.record('D', null, "playing 1")
+        log.startItem(listOf("Item: Episode 2"))
+        log.record('D', null, "playing 2")
 
         val text = assertNotNull(log.export(emptyList()))
-        assertFalse("Item: lost" in text)
-        val lines = text.lines()
-        assertTrue(lines.indexOf("Item: Movie 1") < lines.indexOfFirst { "engine built" in it })
-        assertEquals(lines.indexOf("Player: mpv") + 1, lines.indexOf("Item: Movie 1"))
+        val attempts = text.split("== Playback ").drop(1)
+        assertEquals(2, attempts.size, text)
+        assertTrue("Item: Episode 1" in attempts[0] && "engine built" in attempts[0], text)
+        assertFalse("Item: before any attempt" in attempts[0], text)
+        assertTrue("Item: Episode 2" in attempts[1] && "playing 2" in attempts[1], text)
+        assertFalse("Episode 1" in attempts[1], text)
     }
 
     @Test
@@ -150,12 +155,13 @@ class PlaybackLogTest {
 
     @Test
     fun `long lines are cut`() {
-        val log = log(maxLineLength = 10)
+        // The limit counts the time, the level and the tag too: "00:00:00.000 D tag: " is 20.
+        val log = log(maxLineLength = 30)
         log.begin(emptyList())
-        log.record('D', null, "x".repeat(50))
+        log.record('D', "tag", "x".repeat(50))
         val text = assertNotNull(log.export(emptyList()))
-        assertTrue("x".repeat(10) + "…" in text)
-        assertFalse("x".repeat(11) in text)
+        val line = text.lines().first { "x" in it }
+        assertEquals("00:00:00.000 D tag: " + "x".repeat(10) + "…", line)
     }
 
     @Test
@@ -173,6 +179,8 @@ class PlaybackLogTest {
                 "Authorization: MediaBrowser Token=\"abc123\", Client=\"Ephyra\"" to
                     "Authorization: …",
                 "access_token: abc123" to "access_token: …",
+                "refresh_token=abc123&x=1" to "refresh_token=…&x=1",
+                "{\"AccessToken\":\"abc123\"}" to "{\"AccessToken\":\"…\"}",
                 "no secret here, http://host:8096/web/" to "no secret here, http://host:8096/web/",
             )
         for ((line, expected) in cases) assertEquals(expected, PlaybackLog.redact(line))

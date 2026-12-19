@@ -34,6 +34,7 @@ class PlaybackLog(
         val tail = ArrayDeque<String>()
         var leftOut = 0
         var endedAt: Long? = null
+        var hasItem = false
     }
 
     private val lock = Any()
@@ -65,12 +66,22 @@ class PlaybackLog(
     }
 
     /**
-     * Adds [header] lines to the open attempt, for what is only known after it began (the item,
-     * once the player has been built). Nothing happens when no attempt is open.
+     * The player starts an item: [header] says which. The attempt the player began before it built
+     * its engine gets these lines; when that one has its item already (the player starts another
+     * item, or tries again), a new attempt begins with them.
      */
-    fun describe(header: List<String>) {
+    fun startItem(header: List<String>) {
         val lines = header.map(::clean)
-        synchronized(lock) { open?.header?.addAll(lines) }
+        synchronized(lock) {
+            val attempt = open?.takeUnless { it.hasItem }
+            if (attempt != null) {
+                attempt.header.addAll(lines)
+                attempt.hasItem = true
+                return
+            }
+        }
+        begin(header)
+        synchronized(lock) { open?.hasItem = true }
     }
 
     /** Closes the open attempt, if there is one. Lines are kept for [afterEndMs] more. */
@@ -88,9 +99,10 @@ class PlaybackLog(
             val time = TIME.format(Instant.ofEpochMilli(now()).atZone(zone))
             val prefix = if (tag.isNullOrEmpty()) "$time $level " else "$time $level $tag: "
             val lines = message.lines().filter { it.isNotBlank() }.ifEmpty { listOf("") }
-            add(attempt, prefix + clean(lines.first()))
-            for (line in lines.drop(1)) add(attempt, "    " + clean(line))
-            if (error != null) for (line in causeChain(error)) add(attempt, "    " + clean(line))
+            // The limit is on the whole line; the prefix holds no secret.
+            add(attempt, clean(prefix + lines.first()))
+            for (line in lines.drop(1)) add(attempt, clean("    $line"))
+            if (error != null) for (line in causeChain(error)) add(attempt, clean("    $line"))
         }
     }
 
@@ -170,10 +182,13 @@ class PlaybackLog(
         /** A URL's query string: Jellyfin's stream URLs carry the token there (`api_key=`). */
         private val QUERY = Regex("""(\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\s?#"'<>]+)\?[^\s"'<>]*""")
 
-        /** A secret named as a key and a value: `api_key=…`, `Token="…"`, `X-Emby-Token: …`. */
+        /**
+         * A secret named as a key and a value: `api_key=…`, `Token="…"`, `X-Emby-Token: …`, and any
+         * key that ends in one of these words (`refresh_token`, `AccessToken`).
+         */
         private val SECRET =
             Regex(
-                """(?i)\b(api_?key|access_?token|x-emby-token|x-mediabrowser-token|token|password|pw)(["']?\s*[=:]\s*["']?)[^\s"',&;]+""",
+                """(?i)\b([\w-]*?(?:api_?key|token|password|pw))(["']?\s*[=:]\s*["']?)[^\s"',&;]+""",
             )
 
         /** An `Authorization` header's value, whatever its scheme. */
