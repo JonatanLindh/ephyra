@@ -7,8 +7,6 @@ import java.util.Locale
 /** Values that say there is no language, or that it is unknown: TMDB's "xx", OMDb's "N/A". */
 private val NO_LANGUAGE = setOf("xx", "zxx", "und", "mis", "mul", "n/a", "none")
 
-private val ISO_639_1 = Locale.getISOLanguages().toSet()
-
 /** TMDB's codes that are no ISO 639 code: "cn" is Cantonese. */
 private val TMDB_CODES = mapOf("cn" to "yue")
 
@@ -26,8 +24,9 @@ fun originalLanguageCode(value: String?): String? {
     TMDB_CODES[base]?.let {
         return it
     }
-    // A two-letter code only when it is one: "zz" is no language, and stays no language.
-    if (base.length == 2) return normalizeLanguage(first).takeIf { base in ISO_639_1 }
+    // A two-letter code only when the platform knows its three-letter code: "zz" is no language.
+    // Not Locale.getISOLanguages(): Android's list leaves out codes TMDB still sends, like "tl".
+    if (base.length == 2) return normalizeLanguage(first).takeIf { hasIso3Code(base) }
     if (base.length == 3) return normalizeLanguage(first)
     return Locale.getISOLanguages()
         .firstOrNull { Locale(it).getDisplayLanguage(Locale.ENGLISH).equals(first, true) }
@@ -59,3 +58,10 @@ fun storedOriginalLanguage(
 ): String? =
     own.takeIf { originalLanguageCode(it) != null }
         ?: markedOriginalAudioLanguage(sources).takeIf { originalLanguageCode(series) == null }
+
+private fun hasIso3Code(code: String): Boolean =
+    try {
+        Locale(code).isO3Language.length == 3
+    } catch (e: Exception) {
+        false
+    }

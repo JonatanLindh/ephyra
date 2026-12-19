@@ -58,6 +58,7 @@ class OriginalLanguageTest {
     @Test
     fun `a two-letter value that is no code is no language`() {
         assertNull(originalLanguageCode("zz"))
+        assertEquals("tgl", originalLanguageCode("tl"), "an old code TMDB still sends")
         val marked = listOf(sourceWith(audio("jpn", original = true)))
         assertEquals("jpn", storedOriginalLanguage("zz", marked))
     }
