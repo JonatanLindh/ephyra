@@ -261,7 +261,7 @@
     <string name="ce_tv_button_captions">Subtiitrite nupp</string>
     <string name="ce_tv_button_other">Nupp %1$s</string>
     <string name="ce_export_playback_log">Ekspordi taasesituse logi</string>
-    <string name="ce_export_playback_log_summary">Mida mängija viimase ühe-kahe taasesituse ajal logis, veateate jaoks. Märgid on välja jäetud, kuid sinu serveri aadress on sees, nii et loe see enne postitamist läbi.</string>
+    <string name="ce_export_playback_log_summary">Mida mängija viimase ühe-kahe taasesituse ajal logis, veateate jaoks. Autentimistokenid on välja jäetud, kuid sinu serveri aadress on sees, nii et loe see enne postitamist läbi.</string>
     <string name="ce_save_playback_log">Salvesta taasesituse logi</string>
     <string name="ce_playback_log_copied">Taasesituse logi kopeeriti lõikelauale</string>
     <string name="ce_playback_log_empty">Pärast rakenduse käivitamist pole midagi esitatud</string>

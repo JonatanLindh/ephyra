@@ -658,6 +658,7 @@ constructor(
             EndOfItemSteps(sleepTimer, upNextCountdown, stillWatchingTracker, promptTimeoutSeconds)
 
         segmentTracker = segmentTrackerFrom(segmentSettings)
+        playbackLog.begin() // CE (#961): before the engine, which logs its device rules.
 
         // CE (#764): the engine builds the player, see engine/exo and engine/mpv. An unknown value
         // fails here, as before.
@@ -710,7 +711,7 @@ constructor(
         mediaSourceId: MediaSourceId? = null,
         shuffle: Boolean = false,
     ) {
-        playbackLog.begin(listOf("Item: $itemKind ${itemId.asString()}"))
+        playbackLog.describe(listOf("Item: $itemKind ${itemId.asString()}"))
         player.addListener(this)
 
         viewModelScope.launch {

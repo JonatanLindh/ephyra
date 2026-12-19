@@ -94,6 +94,21 @@ class PlaybackLogTest {
     }
 
     @Test
+    fun `describe adds to the open attempt's header, and to nothing when none is open`() {
+        val log = log()
+        log.describe(listOf("Item: lost"))
+        log.begin(listOf("Player: mpv"))
+        log.record('D', null, "engine built")
+        log.describe(listOf("Item: Movie 1"))
+
+        val text = assertNotNull(log.export(emptyList()))
+        assertFalse("Item: lost" in text)
+        val lines = text.lines()
+        assertTrue(lines.indexOf("Item: Movie 1") < lines.indexOfFirst { "engine built" in it })
+        assertEquals(lines.indexOf("Player: mpv") + 1, lines.indexOf("Item: Movie 1"))
+    }
+
+    @Test
     fun `only the last two attempts are kept`() {
         val log = log()
         for (n in 1..3) {

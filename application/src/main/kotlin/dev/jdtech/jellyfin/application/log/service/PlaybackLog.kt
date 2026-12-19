@@ -29,7 +29,7 @@ class PlaybackLog(
     /** How long after [end] lines are still kept: the stop report goes out after the player. */
     private val afterEndMs: Long = 5_000,
 ) {
-    private class Attempt(val startedAt: Long, val header: List<String>) {
+    private class Attempt(val startedAt: Long, val header: MutableList<String>) {
         val head = ArrayList<String>()
         val tail = ArrayDeque<String>()
         var leftOut = 0
@@ -57,11 +57,20 @@ class PlaybackLog(
         synchronized(lock) {
             closeOpen()
             ending = null
-            val attempt = Attempt(now(), lines)
+            val attempt = Attempt(now(), lines.toMutableList())
             attempts.addLast(attempt)
             while (attempts.size > maxAttempts) attempts.removeFirst()
             open = attempt
         }
+    }
+
+    /**
+     * Adds [header] lines to the open attempt, for what is only known after it began (the item,
+     * once the player has been built). Nothing happens when no attempt is open.
+     */
+    fun describe(header: List<String>) {
+        val lines = header.map(::clean)
+        synchronized(lock) { open?.header?.addAll(lines) }
     }
 
     /** Closes the open attempt, if there is one. Lines are kept for [afterEndMs] more. */

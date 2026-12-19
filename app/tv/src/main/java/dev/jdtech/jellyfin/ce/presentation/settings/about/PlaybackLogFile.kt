@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import java.io.File
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -27,11 +28,26 @@ internal fun savePlaybackLog(context: Context, text: String): String? {
                     put(MediaStore.Downloads.DISPLAY_NAME, name)
                     put(MediaStore.Downloads.MIME_TYPE, "text/plain")
                     put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                    // Hidden from other apps until it is written whole.
+                    put(MediaStore.Downloads.IS_PENDING, 1)
                 }
             val resolver = context.contentResolver
             val uri =
                 resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return null
-            resolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) } ?: return null
+            try {
+                resolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) }
+                    ?: throw IOException("No output stream for $uri")
+                resolver.update(
+                    uri,
+                    ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) },
+                    null,
+                    null,
+                )
+            } catch (e: Exception) {
+                // No empty or half-written file left behind in Downloads.
+                resolver.delete(uri, null, null)
+                throw e
+            }
             "${Environment.DIRECTORY_DOWNLOADS}/$name"
         } else {
             val dir = context.getExternalFilesDir(null) ?: return null

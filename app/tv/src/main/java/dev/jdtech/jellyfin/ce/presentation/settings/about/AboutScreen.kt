@@ -200,6 +200,13 @@ internal fun AboutScreenLayout(
                 }
             }
             Spacer(Modifier.weight(1f))
+            // CE (#961): what the playback log holds, before it is saved.
+            Text(
+                text = stringResource(SettingsR.string.ce_export_playback_log_summary),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = MaterialTheme.spacings.small),
+            )
             // #539: room below for the focused button's scale and ring, inside the safe area.
             Row(
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.medium),
