@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Lydsporknapp</string>
     <string name="ce_tv_button_captions">Tekstingsknapp</string>
     <string name="ce_tv_button_other">Knapp %1$s</string>
+    <string name="ce_export_playback_log">Eksporter avspelingslogg</string>
+    <string name="ce_export_playback_log_summary">Det spelaren logga under dei siste ei eller to avspelingane, til ein feilrapport. Token er utelatne, men adressa til tenaren din står i han, så les han før du legg han ut.</string>
+    <string name="ce_save_playback_log">Lagra avspelingslogg</string>
+    <string name="ce_playback_log_copied">Avspelingsloggen er kopiert til utklippstavla</string>
+    <string name="ce_playback_log_empty">Ingenting er spela av sidan appen starta</string>
+    <string name="ce_playback_log_saved">Avspelingsloggen er lagra i %1$s</string>
+    <string name="ce_playback_log_save_failed">Klarte ikkje å lagra avspelingsloggen</string>
 </resources>

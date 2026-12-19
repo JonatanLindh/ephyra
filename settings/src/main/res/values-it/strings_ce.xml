@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Tasto traccia audio</string>
     <string name="ce_tv_button_captions">Tasto sottotitoli</string>
     <string name="ce_tv_button_other">Tasto %1$s</string>
+    <string name="ce_export_playback_log">Esporta registro di riproduzione</string>
+    <string name="ce_export_playback_log_summary">Ciò che il lettore ha registrato durante le ultime una o due riproduzioni, per una segnalazione di bug. I token sono omessi, ma l\'indirizzo del tuo server è presente, quindi leggilo prima di pubblicarlo.</string>
+    <string name="ce_save_playback_log">Salva registro di riproduzione</string>
+    <string name="ce_playback_log_copied">Registro di riproduzione copiato negli appunti</string>
+    <string name="ce_playback_log_empty">Non è stato riprodotto nulla dall\'avvio dell\'app</string>
+    <string name="ce_playback_log_saved">Registro di riproduzione salvato in %1$s</string>
+    <string name="ce_playback_log_save_failed">Impossibile salvare il registro di riproduzione</string>
 </resources>

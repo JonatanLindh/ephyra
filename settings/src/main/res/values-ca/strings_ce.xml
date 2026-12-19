@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Botó de pista d\'àudio</string>
     <string name="ce_tv_button_captions">Botó de subtítols</string>
     <string name="ce_tv_button_other">Botó %1$s</string>
+    <string name="ce_export_playback_log">Exporta el registre de reproducció</string>
+    <string name="ce_export_playback_log_summary">El que ha registrat el reproductor en les últimes una o dues reproduccions, per a un informe d\'error. Els testimonis s\'ometen, però l\'adreça del servidor hi és, així que llegiu-lo abans de publicar-lo.</string>
+    <string name="ce_save_playback_log">Desa el registre de reproducció</string>
+    <string name="ce_playback_log_copied">Registre de reproducció copiat al porta-retalls</string>
+    <string name="ce_playback_log_empty">No s\'ha reproduït res des que s\'ha iniciat l\'aplicació</string>
+    <string name="ce_playback_log_saved">Registre de reproducció desat a %1$s</string>
+    <string name="ce_playback_log_save_failed">No s\'ha pogut desar el registre de reproducció</string>
 </resources>

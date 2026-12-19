@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Səs yolu düyməsi</string>
     <string name="ce_tv_button_captions">Altyazı düyməsi</string>
     <string name="ce_tv_button_other">Düymə %1$s</string>
+    <string name="ce_export_playback_log">Oxutma jurnalını ixrac et</string>
+    <string name="ce_export_playback_log_summary">Pleyerin son bir-iki oxutma zamanı yazdıqları, xəta hesabatı üçün. Tokenlər çıxarılıb, amma serverinizin ünvanı içindədir, ona görə paylaşmadan əvvəl oxuyun.</string>
+    <string name="ce_save_playback_log">Oxutma jurnalını saxla</string>
+    <string name="ce_playback_log_copied">Oxutma jurnalı mübadilə buferinə kopyalandı</string>
+    <string name="ce_playback_log_empty">Tətbiq başlayandan bəri heç nə oxudulmayıb</string>
+    <string name="ce_playback_log_saved">Oxutma jurnalı %1$s yerində saxlanıldı</string>
+    <string name="ce_playback_log_save_failed">Oxutma jurnalı saxlanıla bilmədi</string>
 </resources>

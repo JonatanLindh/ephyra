@@ -258,4 +258,11 @@
     <string name="ce_tv_button_audio_track">音轨按钮</string>
     <string name="ce_tv_button_captions">字幕按钮</string>
     <string name="ce_tv_button_other">按钮 %1$s</string>
+    <string name="ce_export_playback_log">导出播放日志</string>
+    <string name="ce_export_playback_log_summary">播放器在最近一两次播放中记录的内容，用于提交错误报告。令牌已去除，但其中包含你的服务器地址，发布前请先检查。</string>
+    <string name="ce_save_playback_log">保存播放日志</string>
+    <string name="ce_playback_log_copied">播放日志已复制到剪贴板</string>
+    <string name="ce_playback_log_empty">应用启动后尚未播放任何内容</string>
+    <string name="ce_playback_log_saved">播放日志已保存到 %1$s。</string>
+    <string name="ce_playback_log_save_failed">无法保存播放日志</string>
 </resources>

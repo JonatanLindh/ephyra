@@ -258,4 +258,11 @@
     <string name="ce_tv_button_audio_track">Nút bản âm thanh</string>
     <string name="ce_tv_button_captions">Nút phụ đề</string>
     <string name="ce_tv_button_other">Nút %1$s</string>
+    <string name="ce_export_playback_log">Xuất nhật ký phát</string>
+    <string name="ce_export_playback_log_summary">Những gì trình phát đã ghi lại trong một hoặc hai lần phát gần nhất, để gửi báo cáo lỗi. Token đã được lược bỏ, nhưng địa chỉ máy chủ của bạn vẫn có trong đó, nên hãy đọc lại trước khi đăng.</string>
+    <string name="ce_save_playback_log">Lưu nhật ký phát</string>
+    <string name="ce_playback_log_copied">Đã sao chép nhật ký phát vào bộ nhớ tạm</string>
+    <string name="ce_playback_log_empty">Chưa phát nội dung nào kể từ khi ứng dụng khởi động</string>
+    <string name="ce_playback_log_saved">Đã lưu nhật ký phát vào %1$s</string>
+    <string name="ce_playback_log_save_failed">Không thể lưu nhật ký phát</string>
 </resources>

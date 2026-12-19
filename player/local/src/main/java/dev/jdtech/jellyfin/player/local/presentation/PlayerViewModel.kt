@@ -21,6 +21,7 @@ import androidx.media3.session.MediaSession
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.jdtech.jellyfin.application.device.port.NetworkConnectivity
 import dev.jdtech.jellyfin.application.device.port.NetworkSignals
+import dev.jdtech.jellyfin.application.log.service.PlaybackLog
 import dev.jdtech.jellyfin.application.playback.port.PlaybackMedia
 import dev.jdtech.jellyfin.application.playback.port.SeriesTrackPreferences
 import dev.jdtech.jellyfin.application.playback.service.PlayQueue
@@ -160,6 +161,7 @@ constructor(
     /** CE (#450, #998): the networks, while waiting for one after the connection was lost. */
     private val networkSignals: NetworkSignals,
     private val connectivity: NetworkConnectivity,
+    private val playbackLog: PlaybackLog, // CE (#961): for the log About exports.
 ) : ViewModel(), Player.Listener {
     val player: Player
 
@@ -656,6 +658,7 @@ constructor(
             EndOfItemSteps(sleepTimer, upNextCountdown, stillWatchingTracker, promptTimeoutSeconds)
 
         segmentTracker = segmentTrackerFrom(segmentSettings)
+        playbackLog.begin() // CE (#961): before the engine, which logs its device rules.
 
         // CE (#764): the engine builds the player, see engine/exo and engine/mpv. An unknown value
         // fails here, as before.
@@ -708,6 +711,7 @@ constructor(
         mediaSourceId: MediaSourceId? = null,
         shuffle: Boolean = false,
     ) {
+        playbackLog.startItem(listOf("Item: $itemKind ${itemId.asString()}"))
         player.addListener(this)
 
         viewModelScope.launch {
@@ -1714,6 +1718,7 @@ constructor(
         Timber.d("Clearing Player ViewModel")
         displayRefreshRateManager.detachWindow()
         releasePlayer()
+        playbackLog.end()
     }
 
     private fun currentPlayerItem(): PlayerItem? = items.firstOrNull {

@@ -385,4 +385,11 @@
     <string name="ce_tv_button_audio_track">Audio track button</string>
     <string name="ce_tv_button_captions">Captions button</string>
     <string name="ce_tv_button_other">Button %1$s</string>
+    <string name="ce_export_playback_log">Export playback log</string>
+    <string name="ce_export_playback_log_summary">What the player logged during the last one or two playbacks, for a bug report. Tokens are left out, but your server\'s address is in it, so read it before you post it.</string>
+    <string name="ce_save_playback_log">Save playback log</string>
+    <string name="ce_playback_log_copied">Playback log copied to clipboard</string>
+    <string name="ce_playback_log_empty">Nothing has played since the app started</string>
+    <string name="ce_playback_log_saved">Playback log saved to %1$s</string>
+    <string name="ce_playback_log_save_failed">Could not save the playback log</string>
 </resources>

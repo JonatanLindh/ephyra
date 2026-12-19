@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Ääniraitapainike</string>
     <string name="ce_tv_button_captions">Tekstityspainike</string>
     <string name="ce_tv_button_other">Painike %1$s</string>
+    <string name="ce_export_playback_log">Vie toistoloki</string>
+    <string name="ce_export_playback_log_summary">Mitä soitin kirjasi viimeisimpien yhden tai kahden toiston aikana, virheraporttia varten. Kirjautumistokenit on jätetty pois, mutta palvelimesi osoite on mukana, joten lue se ennen julkaisemista.</string>
+    <string name="ce_save_playback_log">Tallenna toistoloki</string>
+    <string name="ce_playback_log_copied">Toistoloki kopioitu leikepöydälle</string>
+    <string name="ce_playback_log_empty">Mitään ei ole toistettu sovelluksen käynnistyksen jälkeen</string>
+    <string name="ce_playback_log_saved">Toistoloki tallennettu kohteeseen %1$s</string>
+    <string name="ce_playback_log_save_failed">Toistolokia ei voitu tallentaa</string>
 </resources>

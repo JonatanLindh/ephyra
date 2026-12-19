@@ -17,12 +17,14 @@ import coil3.request.crossfade
 import coil3.svg.SvgDecoder
 import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
+import dev.jdtech.jellyfin.application.log.service.PlaybackLog
 import dev.jdtech.jellyfin.ce.watchnext.WatchNextSync
 import dev.jdtech.jellyfin.core.session.ServerSessionKeeper
 import dev.jdtech.jellyfin.database.ServerDatabaseStartup
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.utils.JellyfinImageCacheStrategy
 import dev.jdtech.jellyfin.utils.JellyfinImageSizeInterceptor
+import dev.jdtech.jellyfin.utils.PlaybackLogTree
 import javax.inject.Inject
 import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.CoroutineScope
@@ -37,6 +39,8 @@ import timber.log.Timber
 @HiltAndroidApp
 class BaseApplication : Application(), Configuration.Provider, SingletonImageLoader.Factory {
     @Inject lateinit var appPreferences: AppPreferences
+
+    @Inject lateinit var playbackLog: PlaybackLog
 
     @Inject lateinit var workerFactory: HiltWorkerFactory
 
@@ -58,6 +62,8 @@ class BaseApplication : Application(), Configuration.Provider, SingletonImageLoa
         // CE: warnings and errors (such as "Player error") reach logcat in every build, so a
         // playback error on a TV box can be read with adb. Debug builds log everything.
         Timber.plant(if (BuildConfig.DEBUG) Timber.DebugTree() else WarningTree())
+        // CE (#961): every build, for the playback log in About.
+        Timber.plant(PlaybackLogTree(playbackLog))
 
         // Issue #52: correct an "aaudio" value left in preferences by the old default.
         appPreferences.migrateMpvAudioOutput()

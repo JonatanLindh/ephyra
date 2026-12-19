@@ -264,4 +264,11 @@
     <string name="ce_tv_button_audio_track">Кнопка звуковой дорожки</string>
     <string name="ce_tv_button_captions">Кнопка субтитров</string>
     <string name="ce_tv_button_other">Кнопка %1$s</string>
+    <string name="ce_export_playback_log">Экспортировать журнал воспроизведения</string>
+    <string name="ce_export_playback_log_summary">Что записал плеер за последние одно или два воспроизведения, для отчёта об ошибке. Токены удалены, но адрес вашего сервера в нём есть, поэтому прочитайте его перед публикацией.</string>
+    <string name="ce_save_playback_log">Сохранить журнал воспроизведения</string>
+    <string name="ce_playback_log_copied">Журнал воспроизведения скопирован в буфер обмена</string>
+    <string name="ce_playback_log_empty">С момента запуска приложения ничего не воспроизводилось</string>
+    <string name="ce_playback_log_saved">Журнал воспроизведения сохранён в %1$s</string>
+    <string name="ce_playback_log_save_failed">Не удалось сохранить журнал воспроизведения</string>
 </resources>

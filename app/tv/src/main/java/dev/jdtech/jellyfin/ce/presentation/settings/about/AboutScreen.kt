@@ -1,5 +1,6 @@
 package dev.jdtech.jellyfin.ce.presentation.settings.about
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,9 +15,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -28,6 +31,7 @@ import androidx.tv.material3.Button
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
+import dev.jdtech.jellyfin.BuildConfig
 import dev.jdtech.jellyfin.about.AboutInfo
 import dev.jdtech.jellyfin.about.AboutServer
 import dev.jdtech.jellyfin.about.BugReportLink
@@ -47,9 +51,15 @@ import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.presentation.theme.spacings
 import dev.jdtech.jellyfin.settings.R as SettingsR
+import dev.jdtech.jellyfin.utils.ObserveAsEvents
 import dev.jdtech.jellyfin.viewmodels.AboutAction
+import dev.jdtech.jellyfin.viewmodels.AboutEvent
 import dev.jdtech.jellyfin.viewmodels.AboutState
 import dev.jdtech.jellyfin.viewmodels.AboutViewModel
+import dev.jdtech.jellyfin.viewmodels.LogTarget
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * CE (#211): Settings → About on TV. One screen, no scrolling: the version and a QR code for a bug
@@ -64,13 +74,54 @@ fun AboutScreen(
     viewModel: AboutViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) { viewModel.onAction(AboutAction.OnLoadInfo) }
+
+    // CE (#961): most TVs have no share sheet, so the log is saved to a file.
+    ObserveAsEvents(viewModel.events) { event ->
+        val text =
+            when (event) {
+                is AboutEvent.SavePlaybackLog -> event.text
+                is AboutEvent.SharePlaybackLog -> event.text
+                is AboutEvent.CopyPlaybackLog -> event.text
+                AboutEvent.NoPlaybackLog -> {
+                    Toast.makeText(
+                            context,
+                            context.getString(SettingsR.string.ce_playback_log_empty),
+                            Toast.LENGTH_LONG,
+                        )
+                        .show()
+                    return@ObserveAsEvents
+                }
+                else -> return@ObserveAsEvents
+            }
+        scope.launch {
+            val where = withContext(Dispatchers.IO) { savePlaybackLog(context, text) }
+            val message =
+                if (where != null) {
+                    context.getString(SettingsR.string.ce_playback_log_saved, where)
+                } else {
+                    context.getString(SettingsR.string.ce_playback_log_save_failed)
+                }
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        }
+    }
 
     AboutScreenLayout(
         state = state,
         onLicensesClick = navigateToLicenses,
         onDeviceProfileClick = navigateToDeviceProfile,
+        onSavePlaybackLog = {
+            viewModel.onAction(
+                AboutAction.OnExportPlaybackLog(
+                    appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    buildType = BuildConfig.BUILD_TYPE,
+                    target = LogTarget.Save,
+                ),
+            )
+        },
     )
 }
 
@@ -87,6 +138,7 @@ internal fun AboutScreenLayout(
     state: AboutState,
     onLicensesClick: () -> Unit,
     onDeviceProfileClick: () -> Unit,
+    onSavePlaybackLog: () -> Unit = {},
 ) {
     val firstButton = remember { FocusRequester() }
 
@@ -148,6 +200,13 @@ internal fun AboutScreenLayout(
                 }
             }
             Spacer(Modifier.weight(1f))
+            // CE (#961): what the playback log holds, before it is saved.
+            Text(
+                text = stringResource(SettingsR.string.ce_export_playback_log_summary),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = MaterialTheme.spacings.small),
+            )
             // #539: room below for the focused button's scale and ring, inside the safe area.
             Row(
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.medium),
@@ -162,6 +221,9 @@ internal fun AboutScreenLayout(
                 }
                 OutlinedButton(onClick = onDeviceProfileClick, border = ephyraButtonBorder()) {
                     Text(stringResource(SettingsR.string.about_device_profile))
+                }
+                OutlinedButton(onClick = onSavePlaybackLog, border = ephyraButtonBorder()) {
+                    Text(stringResource(SettingsR.string.ce_save_playback_log))
                 }
             }
         }

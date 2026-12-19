@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Бутон за аудио писта</string>
     <string name="ce_tv_button_captions">Бутон за субтитри</string>
     <string name="ce_tv_button_other">Бутон %1$s</string>
+    <string name="ce_export_playback_log">Експортиране на дневника на възпроизвеждането</string>
+    <string name="ce_export_playback_log_summary">Какво е записал плейърът при последните едно или две възпроизвеждания, за доклад за грешка. Токените са премахнати, но адресът на сървъра ви е вътре, затова го прочетете, преди да го публикувате.</string>
+    <string name="ce_save_playback_log">Запазване на дневника на възпроизвеждането</string>
+    <string name="ce_playback_log_copied">Дневникът на възпроизвеждането е копиран в клипборда</string>
+    <string name="ce_playback_log_empty">Нищо не е възпроизвеждано, откакто приложението е стартирано</string>
+    <string name="ce_playback_log_saved">Дневникът на възпроизвеждането е запазен в %1$s</string>
+    <string name="ce_playback_log_save_failed">Дневникът на възпроизвеждането не можа да бъде запазен</string>
 </resources>

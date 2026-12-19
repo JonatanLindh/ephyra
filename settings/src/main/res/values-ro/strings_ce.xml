@@ -262,4 +262,11 @@
     <string name="ce_tv_button_audio_track">Butonul pistă audio</string>
     <string name="ce_tv_button_captions">Butonul subtitrări</string>
     <string name="ce_tv_button_other">Butonul %1$s</string>
+    <string name="ce_export_playback_log">Exportă jurnalul de redare</string>
+    <string name="ce_export_playback_log_summary">Ce a înregistrat playerul în ultimele una sau două redări, pentru un raport de eroare. Tokenurile sunt omise, dar adresa serverului tău apare în el, așa că citește-l înainte să-l publici.</string>
+    <string name="ce_save_playback_log">Salvează jurnalul de redare</string>
+    <string name="ce_playback_log_copied">Jurnalul de redare a fost copiat în clipboard</string>
+    <string name="ce_playback_log_empty">Nu s-a redat nimic de la pornirea aplicației</string>
+    <string name="ce_playback_log_saved">Jurnalul de redare a fost salvat în %1$s</string>
+    <string name="ce_playback_log_save_failed">Jurnalul de redare nu a putut fi salvat</string>
 </resources>

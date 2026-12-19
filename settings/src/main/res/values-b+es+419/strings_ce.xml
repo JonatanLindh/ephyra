@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Botón de pista de audio</string>
     <string name="ce_tv_button_captions">Botón de subtítulos</string>
     <string name="ce_tv_button_other">Botón %1$s</string>
+    <string name="ce_export_playback_log">Exportar registro de reproducción</string>
+    <string name="ce_export_playback_log_summary">Lo que registró el reproductor en las últimas una o dos reproducciones, para un reporte de errores. Los tokens se omiten, pero la dirección de tu servidor aparece, así que léelo antes de publicarlo.</string>
+    <string name="ce_save_playback_log">Guardar registro de reproducción</string>
+    <string name="ce_playback_log_copied">Registro de reproducción copiado al portapapeles</string>
+    <string name="ce_playback_log_empty">No se ha reproducido nada desde que se inició la app</string>
+    <string name="ce_playback_log_saved">Registro de reproducción guardado en %1$s</string>
+    <string name="ce_playback_log_save_failed">No se pudo guardar el registro de reproducción</string>
 </resources>

@@ -175,6 +175,8 @@ class MPVPlayer(
     private val logObserver =
         object : MPVLib.LogObserver {
             override fun logMessage(prefix: String, level: Int, text: String) {
+                // CE (#961): mpv's and FFmpeg's warnings and errors, for the playback log in About.
+                Timber.tag("mpv").d("${mpvLevelName(level)} $prefix: ${text.trim()}")
                 if (level <= MPVLib.MpvLogLevel.MPV_LOG_LEVEL_ERROR) {
                     post {
                         val message = "$prefix: ${text.trim()}"
@@ -2966,3 +2968,13 @@ class MPVPlayer(
             url.substringBefore('?').substringAfterLast('/')
     }
 }
+
+/** CE (#961): the name of an mpv log level, as mpv's own log prints it. */
+internal fun mpvLevelName(level: Int): String =
+    when {
+        level <= MPVLib.MpvLogLevel.MPV_LOG_LEVEL_FATAL -> "fatal"
+        level <= MPVLib.MpvLogLevel.MPV_LOG_LEVEL_ERROR -> "error"
+        level <= MPVLib.MpvLogLevel.MPV_LOG_LEVEL_WARN -> "warn"
+        level <= MPVLib.MpvLogLevel.MPV_LOG_LEVEL_INFO -> "info"
+        else -> "debug"
+    }

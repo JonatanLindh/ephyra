@@ -264,4 +264,11 @@
     <string name="ce_tv_button_audio_track">Tlačítko zvukové stopy</string>
     <string name="ce_tv_button_captions">Tlačítko titulků</string>
     <string name="ce_tv_button_other">Tlačítko %1$s</string>
+    <string name="ce_export_playback_log">Exportovat protokol přehrávání</string>
+    <string name="ce_export_playback_log_summary">Co přehrávač zaznamenal při posledním jednom či dvou přehráváních, pro hlášení chyby. Tokeny jsou vynechány, ale adresa vašeho serveru v něm je, takže si ho před zveřejněním přečtěte.</string>
+    <string name="ce_save_playback_log">Uložit protokol přehrávání</string>
+    <string name="ce_playback_log_copied">Protokol přehrávání zkopírován do schránky</string>
+    <string name="ce_playback_log_empty">Od spuštění aplikace se nic nepřehrálo</string>
+    <string name="ce_playback_log_saved">Protokol přehrávání uložen do %1$s</string>
+    <string name="ce_playback_log_save_failed">Protokol přehrávání se nepodařilo uložit</string>
 </resources>
