@@ -225,6 +225,24 @@ class TrackPreferencesTest {
     }
 
     @Test
+    fun `an audio track picked while the series' choice is read keeps the start language out`() =
+        runTest {
+            store.readGate = CompletableDeferred()
+            val japanese = episode.copy(audioLanguage = "jpn")
+            val preferences = preferences()
+
+            val choice = preferences.onTracks(japanese.itemId.toString(), 2, japanese)
+            assertIs<TracksChoice.Apply>(choice)
+            assertFalse(choice.ready)
+            preferences.remember(japanese, TrackKind.AUDIO, listOf(dutch, english), 1)
+            val picks = async { choice.picks() }
+            store.readGate!!.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(emptyList(), picks.await(), "the pick by hand was applied already")
+        }
+
+    @Test
     fun `an audio track picked in a movie wins over the start language`() = runTest {
         val japanese = movie.copy(audioLanguage = "jpn")
         val preferences = preferences()

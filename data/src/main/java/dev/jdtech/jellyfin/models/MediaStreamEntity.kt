@@ -1,5 +1,6 @@
 package dev.jdtech.jellyfin.models
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
@@ -27,6 +28,8 @@ data class MediaStreamEntity(
     val width: Int?,
     val videoDoViTitle: String?,
     val downloadId: Long? = null,
+    /** CE (#1215): [MediaStream.isOriginal], for the audio choice of a download. */
+    @ColumnInfo(defaultValue = "0") val isOriginal: Boolean = false,
 )
 
 fun MediaStream.toMediaStreamEntity(
@@ -50,6 +53,7 @@ fun MediaStream.toMediaStreamEntity(
         height = height,
         width = width,
         videoDoViTitle = videoDoViTitle,
+        isOriginal = isOriginal,
     )
 }
 
@@ -68,6 +72,7 @@ fun MediaStreamEntity.toMediaStream(): MediaStream {
         height = height,
         width = width,
         videoDoViTitle = videoDoViTitle,
+        isOriginal = isOriginal,
     )
 }
 

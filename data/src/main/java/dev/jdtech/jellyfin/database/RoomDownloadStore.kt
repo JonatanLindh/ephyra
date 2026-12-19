@@ -170,6 +170,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
 
     override suspend fun insertMovie(movie: Movie, serverId: ServerId?) {
         database.insertMovie(movie.toMovieEntity(serverId))
+        movie.originalLanguage?.let { database.setMovieOriginalLanguage(movie.id, it) }
     }
 
     override suspend fun insertEpisode(
@@ -179,8 +180,10 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
         serverId: ServerId?,
     ) {
         database.insertShow(show.toShowEntity(serverId))
+        show.originalLanguage?.let { database.setShowOriginalLanguage(show.id, it) }
         database.insertSeason(season.toSeasonEntity())
         database.insertEpisode(episode.toEpisodeEntity(serverId))
+        episode.originalLanguage?.let { database.setEpisodeOriginalLanguage(episode.id, it) }
     }
 
     override suspend fun storedServerOfMovie(id: ItemId): StoredServer? =

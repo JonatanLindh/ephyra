@@ -879,10 +879,13 @@ class ServerDatabaseMigrationTest {
         const val SERVER_TYPE_COLUMN = "servers column type TEXT 1 'jellyfin' 0"
         const val MOVIE_KIND_COLUMN = "movies column kind TEXT 1 'Movie' 0"
         const val PENDING_SAVED_AT_COLUMN = "pending_downloads column savedAt INTEGER 0 NULL 0"
-        /** CE (#1215): the original language of downloaded movies, shows and episodes. */
+        /**
+         * CE (#1215): the original language of downloaded movies, shows and episodes, and which
+         * audio stream is the original.
+         */
         val ORIGINAL_LANGUAGE_COLUMNS =
             listOf("movies", "shows", "episodes").map {
                 "$it column originalLanguage TEXT 0 NULL 0"
-            }
+            } + "mediastreams column isOriginal INTEGER 1 0 0"
     }
 }
