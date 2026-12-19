@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">Mit mobilen Daten</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobile Daten und andere getaktete Netzwerke, etwa der Hotspot eines Handys oder ein als getaktet markiertes Netzwerk. Dateien unterhalb des Limits werden unverändert abgespielt, wenn dein Gerät sie unterstützt</string>
     <string name="ce_pref_player_quality_original">Originalqualität</string>
+    <string name="ce_pref_player_up_next_card">Karte „Als Nächstes“ anzeigen</string>
+    <string name="ce_pref_player_up_next_card_summary">Gegen Ende einer Folge zeigt eine Karte die nächste. Ist sie aus, läuft die Folge bis zum Ende, und die Einstellung darüber entscheidet, ob die nächste startet</string>
 </resources>

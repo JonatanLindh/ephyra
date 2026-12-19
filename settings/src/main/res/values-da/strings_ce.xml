@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">På mobildata</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobildata og andre netværk med forbrugsafregning, f.eks. en telefons hotspot eller et netværk markeret som forbrugsafregnet. Filer under grænsen afspilles uændret, når din enhed understøtter dem</string>
     <string name="ce_pref_player_quality_original">Original kvalitet</string>
+    <string name="ce_pref_player_up_next_card">Vis kortet »Næste«</string>
+    <string name="ce_pref_player_up_next_card_summary">Mod slutningen af et afsnit viser et kort det næste. Når det er slået fra, afspilles afsnittet til ende, og indstillingen ovenfor afgør, om det næste starter</string>
 </resources>

@@ -231,4 +231,6 @@
     <string name="ce_pref_player_quality_mobile">בחבילת גלישה</string>
     <string name="ce_pref_player_quality_mobile_summary">חבילת גלישה ורשתות מוגבלות אחרות, כמו נקודה חמה של טלפון או רשת שמסומנת כמוגבלת. קבצים מתחת למגבלה מנוגנים ללא שינוי כשהמכשיר תומך בהם</string>
     <string name="ce_pref_player_quality_original">איכות מקורית</string>
+    <string name="ce_pref_player_up_next_card">הצגת הכרטיס \"הבא בתור\"</string>
+    <string name="ce_pref_player_up_next_card_summary">לקראת סוף פרק מופיע כרטיס עם הפרק הבא. כשהוא כבוי, הפרק מתנגן עד הסוף, וההגדרה שלמעלה קובעת אם הפרק הבא יתחיל</string>
 </resources>

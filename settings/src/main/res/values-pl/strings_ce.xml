@@ -233,4 +233,6 @@
     <string name="ce_pref_player_quality_mobile">Przez dane komórkowe</string>
     <string name="ce_pref_player_quality_mobile_summary">Dane komórkowe i inne sieci taryfowe, na przykład hotspot telefonu lub sieć oznaczona jako taryfowa. Pliki poniżej limitu są odtwarzane bez zmian, jeśli urządzenie je obsługuje</string>
     <string name="ce_pref_player_quality_original">Oryginalna jakość</string>
+    <string name="ce_pref_player_up_next_card">Pokazuj kartę „Następne”</string>
+    <string name="ce_pref_player_up_next_card_summary">Pod koniec odcinka karta pokazuje następny. Gdy jest wyłączona, odcinek gra do końca, a ustawienie powyżej decyduje, czy zacznie się następny</string>
 </resources>

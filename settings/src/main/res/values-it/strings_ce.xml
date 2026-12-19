@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">Su dati mobili</string>
     <string name="ce_pref_player_quality_mobile_summary">Dati mobili e altre reti a consumo, come l\'hotspot di un telefono o una rete impostata come a consumo. I file sotto il limite vengono riprodotti senza modifiche quando il dispositivo li supporta</string>
     <string name="ce_pref_player_quality_original">Qualità originale</string>
+    <string name="ce_pref_player_up_next_card">Mostra la scheda «Prossimo»</string>
+    <string name="ce_pref_player_up_next_card_summary">Verso la fine di un episodio, una scheda mostra il successivo. Se è disattivata, l\'episodio viene riprodotto fino alla fine e l\'impostazione qui sopra decide se parte il successivo</string>
 </resources>

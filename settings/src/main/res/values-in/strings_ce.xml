@@ -227,4 +227,6 @@
     <string name="ce_pref_player_quality_mobile">Di data seluler</string>
     <string name="ce_pref_player_quality_mobile_summary">Data seluler dan jaringan berkuota lainnya, seperti hotspot ponsel atau jaringan yang ditandai sebagai berkuota. Berkas di bawah batas diputar tanpa perubahan bila perangkat Anda mendukungnya</string>
     <string name="ce_pref_player_quality_original">Kualitas asli</string>
+    <string name="ce_pref_player_up_next_card">Tampilkan kartu \"Berikutnya\"</string>
+    <string name="ce_pref_player_up_next_card_summary">Menjelang akhir episode, sebuah kartu menampilkan episode berikutnya. Jika dimatikan, episode diputar sampai selesai, dan pengaturan di atas menentukan apakah episode berikutnya dimulai</string>
 </resources>

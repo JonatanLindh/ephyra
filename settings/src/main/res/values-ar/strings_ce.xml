@@ -237,4 +237,6 @@
     <string name="ce_pref_player_quality_mobile">على بيانات الجوّال</string>
     <string name="ce_pref_player_quality_mobile_summary">بيانات الجوّال والشبكات الأخرى محدودة الاستخدام، مثل نقطة اتصال هاتف أو شبكة محددة كمحدودة الاستخدام. الملفات الأقل من الحد تُشغَّل دون تغيير عندما يدعمها جهازك</string>
     <string name="ce_pref_player_quality_original">الجودة الأصلية</string>
+    <string name="ce_pref_player_up_next_card">إظهار بطاقة «التالي»</string>
+    <string name="ce_pref_player_up_next_card_summary">قرب نهاية الحلقة تظهر بطاقة بالحلقة التالية. عند إيقافها تُعرض الحلقة حتى النهاية، ويحدد الإعداد أعلاه ما إذا كانت الحلقة التالية ستبدأ</string>
 </resources>

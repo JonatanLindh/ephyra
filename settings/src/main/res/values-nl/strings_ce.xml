@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">Op mobiele data</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobiele data en andere betaalde netwerken, zoals de hotspot van een telefoon of een netwerk dat als betaald netwerk is gemarkeerd. Bestanden onder de limiet worden ongewijzigd afgespeeld als je apparaat ze ondersteunt</string>
     <string name="ce_pref_player_quality_original">Originele kwaliteit</string>
+    <string name="ce_pref_player_up_next_card">De kaart ‘Hierna’ tonen</string>
+    <string name="ce_pref_player_up_next_card_summary">Tegen het einde van een aflevering toont een kaart de volgende. Staat dit uit, dan speelt de aflevering tot het einde en bepaalt de instelling hierboven of de volgende begint</string>
 </resources>

@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">Con datos móviles</string>
     <string name="ce_pref_player_quality_mobile_summary">Datos móviles y otras redes de uso medido, como el hotspot de un teléfono o una red marcada como de uso medido. Los archivos por debajo del límite se reproducen sin cambios cuando tu dispositivo los admite</string>
     <string name="ce_pref_player_quality_original">Calidad original</string>
+    <string name="ce_pref_player_up_next_card">Mostrar la tarjeta «A continuación»</string>
+    <string name="ce_pref_player_up_next_card_summary">Cerca del final de un episodio, una tarjeta muestra el siguiente. Si está desactivada, el episodio se reproduce hasta el final y el ajuste de arriba decide si empieza el siguiente</string>
 </resources>

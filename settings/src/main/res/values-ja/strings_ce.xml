@@ -227,4 +227,6 @@
     <string name="ce_pref_player_quality_mobile">モバイルデータ通信時</string>
     <string name="ce_pref_player_quality_mobile_summary">モバイルデータ通信など従量制のネットワーク。スマートフォンのテザリングや、従量制に設定したネットワークも含みます。上限以下のファイルは、デバイスが対応している場合は変換されずに再生されます</string>
     <string name="ce_pref_player_quality_original">オリジナル画質</string>
+    <string name="ce_pref_player_up_next_card">「次に再生」カードを表示</string>
+    <string name="ce_pref_player_up_next_card_summary">エピソードの終わり近くに次のエピソードのカードを表示します。オフにすると最後まで再生され、次を始めるかどうかは上の設定で決まります</string>
 </resources>

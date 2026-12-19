@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">Mobiladat-kapcsolaton</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobiladat és más forgalomkorlátos hálózatok, például egy telefon hotspotja vagy forgalomkorlátosnak jelölt hálózat. A korlát alatti fájlok változatlanul játszódnak le, ha az eszköz támogatja őket</string>
     <string name="ce_pref_player_quality_original">Eredeti minőség</string>
+    <string name="ce_pref_player_up_next_card">A „Következő” kártya megjelenítése</string>
+    <string name="ce_pref_player_up_next_card_summary">Egy epizód vége felé egy kártya mutatja a következőt. Kikapcsolva az epizód a végéig megy, és a fenti beállítás dönti el, hogy elindul-e a következő</string>
 </resources>

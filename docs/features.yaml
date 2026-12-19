@@ -153,8 +153,9 @@ features:
   - id: up-next
     area: playback
     title: "\"Up next\" card with a countdown"
-    text: At the end of an episode, with Cancel and Play now.
+    text: At the end of an episode, with Cancel and Play now. It can be turned off; the next episode then starts at the end, or not, as autoplay is set.
     on: [phone, tablet, tv]
+    setting: Settings → Player → Show the "Up next" card
   - id: sleep-timer
     area: playback
     title: Sleep timer

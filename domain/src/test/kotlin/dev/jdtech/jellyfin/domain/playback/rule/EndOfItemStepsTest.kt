@@ -359,6 +359,40 @@ class EndOfItemStepsTest {
         assertEquals(1, tracker.currentAutoAdvanceCount)
     }
 
+    @Test
+    fun `U12 with the card turned off, no card and no countdown, with or without autoplay`() {
+        val (steps, _) = steps()
+        val outro = facts(outroStartMs = 60_000L)
+
+        for (autoPlay in listOf(true, false)) {
+            assertEquals(
+                UpNextDecision.Hidden,
+                steps.upNext(facts().copy(cardTurnedOn = false), autoPlay, wallStart),
+            )
+        }
+        // In an outro the countdown would have run out here; turned off, it never advances.
+        assertEquals(
+            UpNextDecision.Hidden,
+            steps.upNext(outro.copy(positionMs = 75_000L, cardTurnedOn = false), true, wallStart),
+        )
+        // The end of the item goes on as autoplay says.
+        assertEquals(AtEnd.NeedsAutoPlay(endedItemId = "a"), steps.atEnd("a", hasNextItem = true))
+    }
+
+    @Test
+    fun `O8 with the card turned off, an outro skip to the next item follows autoplay`() {
+        val (steps, _) = steps()
+        val card =
+            steps.upNext(
+                facts(outroStartMs = 60_000L, positionMs = 60_000L).copy(cardTurnedOn = false),
+                true,
+                wallStart,
+            )
+
+        assertEquals(AfterOutroUpNext.NeedsAutoPlay, steps.afterOutroUpNext(card, "a"))
+        assertEquals(SkipTarget.NextItem, steps.outroTarget(autoPlay = true))
+    }
+
     // The outro skip: updateCurrentSegment's AutoSkip.
 
     @Test

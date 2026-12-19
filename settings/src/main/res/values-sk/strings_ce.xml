@@ -233,4 +233,6 @@
     <string name="ce_pref_player_quality_mobile">Na mobilných dátach</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobilné dáta a ďalšie merané siete, napríklad hotspot telefónu alebo sieť označená ako meraná. Súbory pod limitom sa prehrajú bez zmeny, ak ich vaše zariadenie podporuje</string>
     <string name="ce_pref_player_quality_original">Pôvodná kvalita</string>
+    <string name="ce_pref_player_up_next_card">Zobraziť kartu „Ďalej“</string>
+    <string name="ce_pref_player_up_next_card_summary">Ku koncu epizódy ukáže karta ďalšiu. Keď je vypnutá, epizóda sa prehrá do konca a o spustení ďalšej rozhodne nastavenie vyššie</string>
 </resources>

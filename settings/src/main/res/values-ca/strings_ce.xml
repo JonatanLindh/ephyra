@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">Amb dades mòbils</string>
     <string name="ce_pref_player_quality_mobile_summary">Dades mòbils i altres xarxes d\'ús mesurat, com el punt d\'accés d\'un telèfon o una xarxa marcada com a d\'ús mesurat. Els fitxers per sota del límit es reprodueixen sense canvis quan el dispositiu els admet</string>
     <string name="ce_pref_player_quality_original">Qualitat original</string>
+    <string name="ce_pref_player_up_next_card">Mostra la targeta «A continuació»</string>
+    <string name="ce_pref_player_up_next_card_summary">Cap al final d\'un episodi, una targeta mostra el següent. Si està desactivada, l\'episodi es reprodueix fins al final i l\'opció de dalt decideix si comença el següent</string>
 </resources>

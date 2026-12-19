@@ -227,4 +227,6 @@
     <string name="ce_pref_player_quality_mobile">用流動數據時</string>
     <string name="ce_pref_player_quality_mobile_summary">流動數據同其他按用量計費嘅網絡，例如手機熱點，或者標示咗按用量計費嘅網絡。當你嘅裝置支援時，低過上限嘅檔案會原封不動播放</string>
     <string name="ce_pref_player_quality_original">原始畫質</string>
+    <string name="ce_pref_player_up_next_card">顯示「接住播」卡</string>
+    <string name="ce_pref_player_up_next_card_summary">集數就嚟完嗰陣，會有張卡顯示下一集。關咗之後，集數會播到完，下一集開唔開始就由上面嘅設定決定</string>
 </resources>

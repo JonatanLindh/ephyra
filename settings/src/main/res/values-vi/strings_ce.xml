@@ -227,4 +227,6 @@
     <string name="ce_pref_player_quality_mobile">Khi dùng dữ liệu di động</string>
     <string name="ce_pref_player_quality_mobile_summary">Dữ liệu di động và các mạng đo lượng dữ liệu khác, như điểm phát sóng của điện thoại hoặc mạng được đánh dấu là mạng đo lượng dữ liệu. Các tệp dưới mức giới hạn sẽ phát nguyên bản khi thiết bị hỗ trợ</string>
     <string name="ce_pref_player_quality_original">Chất lượng gốc</string>
+    <string name="ce_pref_player_up_next_card">Hiện thẻ \"Tiếp theo\"</string>
+    <string name="ce_pref_player_up_next_card_summary">Gần cuối tập, một thẻ hiện tập tiếp theo. Khi tắt, tập phát đến hết và cài đặt ở trên quyết định tập tiếp theo có bắt đầu hay không</string>
 </resources>

@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">Mobil veride</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobil veri ve sınırlı diğer ağlar, örneğin bir telefonun erişim noktası veya sınırlı olarak işaretlenmiş bir ağ. Sınırın altındaki dosyalar cihazınız desteklediğinde değiştirilmeden oynatılır</string>
     <string name="ce_pref_player_quality_original">Orijinal kalite</string>
+    <string name="ce_pref_player_up_next_card">\"Sıradaki\" kartını göster</string>
+    <string name="ce_pref_player_up_next_card_summary">Bölümün sonuna doğru bir kart sonraki bölümü gösterir. Kapalıyken bölüm sonuna kadar oynar ve sonrakinin başlayıp başlamayacağına yukarıdaki ayar karar verir</string>
 </resources>

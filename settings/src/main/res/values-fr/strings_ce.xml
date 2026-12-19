@@ -229,4 +229,6 @@
     <string name="ce_pref_player_quality_mobile">Sur les données mobiles</string>
     <string name="ce_pref_player_quality_mobile_summary">Données mobiles et autres réseaux limités, comme le point d\'accès d\'un téléphone ou un réseau marqué comme limité. Les fichiers en dessous de la limite sont lus sans modification lorsque votre appareil les prend en charge</string>
     <string name="ce_pref_player_quality_original">Qualité d\'origine</string>
+    <string name="ce_pref_player_up_next_card">Afficher la carte « À suivre »</string>
+    <string name="ce_pref_player_up_next_card_summary">Vers la fin d\'un épisode, une carte affiche le suivant. Désactivée, l\'épisode est lu jusqu\'à la fin et le réglage ci-dessus décide si le suivant démarre</string>
 </resources>
