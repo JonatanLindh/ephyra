@@ -13,9 +13,13 @@ class PlaybackLogTest {
 
     private var clock = 0L
 
+    /** How far the wall clock is off the monotonic one: a user or the network can set it back. */
+    private var wallShift = 0L
+
     private fun log(headLines: Int = 100, tailLines: Int = 300, maxLineLength: Int = 400) =
         PlaybackLog(
-            now = { clock },
+            now = { clock + wallShift },
+            elapsed = { clock },
             afterEndMs = 5_000,
             zone = ZoneOffset.UTC,
             headLines = headLines,
@@ -57,6 +61,17 @@ class PlaybackLogTest {
         val text = assertNotNull(log.export(emptyList()))
         assertTrue("Sending stop" in text)
         assertFalse("much later" in text)
+    }
+
+    @Test
+    fun `setting the wall clock back does not reopen an ended attempt`() {
+        val log = log()
+        log.begin(emptyList())
+        clock = 10_000
+        log.end()
+        clock = 16_000
+        wallShift = -6_000
+        assertFalse(log.isRecording)
     }
 
     @Test

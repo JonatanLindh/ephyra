@@ -19,6 +19,8 @@ import java.time.format.DateTimeFormatter
  */
 class PlaybackLog(
     private val now: () -> Long = System::currentTimeMillis,
+    /** A clock that never jumps (milliseconds), for the window after [end]: not the wall clock. */
+    private val elapsed: () -> Long = { System.nanoTime() / 1_000_000 },
     private val zone: ZoneId = ZoneId.systemDefault(),
     private val maxAttempts: Int = 2,
     private val headLines: Int = 100,
@@ -34,6 +36,7 @@ class PlaybackLog(
         val tail = ArrayDeque<String>()
         var leftOut = 0
         var endedAt: Long? = null
+        var endedElapsed: Long? = null
         var hasItem = false
     }
 
@@ -145,6 +148,7 @@ class PlaybackLog(
     private fun closeOpen() {
         open?.let {
             it.endedAt = now()
+            it.endedElapsed = elapsed()
             ending = it
         }
         open = null
@@ -154,8 +158,8 @@ class PlaybackLog(
     private fun current(): Attempt? =
         open
             ?: ending?.takeIf { attempt ->
-                val ended = attempt.endedAt ?: return@takeIf false
-                now() - ended < afterEndMs && attempt in attempts
+                val ended = attempt.endedElapsed ?: return@takeIf false
+                elapsed() - ended < afterEndMs && attempt in attempts
             }
 
     private fun add(attempt: Attempt, line: String) {
