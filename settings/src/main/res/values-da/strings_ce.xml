@@ -237,4 +237,24 @@
     <string name="ce_pref_player_quality_mobile">På mobildata</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobildata og andre netværk med forbrugsafregning, f.eks. en telefons hotspot eller et netværk markeret som forbrugsafregnet. Filer under grænsen afspilles uændret, når din enhed understøtter dem</string>
     <string name="ce_pref_player_quality_original">Original kvalitet</string>
+    <string name="ce_pref_player_tv_buttons">Fjernbetjeningsknapper</string>
+    <string name="ce_pref_player_tv_button_next_audio">Næste lydspor</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Næste undertekst</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Undertekster til eller fra</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Lydmenu</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Undertekstmenu</string>
+    <string name="ce_pref_player_tv_button_summary">Tryk på OK og derefter på den knap på fjernbetjeningen, der skal gøre dette under afspilning. Piletasterne, OK, Tilbage og medietasterne kan ikke bruges.</string>
+    <string name="ce_tv_button_press">Tryk på en knap på fjernbetjeningen</string>
+    <string name="ce_tv_button_reserved">Afspilleren bruger allerede denne knap. Tryk på en anden.</string>
+    <string name="ce_tv_button_in_use">%1$s gør allerede “%2$s”. Tryk på den igen for at bruge den her i stedet.</string>
+    <string name="ce_tv_button_clear">Ryd</string>
+    <string name="ce_tv_button_red">Rød knap</string>
+    <string name="ce_tv_button_green">Grøn knap</string>
+    <string name="ce_tv_button_yellow">Gul knap</string>
+    <string name="ce_tv_button_blue">Blå knap</string>
+    <string name="ce_tv_button_channel_up">Næste kanal</string>
+    <string name="ce_tv_button_channel_down">Forrige kanal</string>
+    <string name="ce_tv_button_audio_track">Lydsporsknap</string>
+    <string name="ce_tv_button_captions">Undertekstknap</string>
+    <string name="ce_tv_button_other">Knap %1$s</string>
 </resources>

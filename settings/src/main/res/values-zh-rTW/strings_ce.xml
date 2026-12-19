@@ -235,4 +235,24 @@
     <string name="ce_pref_player_quality_mobile">使用行動數據時</string>
     <string name="ce_pref_player_quality_mobile_summary">行動數據和其他計量付費的網路，例如手機熱點或標示為計量付費的網路。當裝置支援時，低於此限制的檔案會原樣播放</string>
     <string name="ce_pref_player_quality_original">原始畫質</string>
+    <string name="ce_pref_player_tv_buttons">遙控器按鈕</string>
+    <string name="ce_pref_player_tv_button_next_audio">下一個音軌</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">下一個字幕</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">開關字幕</string>
+    <string name="ce_pref_player_tv_button_audio_menu">音訊選單</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">字幕選單</string>
+    <string name="ce_pref_player_tv_button_summary">按 OK，再按遙控器上在播放時執行此操作的按鈕。方向鍵、OK、返回和媒體鍵無法使用。</string>
+    <string name="ce_tv_button_press">請按遙控器上的一個按鈕</string>
+    <string name="ce_tv_button_reserved">播放器已在使用此按鈕。請按其他按鈕。</string>
+    <string name="ce_tv_button_in_use">%1$s 已用於「%2$s」。再按一次即可改為用在這裡。</string>
+    <string name="ce_tv_button_clear">清除</string>
+    <string name="ce_tv_button_red">紅色按鈕</string>
+    <string name="ce_tv_button_green">綠色按鈕</string>
+    <string name="ce_tv_button_yellow">黃色按鈕</string>
+    <string name="ce_tv_button_blue">藍色按鈕</string>
+    <string name="ce_tv_button_channel_up">下一個頻道</string>
+    <string name="ce_tv_button_channel_down">上一個頻道</string>
+    <string name="ce_tv_button_audio_track">音軌按鈕</string>
+    <string name="ce_tv_button_captions">字幕按鈕</string>
+    <string name="ce_tv_button_other">按鈕 %1$s</string>
 </resources>

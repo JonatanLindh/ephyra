@@ -235,4 +235,24 @@
     <string name="ce_pref_player_quality_mobile">モバイルデータ通信時</string>
     <string name="ce_pref_player_quality_mobile_summary">モバイルデータ通信など従量制のネットワーク。スマートフォンのテザリングや、従量制に設定したネットワークも含みます。上限以下のファイルは、デバイスが対応している場合は変換されずに再生されます</string>
     <string name="ce_pref_player_quality_original">オリジナル画質</string>
+    <string name="ce_pref_player_tv_buttons">リモコンのボタン</string>
+    <string name="ce_pref_player_tv_button_next_audio">次の音声トラック</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">次の字幕</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">字幕のオン/オフ</string>
+    <string name="ce_pref_player_tv_button_audio_menu">音声メニュー</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">字幕メニュー</string>
+    <string name="ce_pref_player_tv_button_summary">OK を押してから、再生中にこの操作を行うリモコンのボタンを押します。十字キー、OK、戻る、メディアキーは使用できません。</string>
+    <string name="ce_tv_button_press">リモコンのボタンを押してください</string>
+    <string name="ce_tv_button_reserved">このボタンはプレーヤーがすでに使っています。別のボタンを押してください。</string>
+    <string name="ce_tv_button_in_use">%1$s はすでに「%2$s」に割り当てられています。もう一度押すとここに割り当てます。</string>
+    <string name="ce_tv_button_clear">クリア</string>
+    <string name="ce_tv_button_red">赤ボタン</string>
+    <string name="ce_tv_button_green">緑ボタン</string>
+    <string name="ce_tv_button_yellow">黄ボタン</string>
+    <string name="ce_tv_button_blue">青ボタン</string>
+    <string name="ce_tv_button_channel_up">チャンネル +</string>
+    <string name="ce_tv_button_channel_down">チャンネル -</string>
+    <string name="ce_tv_button_audio_track">音声切替ボタン</string>
+    <string name="ce_tv_button_captions">字幕ボタン</string>
+    <string name="ce_tv_button_other">ボタン %1$s</string>
 </resources>

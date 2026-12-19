@@ -105,6 +105,7 @@ import dev.jdtech.jellyfin.player.local.presentation.PlayerEvents
 import dev.jdtech.jellyfin.player.local.presentation.PlayerViewModel
 import dev.jdtech.jellyfin.player.local.presentation.label
 import dev.jdtech.jellyfin.presentation.theme.spacings
+import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.ui.components.Direction
 import dev.jdtech.jellyfin.ui.components.ItemPoster
 import dev.jdtech.jellyfin.ui.components.ProgressBadge
@@ -211,6 +212,8 @@ fun TvPlayerScreen(
             okPauses = appPreferences.getValue(appPreferences.playerTvOkPauses),
         )
     }
+    // CE (#1216): the remote buttons the user assigned to player actions.
+    val remoteButtons = remember { readRemoteButtons(appPreferences) }
 
     // Keep the screen on while the player is shown.
     val currentView = LocalView.current
@@ -298,6 +301,15 @@ fun TvPlayerScreen(
     }
 
     var seekIndicator by remember { mutableStateOf<SeekIndicator?>(null) }
+    // CE (#1216): the track a cycle button switched to, shown for a moment.
+    var trackLabel by remember { mutableStateOf<TrackLabel?>(null) }
+    // CE (#1216): the audio track the cycle button is on, switched to once the presses stop.
+    var pendingAudio by remember { mutableStateOf<Int?>(null) }
+    // CE (#1216): the audio track last asked for. During a transcode the player reports it only
+    // once the server's new stream is in, so the next press counts on from this one until then.
+    var requestedAudio by remember { mutableStateOf<Int?>(null) }
+    // CE (#1216): the subtitle that was on before the toggle turned subtitles off.
+    var lastSubtitle by remember { mutableStateOf<String?>(null) }
     // CE (#486): the player's state, for the buffering indicator and the play/pause button.
     var playerState by remember { mutableIntStateOf(player.playbackState) }
     var playerPlayWhenReady by remember { mutableStateOf(player.playWhenReady) }
@@ -333,6 +345,31 @@ fun TvPlayerScreen(
             delay(SEEK_INDICATOR_MS)
             seekIndicator = null
         }
+    }
+    LaunchedEffect(trackLabel) {
+        if (trackLabel != null) {
+            delay(TRACK_LABEL_MS)
+            trackLabel = null
+        }
+    }
+    // CE (#1216): during a transcode each audio switch asks the server for a new stream, so a run
+    // of presses switches once, to the track the last press showed.
+    fun switchAudio(index: Int) {
+        pendingAudio = null
+        if (index != viewModel.trackChoices(C.TRACK_TYPE_AUDIO).selected) {
+            requestedAudio = index
+            viewModel.switchToTrack(C.TRACK_TYPE_AUDIO, index)
+        }
+    }
+    LaunchedEffect(pendingAudio) {
+        val index = pendingAudio ?: return@LaunchedEffect
+        delay(AUDIO_CYCLE_SETTLE_MS)
+        switchAudio(index)
+    }
+    // A track position of one item means nothing for the next.
+    LaunchedEffect(uiState.currentItemId) {
+        pendingAudio = null
+        requestedAudio = null
     }
     // Focus follows the controls: the play button when they show, the screen (or the skip
     // button) when they hide, so the key handler always gets the keys.
@@ -425,6 +462,9 @@ fun TvPlayerScreen(
             override fun stop() = navigateBack()
 
             override fun openAudioDialog() {
+                // CE (#1216): a cycle still waiting switches now, so the menu doesn't undo a pick.
+                pendingAudio?.let { switchAudio(it) }
+                requestedAudio = null
                 dialog = PlayerDialog.AUDIO
             }
 
@@ -432,10 +472,45 @@ fun TvPlayerScreen(
                 dialog = PlayerDialog.SUBTITLES
             }
 
+            override fun cycleAudio() {
+                val choices = viewModel.trackChoices(C.TRACK_TYPE_AUDIO)
+                if (requestedAudio == choices.selected) requestedAudio = null
+                val next =
+                    TrackCycle.nextAudio(
+                        choices.names.size,
+                        pendingAudio ?: requestedAudio ?: choices.selected,
+                    )
+                if (next != null) pendingAudio = next
+                val name = next?.let { choices.names[it] } ?: context.getString(PlayerR.string.none)
+                trackLabel = TrackLabel(context.getString(PlayerR.string.ce_tv_track_audio, name))
+            }
+
+            override fun cycleSubtitles() {
+                val choices = viewModel.trackChoices(C.TRACK_TYPE_TEXT)
+                val next = TrackCycle.nextSubtitle(choices.names.size, choices.selected)
+                showSubtitle(choices.names, next)
+            }
+
+            override fun toggleSubtitles() {
+                val choices = viewModel.trackChoices(C.TRACK_TYPE_TEXT)
+                if (choices.selected >= 0) lastSubtitle = choices.names[choices.selected]
+                val next = TrackCycle.toggleSubtitles(choices.names, choices.selected, lastSubtitle)
+                showSubtitle(choices.names, next)
+            }
+
+            private fun showSubtitle(names: List<String>, index: Int) {
+                if (names.isNotEmpty()) viewModel.switchToTrack(C.TRACK_TYPE_TEXT, index)
+                val name = names.getOrNull(index) ?: context.getString(PlayerR.string.none)
+                trackLabel =
+                    TrackLabel(context.getString(PlayerR.string.ce_tv_track_subtitles, name))
+            }
+
             override fun cancelUpNext() = viewModel.cancelUpNext()
         }
     }
-    val keyHandler = remember { TvPlayerKeyHandler(controls, { seekSettings }) }
+    val keyHandler = remember {
+        TvPlayerKeyHandler(controls, { seekSettings }, buttons = { remoteButtons })
+    }
     // #459: an OK-up after a dialog or the queue opened or closed is not the handler's.
     LaunchedEffect(dialog, queueOpen) { keyHandler.forgetOkPress() }
     // #257: built once, so PlayerControls gets the same callbacks on every recomposition.
@@ -549,6 +624,18 @@ fun TvPlayerScreen(
                 }
             }
         }
+
+        // CE (#1216): the track a cycle button chose; the seek indicator goes first.
+        trackLabel
+            ?.takeIf { seekIndicator == null || controlsVisible }
+            ?.let { label ->
+                TrackLabelView(
+                    label = label,
+                    modifier =
+                        Modifier.align(Alignment.TopCenter)
+                            .padding(top = MaterialTheme.spacings.large),
+                )
+            }
 
         if (skipButtonShown && segment != null) {
             val skipFocus = remember { FocusRequester() }
@@ -1368,6 +1455,38 @@ private fun ControlButton(
 
 private data class SeekIndicator(val targetMs: Long, val forward: Boolean)
 
+/** CE (#1216): a new instance per press, so the same text shown twice restarts its timer. */
+private class TrackLabel(val text: String)
+
+@Composable
+private fun TrackLabelView(label: TrackLabel, modifier: Modifier) {
+    Text(
+        text = label.text,
+        style = MaterialTheme.typography.titleMedium,
+        color = Color.White,
+        modifier =
+            modifier
+                .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(24.dp))
+                .padding(
+                    horizontal = MaterialTheme.spacings.medium,
+                    vertical = MaterialTheme.spacings.small,
+                ),
+    )
+}
+
+/** CE (#1216): the assigned buttons, from the preferences the TV settings write. */
+private fun readRemoteButtons(appPreferences: AppPreferences): TvRemoteButtons =
+    TvRemoteButtons.of(
+        mapOf(
+                TvRemoteAction.NEXT_AUDIO to appPreferences.playerTvButtonNextAudio,
+                TvRemoteAction.NEXT_SUBTITLE to appPreferences.playerTvButtonNextSubtitle,
+                TvRemoteAction.TOGGLE_SUBTITLES to appPreferences.playerTvButtonToggleSubtitles,
+                TvRemoteAction.AUDIO_MENU to appPreferences.playerTvButtonAudioMenu,
+                TvRemoteAction.SUBTITLE_MENU to appPreferences.playerTvButtonSubtitleMenu,
+            )
+            .mapValues { (_, preference) -> appPreferences.getValue(preference) },
+    )
+
 @Composable
 private fun SeekIndicatorView(indicator: SeekIndicator, durationMs: Long, modifier: Modifier) {
     Row(
@@ -1435,6 +1554,8 @@ private suspend fun focusWhenReady(requester: FocusRequester) {
 
 private const val CONTROLS_HIDE_MS = 5_000L
 private const val SEEK_INDICATOR_MS = 1_000L
+private const val TRACK_LABEL_MS = 2_000L
+private const val AUDIO_CYCLE_SETTLE_MS = 800L
 private val QUEUE_CARD_WIDTH = 200.dp
 private val QUEUE_FOCUS_ROOM = 24.dp
 

@@ -395,7 +395,11 @@ class PlayerActivity : BasePlayerActivity() {
                     R.id.space_before_quality,
                     on(appPreferences.playerButtonQuality),
                 ),
-                Triple(R.id.btn_speed, R.id.space_before_speed, on(appPreferences.playerButtonSpeed)),
+                Triple(
+                    R.id.btn_speed,
+                    R.id.space_before_speed,
+                    on(appPreferences.playerButtonSpeed),
+                ),
                 Triple(
                     R.id.btn_sleep_timer,
                     R.id.space_before_sleep_timer,

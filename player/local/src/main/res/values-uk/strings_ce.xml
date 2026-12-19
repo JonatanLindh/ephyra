@@ -49,4 +49,6 @@
     <string name="ce_now_playing_converted">Перетворено сервером</string>
     <string name="ce_now_playing_download">Відтворюється завантажений файл</string>
     <string name="ce_now_playing_up_to">до %1$s</string>
+    <string name="ce_tv_track_audio">Аудіо: %1$s</string>
+    <string name="ce_tv_track_subtitles">Субтитри: %1$s</string>
 </resources>

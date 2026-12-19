@@ -45,4 +45,6 @@
     <string name="ce_now_playing_converted">Konvertert av tenaren</string>
     <string name="ce_now_playing_download">Spelar nedlastinga</string>
     <string name="ce_now_playing_up_to">opptil %1$s</string>
+    <string name="ce_tv_track_audio">Lyd: %1$s</string>
+    <string name="ce_tv_track_subtitles">Teksting: %1$s</string>
 </resources>

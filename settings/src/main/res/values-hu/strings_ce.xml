@@ -237,4 +237,24 @@
     <string name="ce_pref_player_quality_mobile">Mobiladat-kapcsolaton</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobiladat és más forgalomkorlátos hálózatok, például egy telefon hotspotja vagy forgalomkorlátosnak jelölt hálózat. A korlát alatti fájlok változatlanul játszódnak le, ha az eszköz támogatja őket</string>
     <string name="ce_pref_player_quality_original">Eredeti minőség</string>
+    <string name="ce_pref_player_tv_buttons">Távirányító gombjai</string>
+    <string name="ce_pref_player_tv_button_next_audio">Következő hangsáv</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Következő felirat</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Felirat be vagy ki</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Hang menü</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Felirat menü</string>
+    <string name="ce_pref_player_tv_button_summary">Nyomd meg az OK gombot, majd a távirányító azon gombját, amely ezt végzi lejátszás közben. A nyílgombok, az OK, a Vissza és a médiagombok nem használhatók.</string>
+    <string name="ce_tv_button_press">Nyomj meg egy gombot a távirányítón</string>
+    <string name="ce_tv_button_reserved">A lejátszó már használja ezt a gombot. Nyomj meg egy másikat.</string>
+    <string name="ce_tv_button_in_use">%1$s már ezt csinálja: „%2$s”. Nyomd meg újra, hogy inkább itt használd.</string>
+    <string name="ce_tv_button_clear">Törlés</string>
+    <string name="ce_tv_button_red">Piros gomb</string>
+    <string name="ce_tv_button_green">Zöld gomb</string>
+    <string name="ce_tv_button_yellow">Sárga gomb</string>
+    <string name="ce_tv_button_blue">Kék gomb</string>
+    <string name="ce_tv_button_channel_up">Következő csatorna</string>
+    <string name="ce_tv_button_channel_down">Előző csatorna</string>
+    <string name="ce_tv_button_audio_track">Hangsáv gomb</string>
+    <string name="ce_tv_button_captions">Felirat gomb</string>
+    <string name="ce_tv_button_other">%1$s gomb</string>
 </resources>

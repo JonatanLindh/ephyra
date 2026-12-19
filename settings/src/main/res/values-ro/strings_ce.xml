@@ -239,4 +239,24 @@
     <string name="ce_pref_player_quality_mobile">Pe date mobile</string>
     <string name="ce_pref_player_quality_mobile_summary">Date mobile și alte rețele contorizate, cum ar fi hotspotul unui telefon sau o rețea marcată ca contorizată. Fișierele sub limită sunt redate fără modificări atunci când dispozitivul le acceptă</string>
     <string name="ce_pref_player_quality_original">Calitate originală</string>
+    <string name="ce_pref_player_tv_buttons">Butoanele telecomenzii</string>
+    <string name="ce_pref_player_tv_button_next_audio">Pista audio următoare</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Subtitrarea următoare</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Subtitrări activate sau dezactivate</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Meniu audio</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Meniu subtitrări</string>
+    <string name="ce_pref_player_tv_button_summary">Apasă OK, apoi butonul telecomenzii care să facă asta în timpul redării. Săgețile, OK, Înapoi și tastele media nu pot fi folosite.</string>
+    <string name="ce_tv_button_press">Apasă un buton al telecomenzii</string>
+    <string name="ce_tv_button_reserved">Playerul folosește deja acest buton. Apasă altul.</string>
+    <string name="ce_tv_button_in_use">%1$s face deja „%2$s”. Apasă-l din nou ca să-l folosești aici.</string>
+    <string name="ce_tv_button_clear">Șterge</string>
+    <string name="ce_tv_button_red">Butonul roșu</string>
+    <string name="ce_tv_button_green">Butonul verde</string>
+    <string name="ce_tv_button_yellow">Butonul galben</string>
+    <string name="ce_tv_button_blue">Butonul albastru</string>
+    <string name="ce_tv_button_channel_up">Canalul următor</string>
+    <string name="ce_tv_button_channel_down">Canalul anterior</string>
+    <string name="ce_tv_button_audio_track">Butonul pistă audio</string>
+    <string name="ce_tv_button_captions">Butonul subtitrări</string>
+    <string name="ce_tv_button_other">Butonul %1$s</string>
 </resources>

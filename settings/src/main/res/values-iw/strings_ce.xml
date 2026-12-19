@@ -239,4 +239,24 @@
     <string name="ce_pref_player_quality_mobile">בחבילת גלישה</string>
     <string name="ce_pref_player_quality_mobile_summary">חבילת גלישה ורשתות מוגבלות אחרות, כמו נקודה חמה של טלפון או רשת שמסומנת כמוגבלת. קבצים מתחת למגבלה מנוגנים ללא שינוי כשהמכשיר תומך בהם</string>
     <string name="ce_pref_player_quality_original">איכות מקורית</string>
+    <string name="ce_pref_player_tv_buttons">כפתורי השלט</string>
+    <string name="ce_pref_player_tv_button_next_audio">רצועת השמע הבאה</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">הכתוביות הבאות</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">הפעלה או כיבוי של כתוביות</string>
+    <string name="ce_pref_player_tv_button_audio_menu">תפריט שמע</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">תפריט כתוביות</string>
+    <string name="ce_pref_player_tv_button_summary">לחצו על OK ואז על הכפתור בשלט שיבצע את זה בזמן ההפעלה. לא ניתן להשתמש בחיצים, ב-OK, בחזרה ובמקשי המדיה.</string>
+    <string name="ce_tv_button_press">לחצו על כפתור בשלט</string>
+    <string name="ce_tv_button_reserved">הנגן כבר משתמש בכפתור הזה. לחצו על כפתור אחר.</string>
+    <string name="ce_tv_button_in_use">%1$s כבר מבצע „%2$s”. לחצו עליו שוב כדי להשתמש בו כאן במקום.</string>
+    <string name="ce_tv_button_clear">ניקוי</string>
+    <string name="ce_tv_button_red">כפתור אדום</string>
+    <string name="ce_tv_button_green">כפתור ירוק</string>
+    <string name="ce_tv_button_yellow">כפתור צהוב</string>
+    <string name="ce_tv_button_blue">כפתור כחול</string>
+    <string name="ce_tv_button_channel_up">הערוץ הבא</string>
+    <string name="ce_tv_button_channel_down">הערוץ הקודם</string>
+    <string name="ce_tv_button_audio_track">כפתור רצועת שמע</string>
+    <string name="ce_tv_button_captions">כפתור כתוביות</string>
+    <string name="ce_tv_button_other">כפתור %1$s</string>
 </resources>

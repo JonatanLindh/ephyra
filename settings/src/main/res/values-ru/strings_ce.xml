@@ -241,4 +241,24 @@
     <string name="ce_pref_player_quality_mobile">По мобильной сети</string>
     <string name="ce_pref_player_quality_mobile_summary">Мобильная сеть и другие лимитные сети, например точка доступа телефона или сеть, отмеченная как лимитная. Файлы ниже этого предела воспроизводятся без изменений, если устройство их поддерживает</string>
     <string name="ce_pref_player_quality_original">Исходное качество</string>
+    <string name="ce_pref_player_tv_buttons">Кнопки пульта</string>
+    <string name="ce_pref_player_tv_button_next_audio">Следующая звуковая дорожка</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Следующие субтитры</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Включить или выключить субтитры</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Меню звука</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Меню субтитров</string>
+    <string name="ce_pref_player_tv_button_summary">Нажмите OK, а затем кнопку пульта, которая будет делать это во время воспроизведения. Стрелки, OK, Назад и медиакнопки использовать нельзя.</string>
+    <string name="ce_tv_button_press">Нажмите кнопку на пульте</string>
+    <string name="ce_tv_button_reserved">Плеер уже использует эту кнопку. Нажмите другую.</string>
+    <string name="ce_tv_button_in_use">%1$s уже выполняет «%2$s». Нажмите её ещё раз, чтобы использовать здесь.</string>
+    <string name="ce_tv_button_clear">Очистить</string>
+    <string name="ce_tv_button_red">Красная кнопка</string>
+    <string name="ce_tv_button_green">Зелёная кнопка</string>
+    <string name="ce_tv_button_yellow">Жёлтая кнопка</string>
+    <string name="ce_tv_button_blue">Синяя кнопка</string>
+    <string name="ce_tv_button_channel_up">Следующий канал</string>
+    <string name="ce_tv_button_channel_down">Предыдущий канал</string>
+    <string name="ce_tv_button_audio_track">Кнопка звуковой дорожки</string>
+    <string name="ce_tv_button_captions">Кнопка субтитров</string>
+    <string name="ce_tv_button_other">Кнопка %1$s</string>
 </resources>

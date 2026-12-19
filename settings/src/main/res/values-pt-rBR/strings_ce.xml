@@ -237,4 +237,24 @@
     <string name="ce_pref_player_quality_mobile">Nos dados móveis</string>
     <string name="ce_pref_player_quality_mobile_summary">Dados móveis e outras redes limitadas, como o ponto de acesso de um celular ou uma rede marcada como limitada. Arquivos abaixo do limite são reproduzidos sem alterações quando o dispositivo os suporta</string>
     <string name="ce_pref_player_quality_original">Qualidade original</string>
+    <string name="ce_pref_player_tv_buttons">Botões do controle remoto</string>
+    <string name="ce_pref_player_tv_button_next_audio">Próxima faixa de áudio</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Próxima legenda</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Ativar ou desativar legendas</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Menu de áudio</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Menu de legendas</string>
+    <string name="ce_pref_player_tv_button_summary">Pressione OK e depois o botão do controle remoto que deve fazer isso durante a reprodução. Não é possível usar as setas, OK, Voltar nem as teclas de mídia.</string>
+    <string name="ce_tv_button_press">Pressione um botão do controle remoto</string>
+    <string name="ce_tv_button_reserved">O player já usa este botão. Pressione outro.</string>
+    <string name="ce_tv_button_in_use">%1$s já faz “%2$s”. Pressione-o novamente para usá-lo aqui.</string>
+    <string name="ce_tv_button_clear">Limpar</string>
+    <string name="ce_tv_button_red">Botão vermelho</string>
+    <string name="ce_tv_button_green">Botão verde</string>
+    <string name="ce_tv_button_yellow">Botão amarelo</string>
+    <string name="ce_tv_button_blue">Botão azul</string>
+    <string name="ce_tv_button_channel_up">Próximo canal</string>
+    <string name="ce_tv_button_channel_down">Canal anterior</string>
+    <string name="ce_tv_button_audio_track">Botão de faixa de áudio</string>
+    <string name="ce_tv_button_captions">Botão de legendas</string>
+    <string name="ce_tv_button_other">Botão %1$s</string>
 </resources>
