@@ -234,4 +234,24 @@
     <string name="ce_pref_player_quality_mobile_summary">Mobilné dáta a ďalšie merané siete, napríklad hotspot telefónu alebo sieť označená ako meraná. Súbory pod limitom sa prehrajú bez zmeny, ak ich vaše zariadenie podporuje</string>
     <string name="ce_pref_player_quality_original">Pôvodná kvalita</string>
     <string name="ce_pref_audio_language_original">Pôvodný jazyk</string>
+    <string name="ce_pref_player_tv_buttons">Tlačidlá diaľkového ovládača</string>
+    <string name="ce_pref_player_tv_button_next_audio">Ďalšia zvuková stopa</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Ďalšie titulky</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Zapnúť alebo vypnúť titulky</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Ponuka zvuku</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Ponuka titulkov</string>
+    <string name="ce_pref_player_tv_button_summary">Stlačte OK a potom tlačidlo na ovládači, ktoré to má robiť počas prehrávania. Šípky, OK, Späť a mediálne tlačidlá nemožno použiť.</string>
+    <string name="ce_tv_button_press">Stlačte tlačidlo na ovládači</string>
+    <string name="ce_tv_button_reserved">Prehrávač toto tlačidlo už používa. Stlačte iné.</string>
+    <string name="ce_tv_button_in_use">%1$s už robí „%2$s“. Stlačte ho znova a použite ho radšej tu.</string>
+    <string name="ce_tv_button_clear">Vymazať</string>
+    <string name="ce_tv_button_red">Červené tlačidlo</string>
+    <string name="ce_tv_button_green">Zelené tlačidlo</string>
+    <string name="ce_tv_button_yellow">Žlté tlačidlo</string>
+    <string name="ce_tv_button_blue">Modré tlačidlo</string>
+    <string name="ce_tv_button_channel_up">Ďalší kanál</string>
+    <string name="ce_tv_button_channel_down">Predchádzajúci kanál</string>
+    <string name="ce_tv_button_audio_track">Tlačidlo zvukovej stopy</string>
+    <string name="ce_tv_button_captions">Tlačidlo titulkov</string>
+    <string name="ce_tv_button_other">Tlačidlo %1$s</string>
 </resources>

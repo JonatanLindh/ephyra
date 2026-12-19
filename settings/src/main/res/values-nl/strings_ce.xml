@@ -230,4 +230,24 @@
     <string name="ce_pref_player_quality_mobile_summary">Mobiele data en andere betaalde netwerken, zoals de hotspot van een telefoon of een netwerk dat als betaald netwerk is gemarkeerd. Bestanden onder de limiet worden ongewijzigd afgespeeld als je apparaat ze ondersteunt</string>
     <string name="ce_pref_player_quality_original">Originele kwaliteit</string>
     <string name="ce_pref_audio_language_original">Originele taal</string>
+    <string name="ce_pref_player_tv_buttons">Knoppen op de afstandsbediening</string>
+    <string name="ce_pref_player_tv_button_next_audio">Volgend audiospoor</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Volgende ondertiteling</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Ondertiteling aan of uit</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Audiomenu</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Ondertitelingsmenu</string>
+    <string name="ce_pref_player_tv_button_summary">Druk op OK en daarna op de knop van je afstandsbediening die dit tijdens het afspelen moet doen. De pijltjestoetsen, OK, Terug en de mediatoetsen kun je niet gebruiken.</string>
+    <string name="ce_tv_button_press">Druk op een knop van je afstandsbediening</string>
+    <string name="ce_tv_button_reserved">De speler gebruikt deze knop al. Druk op een andere.</string>
+    <string name="ce_tv_button_in_use">%1$s doet al ‘%2$s’. Druk er nog eens op om hem hier te gebruiken.</string>
+    <string name="ce_tv_button_clear">Wissen</string>
+    <string name="ce_tv_button_red">Rode knop</string>
+    <string name="ce_tv_button_green">Groene knop</string>
+    <string name="ce_tv_button_yellow">Gele knop</string>
+    <string name="ce_tv_button_blue">Blauwe knop</string>
+    <string name="ce_tv_button_channel_up">Kanaal omhoog</string>
+    <string name="ce_tv_button_channel_down">Kanaal omlaag</string>
+    <string name="ce_tv_button_audio_track">Audiospoorknop</string>
+    <string name="ce_tv_button_captions">Ondertitelingsknop</string>
+    <string name="ce_tv_button_other">Knop %1$s</string>
 </resources>

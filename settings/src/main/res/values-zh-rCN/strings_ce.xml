@@ -228,4 +228,24 @@
     <string name="ce_pref_player_quality_mobile_summary">移动数据和其他按流量计费的网络，例如手机热点或标记为按流量计费的网络。当你的设备支持时，低于此限制的文件将原样播放</string>
     <string name="ce_pref_player_quality_original">原始画质</string>
     <string name="ce_pref_audio_language_original">原始语言</string>
+    <string name="ce_pref_player_tv_buttons">遥控器按钮</string>
+    <string name="ce_pref_player_tv_button_next_audio">下一条音轨</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">下一个字幕</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">开关字幕</string>
+    <string name="ce_pref_player_tv_button_audio_menu">音频菜单</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">字幕菜单</string>
+    <string name="ce_pref_player_tv_button_summary">按 OK，然后按遥控器上在播放时执行此操作的按钮。方向键、OK、返回和媒体键不能使用。</string>
+    <string name="ce_tv_button_press">请按遥控器上的一个按钮</string>
+    <string name="ce_tv_button_reserved">播放器已在使用此按钮。请按其他按钮。</string>
+    <string name="ce_tv_button_in_use">%1$s 已用于“%2$s”。再按一次即可改为用在这里。</string>
+    <string name="ce_tv_button_clear">清除</string>
+    <string name="ce_tv_button_red">红色按钮</string>
+    <string name="ce_tv_button_green">绿色按钮</string>
+    <string name="ce_tv_button_yellow">黄色按钮</string>
+    <string name="ce_tv_button_blue">蓝色按钮</string>
+    <string name="ce_tv_button_channel_up">频道加</string>
+    <string name="ce_tv_button_channel_down">频道减</string>
+    <string name="ce_tv_button_audio_track">音轨按钮</string>
+    <string name="ce_tv_button_captions">字幕按钮</string>
+    <string name="ce_tv_button_other">按钮 %1$s</string>
 </resources>

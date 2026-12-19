@@ -230,4 +230,24 @@
     <string name="ce_pref_player_quality_mobile_summary">Mobiilne andmeside ja muud mahupõhised võrgud, näiteks telefoni kuumkoht või mahupõhiseks märgitud võrk. Piirist väiksemad failid esitatakse muutmata kujul, kui su seade neid toetab</string>
     <string name="ce_pref_player_quality_original">Originaalkvaliteet</string>
     <string name="ce_pref_audio_language_original">Originaalkeel</string>
+    <string name="ce_pref_player_tv_buttons">Puldi nupud</string>
+    <string name="ce_pref_player_tv_button_next_audio">Järgmine helirada</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Järgmised subtiitrid</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Subtiitrid sisse või välja</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Helimenüü</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Subtiitrite menüü</string>
+    <string name="ce_pref_player_tv_button_summary">Vajuta OK ja seejärel puldil nuppu, mis peab seda taasesituse ajal tegema. Suunanuppe, OK-d, Tagasi ja meedianuppe ei saa kasutada.</string>
+    <string name="ce_tv_button_press">Vajuta puldil nuppu</string>
+    <string name="ce_tv_button_reserved">Mängija kasutab seda nuppu juba. Vajuta mõnda teist.</string>
+    <string name="ce_tv_button_in_use">%1$s teeb juba „%2$s“. Vajuta seda uuesti, et kasutada seda hoopis siin.</string>
+    <string name="ce_tv_button_clear">Tühjenda</string>
+    <string name="ce_tv_button_red">Punane nupp</string>
+    <string name="ce_tv_button_green">Roheline nupp</string>
+    <string name="ce_tv_button_yellow">Kollane nupp</string>
+    <string name="ce_tv_button_blue">Sinine nupp</string>
+    <string name="ce_tv_button_channel_up">Järgmine kanal</string>
+    <string name="ce_tv_button_channel_down">Eelmine kanal</string>
+    <string name="ce_tv_button_audio_track">Heliraja nupp</string>
+    <string name="ce_tv_button_captions">Subtiitrite nupp</string>
+    <string name="ce_tv_button_other">Nupp %1$s</string>
 </resources>

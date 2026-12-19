@@ -21,11 +21,17 @@ import android.view.KeyEvent
  * CE (#459): an OK that showed the controls also takes its key-up. Showing the controls moves focus
  * to Play/Pause, and an OK-up let through there pressed it: OK paused with "OK pauses" off and
  * paused-then-played with it on.
+ *
+ * CE (#1216): a button the user assigned to an action ([TvRemoteButtons]) does that action whether
+ * the controls show or not, as a media key does, and takes precedence over the Captions and Audio
+ * track keys when one of those is assigned. It acts once per press: repeats are ignored and its
+ * key-up is taken too.
  */
 class TvPlayerKeyHandler(
     private val controls: TvPlayerControls,
     private val settings: () -> TvSeekSettings,
     private val now: () -> Long = System::currentTimeMillis,
+    private val buttons: () -> TvRemoteButtons = { TvRemoteButtons.NONE },
 ) {
     private var hold: Hold? = null
 
@@ -46,6 +52,11 @@ class TvPlayerKeyHandler(
         if (action == KeyEvent.ACTION_UP) return onKeyUp(keyCode)
         if (action != KeyEvent.ACTION_DOWN) return false
         if (okDown != null && !(keyCode == okDown && repeatCount > 0)) okDown = null
+
+        buttons().actionFor(keyCode)?.let { action ->
+            if (repeatCount == 0) remoteAction(action)
+            return true
+        }
 
         mediaKeyAction(keyCode)?.let {
             it(repeatCount)
@@ -122,8 +133,18 @@ class TvPlayerKeyHandler(
             controls.cancelUpNext()
             return true
         }
+        if (buttons().actionFor(keyCode) != null) return true
         return mediaKeyAction(keyCode) != null
     }
+
+    private fun remoteAction(action: TvRemoteAction) =
+        when (action) {
+            TvRemoteAction.NEXT_AUDIO -> controls.cycleAudio()
+            TvRemoteAction.NEXT_SUBTITLE -> controls.cycleSubtitles()
+            TvRemoteAction.TOGGLE_SUBTITLES -> controls.toggleSubtitles()
+            TvRemoteAction.AUDIO_MENU -> controls.openAudioDialog()
+            TvRemoteAction.SUBTITLE_MENU -> controls.openSubtitleDialog()
+        }
 
     private fun mediaKeyAction(keyCode: Int): ((repeatCount: Int) -> Unit)? =
         when (keyCode) {
@@ -250,6 +271,15 @@ interface TvPlayerControls {
     fun openAudioDialog()
 
     fun openSubtitleDialog()
+
+    /** CE (#1216): the next audio track, wrapping round after the last. */
+    fun cycleAudio()
+
+    /** CE (#1216): the next subtitle; after the last, subtitles off. */
+    fun cycleSubtitles()
+
+    /** CE (#1216): subtitles off, or back on with the one shown before. */
+    fun toggleSubtitles()
 
     /** CE (#272): Back on the "Up next" card. */
     fun cancelUpNext()

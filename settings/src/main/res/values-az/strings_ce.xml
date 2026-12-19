@@ -230,4 +230,24 @@
     <string name="ce_pref_player_quality_mobile_summary">Mobil internet və ölçülən digər şəbəkələr, məsələn telefonun hotspotu və ya ölçülən kimi qeyd edilmiş şəbəkə. Limitdən aşağı olan fayllar cihazınız dəstəklədikdə dəyişdirilmədən oxudulur</string>
     <string name="ce_pref_player_quality_original">Orijinal keyfiyyət</string>
     <string name="ce_pref_audio_language_original">Orijinal dil</string>
+    <string name="ce_pref_player_tv_buttons">Pult düymələri</string>
+    <string name="ce_pref_player_tv_button_next_audio">Növbəti səs yolu</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Növbəti altyazı</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Altyazıları aç və ya bağla</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Səs menyusu</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Altyazı menyusu</string>
+    <string name="ce_pref_player_tv_button_summary">OK düyməsini, sonra pultda oxutma zamanı bunu etməli olan düyməni basın. İstiqamət düymələri, OK, Geri və media düymələri istifadə edilə bilməz.</string>
+    <string name="ce_tv_button_press">Pultda bir düymə basın</string>
+    <string name="ce_tv_button_reserved">Oynadıcı bu düyməni artıq istifadə edir. Başqasını basın.</string>
+    <string name="ce_tv_button_in_use">%1$s artıq “%2$s” edir. Onu burada istifadə etmək üçün yenidən basın.</string>
+    <string name="ce_tv_button_clear">Təmizlə</string>
+    <string name="ce_tv_button_red">Qırmızı düymə</string>
+    <string name="ce_tv_button_green">Yaşıl düymə</string>
+    <string name="ce_tv_button_yellow">Sarı düymə</string>
+    <string name="ce_tv_button_blue">Mavi düymə</string>
+    <string name="ce_tv_button_channel_up">Növbəti kanal</string>
+    <string name="ce_tv_button_channel_down">Əvvəlki kanal</string>
+    <string name="ce_tv_button_audio_track">Səs yolu düyməsi</string>
+    <string name="ce_tv_button_captions">Altyazı düyməsi</string>
+    <string name="ce_tv_button_other">Düymə %1$s</string>
 </resources>

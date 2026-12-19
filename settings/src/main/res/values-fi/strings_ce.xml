@@ -230,4 +230,24 @@
     <string name="ce_pref_player_quality_mobile_summary">Mobiilidata ja muut käyttöpohjaiset verkot, kuten puhelimen hotspot tai käyttöpohjaiseksi merkitty verkko. Rajan alle jäävät tiedostot toistetaan sellaisinaan, kun laitteesi tukee niitä</string>
     <string name="ce_pref_player_quality_original">Alkuperäinen laatu</string>
     <string name="ce_pref_audio_language_original">Alkuperäinen kieli</string>
+    <string name="ce_pref_player_tv_buttons">Kaukosäätimen painikkeet</string>
+    <string name="ce_pref_player_tv_button_next_audio">Seuraava ääniraita</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Seuraava tekstitys</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Tekstitys päälle tai pois</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Äänivalikko</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Tekstitysvalikko</string>
+    <string name="ce_pref_player_tv_button_summary">Paina OK ja sitten kaukosäätimen painiketta, jonka pitää tehdä tämä toiston aikana. Suuntanäppäimiä, OK:ta, Takaisin-painiketta ja medianäppäimiä ei voi käyttää.</string>
+    <string name="ce_tv_button_press">Paina kaukosäätimen painiketta</string>
+    <string name="ce_tv_button_reserved">Soitin käyttää jo tätä painiketta. Paina jotain muuta.</string>
+    <string name="ce_tv_button_in_use">%1$s tekee jo toiminnon ”%2$s”. Paina sitä uudelleen käyttääksesi sitä tässä.</string>
+    <string name="ce_tv_button_clear">Tyhjennä</string>
+    <string name="ce_tv_button_red">Punainen painike</string>
+    <string name="ce_tv_button_green">Vihreä painike</string>
+    <string name="ce_tv_button_yellow">Keltainen painike</string>
+    <string name="ce_tv_button_blue">Sininen painike</string>
+    <string name="ce_tv_button_channel_up">Seuraava kanava</string>
+    <string name="ce_tv_button_channel_down">Edellinen kanava</string>
+    <string name="ce_tv_button_audio_track">Ääniraitapainike</string>
+    <string name="ce_tv_button_captions">Tekstityspainike</string>
+    <string name="ce_tv_button_other">Painike %1$s</string>
 </resources>

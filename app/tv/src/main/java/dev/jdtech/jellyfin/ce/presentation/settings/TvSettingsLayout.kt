@@ -68,6 +68,7 @@ import dev.jdtech.jellyfin.settings.presentation.models.PreferenceIntInput
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceLongInput
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceMultiSelect
 import dev.jdtech.jellyfin.settings.presentation.models.PreferencePermission
+import dev.jdtech.jellyfin.settings.presentation.models.PreferenceRemoteButton
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSelect
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSwitch
 import dev.jdtech.jellyfin.settings.presentation.models.numberInputText
@@ -104,6 +105,8 @@ fun TvSettingsLayout(
     }
     // The rows of all groups count on as one column, so each has a place of its own to return to.
     val firstRow = remember(groups) { groups.runningFold(0) { sum, g -> sum + g.preferences.size } }
+    // CE (#1216): the remote button row whose button is being picked.
+    var pickingButton by remember { mutableStateOf<PreferenceRemoteButton?>(null) }
 
     Column(
         modifier =
@@ -140,6 +143,7 @@ fun TvSettingsLayout(
                     TvSettingsGroup(
                         group = group,
                         onAction = onAction,
+                        onPickButton = { pickingButton = it },
                         onFocused = { focused = it },
                         rowModifier = { row ->
                             Modifier.focusPosition(
@@ -159,6 +163,30 @@ fun TvSettingsLayout(
             }
         }
     }
+    pickingButton?.let { picking ->
+        val buttons = groups.flatMap { it.preferences }.filterIsInstance<PreferenceRemoteButton>()
+        val close: () -> Unit = {
+            pickingButton = null
+            focusPosition.requestFocus()
+        }
+        TvRemoteButtonDialog(
+            preference = picking,
+            takenBy = { keyCode ->
+                buttons
+                    .firstOrNull {
+                        it.value == keyCode &&
+                            it.backendPreference.backendName !=
+                                picking.backendPreference.backendName
+                    }
+                    ?.nameStringResource
+            },
+            onAssign = { keyCode ->
+                onAction(SettingsAction.OnUpdate(picking.copy(value = keyCode)))
+                close()
+            },
+            onDismiss = close,
+        )
+    }
     RestoreFocus(position = focusPosition, ready = groups.isNotEmpty())
     // Back in the details pane returns to the row that opened it, like a dialog (ADR 0003). From a
     // row, Back leaves the page.
@@ -170,6 +198,7 @@ fun TvSettingsLayout(
 private fun TvSettingsGroup(
     group: PreferenceGroup,
     onAction: (SettingsAction) -> Unit,
+    onPickButton: (PreferenceRemoteButton) -> Unit,
     onFocused: (Preference) -> Unit,
     rowModifier: @Composable (row: Int) -> Modifier,
 ) {
@@ -201,6 +230,7 @@ private fun TvSettingsGroup(
                     preference = preference,
                     iconSlot = iconSlot,
                     onAction = onAction,
+                    onPickButton = onPickButton,
                     modifier = modifier,
                 )
             }
@@ -213,6 +243,7 @@ private fun TvSettingsPreference(
     preference: Preference,
     iconSlot: Boolean,
     onAction: (SettingsAction) -> Unit,
+    onPickButton: (PreferenceRemoteButton) -> Unit,
     modifier: Modifier,
 ) {
     val focusManager = LocalFocusManager.current
@@ -267,6 +298,18 @@ private fun TvSettingsPreference(
             }
         is PreferencePermission ->
             SettingsPermissionCard(preference = preference, modifier = modifier)
+        // CE (#1216): OK opens the dialog that picks the button by pressing it.
+        is PreferenceRemoteButton ->
+            TvSettingsRow(
+                preference = preference,
+                summary =
+                    if (preference.value == 0) stringResource(CoreR.string.not_set)
+                    else remoteButtonName(preference.value),
+                iconSlot = iconSlot,
+                modifier = modifier,
+            ) {
+                onPickButton(preference)
+            }
     }
 }
 

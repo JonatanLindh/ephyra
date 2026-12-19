@@ -15,6 +15,7 @@ import dev.jdtech.jellyfin.settings.presentation.models.PreferenceIntInput
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceIntSelect
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceLongInput
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceMultiSelect
+import dev.jdtech.jellyfin.settings.presentation.models.PreferenceRemoteButton
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSelect
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSwitch
 import dev.jdtech.jellyfin.settings.presentation.models.isShownFor
@@ -125,6 +126,8 @@ constructor(
                     dynamicOptions = dynamicOptions,
                     value = appPreferences.getValue(preference.backendPreference),
                 )
+            is PreferenceRemoteButton ->
+                preference.copy(value = appPreferences.getValue(preference.backendPreference))
             else -> preference
         }
 
@@ -148,7 +151,22 @@ constructor(
                 appPreferences.setValue(preference.backendPreference, preference.value)
             is PreferenceDynamicSelect ->
                 appPreferences.setValue(preference.backendPreference, preference.value)
+            is PreferenceRemoteButton -> saveRemoteButton(preference)
         }
+    }
+
+    /**
+     * CE (#1216): a button does one action, so the actions that had it before lose it. The player
+     * would otherwise pick one of them by order, which the settings wouldn't show.
+     */
+    private fun saveRemoteButton(preference: PreferenceRemoteButton) {
+        if (preference.value != 0) {
+            appPreferences.playerTvButtons
+                .filter { it.backendName != preference.backendPreference.backendName }
+                .filter { appPreferences.getValue(it) == preference.value }
+                .forEach { appPreferences.setValue(it, 0) }
+        }
+        appPreferences.setValue(preference.backendPreference, preference.value)
     }
 
     /**

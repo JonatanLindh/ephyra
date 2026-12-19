@@ -234,4 +234,24 @@
     <string name="ce_pref_player_quality_mobile_summary">Mobilni podatki in druga omejena omrežja, na primer dostopna točka telefona ali omrežje, označeno kot omejeno. Datoteke pod omejitvijo se predvajajo nespremenjeno, če jih vaša naprava podpira</string>
     <string name="ce_pref_player_quality_original">Izvirna kakovost</string>
     <string name="ce_pref_audio_language_original">Izvirni jezik</string>
+    <string name="ce_pref_player_tv_buttons">Gumbi daljinskega upravljalnika</string>
+    <string name="ce_pref_player_tv_button_next_audio">Naslednji zvočni posnetek</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Naslednji podnapisi</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Podnapisi vklopljeni ali izklopljeni</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Meni zvoka</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Meni podnapisov</string>
+    <string name="ce_pref_player_tv_button_summary">Pritisnite OK in nato gumb na daljinskem upravljalniku, ki naj to naredi med predvajanjem. Puščic, OK, Nazaj in predstavnostnih tipk ni mogoče uporabiti.</string>
+    <string name="ce_tv_button_press">Pritisnite gumb na daljinskem upravljalniku</string>
+    <string name="ce_tv_button_reserved">Predvajalnik ta gumb že uporablja. Pritisnite drugega.</string>
+    <string name="ce_tv_button_in_use">%1$s že izvaja »%2$s«. Pritisnite ga znova, da ga uporabite tukaj.</string>
+    <string name="ce_tv_button_clear">Počisti</string>
+    <string name="ce_tv_button_red">Rdeči gumb</string>
+    <string name="ce_tv_button_green">Zeleni gumb</string>
+    <string name="ce_tv_button_yellow">Rumeni gumb</string>
+    <string name="ce_tv_button_blue">Modri gumb</string>
+    <string name="ce_tv_button_channel_up">Naslednji kanal</string>
+    <string name="ce_tv_button_channel_down">Prejšnji kanal</string>
+    <string name="ce_tv_button_audio_track">Gumb zvočnega posnetka</string>
+    <string name="ce_tv_button_captions">Gumb podnapisov</string>
+    <string name="ce_tv_button_other">Gumb %1$s</string>
 </resources>

@@ -47,4 +47,6 @@
     <string name="ce_now_playing_converted">הומר על ידי השרת</string>
     <string name="ce_now_playing_download">מנגן את ההורדה</string>
     <string name="ce_now_playing_up_to">עד %1$s</string>
+    <string name="ce_tv_track_audio">שמע: %1$s</string>
+    <string name="ce_tv_track_subtitles">כתוביות: %1$s</string>
 </resources>

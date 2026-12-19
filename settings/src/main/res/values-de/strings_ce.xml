@@ -230,4 +230,24 @@
     <string name="ce_pref_player_quality_mobile_summary">Mobile Daten und andere getaktete Netzwerke, etwa der Hotspot eines Handys oder ein als getaktet markiertes Netzwerk. Dateien unterhalb des Limits werden unverändert abgespielt, wenn dein Gerät sie unterstützt</string>
     <string name="ce_pref_player_quality_original">Originalqualität</string>
     <string name="ce_pref_audio_language_original">Originalsprache</string>
+    <string name="ce_pref_player_tv_buttons">Fernbedienungstasten</string>
+    <string name="ce_pref_player_tv_button_next_audio">Nächste Tonspur</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Nächster Untertitel</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Untertitel ein oder aus</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Audiomenü</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Untertitelmenü</string>
+    <string name="ce_pref_player_tv_button_summary">Drücke OK und dann die Taste auf deiner Fernbedienung, die das während der Wiedergabe tun soll. Steuerkreuz, OK, Zurück und die Medientasten können nicht verwendet werden.</string>
+    <string name="ce_tv_button_press">Drücke eine Taste auf deiner Fernbedienung</string>
+    <string name="ce_tv_button_reserved">Der Player verwendet diese Taste bereits. Drücke eine andere.</string>
+    <string name="ce_tv_button_in_use">%1$s macht bereits „%2$s“. Drücke sie noch einmal, um sie stattdessen hier zu verwenden.</string>
+    <string name="ce_tv_button_clear">Löschen</string>
+    <string name="ce_tv_button_red">Rote Taste</string>
+    <string name="ce_tv_button_green">Grüne Taste</string>
+    <string name="ce_tv_button_yellow">Gelbe Taste</string>
+    <string name="ce_tv_button_blue">Blaue Taste</string>
+    <string name="ce_tv_button_channel_up">Kanal hoch</string>
+    <string name="ce_tv_button_channel_down">Kanal runter</string>
+    <string name="ce_tv_button_audio_track">Tonspur-Taste</string>
+    <string name="ce_tv_button_captions">Untertitel-Taste</string>
+    <string name="ce_tv_button_other">Taste %1$s</string>
 </resources>

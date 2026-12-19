@@ -49,4 +49,6 @@
     <string name="ce_now_playing_converted">Przekonwertowane przez serwer</string>
     <string name="ce_now_playing_download">Odtwarzanie pobranego pliku</string>
     <string name="ce_now_playing_up_to">do %1$s</string>
+    <string name="ce_tv_track_audio">Dźwięk: %1$s</string>
+    <string name="ce_tv_track_subtitles">Napisy: %1$s</string>
 </resources>
