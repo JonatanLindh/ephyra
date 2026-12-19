@@ -39,6 +39,11 @@ strings. TV never uses dynamic colour.
 Rationale: on Android 12+ the wallpaper scheme replaces the brand scheme entirely, so with the
 default on, the palette below would never be seen.
 
+In the phone player, Dynamic colours gives the wallpaper's dark scheme to everything the player
+draws: the Material dialogs and the seek bar through the activity theme, and the player's own
+Compose UI (quality picker, subtitle and episode sheets, "Up next" card) through `PlayerTheme`.
+The seek thumb and its glow take `primary` from the theme as well (#1221).
+
 ## 3. Colour tokens
 
 Values are final. They map one to one onto `androidx.compose.material3.ColorScheme` (and
@@ -196,7 +201,14 @@ Buoyant: things settle slowly, like something drifting to rest. Nothing overshoo
 Rules:
 - Screen transitions: fade + 8 dp upward drift on enter, fade only on exit. No horizontal slides.
 - TV focus: scale 1.00 → 1.06 over `durationShort` with `easingEnter`; the glow fades in over the
-  same duration and out over 150 ms. Scale on TV cards is the only scale animation in the app.
+  same duration and out over 150 ms. Apart from the player's dialogs (below), scale on TV cards
+  is the only scale animation in the app.
+- Player dialogs and overlays (#1221): the phone player's Material dialogs (speed, sleep timer,
+  audio) open with Material's fade pattern, fading in while they grow from 80 % and fading out.
+  The player's own quality picker, subtitle sheet and "Up next" card enter and leave the same
+  way, with `durationMedium` and `easingEnter` in and `durationShort` and `easingExit` out
+  (`PlayerDialogMotion`), so every panel over the video moves alike. The sheet and the card grow
+  from the edge or corner they sit at.
 - Backdrop changes (TV hero, phone item page) always crossfade over `durationLong`; they never cut.
 - Progress rings and bars animate value changes over `durationMedium`.
 - The glow is a static halo (no pulse, no breathing), except the TV screensaver, which may drift

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CE (#1221): the scrubber's halo, the theme's primary at 45 % (VISION §3.3 glow). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.45" android:color="?attr/colorPrimary" />
+</selector>

@@ -20,8 +20,8 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.C
+import com.google.android.material.R as MaterialR
 import dev.jdtech.jellyfin.BasePlayerActivity
-import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 
 class SubtitleSyncDialogFragment : DialogFragment() {
     private val playerActivity by lazy { requireActivity() as BasePlayerActivity }
@@ -35,7 +35,7 @@ class SubtitleSyncDialogFragment : DialogFragment() {
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                FindroidTheme(darkTheme = true) {
+                PlayerTheme(playerActivity.dynamicColors) {
                     // Observed, so the sheet starts over with the next item's tracks when the
                     // queue moves on while it is open.
                     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -97,6 +97,8 @@ class SubtitleSyncDialogFragment : DialogFragment() {
         dialog.window?.let { window ->
             window.requestFeature(Window.FEATURE_NO_TITLE)
             window.setBackgroundDrawableResource(android.R.color.transparent)
+            // #1221: in and out as the player's Material dialogs: a fade, growing from 80 %.
+            window.setWindowAnimations(MaterialR.style.MaterialAlertDialog_Material3_Animation)
             window.setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT,
