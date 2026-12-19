@@ -49,4 +49,6 @@
     <string name="ce_now_playing_converted">Pretvorjeno na strežniku</string>
     <string name="ce_now_playing_download">Predvaja se prenesena datoteka</string>
     <string name="ce_now_playing_up_to">do %1$s</string>
+    <string name="ce_tv_track_audio">Zvok: %1$s</string>
+    <string name="ce_tv_track_subtitles">Podnapisi: %1$s</string>
 </resources>

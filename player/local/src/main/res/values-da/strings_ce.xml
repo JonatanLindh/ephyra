@@ -45,4 +45,6 @@
     <string name="ce_now_playing_converted">Konverteret af serveren</string>
     <string name="ce_now_playing_download">Afspiller downloaden</string>
     <string name="ce_now_playing_up_to">op til %1$s</string>
+    <string name="ce_tv_track_audio">Lyd: %1$s</string>
+    <string name="ce_tv_track_subtitles">Undertekster: %1$s</string>
 </resources>
