@@ -79,13 +79,22 @@ class OriginalAudioLanguageTest {
     }
 
     @Test
-    fun `a series that cannot be read gives no language and is read again next time`() = runTest {
+    fun `a series that cannot be read gives no language and is not asked again`() = runTest {
         failShow = true
         assertNull(original.of(episode(null), source()))
 
         failShow = false
-        assertEquals("jpn", original.of(episode(null), source()))
-        assertEquals(listOf(seriesId, seriesId), shows)
+        assertNull(original.of(episode(null), source()))
+        assertEquals(listOf(seriesId), shows, "a server that hangs would hold up every episode")
+    }
+
+    @Test
+    fun `the marked track of the item's server source counts for its download`() = runTest {
+        seriesLanguage = null
+        val download = source(audio("eng"))
+        val movie = movie(null).copy(sources = listOf(source(audio("eng"), audio("jpn", true))))
+
+        assertEquals("jpn", original.of(movie, download))
     }
 
     private fun audio(language: String, isOriginal: Boolean = false) =

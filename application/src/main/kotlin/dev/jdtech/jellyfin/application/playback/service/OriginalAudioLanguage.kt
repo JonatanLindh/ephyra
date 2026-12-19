@@ -5,9 +5,9 @@ import dev.jdtech.jellyfin.application.log.port.AppLog
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
-import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
 import dev.jdtech.jellyfin.domain.catalog.model.Movie
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.playback.rule.markedOriginalAudioLanguage
 import dev.jdtech.jellyfin.domain.playback.rule.normalizeLanguage
 import dev.jdtech.jellyfin.domain.playback.rule.originalLanguageCode
 import java.util.concurrent.ConcurrentHashMap
@@ -25,12 +25,14 @@ class OriginalAudioLanguage(private val catalog: ItemCatalog, private val log: A
     /** The series looked up, to their language; "" for none. */
     private val series = ConcurrentHashMap<ItemId, String>()
 
-    /** The language code to start [item] with when it plays [source], or null. */
+    /**
+     * The language code to start [item] with when it plays [source], or null. The marked track is
+     * looked for in [source] and then in the item's other sources: a download's own source lists no
+     * embedded audio, the server's does.
+     */
     suspend fun of(item: Item, source: ItemSource): String? =
         metadataLanguage(item)
-            ?: source.mediaStreams
-                .firstOrNull { it.type == MediaStreamType.AUDIO && it.isOriginal }
-                ?.let { normalizeLanguage(it.language) }
+            ?: normalizeLanguage(markedOriginalAudioLanguage(listOf(source) + item.sources))
 
     private suspend fun metadataLanguage(item: Item): String? =
         when (item) {
@@ -48,9 +50,10 @@ class OriginalAudioLanguage(private val catalog: ItemCatalog, private val log: A
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        // Without the series the file's own marks decide; try again next time.
+                        // Without the series the file's own marks decide. Not asked again for
+                        // this queue: a server that does not answer would hold up every episode.
                         log.error(e, "Failed to read the series' original language")
-                        return null
+                        ""
                     }
                     .also { series[seriesId] = it }
         return known.ifEmpty { null }

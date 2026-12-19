@@ -30,5 +30,12 @@ class OriginalLanguageTest {
         assertNull(originalLanguageCode("  , English"))
         assertNull(originalLanguageCode("Klingonese"))
         assertNull(originalLanguageCode("und"))
+        assertNull(originalLanguageCode("xx"))
+        assertNull(originalLanguageCode("N/A"))
+    }
+
+    @Test
+    fun `TMDB's own code for Cantonese is Cantonese`() {
+        assertEquals("yue", originalLanguageCode("cn"))
     }
 }

@@ -445,6 +445,12 @@ private fun TvSettingsNumber(
 @Composable
 private fun selectedOption(preference: PreferenceSelect): String {
     val notSet = stringResource(CoreR.string.not_set)
+    // CE (#1215): an option listed before the arrays, such as "Original language".
+    preference.leadingOptions
+        .firstOrNull { it.first == preference.value }
+        ?.let {
+            return stringResource(it.second)
+        }
     if (preference.options == 0 || preference.optionValues == 0) return preference.value ?: notSet
     val names = stringArrayResource(preference.options)
     val index = stringArrayResource(preference.optionValues).indexOf(preference.value)

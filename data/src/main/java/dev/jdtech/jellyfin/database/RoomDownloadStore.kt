@@ -34,6 +34,7 @@ import dev.jdtech.jellyfin.domain.common.model.MediaStreamId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
 import dev.jdtech.jellyfin.domain.common.model.UserId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
+import dev.jdtech.jellyfin.domain.playback.rule.markedOriginalAudioLanguage
 import dev.jdtech.jellyfin.domain.server.model.AccountKey
 import dev.jdtech.jellyfin.domain.userdata.model.PlayState
 import dev.jdtech.jellyfin.models.ItemSourceEntity
@@ -169,8 +170,11 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
     }
 
     override suspend fun insertMovie(movie: Movie, serverId: ServerId?) {
-        database.insertMovie(movie.toMovieEntity(serverId))
-        movie.originalLanguage?.let { database.setMovieOriginalLanguage(movie.id, it) }
+        // CE (#1215): a download keeps only the files next to the video, not the video's own audio
+        // streams, so the language of the stream marked original is kept with the movie.
+        val language = movie.originalLanguage ?: markedOriginalAudioLanguage(movie.sources)
+        database.insertMovie(movie.toMovieEntity(serverId).copy(originalLanguage = language))
+        language?.let { database.setMovieOriginalLanguage(movie.id, it) }
     }
 
     override suspend fun insertEpisode(
@@ -182,8 +186,14 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
         database.insertShow(show.toShowEntity(serverId))
         show.originalLanguage?.let { database.setShowOriginalLanguage(show.id, it) }
         database.insertSeason(season.toSeasonEntity())
-        database.insertEpisode(episode.toEpisodeEntity(serverId))
-        episode.originalLanguage?.let { database.setEpisodeOriginalLanguage(episode.id, it) }
+        // CE (#1215): as for a movie, the marked stream's language; only when neither the episode
+        // nor its series has one, since theirs come first.
+        val language =
+            episode.originalLanguage
+                ?: if (show.originalLanguage == null) markedOriginalAudioLanguage(episode.sources)
+                else null
+        database.insertEpisode(episode.toEpisodeEntity(serverId).copy(originalLanguage = language))
+        language?.let { database.setEpisodeOriginalLanguage(episode.id, it) }
     }
 
     override suspend fun storedServerOfMovie(id: ItemId): StoredServer? =

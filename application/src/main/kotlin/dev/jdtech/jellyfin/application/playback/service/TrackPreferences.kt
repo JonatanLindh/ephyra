@@ -103,18 +103,19 @@ sealed interface TracksChoice {
         private val series: Deferred<List<SeriesTrackPreference>>?,
         private val session: List<TrackPick>,
         private val start: List<TrackPick> = emptyList(),
-        private val startStillWanted: () -> Boolean = { true },
+        private val noAudioPickSince: () -> Boolean = { true },
     ) : TracksChoice {
         val ready: Boolean = series?.isCompleted ?: true
 
         /**
          * The series' saved choice, read back from the store, or the picks of this session; then
-         * the item's start language (#1215) for a kind neither has a pick of. Not once a track of
-         * that kind was picked by hand while the series' choice was read: that pick stays.
+         * the item's start language (#1215) for a kind neither has a pick of. When audio was picked
+         * by hand (or turned off) while the series' choice was read, no audio pick: the one by hand
+         * is in place already, and the choice read is the one from before it.
          */
         suspend fun picks(): List<TrackPick> {
             val picks = series?.await()?.mapNotNull { it.toTrackPick() } ?: session
-            if (!startStillWanted()) return picks
+            if (!noAudioPickSince()) return picks.filter { it.kind != TrackKind.AUDIO }
             return picks + start.filter { pick -> picks.none { it.kind == pick.kind } }
         }
     }
@@ -233,9 +234,10 @@ class TrackPreferences(
      * quality switch, or an audio switch while the server transcodes. -1 is the kind turned off.
      */
     fun remember(item: TrackedItem, kind: TrackKind, candidates: List<TrackCandidate>, index: Int) {
+        // CE (#1215): also audio turned off, which is not remembered but is still a pick.
+        if (kind == TrackKind.AUDIO) audioPicks++
         // Only subtitles can be remembered as off. Silent audio for a whole series is never wanted.
         if (index == -1 && kind != TrackKind.SUBTITLE) return
-        if (kind == TrackKind.AUDIO) audioPicks++
         val choice = if (index == -1) null else seriesTrackChoice(candidates, index)
         val seriesId = item.seriesId
         if (seriesId == null) {

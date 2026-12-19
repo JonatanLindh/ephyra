@@ -243,6 +243,44 @@ class TrackPreferencesTest {
         }
 
     @Test
+    fun `audio turned off while the series' choice is read keeps the start language out`() =
+        runTest {
+            store.readGate = CompletableDeferred()
+            val japanese = episode.copy(audioLanguage = "jpn")
+            val preferences = preferences()
+
+            val choice = preferences.onTracks(japanese.itemId.toString(), 2, japanese)
+            assertIs<TracksChoice.Apply>(choice)
+            preferences.remember(japanese, TrackKind.AUDIO, listOf(dutch, english), -1)
+            val picks = async { choice.picks() }
+            store.readGate!!.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(emptyList(), picks.await())
+        }
+
+    @Test
+    fun `a saved audio choice read after a pick by hand is not applied over it`() = runTest {
+        store.rows += saved(TrackKind.AUDIO, "nld", "Nederlands", 0)
+        store.rows += saved(TrackKind.SUBTITLE, "eng", "English", 0)
+        store.readGate = CompletableDeferred()
+        val preferences = preferences()
+
+        val choice = preferences.onTracks(episode.itemId.toString(), 2, episode)
+        assertIs<TracksChoice.Apply>(choice)
+        preferences.remember(episode, TrackKind.AUDIO, listOf(dutch, english), 1)
+        val picks = async { choice.picks() }
+        store.readGate!!.complete(Unit)
+        advanceUntilIdle()
+
+        assertEquals(
+            listOf(TrackPick(TrackKind.SUBTITLE, StoredChoice("eng", "English", 0))),
+            picks.await(),
+            "the subtitle choice still applies",
+        )
+    }
+
+    @Test
     fun `an audio track picked in a movie wins over the start language`() = runTest {
         val japanese = movie.copy(audioLanguage = "jpn")
         val preferences = preferences()
