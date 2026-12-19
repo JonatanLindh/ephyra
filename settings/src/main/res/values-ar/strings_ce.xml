@@ -237,4 +237,24 @@
     <string name="ce_pref_player_quality_mobile">على بيانات الجوّال</string>
     <string name="ce_pref_player_quality_mobile_summary">بيانات الجوّال والشبكات الأخرى محدودة الاستخدام، مثل نقطة اتصال هاتف أو شبكة محددة كمحدودة الاستخدام. الملفات الأقل من الحد تُشغَّل دون تغيير عندما يدعمها جهازك</string>
     <string name="ce_pref_player_quality_original">الجودة الأصلية</string>
+    <string name="ce_pref_player_tv_buttons">أزرار جهاز التحكم</string>
+    <string name="ce_pref_player_tv_button_next_audio">المسار الصوتي التالي</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">الترجمة التالية</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">تشغيل الترجمة أو إيقافها</string>
+    <string name="ce_pref_player_tv_button_audio_menu">قائمة الصوت</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">قائمة الترجمة</string>
+    <string name="ce_pref_player_tv_button_summary">اضغط OK، ثم الزر في جهاز التحكم الذي يجب أن ينفذ هذا أثناء التشغيل. لا يمكن استخدام أزرار الاتجاهات وOK والرجوع وأزرار الوسائط.</string>
+    <string name="ce_tv_button_press">اضغط زرًا في جهاز التحكم</string>
+    <string name="ce_tv_button_reserved">المشغل يستخدم هذا الزر بالفعل. اضغط زرًا آخر.</string>
+    <string name="ce_tv_button_in_use">%1$s يقوم بالفعل بـ «%2$s». اضغطه مرة أخرى لاستخدامه هنا بدلًا من ذلك.</string>
+    <string name="ce_tv_button_clear">مسح</string>
+    <string name="ce_tv_button_red">الزر الأحمر</string>
+    <string name="ce_tv_button_green">الزر الأخضر</string>
+    <string name="ce_tv_button_yellow">الزر الأصفر</string>
+    <string name="ce_tv_button_blue">الزر الأزرق</string>
+    <string name="ce_tv_button_channel_up">القناة التالية</string>
+    <string name="ce_tv_button_channel_down">القناة السابقة</string>
+    <string name="ce_tv_button_audio_track">زر المسار الصوتي</string>
+    <string name="ce_tv_button_captions">زر الترجمة</string>
+    <string name="ce_tv_button_other">الزر %1$s</string>
 </resources>

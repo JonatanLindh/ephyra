@@ -16,6 +16,7 @@ import dev.jdtech.jellyfin.settings.presentation.models.PreferenceGroup
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceIntInput
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceIntSelect
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceLongInput
+import dev.jdtech.jellyfin.settings.presentation.models.PreferenceRemoteButton
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSelect
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSwitch
 import dev.jdtech.jellyfin.settings.presentation.models.ServerFeature
@@ -225,6 +226,30 @@ constructor(
                             backendPreference = appPreferences.playerChapterMarkers,
                         ),
                     ),
+            ),
+            // CE (#1216): remote buttons for player actions, set by pressing them. TV only.
+            PreferenceGroup(
+                nameStringResource = R.string.ce_pref_player_tv_buttons,
+                preferences =
+                    listOf(
+                            R.string.ce_pref_player_tv_button_next_audio to
+                                appPreferences.playerTvButtonNextAudio,
+                            R.string.ce_pref_player_tv_button_next_subtitle to
+                                appPreferences.playerTvButtonNextSubtitle,
+                            R.string.ce_pref_player_tv_button_toggle_subtitles to
+                                appPreferences.playerTvButtonToggleSubtitles,
+                            R.string.ce_pref_player_tv_button_audio_menu to
+                                appPreferences.playerTvButtonAudioMenu,
+                            R.string.ce_pref_player_tv_button_subtitle_menu to
+                                appPreferences.playerTvButtonSubtitleMenu,
+                        )
+                        .map { (name, preference) ->
+                            PreferenceRemoteButton(
+                                nameStringResource = name,
+                                descriptionStringRes = R.string.ce_pref_player_tv_button_summary,
+                                backendPreference = preference,
+                            )
+                        },
             ),
             PreferenceGroup(
                 nameStringResource = R.string.media_segments,

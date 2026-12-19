@@ -229,4 +229,24 @@
     <string name="ce_pref_player_quality_mobile">Sur les données mobiles</string>
     <string name="ce_pref_player_quality_mobile_summary">Données mobiles et autres réseaux limités, comme le point d\'accès d\'un téléphone ou un réseau marqué comme limité. Les fichiers en dessous de la limite sont lus sans modification lorsque votre appareil les prend en charge</string>
     <string name="ce_pref_player_quality_original">Qualité d\'origine</string>
+    <string name="ce_pref_player_tv_buttons">Boutons de la télécommande</string>
+    <string name="ce_pref_player_tv_button_next_audio">Piste audio suivante</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Sous-titres suivants</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Activer ou désactiver les sous-titres</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Menu audio</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Menu des sous-titres</string>
+    <string name="ce_pref_player_tv_button_summary">Appuyez sur OK, puis sur le bouton de la télécommande qui doit faire cela pendant la lecture. Les flèches, OK, Retour et les touches multimédia ne peuvent pas être utilisés.</string>
+    <string name="ce_tv_button_press">Appuyez sur un bouton de la télécommande</string>
+    <string name="ce_tv_button_reserved">Le lecteur utilise déjà ce bouton. Appuyez sur un autre.</string>
+    <string name="ce_tv_button_in_use">%1$s fait déjà « %2$s ». Appuyez de nouveau dessus pour l\'utiliser ici à la place.</string>
+    <string name="ce_tv_button_clear">Effacer</string>
+    <string name="ce_tv_button_red">Bouton rouge</string>
+    <string name="ce_tv_button_green">Bouton vert</string>
+    <string name="ce_tv_button_yellow">Bouton jaune</string>
+    <string name="ce_tv_button_blue">Bouton bleu</string>
+    <string name="ce_tv_button_channel_up">Chaîne suivante</string>
+    <string name="ce_tv_button_channel_down">Chaîne précédente</string>
+    <string name="ce_tv_button_audio_track">Bouton piste audio</string>
+    <string name="ce_tv_button_captions">Bouton sous-titres</string>
+    <string name="ce_tv_button_other">Bouton %1$s</string>
 </resources>

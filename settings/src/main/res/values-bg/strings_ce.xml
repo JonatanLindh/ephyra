@@ -229,4 +229,24 @@
     <string name="ce_pref_player_quality_mobile">При мобилни данни</string>
     <string name="ce_pref_player_quality_mobile_summary">Мобилни данни и други отчитани мрежи, например точка за достъп от телефон или мрежа, отбелязана като отчитана. Файловете под ограничението се възпроизвеждат без промяна, когато устройството ви ги поддържа</string>
     <string name="ce_pref_player_quality_original">Оригинално качество</string>
+    <string name="ce_pref_player_tv_buttons">Бутони на дистанционното</string>
+    <string name="ce_pref_player_tv_button_next_audio">Следваща аудио писта</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Следващи субтитри</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Включване или изключване на субтитрите</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Аудио меню</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Меню за субтитри</string>
+    <string name="ce_pref_player_tv_button_summary">Натиснете OK, след това бутона на дистанционното, който да прави това по време на възпроизвеждане. Стрелките, OK, Назад и медийните бутони не могат да се използват.</string>
+    <string name="ce_tv_button_press">Натиснете бутон на дистанционното</string>
+    <string name="ce_tv_button_reserved">Плейърът вече използва този бутон. Натиснете друг.</string>
+    <string name="ce_tv_button_in_use">%1$s вече прави „%2$s“. Натиснете го отново, за да го използвате тук.</string>
+    <string name="ce_tv_button_clear">Изчистване</string>
+    <string name="ce_tv_button_red">Червен бутон</string>
+    <string name="ce_tv_button_green">Зелен бутон</string>
+    <string name="ce_tv_button_yellow">Жълт бутон</string>
+    <string name="ce_tv_button_blue">Син бутон</string>
+    <string name="ce_tv_button_channel_up">Следващ канал</string>
+    <string name="ce_tv_button_channel_down">Предишен канал</string>
+    <string name="ce_tv_button_audio_track">Бутон за аудио писта</string>
+    <string name="ce_tv_button_captions">Бутон за субтитри</string>
+    <string name="ce_tv_button_other">Бутон %1$s</string>
 </resources>
