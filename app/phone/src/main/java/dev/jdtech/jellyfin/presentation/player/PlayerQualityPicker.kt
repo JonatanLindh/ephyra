@@ -125,6 +125,8 @@ private fun AnimatedVisibilityScope.QualityPickerContent(
     val opening = transition.targetState == EnterExitState.Visible
     LaunchedEffect(opening) {
         if (!opening) return@LaunchedEffect
+        // The list kept its scroll from before the exit: bring the selected row back.
+        listState.scrollToItem(focusIndex)
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.any { it.index == focusIndex } }
             .first { it }
         initialFocus.requestFocus()

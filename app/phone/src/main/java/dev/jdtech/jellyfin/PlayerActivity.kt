@@ -1218,11 +1218,12 @@ class PlayerActivity : BasePlayerActivity() {
 
     /** [animate] false hides the picker at once, as on the way into picture-in-picture. */
     private fun dismissQualityPicker(animate: Boolean = true) {
+        // With the animation, the view hides itself once the exit ends. Without it, it hides now,
+        // also when that exit is still running.
+        if (!animate && ::qualityPicker.isInitialized) qualityPicker.isVisible = false
         if (!qualityPickerOpen) return
         qualityPickerOpen = false
         qualityPickerBackCallback.isEnabled = false
-        // With the animation, the view hides itself once the exit ends.
-        if (!animate) qualityPicker.isVisible = false
         restoreFocusAfterQualityPicker()
         restoreFocusAfterQualityPicker = {}
     }
