@@ -161,7 +161,7 @@ class PlaybackLogTest {
         log.record('D', "tag", "x".repeat(50))
         val text = assertNotNull(log.export(emptyList()))
         val line = text.lines().first { "x" in it }
-        assertEquals("00:00:00.000 D tag: " + "x".repeat(10) + "…", line)
+        assertEquals("00:00:00.000 D tag: " + "x".repeat(9) + "…", line)
     }
 
     @Test
@@ -181,6 +181,10 @@ class PlaybackLogTest {
                 "access_token: abc123" to "access_token: …",
                 "refresh_token=abc123&x=1" to "refresh_token=…&x=1",
                 "{\"AccessToken\":\"abc123\"}" to "{\"AccessToken\":\"…\"}",
+                "password=\"abc 123\" next" to "password=\"…\" next",
+                "secret_key='abc 123'" to "secret_key='…'",
+                "secret_key=abc123" to "secret_key=…",
+                "keyframe: 12 at 3.5" to "keyframe: 12 at 3.5",
                 "no secret here, http://host:8096/web/" to "no secret here, http://host:8096/web/",
             )
         for ((line, expected) in cases) assertEquals(expected, PlaybackLog.redact(line))

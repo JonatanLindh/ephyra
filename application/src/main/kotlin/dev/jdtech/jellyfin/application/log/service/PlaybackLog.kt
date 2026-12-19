@@ -169,7 +169,7 @@ class PlaybackLog(
     private fun clean(line: String): String {
         val redacted = redact(line)
         return if (redacted.length <= maxLineLength) redacted
-        else redacted.take(maxLineLength) + "…"
+        else redacted.take(maxLineLength - 1) + "…"
     }
 
     companion object {
@@ -184,19 +184,26 @@ class PlaybackLog(
 
         /**
          * A secret named as a key and a value: `api_key=…`, `Token="…"`, `X-Emby-Token: …`, and any
-         * key that ends in one of these words (`refresh_token`, `AccessToken`).
+         * key that ends in one of these words (`refresh_token`, `AccessToken`, `secret_key`). A
+         * quoted value is taken whole, spaces and all; the quotes stay.
          */
         private val SECRET =
             Regex(
-                """(?i)\b([\w-]*?(?:api_?key|token|password|pw))(["']?\s*[=:]\s*["']?)[^\s"',&;]+""",
+                """(?i)\b([\w-]*?(?:key|token|password|secret|pw)["']?\s*[=:]\s*)("[^"]*"?|'[^']*'?|[^\s"',&;]+)""",
             )
+
+        private fun hideValue(match: MatchResult): String {
+            val (key, value) = match.destructured
+            val quote = value.first().takeIf { it == '"' || it == '\'' }
+            return if (quote == null) "$key…" else "$key$quote…$quote"
+        }
 
         /** An `Authorization` header's value, whatever its scheme. */
         private val AUTHORIZATION = Regex("""(?i)\b(authorization["']?\s*[=:]\s*)[^\r\n]+""")
 
         /** The line with every token and query string taken out. */
         fun redact(line: String): String =
-            line.replace(QUERY, "$1?…").replace(AUTHORIZATION, "$1…").replace(SECRET, "$1$2…")
+            line.replace(QUERY, "$1?…").replace(AUTHORIZATION, "$1…").replace(SECRET, ::hideValue)
 
         /** The error and its causes, one line each: class, message and where it was thrown. */
         fun causeChain(error: Throwable): List<String> {
