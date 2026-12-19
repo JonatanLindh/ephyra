@@ -80,10 +80,7 @@ import dev.jdtech.jellyfin.ui.components.ItemCard
  */
 @Composable
 fun SearchScreen(
-    navigateToMovie: (itemId: ItemId) -> Unit,
-    navigateToShow: (itemId: ItemId) -> Unit,
-    navigateToEpisode: (episodeId: ItemId) -> Unit,
-    navigateToCollection: (collectionId: ItemId, name: String) -> Unit,
+    navigateToItem: (item: Item) -> Unit,
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -95,14 +92,7 @@ fun SearchScreen(
         state = state.shownTo(LocalServerSession.current.userId),
         onAction = { action ->
             when (action) {
-                is SearchAction.OnItemClick -> {
-                    when (val item = action.item) {
-                        is Movie -> navigateToMovie(item.id)
-                        is Show -> navigateToShow(item.id)
-                        is Episode -> navigateToEpisode(item.id)
-                        is BoxSet -> navigateToCollection(item.id, item.name)
-                    }
-                }
+                is SearchAction.OnItemClick -> navigateToItem(action.item)
                 else -> Unit
             }
             viewModel.onAction(action)

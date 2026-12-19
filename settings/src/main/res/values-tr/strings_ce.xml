@@ -231,4 +231,24 @@
     <string name="ce_pref_player_quality_original">Orijinal kalite</string>
     <string name="ce_pref_player_up_next_card">\"Sıradaki\" kartını göster</string>
     <string name="ce_pref_player_up_next_card_summary">Bölümün sonuna doğru bir kart sonraki bölümü gösterir. Kapalıyken bölüm sonuna kadar oynar ve sonrakinin başlayıp başlamayacağına yukarıdaki ayar karar verir</string>
+    <string name="ce_pref_player_tv_buttons">Kumanda düğmeleri</string>
+    <string name="ce_pref_player_tv_button_next_audio">Sonraki ses parçası</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Sonraki altyazı</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Altyazıyı aç veya kapat</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Ses menüsü</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Altyazı menüsü</string>
+    <string name="ce_pref_player_tv_button_summary">OK\'a, ardından kumandada oynatma sırasında bunu yapacak düğmeye basın. Yön tuşları, OK, Geri ve medya tuşları kullanılamaz.</string>
+    <string name="ce_tv_button_press">Kumandada bir düğmeye basın</string>
+    <string name="ce_tv_button_reserved">Oynatıcı bu düğmeyi zaten kullanıyor. Başka birine basın.</string>
+    <string name="ce_tv_button_in_use">%1$s zaten “%2$s” işlemini yapıyor. Burada kullanmak için tekrar basın.</string>
+    <string name="ce_tv_button_clear">Temizle</string>
+    <string name="ce_tv_button_red">Kırmızı düğme</string>
+    <string name="ce_tv_button_green">Yeşil düğme</string>
+    <string name="ce_tv_button_yellow">Sarı düğme</string>
+    <string name="ce_tv_button_blue">Mavi düğme</string>
+    <string name="ce_tv_button_channel_up">Sonraki kanal</string>
+    <string name="ce_tv_button_channel_down">Önceki kanal</string>
+    <string name="ce_tv_button_audio_track">Ses parçası düğmesi</string>
+    <string name="ce_tv_button_captions">Altyazı düğmesi</string>
+    <string name="ce_tv_button_other">Düğme %1$s</string>
 </resources>

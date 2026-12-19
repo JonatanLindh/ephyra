@@ -43,4 +43,6 @@
     <string name="ce_now_playing_converted">서버에서 변환됨</string>
     <string name="ce_now_playing_download">다운로드한 파일 재생 중</string>
     <string name="ce_now_playing_up_to">최대 %1$s</string>
+    <string name="ce_tv_track_audio">오디오: %1$s</string>
+    <string name="ce_tv_track_subtitles">자막: %1$s</string>
 </resources>

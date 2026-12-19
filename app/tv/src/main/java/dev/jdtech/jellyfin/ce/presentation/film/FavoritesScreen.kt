@@ -51,10 +51,7 @@ import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyEpisodes
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovies
 import dev.jdtech.jellyfin.core.presentation.session.LocalServerSession
-import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
-import dev.jdtech.jellyfin.domain.catalog.model.Movie
-import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.film.presentation.collection.CollectionState
@@ -75,9 +72,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 @Composable
 fun FavoritesScreen(
-    navigateToMovie: (itemId: ItemId) -> Unit,
-    navigateToShow: (itemId: ItemId) -> Unit,
-    navigateToEpisode: (episodeId: ItemId) -> Unit,
+    navigateToItem: (item: Item) -> Unit,
     viewModel: FavoritesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -100,13 +95,7 @@ fun FavoritesScreen(
         // CE (#866): never a frame of the previous user's favourites after a switch.
         state = state.shownTo(LocalServerSession.current.userId),
         loaded = loaded,
-        onItemClick = { item ->
-            when (item) {
-                is Movie -> navigateToMovie(item.id)
-                is Show -> navigateToShow(item.id)
-                is Episode -> navigateToEpisode(item.id)
-            }
-        },
+        onItemClick = navigateToItem,
         onRetry = { viewModel.loadItems() },
     )
 }

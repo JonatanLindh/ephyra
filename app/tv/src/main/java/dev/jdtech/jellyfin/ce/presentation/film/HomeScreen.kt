@@ -83,8 +83,6 @@ import dev.jdtech.jellyfin.core.presentation.spoiler.spoilerFreeName
 import dev.jdtech.jellyfin.core.presentation.spoiler.spoilerFreeOverview
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
-import dev.jdtech.jellyfin.domain.catalog.model.Movie
-import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.film.R as FilmR
@@ -117,9 +115,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 @Composable
 fun HomeScreen(
-    navigateToMovie: (itemId: ItemId) -> Unit,
-    navigateToShow: (itemId: ItemId) -> Unit,
-    navigateToEpisode: (episodeId: ItemId) -> Unit,
+    navigateToItem: (item: Item) -> Unit,
     onRetry: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -148,13 +144,7 @@ fun HomeScreen(
         refreshed = refreshed,
         onAction = { action ->
             when (action) {
-                is HomeAction.OnItemClick -> {
-                    when (action.item) {
-                        is Movie -> navigateToMovie(action.item.id)
-                        is Show -> navigateToShow(action.item.id)
-                        is Episode -> navigateToEpisode(action.item.id)
-                    }
-                }
+                is HomeAction.OnItemClick -> navigateToItem(action.item)
                 is HomeAction.OnRetryClick -> onRetry()
                 else -> Unit
             }

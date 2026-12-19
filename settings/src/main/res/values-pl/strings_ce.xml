@@ -235,4 +235,24 @@
     <string name="ce_pref_player_quality_original">Oryginalna jakość</string>
     <string name="ce_pref_player_up_next_card">Pokazuj kartę „Następne”</string>
     <string name="ce_pref_player_up_next_card_summary">Pod koniec odcinka karta pokazuje następny. Gdy jest wyłączona, odcinek gra do końca, a ustawienie powyżej decyduje, czy zacznie się następny</string>
+    <string name="ce_pref_player_tv_buttons">Przyciski pilota</string>
+    <string name="ce_pref_player_tv_button_next_audio">Następna ścieżka dźwiękowa</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Następne napisy</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Włącz lub wyłącz napisy</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Menu dźwięku</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Menu napisów</string>
+    <string name="ce_pref_player_tv_button_summary">Naciśnij OK, a potem przycisk na pilocie, który ma to robić podczas odtwarzania. Nie można użyć strzałek, OK, Wstecz ani klawiszy multimedialnych.</string>
+    <string name="ce_tv_button_press">Naciśnij przycisk na pilocie</string>
+    <string name="ce_tv_button_reserved">Odtwarzacz już używa tego przycisku. Naciśnij inny.</string>
+    <string name="ce_tv_button_in_use">%1$s już robi „%2$s”. Naciśnij go ponownie, aby użyć go tutaj.</string>
+    <string name="ce_tv_button_clear">Wyczyść</string>
+    <string name="ce_tv_button_red">Czerwony przycisk</string>
+    <string name="ce_tv_button_green">Zielony przycisk</string>
+    <string name="ce_tv_button_yellow">Żółty przycisk</string>
+    <string name="ce_tv_button_blue">Niebieski przycisk</string>
+    <string name="ce_tv_button_channel_up">Następny kanał</string>
+    <string name="ce_tv_button_channel_down">Poprzedni kanał</string>
+    <string name="ce_tv_button_audio_track">Przycisk ścieżki dźwiękowej</string>
+    <string name="ce_tv_button_captions">Przycisk napisów</string>
+    <string name="ce_tv_button_other">Przycisk %1$s</string>
 </resources>

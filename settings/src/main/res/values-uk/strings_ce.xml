@@ -235,4 +235,24 @@
     <string name="ce_pref_player_quality_original">Оригінальна якість</string>
     <string name="ce_pref_player_up_next_card">Показувати картку «Далі»</string>
     <string name="ce_pref_player_up_next_card_summary">Наприкінці епізоду картка показує наступний. Коли її вимкнено, епізод грає до кінця, а налаштування вище вирішує, чи почнеться наступний</string>
+    <string name="ce_pref_player_tv_buttons">Кнопки пульта</string>
+    <string name="ce_pref_player_tv_button_next_audio">Наступна звукова доріжка</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Наступні субтитри</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Увімкнути або вимкнути субтитри</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Меню звуку</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Меню субтитрів</string>
+    <string name="ce_pref_player_tv_button_summary">Натисніть OK, а потім кнопку пульта, яка має робити це під час відтворення. Стрілки, OK, Назад і медіакнопки використовувати не можна.</string>
+    <string name="ce_tv_button_press">Натисніть кнопку на пульті</string>
+    <string name="ce_tv_button_reserved">Плеєр уже використовує цю кнопку. Натисніть іншу.</string>
+    <string name="ce_tv_button_in_use">%1$s уже виконує «%2$s». Натисніть її ще раз, щоб використовувати тут.</string>
+    <string name="ce_tv_button_clear">Очистити</string>
+    <string name="ce_tv_button_red">Червона кнопка</string>
+    <string name="ce_tv_button_green">Зелена кнопка</string>
+    <string name="ce_tv_button_yellow">Жовта кнопка</string>
+    <string name="ce_tv_button_blue">Синя кнопка</string>
+    <string name="ce_tv_button_channel_up">Наступний канал</string>
+    <string name="ce_tv_button_channel_down">Попередній канал</string>
+    <string name="ce_tv_button_audio_track">Кнопка звукової доріжки</string>
+    <string name="ce_tv_button_captions">Кнопка субтитрів</string>
+    <string name="ce_tv_button_other">Кнопка %1$s</string>
 </resources>

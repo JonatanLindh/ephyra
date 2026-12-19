@@ -229,4 +229,24 @@
     <string name="ce_pref_player_quality_original">Kualitas asli</string>
     <string name="ce_pref_player_up_next_card">Tampilkan kartu \"Berikutnya\"</string>
     <string name="ce_pref_player_up_next_card_summary">Menjelang akhir episode, sebuah kartu menampilkan episode berikutnya. Jika dimatikan, episode diputar sampai selesai, dan pengaturan di atas menentukan apakah episode berikutnya dimulai</string>
+    <string name="ce_pref_player_tv_buttons">Tombol remote</string>
+    <string name="ce_pref_player_tv_button_next_audio">Trek audio berikutnya</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Subtitel berikutnya</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Subtitel aktif atau nonaktif</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Menu audio</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Menu subtitel</string>
+    <string name="ce_pref_player_tv_button_summary">Tekan OK, lalu tombol di remote yang akan melakukan ini saat pemutaran. Tombol arah, OK, Kembali, dan tombol media tidak bisa digunakan.</string>
+    <string name="ce_tv_button_press">Tekan tombol di remote</string>
+    <string name="ce_tv_button_reserved">Pemutar sudah menggunakan tombol ini. Tekan tombol lain.</string>
+    <string name="ce_tv_button_in_use">%1$s sudah melakukan “%2$s”. Tekan lagi untuk menggunakannya di sini.</string>
+    <string name="ce_tv_button_clear">Hapus</string>
+    <string name="ce_tv_button_red">Tombol merah</string>
+    <string name="ce_tv_button_green">Tombol hijau</string>
+    <string name="ce_tv_button_yellow">Tombol kuning</string>
+    <string name="ce_tv_button_blue">Tombol biru</string>
+    <string name="ce_tv_button_channel_up">Saluran berikutnya</string>
+    <string name="ce_tv_button_channel_down">Saluran sebelumnya</string>
+    <string name="ce_tv_button_audio_track">Tombol trek audio</string>
+    <string name="ce_tv_button_captions">Tombol subtitel</string>
+    <string name="ce_tv_button_other">Tombol %1$s</string>
 </resources>

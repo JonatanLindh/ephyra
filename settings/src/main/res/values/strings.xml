@@ -355,4 +355,25 @@
     <string name="ce_pref_hide_spoilers_summary">Blur the image and hide the title and overview of episodes you haven\'t watched. Press and hold one to reveal it</string>
     <string name="ce_pref_player_up_next_card">Show the \"Up next\" card</string>
     <string name="ce_pref_player_up_next_card_summary">Near the end of an episode, a card shows the next one. When it is off, the episode plays to the end, and the setting above decides whether the next one starts</string>
+    <!-- CE (#1216): the TV player settings that assign remote buttons to player actions, and the dialog that picks a button by pressing it. ce_tv_button_in_use: %1$s is the button's name, %2$s the action it does now. -->
+    <string name="ce_pref_player_tv_buttons">Remote buttons</string>
+    <string name="ce_pref_player_tv_button_next_audio">Next audio track</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Next subtitle</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Subtitles on or off</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Audio menu</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Subtitle menu</string>
+    <string name="ce_pref_player_tv_button_summary">Press OK, then the button on your remote that should do this during playback. The D-pad, OK, Back and the media keys can\'t be used.</string>
+    <string name="ce_tv_button_press">Press a button on your remote</string>
+    <string name="ce_tv_button_reserved">The player already uses this button. Press another one.</string>
+    <string name="ce_tv_button_in_use">%1$s already does “%2$s”. Press it again to use it here instead.</string>
+    <string name="ce_tv_button_clear">Clear</string>
+    <string name="ce_tv_button_red">Red button</string>
+    <string name="ce_tv_button_green">Green button</string>
+    <string name="ce_tv_button_yellow">Yellow button</string>
+    <string name="ce_tv_button_blue">Blue button</string>
+    <string name="ce_tv_button_channel_up">Channel up</string>
+    <string name="ce_tv_button_channel_down">Channel down</string>
+    <string name="ce_tv_button_audio_track">Audio track button</string>
+    <string name="ce_tv_button_captions">Captions button</string>
+    <string name="ce_tv_button_other">Button %1$s</string>
 </resources>

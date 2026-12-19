@@ -231,4 +231,24 @@
     <string name="ce_pref_player_quality_original">Originalkvalitet</string>
     <string name="ce_pref_player_up_next_card">Visa kortet ”Härnäst”</string>
     <string name="ce_pref_player_up_next_card_summary">Mot slutet av ett avsnitt visar ett kort nästa avsnitt. När det är av spelas avsnittet till slutet, och inställningen ovan avgör om nästa startar</string>
+    <string name="ce_pref_player_tv_buttons">Fjärrkontrollens knappar</string>
+    <string name="ce_pref_player_tv_button_next_audio">Nästa ljudspår</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Nästa undertext</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Undertexter på eller av</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Ljudmeny</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Undertextmeny</string>
+    <string name="ce_pref_player_tv_button_summary">Tryck på OK och sedan på den knapp på fjärrkontrollen som ska göra detta under uppspelning. Piltangenterna, OK, Tillbaka och mediaknapparna kan inte användas.</string>
+    <string name="ce_tv_button_press">Tryck på en knapp på fjärrkontrollen</string>
+    <string name="ce_tv_button_reserved">Spelaren använder redan den här knappen. Tryck på en annan.</string>
+    <string name="ce_tv_button_in_use">%1$s gör redan ”%2$s”. Tryck på den igen för att använda den här i stället.</string>
+    <string name="ce_tv_button_clear">Rensa</string>
+    <string name="ce_tv_button_red">Röd knapp</string>
+    <string name="ce_tv_button_green">Grön knapp</string>
+    <string name="ce_tv_button_yellow">Gul knapp</string>
+    <string name="ce_tv_button_blue">Blå knapp</string>
+    <string name="ce_tv_button_channel_up">Nästa kanal</string>
+    <string name="ce_tv_button_channel_down">Föregående kanal</string>
+    <string name="ce_tv_button_audio_track">Ljudspårsknapp</string>
+    <string name="ce_tv_button_captions">Undertextknapp</string>
+    <string name="ce_tv_button_other">Knapp %1$s</string>
 </resources>
