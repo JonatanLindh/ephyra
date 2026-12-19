@@ -7,6 +7,8 @@ import java.util.Locale
 /** Values that say there is no language, or that it is unknown: TMDB's "xx", OMDb's "N/A". */
 private val NO_LANGUAGE = setOf("xx", "zxx", "und", "mis", "mul", "n/a", "none")
 
+private val ISO_639_1 = Locale.getISOLanguages().toSet()
+
 /** TMDB's codes that are no ISO 639 code: "cn" is Cantonese. */
 private val TMDB_CODES = mapOf("cn" to "yue")
 
@@ -24,7 +26,9 @@ fun originalLanguageCode(value: String?): String? {
     TMDB_CODES[base]?.let {
         return it
     }
-    if (base.length == 2 || base.length == 3) return normalizeLanguage(first)
+    // A two-letter code only when it is one: "zz" is no language, and stays no language.
+    if (base.length == 2) return normalizeLanguage(first).takeIf { base in ISO_639_1 }
+    if (base.length == 3) return normalizeLanguage(first)
     return Locale.getISOLanguages()
         .firstOrNull { Locale(it).getDisplayLanguage(Locale.ENGLISH).equals(first, true) }
         ?.let { normalizeLanguage(it) }
@@ -37,9 +41,10 @@ fun originalLanguageCode(value: String?): String? {
 fun markedOriginalAudioLanguage(sources: List<ItemSource>): String? =
     sources
         .flatMap { it.mediaStreams }
-        .firstOrNull { it.type == MediaStreamType.AUDIO && it.isOriginal }
+        .firstOrNull {
+            it.type == MediaStreamType.AUDIO && it.isOriginal && it.language.isNotBlank()
+        }
         ?.language
-        ?.takeIf { it.isNotBlank() }
 
 /**
  * CE (#1215): the original language a download keeps for an item, which keeps no rows for its

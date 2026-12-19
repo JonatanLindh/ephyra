@@ -55,6 +55,23 @@ class OriginalLanguageTest {
         assertNull(storedOriginalLanguage("N/A", emptyList()))
     }
 
+    @Test
+    fun `a two-letter value that is no code is no language`() {
+        assertNull(originalLanguageCode("zz"))
+        val marked = listOf(sourceWith(audio("jpn", original = true)))
+        assertEquals("jpn", storedOriginalLanguage("zz", marked))
+    }
+
+    @Test
+    fun `a marked stream without a language does not hide a later one`() {
+        val sources =
+            listOf(
+                sourceWith(audio("", original = true)),
+                sourceWith(audio("jpn", original = true)),
+            )
+        assertEquals("jpn", markedOriginalAudioLanguage(sources))
+    }
+
     private fun sourceWith(vararg streams: MediaStream) =
         ItemSource(
             id = "source".toMediaSourceId(),

@@ -17,6 +17,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.Playable
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.playback.rule.StoredChoice
+import dev.jdtech.jellyfin.domain.playback.rule.normalizeLanguage
 import dev.jdtech.jellyfin.player.core.domain.models.ExternalSubtitle
 import dev.jdtech.jellyfin.player.core.domain.models.PlayerChapter
 import dev.jdtech.jellyfin.player.core.domain.models.PlayerItem
@@ -246,7 +247,19 @@ internal constructor(
                     emptyList()
                 },
             audioStreamIndex = remote?.audioStreamIndex,
-            originalAudioLanguage = originalLanguage,
+            // A transcode carries the one track TranscodeAudio chose, which a saved choice can
+            // have made another language: its language is the one the item starts in then.
+            originalAudioLanguage =
+                if (originalLanguage != null && mediaSource.transcoded) {
+                    val index = remote?.audioStreamIndex ?: mediaSource.defaultAudioStreamIndex
+                    mediaSource.mediaStreams
+                        .firstOrNull { it.type == MediaStreamType.AUDIO && it.index == index }
+                        ?.language
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let { normalizeLanguage(it) } ?: originalLanguage
+                } else {
+                    originalLanguage
+                },
             playbackPosition = playbackPosition,
             parentIndexNumber = if (this is Episode) parentIndexNumber else null,
             indexNumber = if (this is Episode) indexNumber else null,
