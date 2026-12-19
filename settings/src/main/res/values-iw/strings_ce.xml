@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_mobile">בחבילת גלישה</string>
     <string name="ce_pref_player_quality_mobile_summary">חבילת גלישה ורשתות מוגבלות אחרות, כמו נקודה חמה של טלפון או רשת שמסומנת כמוגבלת. קבצים מתחת למגבלה מנוגנים ללא שינוי כשהמכשיר תומך בהם</string>
     <string name="ce_pref_player_quality_original">איכות מקורית</string>
+    <string name="ce_pref_audio_language_original">שפת המקור</string>
     <string name="ce_pref_player_tv_buttons">כפתורי השלט</string>
     <string name="ce_pref_player_tv_button_next_audio">רצועת השמע הבאה</string>
     <string name="ce_pref_player_tv_button_next_subtitle">הכתוביות הבאות</string>

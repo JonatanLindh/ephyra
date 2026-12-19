@@ -229,6 +229,7 @@
     <string name="ce_pref_player_quality_mobile">Mobil veride</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobil veri ve sınırlı diğer ağlar, örneğin bir telefonun erişim noktası veya sınırlı olarak işaretlenmiş bir ağ. Sınırın altındaki dosyalar cihazınız desteklediğinde değiştirilmeden oynatılır</string>
     <string name="ce_pref_player_quality_original">Orijinal kalite</string>
+    <string name="ce_pref_audio_language_original">Orijinal dil</string>
     <string name="ce_pref_player_tv_buttons">Kumanda düğmeleri</string>
     <string name="ce_pref_player_tv_button_next_audio">Sonraki ses parçası</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Sonraki altyazı</string>
