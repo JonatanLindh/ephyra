@@ -45,4 +45,6 @@
     <string name="ce_now_playing_converted">Konverterad av servern</string>
     <string name="ce_now_playing_download">Spelar nedladdningen</string>
     <string name="ce_now_playing_up_to">upp till %1$s</string>
+    <string name="ce_tv_track_audio">Ljud: %1$s</string>
+    <string name="ce_tv_track_subtitles">Undertexter: %1$s</string>
 </resources>

@@ -4,6 +4,8 @@ import android.view.KeyEvent.ACTION_DOWN
 import android.view.KeyEvent.ACTION_UP
 import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent.KEYCODE_CAPTIONS
+import android.view.KeyEvent.KEYCODE_CHANNEL_DOWN
+import android.view.KeyEvent.KEYCODE_CHANNEL_UP
 import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
@@ -16,6 +18,10 @@ import android.view.KeyEvent.KEYCODE_MEDIA_NEXT
 import android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
 import android.view.KeyEvent.KEYCODE_MEDIA_STOP
 import android.view.KeyEvent.KEYCODE_NUMPAD_ENTER
+import android.view.KeyEvent.KEYCODE_PROG_BLUE
+import android.view.KeyEvent.KEYCODE_PROG_GREEN
+import android.view.KeyEvent.KEYCODE_PROG_RED
+import android.view.KeyEvent.KEYCODE_PROG_YELLOW
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -91,12 +97,25 @@ class TvPlayerKeyHandlerTest {
         override fun openSubtitleDialog() {
             calls += "subtitles"
         }
+
+        override fun cycleAudio() {
+            calls += "cycleAudio"
+        }
+
+        override fun cycleSubtitles() {
+            calls += "cycleSubtitles"
+        }
+
+        override fun toggleSubtitles() {
+            calls += "toggleSubtitles"
+        }
     }
 
     private val controls = FakeControls()
     private var settings = TvSeekSettings(backMs = 10_000L, forwardMs = 30_000L, okPauses = false)
     private var time = 0L
-    private val handler = TvPlayerKeyHandler(controls, { settings }, { time })
+    private var buttons = TvRemoteButtons.NONE
+    private val handler = TvPlayerKeyHandler(controls, { settings }, { time }, { buttons })
 
     private fun press(keyCode: Int) {
         handler.onKeyEvent(keyCode, ACTION_DOWN, 0)
@@ -336,5 +355,89 @@ class TvPlayerKeyHandlerTest {
 
         assertFalse(handler.onKeyEvent(KEYCODE_DPAD_CENTER, ACTION_DOWN, 0))
         assertFalse(up(KEYCODE_DPAD_CENTER))
+    }
+
+    // CE (#1216): buttons assigned to player actions.
+
+    private fun assign(vararg pairs: Pair<TvRemoteAction, Int>) {
+        buttons = TvRemoteButtons.of(pairs.toMap())
+    }
+
+    @Test
+    fun everyAssignedButtonDoesItsAction() {
+        assign(
+            TvRemoteAction.NEXT_AUDIO to KEYCODE_PROG_RED,
+            TvRemoteAction.NEXT_SUBTITLE to KEYCODE_PROG_GREEN,
+            TvRemoteAction.TOGGLE_SUBTITLES to KEYCODE_PROG_YELLOW,
+            TvRemoteAction.AUDIO_MENU to KEYCODE_PROG_BLUE,
+            TvRemoteAction.SUBTITLE_MENU to KEYCODE_CHANNEL_UP,
+        )
+
+        listOf(
+                KEYCODE_PROG_RED,
+                KEYCODE_PROG_GREEN,
+                KEYCODE_PROG_YELLOW,
+                KEYCODE_PROG_BLUE,
+                KEYCODE_CHANNEL_UP,
+            )
+            .forEach { press(it) }
+
+        assertEquals(
+            listOf("cycleAudio", "cycleSubtitles", "toggleSubtitles", "audio", "subtitles"),
+            controls.calls,
+        )
+        assertFalse(controls.controlsVisible, "an assigned button does not show the controls")
+    }
+
+    @Test
+    fun anAssignedButtonWorksWithTheControlsShown() {
+        assign(TvRemoteAction.NEXT_SUBTITLE to KEYCODE_PROG_GREEN)
+        controls.controlsVisible = true
+
+        assertTrue(handler.onKeyEvent(KEYCODE_PROG_GREEN, ACTION_DOWN, 0))
+        assertTrue(handler.onKeyEvent(KEYCODE_PROG_GREEN, ACTION_UP, 0))
+        assertEquals(listOf("cycleSubtitles"), controls.calls)
+    }
+
+    @Test
+    fun anAssignedButtonActsOncePerPress() {
+        assign(TvRemoteAction.NEXT_AUDIO to KEYCODE_PROG_RED)
+
+        handler.onKeyEvent(KEYCODE_PROG_RED, ACTION_DOWN, 0)
+        for (repeat in 1..10) {
+            assertTrue(handler.onKeyEvent(KEYCODE_PROG_RED, ACTION_DOWN, repeat))
+        }
+        assertTrue(handler.onKeyEvent(KEYCODE_PROG_RED, ACTION_UP, 0), "its key-up is taken")
+
+        assertEquals(listOf("cycleAudio"), controls.calls)
+    }
+
+    @Test
+    fun anUnassignedButtonFallsThrough() {
+        assign(TvRemoteAction.NEXT_AUDIO to KEYCODE_PROG_RED)
+
+        assertFalse(handler.onKeyEvent(KEYCODE_CHANNEL_DOWN, ACTION_DOWN, 0))
+        assertFalse(handler.onKeyEvent(KEYCODE_CHANNEL_DOWN, ACTION_UP, 0))
+        assertTrue(controls.calls.isEmpty())
+    }
+
+    @Test
+    fun anAssignedCaptionsKeyDoesItsNewActionAndTheAudioKeyKeepsItsOwn() {
+        assign(TvRemoteAction.TOGGLE_SUBTITLES to KEYCODE_CAPTIONS)
+
+        press(KEYCODE_CAPTIONS)
+        press(KEYCODE_MEDIA_AUDIO_TRACK)
+
+        assertEquals(listOf("toggleSubtitles", "audio"), controls.calls)
+    }
+
+    @Test
+    fun theDpadCannotBeTakenByAStoredButton() {
+        assign(TvRemoteAction.NEXT_AUDIO to KEYCODE_DPAD_RIGHT)
+
+        press(KEYCODE_DPAD_RIGHT)
+
+        assertEquals(listOf(630_000L), controls.seeks)
+        assertTrue(controls.calls.none { it == "cycleAudio" })
     }
 }
