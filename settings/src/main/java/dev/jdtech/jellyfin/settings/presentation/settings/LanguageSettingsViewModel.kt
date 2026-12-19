@@ -3,6 +3,7 @@ package dev.jdtech.jellyfin.settings.presentation.settings
 import android.os.Build
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.jdtech.jellyfin.settings.R
+import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceAppLanguage
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceGroup
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSelect
@@ -35,6 +36,11 @@ class LanguageSettingsViewModel @Inject constructor(tree: SettingsTree) :
                             options = R.array.languages,
                             optionValues = R.array.languages_values,
                             optionsIncludeNull = true,
+                            leadingOptions =
+                                listOf(
+                                    AppPreferences.ORIGINAL_LANGUAGE to
+                                        R.string.ce_pref_audio_language_original,
+                                ),
                         ),
                         PreferenceSelect(
                             nameStringResource = R.string.settings_preferred_subtitle_language,

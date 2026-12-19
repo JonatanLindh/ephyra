@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_original">मूल गुणवत्ता</string>
     <string name="ce_pref_player_up_next_card">\"आगे\" कार्ड दिखाएँ</string>
     <string name="ce_pref_player_up_next_card_summary">एपिसोड के अंत के पास एक कार्ड अगला एपिसोड दिखाता है। बंद होने पर एपिसोड अंत तक चलता है, और ऊपर वाली सेटिंग तय करती है कि अगला शुरू होगा या नहीं</string>
+    <string name="ce_pref_audio_language_original">मूल भाषा</string>
     <string name="ce_pref_player_tv_buttons">रिमोट बटन</string>
     <string name="ce_pref_player_tv_button_next_audio">अगला ऑडियो ट्रैक</string>
     <string name="ce_pref_player_tv_button_next_subtitle">अगला सबटाइटल</string>

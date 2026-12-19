@@ -235,6 +235,7 @@
     <string name="ce_pref_player_quality_original">Původní kvalita</string>
     <string name="ce_pref_player_up_next_card">Zobrazit kartu „Další na řadě“</string>
     <string name="ce_pref_player_up_next_card_summary">Ke konci epizody ukáže karta další epizodu. Když je vypnutá, epizoda se přehraje do konce a o spuštění další rozhodne nastavení výše</string>
+    <string name="ce_pref_audio_language_original">Původní jazyk</string>
     <string name="ce_pref_player_tv_buttons">Tlačítka dálkového ovladače</string>
     <string name="ce_pref_player_tv_button_next_audio">Další zvuková stopa</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Další titulky</string>

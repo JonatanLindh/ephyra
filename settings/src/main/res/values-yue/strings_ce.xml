@@ -229,6 +229,7 @@
     <string name="ce_pref_player_quality_original">原始畫質</string>
     <string name="ce_pref_player_up_next_card">顯示「接住播」卡</string>
     <string name="ce_pref_player_up_next_card_summary">集數就嚟完嗰陣，會有張卡顯示下一集。關咗之後，集數會播到完，下一集開唔開始就由上面嘅設定決定</string>
+    <string name="ce_pref_audio_language_original">原版語言</string>
     <string name="ce_pref_player_tv_buttons">遙控器按鈕</string>
     <string name="ce_pref_player_tv_button_next_audio">下一條音軌</string>
     <string name="ce_pref_player_tv_button_next_subtitle">下一個字幕</string>

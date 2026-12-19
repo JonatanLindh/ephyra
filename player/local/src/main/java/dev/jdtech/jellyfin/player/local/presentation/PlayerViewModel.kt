@@ -9,7 +9,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
-import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -99,6 +98,7 @@ import dev.jdtech.jellyfin.player.local.mapping.NETWORK_ERROR_CODES
 import dev.jdtech.jellyfin.player.local.mapping.TrackChoices
 import dev.jdtech.jellyfin.player.local.mapping.getTrackNames
 import dev.jdtech.jellyfin.player.local.mapping.isNewEndOfItemReport
+import dev.jdtech.jellyfin.player.local.mapping.mediaMetadata
 import dev.jdtech.jellyfin.player.local.mapping.trackKindOf
 import dev.jdtech.jellyfin.player.local.mapping.trackType
 import dev.jdtech.jellyfin.settings.presentation.enums.AppVariant
@@ -804,13 +804,7 @@ constructor(
             MediaItem.Builder()
                 .setMediaId(itemId.asString())
                 .setUri(streamUrl)
-                .setMediaMetadata(
-                    MediaMetadata.Builder()
-                        .setTitle(name)
-                        .setArtist(seriesName)
-                        .setArtworkUri(artworkUri?.let { resolveArtworkUri(it) })
-                        .build(),
-                )
+                .setMediaMetadata(mediaMetadata(artworkUri?.let { resolveArtworkUri(it) }))
                 .setSubtitleConfigurations(mediaSubtitles)
                 // CE (#1024): for ExoPlayer's frame rate vote when it plays an mkv tunneled.
                 .setTag(videoFrameRate?.let(::ServerFrameRate))
@@ -1755,7 +1749,7 @@ constructor(
         trackPreferences.remember(item.tracked(), kind, candidates, index)
     }
 
-    private fun PlayerItem.tracked() = TrackedItem(itemId, seriesId)
+    private fun PlayerItem.tracked() = TrackedItem(itemId, seriesId, originalAudioLanguage)
 
     override fun onTracksChanged(tracks: Tracks) {
         handleDisplayRefreshRate(tracks)

@@ -39,6 +39,7 @@ import androidx.media3.common.util.Clock
 import androidx.media3.common.util.ListenerSet
 import androidx.media3.common.util.Size
 import androidx.media3.common.util.Util
+import dev.jdtech.jellyfin.player.local.mapping.startAudioLanguage
 import dev.jdtech.jellyfin.settings.domain.Constants
 import dev.jdtech.mpv.MPVLib
 import dev.jdtech.mpv.MPVLib.MpvEvent
@@ -2068,12 +2069,14 @@ class MPVPlayer(
                 preferredLanguage = trackSelectionParameters.preferredTextLanguages.firstOrNull(),
                 // Subtitles off stay off: mpv had sid=no, so it showed none of the files.
                 textOff = C.TRACK_TYPE_TEXT in trackSelectionParameters.disabledTrackTypes,
-                // #1134: as mpv's alang, which picks the audio.
+                // #1134: as mpv's alang, which picks the audio; #1215: the item's own language
+                // with "Original language", which is no alang.
                 audioLanguage =
-                    trackSelectionParameters.preferredAudioLanguages
-                        .firstOrNull()
-                        ?.split("-")
-                        ?.last(),
+                    mediaItem.startAudioLanguage()
+                        ?: trackSelectionParameters.preferredAudioLanguages
+                            .firstOrNull()
+                            ?.split("-")
+                            ?.last(),
             )
             dropOtherSubtitleFiles()
             fetchSubtitleFiles()

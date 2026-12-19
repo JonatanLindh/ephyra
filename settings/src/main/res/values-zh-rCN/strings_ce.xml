@@ -229,6 +229,7 @@
     <string name="ce_pref_player_quality_original">原始画质</string>
     <string name="ce_pref_player_up_next_card">显示“接下来播放”卡片</string>
     <string name="ce_pref_player_up_next_card_summary">在一集快结束时，用卡片显示下一集。关闭后，本集会播放到结束，是否开始下一集由上面的设置决定</string>
+    <string name="ce_pref_audio_language_original">原始语言</string>
     <string name="ce_pref_player_tv_buttons">遥控器按钮</string>
     <string name="ce_pref_player_tv_button_next_audio">下一条音轨</string>
     <string name="ce_pref_player_tv_button_next_subtitle">下一个字幕</string>

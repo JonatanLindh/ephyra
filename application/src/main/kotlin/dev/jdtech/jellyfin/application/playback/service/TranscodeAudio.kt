@@ -71,7 +71,8 @@ class TranscodeAudio(
      * track this item was last requested with, the preferred audio language (#834). The language
      * comes last so that it never undoes a pick: a pick is kept as the last requested track. A
      * source that plays directly is returned as it is. When the second request fails, the default
-     * track plays.
+     * track plays. [preferredLanguage] is the language to prefer for this item: the setting's, or
+     * with "Original language" the item's own (#1215).
      */
     suspend fun choose(
         item: Item,
@@ -79,6 +80,7 @@ class TranscodeAudio(
         playing: StoredChoice?,
         picked: Int?,
         maxBitrate: Int,
+        preferredLanguage: String? = resolvePlayback.preferredAudioLanguage(),
     ): ChosenAudio {
         val source = resolved.source
         if (!source.transcoded) return ChosenAudio(resolved, null)
@@ -90,7 +92,7 @@ class TranscodeAudio(
                 ?: playing?.let { audioStreamIndex(it, source.mediaStreams) }
                 ?: savedAudioChoice(item)?.let { audioStreamIndex(it, source.mediaStreams) }
                 ?: requested[item.id]
-                ?: preferredAudio(source)
+                ?: preferredAudio(source, preferredLanguage)
                 ?: return default
         requested[item.id] = index
         if (index == source.defaultAudioStreamIndex) return default
@@ -109,12 +111,12 @@ class TranscodeAudio(
     }
 
     /**
-     * CE (#834): the server's index of the first audio track of [source] in the preferred language,
-     * matched as a saved choice of only a language is. Null without a preference, without such a
-     * track, or when the server's default track has that language already.
+     * CE (#834): the server's index of the first audio track of [source] in [preferred], matched as
+     * a saved choice of only a language is. Null without a preference, without such a track, or
+     * when the server's default track has that language already.
      */
-    private fun preferredAudio(source: ItemSource): Int? {
-        val language = normalizeLanguage(resolvePlayback.preferredAudioLanguage()) ?: return null
+    private fun preferredAudio(source: ItemSource, preferred: String?): Int? {
+        val language = normalizeLanguage(preferred) ?: return null
         val defaultTrack =
             transcodeAudioStreams(source.mediaStreams).firstOrNull {
                 it.index == source.defaultAudioStreamIndex

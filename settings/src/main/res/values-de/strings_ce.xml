@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_original">Originalqualität</string>
     <string name="ce_pref_player_up_next_card">Karte „Als Nächstes“ anzeigen</string>
     <string name="ce_pref_player_up_next_card_summary">Gegen Ende einer Folge zeigt eine Karte die nächste. Ist sie aus, läuft die Folge bis zum Ende, und die Einstellung darüber entscheidet, ob die nächste startet</string>
+    <string name="ce_pref_audio_language_original">Originalsprache</string>
     <string name="ce_pref_player_tv_buttons">Fernbedienungstasten</string>
     <string name="ce_pref_player_tv_button_next_audio">Nächste Tonspur</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Nächster Untertitel</string>

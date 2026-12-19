@@ -233,6 +233,7 @@
     <string name="ce_pref_player_quality_original">Calitate originală</string>
     <string name="ce_pref_player_up_next_card">Afișează cardul „Urmează”</string>
     <string name="ce_pref_player_up_next_card_summary">Spre finalul unui episod, un card arată episodul următor. Când este dezactivat, episodul rulează până la final, iar setarea de mai sus decide dacă începe următorul</string>
+    <string name="ce_pref_audio_language_original">Limba originală</string>
     <string name="ce_pref_player_tv_buttons">Butoanele telecomenzii</string>
     <string name="ce_pref_player_tv_button_next_audio">Pista audio următoare</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Subtitrarea următoare</string>

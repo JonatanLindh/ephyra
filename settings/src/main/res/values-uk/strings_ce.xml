@@ -235,6 +235,7 @@
     <string name="ce_pref_player_quality_original">Оригінальна якість</string>
     <string name="ce_pref_player_up_next_card">Показувати картку «Далі»</string>
     <string name="ce_pref_player_up_next_card_summary">Наприкінці епізоду картка показує наступний. Коли її вимкнено, епізод грає до кінця, а налаштування вище вирішує, чи почнеться наступний</string>
+    <string name="ce_pref_audio_language_original">Мова оригіналу</string>
     <string name="ce_pref_player_tv_buttons">Кнопки пульта</string>
     <string name="ce_pref_player_tv_button_next_audio">Наступна звукова доріжка</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Наступні субтитри</string>

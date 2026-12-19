@@ -235,6 +235,7 @@
     <string name="ce_pref_player_quality_original">Pôvodná kvalita</string>
     <string name="ce_pref_player_up_next_card">Zobraziť kartu „Ďalej“</string>
     <string name="ce_pref_player_up_next_card_summary">Ku koncu epizódy ukáže karta ďalšiu. Keď je vypnutá, epizóda sa prehrá do konca a o spustení ďalšej rozhodne nastavenie vyššie</string>
+    <string name="ce_pref_audio_language_original">Pôvodný jazyk</string>
     <string name="ce_pref_player_tv_buttons">Tlačidlá diaľkového ovládača</string>
     <string name="ce_pref_player_tv_button_next_audio">Ďalšia zvuková stopa</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Ďalšie titulky</string>

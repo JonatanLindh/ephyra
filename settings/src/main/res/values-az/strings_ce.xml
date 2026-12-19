@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_original">Orijinal keyfiyyət</string>
     <string name="ce_pref_player_up_next_card">«Növbəti» kartını göstər</string>
     <string name="ce_pref_player_up_next_card_summary">Epizodun sonuna yaxın növbəti epizodu göstərən kart çıxır. Söndürüləndə epizod sona qədər oynayır və növbətinin başlayıb-başlamamasını yuxarıdakı ayar müəyyən edir</string>
+    <string name="ce_pref_audio_language_original">Orijinal dil</string>
     <string name="ce_pref_player_tv_buttons">Pult düymələri</string>
     <string name="ce_pref_player_tv_button_next_audio">Növbəti səs yolu</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Növbəti altyazı</string>

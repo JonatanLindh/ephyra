@@ -229,6 +229,7 @@
     <string name="ce_pref_player_quality_original">Kualitas asli</string>
     <string name="ce_pref_player_up_next_card">Tampilkan kartu \"Berikutnya\"</string>
     <string name="ce_pref_player_up_next_card_summary">Menjelang akhir episode, sebuah kartu menampilkan episode berikutnya. Jika dimatikan, episode diputar sampai selesai, dan pengaturan di atas menentukan apakah episode berikutnya dimulai</string>
+    <string name="ce_pref_audio_language_original">Bahasa asli</string>
     <string name="ce_pref_player_tv_buttons">Tombol remote</string>
     <string name="ce_pref_player_tv_button_next_audio">Trek audio berikutnya</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Subtitel berikutnya</string>

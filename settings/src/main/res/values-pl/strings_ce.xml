@@ -235,6 +235,7 @@
     <string name="ce_pref_player_quality_original">Oryginalna jakość</string>
     <string name="ce_pref_player_up_next_card">Pokazuj kartę „Następne”</string>
     <string name="ce_pref_player_up_next_card_summary">Pod koniec odcinka karta pokazuje następny. Gdy jest wyłączona, odcinek gra do końca, a ustawienie powyżej decyduje, czy zacznie się następny</string>
+    <string name="ce_pref_audio_language_original">Język oryginalny</string>
     <string name="ce_pref_player_tv_buttons">Przyciski pilota</string>
     <string name="ce_pref_player_tv_button_next_audio">Następna ścieżka dźwiękowa</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Następne napisy</string>

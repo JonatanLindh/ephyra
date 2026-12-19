@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_original">Original kvalitet</string>
     <string name="ce_pref_player_up_next_card">Vis kortet »Næste«</string>
     <string name="ce_pref_player_up_next_card_summary">Mod slutningen af et afsnit viser et kort det næste. Når det er slået fra, afspilles afsnittet til ende, og indstillingen ovenfor afgør, om det næste starter</string>
+    <string name="ce_pref_audio_language_original">Originalsprog</string>
     <string name="ce_pref_player_tv_buttons">Fjernbetjeningsknapper</string>
     <string name="ce_pref_player_tv_button_next_audio">Næste lydspor</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Næste undertekst</string>

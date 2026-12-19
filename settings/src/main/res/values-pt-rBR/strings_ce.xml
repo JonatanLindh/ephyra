@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_original">Qualidade original</string>
     <string name="ce_pref_player_up_next_card">Mostrar o cartão \"A seguir\"</string>
     <string name="ce_pref_player_up_next_card_summary">Perto do fim de um episódio, um cartão mostra o próximo. Desligado, o episódio é reproduzido até o fim e a configuração acima decide se o próximo começa</string>
+    <string name="ce_pref_audio_language_original">Idioma original</string>
     <string name="ce_pref_player_tv_buttons">Botões do controle remoto</string>
     <string name="ce_pref_player_tv_button_next_audio">Próxima faixa de áudio</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Próxima legenda</string>

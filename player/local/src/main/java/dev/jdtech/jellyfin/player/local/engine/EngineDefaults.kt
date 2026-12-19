@@ -25,7 +25,11 @@ internal object EngineDefaults {
                 .buildUponParameters()
                 .setTunnelingEnabled(true)
                 .setPreferredAudioLanguage(
-                    appPreferences.getValue(appPreferences.preferredAudioLanguage),
+                    // CE (#1215): "Original language" is no language; the player picks the
+                    // track of each item (TrackPreferences).
+                    appPreferences.getValue(appPreferences.preferredAudioLanguage).takeUnless {
+                        it == AppPreferences.ORIGINAL_LANGUAGE
+                    },
                 )
                 .setPreferredTextLanguage(
                     appPreferences.getValue(appPreferences.preferredSubtitleLanguage),

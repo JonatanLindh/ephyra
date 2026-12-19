@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_original">Qualità originale</string>
     <string name="ce_pref_player_up_next_card">Mostra la scheda «Prossimo»</string>
     <string name="ce_pref_player_up_next_card_summary">Verso la fine di un episodio, una scheda mostra il successivo. Se è disattivata, l\'episodio viene riprodotto fino alla fine e l\'impostazione qui sopra decide se parte il successivo</string>
+    <string name="ce_pref_audio_language_original">Lingua originale</string>
     <string name="ce_pref_player_tv_buttons">Tasti del telecomando</string>
     <string name="ce_pref_player_tv_button_next_audio">Traccia audio successiva</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Sottotitoli successivi</string>

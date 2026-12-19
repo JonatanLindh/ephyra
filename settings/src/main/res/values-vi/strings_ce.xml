@@ -229,6 +229,7 @@
     <string name="ce_pref_player_quality_original">Chất lượng gốc</string>
     <string name="ce_pref_player_up_next_card">Hiện thẻ \"Tiếp theo\"</string>
     <string name="ce_pref_player_up_next_card_summary">Gần cuối tập, một thẻ hiện tập tiếp theo. Khi tắt, tập phát đến hết và cài đặt ở trên quyết định tập tiếp theo có bắt đầu hay không</string>
+    <string name="ce_pref_audio_language_original">Ngôn ngữ gốc</string>
     <string name="ce_pref_player_tv_buttons">Nút điều khiển từ xa</string>
     <string name="ce_pref_player_tv_button_next_audio">Bản âm thanh tiếp theo</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Phụ đề tiếp theo</string>

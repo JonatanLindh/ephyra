@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_original">Оригинално качество</string>
     <string name="ce_pref_player_up_next_card">Показване на картата „Следва“</string>
     <string name="ce_pref_player_up_next_card_summary">Към края на епизода карта показва следващия. Когато е изключена, епизодът се възпроизвежда до края, а настройката по-горе решава дали следващият да започне</string>
+    <string name="ce_pref_audio_language_original">Оригинален език</string>
     <string name="ce_pref_player_tv_buttons">Бутони на дистанционното</string>
     <string name="ce_pref_player_tv_button_next_audio">Следваща аудио писта</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Следващи субтитри</string>

@@ -34,6 +34,8 @@ import dev.jdtech.jellyfin.domain.common.model.MediaStreamId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
 import dev.jdtech.jellyfin.domain.common.model.UserId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
+import dev.jdtech.jellyfin.domain.playback.rule.originalLanguageCode
+import dev.jdtech.jellyfin.domain.playback.rule.storedOriginalLanguage
 import dev.jdtech.jellyfin.domain.server.model.AccountKey
 import dev.jdtech.jellyfin.domain.userdata.model.PlayState
 import dev.jdtech.jellyfin.models.ItemSourceEntity
@@ -169,7 +171,10 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
     }
 
     override suspend fun insertMovie(movie: Movie, serverId: ServerId?) {
-        database.insertMovie(movie.toMovieEntity(serverId))
+        // CE (#1215): see storedOriginalLanguage.
+        val language = storedOriginalLanguage(movie.originalLanguage, movie.sources)
+        database.insertMovie(movie.toMovieEntity(serverId).copy(originalLanguage = language))
+        language?.let { database.setMovieOriginalLanguage(movie.id, it) }
     }
 
     override suspend fun insertEpisode(
@@ -179,8 +184,16 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
         serverId: ServerId?,
     ) {
         database.insertShow(show.toShowEntity(serverId))
+        show.originalLanguage
+            ?.takeIf { originalLanguageCode(it) != null }
+            ?.let { database.setShowOriginalLanguage(show.id, it) }
         database.insertSeason(season.toSeasonEntity())
-        database.insertEpisode(episode.toEpisodeEntity(serverId))
+        // CE (#1215): see storedOriginalLanguage. A series that gets a language with a later
+        // download does not take the place of the marked stream's language stored here then.
+        val language =
+            storedOriginalLanguage(episode.originalLanguage, episode.sources, show.originalLanguage)
+        database.insertEpisode(episode.toEpisodeEntity(serverId).copy(originalLanguage = language))
+        language?.let { database.setEpisodeOriginalLanguage(episode.id, it) }
     }
 
     override suspend fun storedServerOfMovie(id: ItemId): StoredServer? =

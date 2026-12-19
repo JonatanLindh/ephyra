@@ -27,6 +27,7 @@ class AppPreferences @Inject constructor(val sharedPreferences: SharedPreference
     val sessionServerType = Preference<String?>("pref_session_server_type", null)
 
     // Language
+    /** A language code, or [ORIGINAL_LANGUAGE] for the language each item was made in (#1215). */
     val preferredAudioLanguage = Preference<String?>("pref_audio_language", null)
     val preferredSubtitleLanguage = Preference<String?>("pref_subtitle_language", null)
 
@@ -492,8 +493,14 @@ class AppPreferences @Inject constructor(val sharedPreferences: SharedPreference
         editor.apply()
     }
 
-    private companion object {
+    companion object {
         /** The key the Offline Mode setting was stored under, see [removeOfflineMode]. */
-        const val OFFLINE_MODE_KEY = "pref_offline_mode"
+        private const val OFFLINE_MODE_KEY = "pref_offline_mode"
+
+        /**
+         * CE (#1215): [preferredAudioLanguage] for the language each item was made in. The value
+         * Jellyfin's own setting uses; no language code looks like it.
+         */
+        const val ORIGINAL_LANGUAGE = "OriginalLanguage"
     }
 }

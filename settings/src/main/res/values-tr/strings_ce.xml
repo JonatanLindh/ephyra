@@ -231,6 +231,7 @@
     <string name="ce_pref_player_quality_original">Orijinal kalite</string>
     <string name="ce_pref_player_up_next_card">\"Sıradaki\" kartını göster</string>
     <string name="ce_pref_player_up_next_card_summary">Bölümün sonuna doğru bir kart sonraki bölümü gösterir. Kapalıyken bölüm sonuna kadar oynar ve sonrakinin başlayıp başlamayacağına yukarıdaki ayar karar verir</string>
+    <string name="ce_pref_audio_language_original">Orijinal dil</string>
     <string name="ce_pref_player_tv_buttons">Kumanda düğmeleri</string>
     <string name="ce_pref_player_tv_button_next_audio">Sonraki ses parçası</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Sonraki altyazı</string>

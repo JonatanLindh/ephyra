@@ -378,6 +378,18 @@ interface ServerDatabaseDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertShow(show: ShowEntity)
 
+    // CE (#1215): the inserts above keep a row that is there already (replacing a show or a movie
+    // would delete what hangs off it), so a download sets the original language of one stored
+    // before schema 24, or before the server knew it.
+    @Query("UPDATE shows SET originalLanguage = :language WHERE id = :id")
+    suspend fun setShowOriginalLanguage(id: ItemId, language: String)
+
+    @Query("UPDATE movies SET originalLanguage = :language WHERE id = :id")
+    suspend fun setMovieOriginalLanguage(id: ItemId, language: String)
+
+    @Query("UPDATE episodes SET originalLanguage = :language WHERE id = :id")
+    suspend fun setEpisodeOriginalLanguage(id: ItemId, language: String)
+
     @Query("SELECT * FROM shows WHERE id = :id") suspend fun getShow(id: ItemId): ShowEntity
 
     @Query("SELECT * FROM shows WHERE id = :id AND $SHOW_OF_SERVER")
