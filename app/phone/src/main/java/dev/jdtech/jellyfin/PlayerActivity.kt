@@ -374,47 +374,57 @@ class PlayerActivity : BasePlayerActivity() {
         }
 
     /**
+     * CE (#1224): shows the buttons at the top right that the player settings leave on, each with
+     * the space before it, except the first one shown. Picture-in-picture also needs a device that
+     * supports it. The keys (L for the lock) still work for a hidden button. Read again in
+     * [onResume], as the settings can change while the player is in the background.
+     */
+    private fun applyTopButtonSettings() {
+        val view = binding.playerView
+        fun on(preference: Preference<Boolean>) = appPreferences.getValue(preference)
+        val buttons =
+            listOf(
+                Triple(R.id.btn_lockview, null, on(appPreferences.playerButtonLock)),
+                Triple(
+                    R.id.btn_pip,
+                    R.id.space_before_pip,
+                    isPipSupported && on(appPreferences.playerButtonPip),
+                ),
+                Triple(
+                    R.id.btn_quality,
+                    R.id.space_before_quality,
+                    on(appPreferences.playerButtonQuality),
+                ),
+                Triple(R.id.btn_speed, R.id.space_before_speed, on(appPreferences.playerButtonSpeed)),
+                Triple(
+                    R.id.btn_sleep_timer,
+                    R.id.space_before_sleep_timer,
+                    on(appPreferences.playerButtonSleepTimer),
+                ),
+                Triple(
+                    R.id.btn_audio_track,
+                    R.id.space_before_audio_track,
+                    on(appPreferences.playerButtonAudio),
+                ),
+                Triple(
+                    R.id.btn_subtitle,
+                    R.id.space_before_subtitle,
+                    on(appPreferences.playerButtonSubtitles),
+                ),
+            )
+        var first = true
+        for ((buttonId, spaceId, shown) in buttons) {
+            view.findViewById<View>(buttonId).isVisible = shown
+            spaceId?.let { view.findViewById<View>(it).isVisible = shown && !first }
+            if (shown) first = false
+        }
+    }
+
+    /**
      * The episodes button is offered at expanded width (R7's bucket, read from the window, never
      * the device type) while an episode plays, outside picture-in-picture. Leaving that closes the
      * sheet at once.
      */
-    /**
-     * CE (#1224): shows the buttons at the top right that the player settings leave on, each with
-     * the space before it. Picture-in-picture also needs a device that supports it. The keys (L for
-     * the lock) still work for a hidden button.
-     */
-    private fun applyTopButtonSettings() {
-        val view = binding.playerView
-        fun show(buttonId: Int, spaceId: Int?, shown: Boolean) {
-            view.findViewById<View>(buttonId).isVisible = shown
-            spaceId?.let { view.findViewById<View>(it).isVisible = shown }
-        }
-        fun on(preference: Preference<Boolean>) = appPreferences.getValue(preference)
-        show(R.id.btn_lockview, null, on(appPreferences.playerButtonLock))
-        show(
-            R.id.btn_pip,
-            R.id.space_before_pip,
-            isPipSupported && on(appPreferences.playerButtonPip),
-        )
-        show(R.id.btn_quality, R.id.space_before_quality, on(appPreferences.playerButtonQuality))
-        show(R.id.btn_speed, R.id.space_before_speed, on(appPreferences.playerButtonSpeed))
-        show(
-            R.id.btn_sleep_timer,
-            R.id.space_before_sleep_timer,
-            on(appPreferences.playerButtonSleepTimer),
-        )
-        show(
-            R.id.btn_audio_track,
-            R.id.space_before_audio_track,
-            on(appPreferences.playerButtonAudio),
-        )
-        show(
-            R.id.btn_subtitle,
-            R.id.space_before_subtitle,
-            on(appPreferences.playerButtonSubtitles),
-        )
-    }
-
     private fun updateEpisodesButton() {
         if (!::episodesButton.isInitialized) return
         val show =
@@ -1702,6 +1712,8 @@ class PlayerActivity : BasePlayerActivity() {
         // CE (#480): the PiP home gesture may have changed in Settings while the player was in PiP
         // or in the background. After super, which may have given back playWhenReady.
         updatePipParams()
+        // CE (#1224): so are the player's buttons.
+        if (::binding.isInitialized) applyTopButtonSettings()
     }
 
     override fun onStop() {
