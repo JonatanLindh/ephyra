@@ -223,7 +223,7 @@
     <string name="ce_pref_cast_max_bitrate_summary">El servidor reduce la calidad de todo lo que la supere mientras transmites</string>
     <string name="ce_pref_cast_max_bitrate_suffix">Mbps</string>
     <string name="ce_pref_cast_hevc">La TV reproduce HEVC</string>
-    <string name="ce_pref_cast_hevc_summary">Enviar el video HEVC (H.265) tal cual en lugar de convertirlo a H.264. Un Chromecast 4K lo recibe así automáticamente; actívalo para otra TV o caja que reproduzca HEVC</string>
+    <string name="ce_pref_cast_hevc_summary">Enviar el video HEVC (H.265) tal cual en lugar de convertirlo a H.264. Un Chromecast 4K lo recibe así automáticamente; actívalo para otra TV o decodificador que reproduzca HEVC</string>
     <string name="ce_pref_home_episode_images_summary_phone">Mostrar la imagen del episodio en lugar de la imagen de la serie en Seguir viendo, en A continuación y en la parte superior de la página del episodio</string>
     <string name="pref_player_media_segments_on_seek_bar">Segmentos en la barra de progreso</string>
     <string name="pref_player_media_segments_on_seek_bar_summary">Mostrar la intro, el resumen, el final, el avance y los comerciales como partes de color de la barra de progreso</string>
