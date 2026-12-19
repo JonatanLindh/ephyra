@@ -37,6 +37,10 @@ class PlaybackLog(
         var hasItem = false
     }
 
+    init {
+        require(maxLineLength >= 1) { "maxLineLength must be at least 1" }
+    }
+
     private val lock = Any()
     private val attempts = ArrayDeque<Attempt>()
     private var open: Attempt? = null
@@ -55,14 +59,17 @@ class PlaybackLog(
      */
     fun begin(header: List<String> = emptyList()) {
         val lines = (attemptHeader() + header).map(::clean)
-        synchronized(lock) {
-            closeOpen()
-            ending = null
-            val attempt = Attempt(now(), lines.toMutableList())
-            attempts.addLast(attempt)
-            while (attempts.size > maxAttempts) attempts.removeFirst()
-            open = attempt
-        }
+        synchronized(lock) { beginLocked(lines) }
+    }
+
+    private fun beginLocked(lines: List<String>): Attempt {
+        closeOpen()
+        ending = null
+        val attempt = Attempt(now(), lines.toMutableList())
+        attempts.addLast(attempt)
+        while (attempts.size > maxAttempts) attempts.removeFirst()
+        open = attempt
+        return attempt
     }
 
     /**
@@ -72,16 +79,13 @@ class PlaybackLog(
      */
     fun startItem(header: List<String>) {
         val lines = header.map(::clean)
+        // Read outside the lock, as in begin(); unused when the open attempt takes the item.
+        val fresh = attemptHeader().map(::clean)
         synchronized(lock) {
-            val attempt = open?.takeUnless { it.hasItem }
-            if (attempt != null) {
-                attempt.header.addAll(lines)
-                attempt.hasItem = true
-                return
-            }
+            val attempt = open?.takeUnless { it.hasItem } ?: beginLocked(fresh)
+            attempt.header.addAll(lines)
+            attempt.hasItem = true
         }
-        begin(header)
-        synchronized(lock) { open?.hasItem = true }
     }
 
     /** Closes the open attempt, if there is one. Lines are kept for [afterEndMs] more. */
@@ -167,7 +171,8 @@ class PlaybackLog(
     }
 
     private fun clean(line: String): String {
-        val redacted = redact(line)
+        // Cut long before redacting: the regexes then never scan a huge line under the lock.
+        val redacted = redact(line.take(maxLineLength * 4))
         return if (redacted.length <= maxLineLength) redacted
         else redacted.take(maxLineLength - 1) + "…"
     }
