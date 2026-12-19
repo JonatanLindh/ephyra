@@ -8,6 +8,7 @@ import android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
 import android.view.KeyEvent.KEYCODE_MEDIA_STOP
 import android.view.KeyEvent.KEYCODE_PROG_GREEN
 import android.view.KeyEvent.KEYCODE_PROG_RED
+import android.view.KeyEvent.KEYCODE_VOLUME_UP
 import dev.jdtech.jellyfin.ce.presentation.settings.RemoteButtonCapture.Outcome
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -43,6 +44,18 @@ class RemoteButtonCaptureTest {
             capture.onKeyDown(KEYCODE_PROG_RED),
         )
         assertEquals(Outcome.Assign(KEYCODE_PROG_RED), capture.onKeyDown(KEYCODE_PROG_RED))
+    }
+
+    @Test
+    fun `holding a button another action has does not move it`() {
+        capture.onKeyDown(KEYCODE_PROG_RED)
+        repeat(3) { assertEquals(Outcome.Held, capture.onKeyDown(KEYCODE_PROG_RED, it + 1)) }
+        assertEquals(Outcome.Assign(KEYCODE_PROG_RED), capture.onKeyDown(KEYCODE_PROG_RED))
+    }
+
+    @Test
+    fun `volume keys are refused`() {
+        assertEquals(Outcome.Reserved, capture.onKeyDown(KEYCODE_VOLUME_UP))
     }
 
     @Test

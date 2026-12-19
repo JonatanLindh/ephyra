@@ -58,8 +58,10 @@ fun TvRemoteButtonDialog(
             modifier =
                 Modifier.width(560.dp).onPreviewKeyEvent { event ->
                     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                    when (val result = capture.onKeyDown(event.nativeKeyEvent.keyCode)) {
+                    val key = event.nativeKeyEvent
+                    when (val result = capture.onKeyDown(key.keyCode, key.repeatCount)) {
                         RemoteButtonCapture.Outcome.PassThrough -> false
+                        RemoteButtonCapture.Outcome.Held -> true
                         is RemoteButtonCapture.Outcome.Assign -> {
                             onAssign(result.keyCode)
                             true
@@ -161,6 +163,9 @@ internal class RemoteButtonCapture(private val takenBy: (keyCode: Int) -> Int?) 
         /** A key the player keeps for itself, such as play/pause. */
         data object Reserved : Outcome
 
+        /** A key held down: its repeats are not more presses, so they don't answer the question. */
+        data object Held : Outcome
+
         /** Another action has this button: a second press moves it. */
         data class AlreadyTaken(val keyCode: Int, val byName: Int) : Outcome
 
@@ -169,8 +174,9 @@ internal class RemoteButtonCapture(private val takenBy: (keyCode: Int) -> Int?) 
 
     private var confirming: Int? = null
 
-    fun onKeyDown(keyCode: Int): Outcome {
+    fun onKeyDown(keyCode: Int, repeatCount: Int = 0): Outcome {
         if (keyCode in NAVIGATION) return Outcome.PassThrough
+        if (repeatCount > 0) return Outcome.Held
         if (!TvRemoteButtons.isAssignable(keyCode)) return Outcome.Reserved
         val other = takenBy(keyCode)
         if (other != null && confirming != keyCode) {
