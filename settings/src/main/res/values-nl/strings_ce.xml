@@ -206,6 +206,14 @@
     <string name="ce_number_off">Uit</string>
     <string name="ce_pref_player_keep_landscape">Speler liggend houden</string>
     <string name="ce_pref_player_keep_landscape_summary">Video\'s liggend afspelen, ook als je de tablet rechtop draait. Sommige tablets staan dit niet toe; de speler draait dan mee met de tablet.</string>
+    <string name="ce_pref_player_buttons">Knoppen in de speler</string>
+    <string name="ce_pref_player_button_lock">Schermvergrendeling</string>
+    <string name="ce_pref_player_button_pip">Scherm-in-scherm</string>
+    <string name="ce_pref_player_button_quality">Videokwaliteit</string>
+    <string name="ce_pref_player_button_speed">Afspeelsnelheid</string>
+    <string name="ce_pref_player_button_sleep_timer">Slaaptimer</string>
+    <string name="ce_pref_player_button_audio">Audiospoor</string>
+    <string name="ce_pref_player_button_subtitles">Ondertiteling</string>
     <string name="ce_pref_home_episode_images">Afleveringsafbeeldingen gebruiken</string>
     <string name="ce_pref_home_episode_images_summary">Toon in Verder kijken en Volgende de afbeelding van de aflevering in plaats van die van de serie</string>
     <string name="ce_pref_cast_group">Chromecast</string>

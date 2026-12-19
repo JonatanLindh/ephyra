@@ -206,6 +206,14 @@
     <string name="ce_number_off">Pois</string>
     <string name="ce_pref_player_keep_landscape">Pidä soitin vaakasuunnassa</string>
     <string name="ce_pref_player_keep_landscape_summary">Toista videot vaakasuunnassa, vaikka käännät tabletin pystyyn. Jotkin tabletit eivät salli tätä; silloin soitin kääntyy tabletin mukana.</string>
+    <string name="ce_pref_player_buttons">Soittimen painikkeet</string>
+    <string name="ce_pref_player_button_lock">Näytön lukitus</string>
+    <string name="ce_pref_player_button_pip">Kuva kuvassa</string>
+    <string name="ce_pref_player_button_quality">Videon laatu</string>
+    <string name="ce_pref_player_button_speed">Toistonopeus</string>
+    <string name="ce_pref_player_button_sleep_timer">Uniajastin</string>
+    <string name="ce_pref_player_button_audio">Ääniraita</string>
+    <string name="ce_pref_player_button_subtitles">Tekstitykset</string>
     <string name="ce_pref_home_episode_images">Käytä jaksojen kuvia</string>
     <string name="ce_pref_home_episode_images_summary">Näytä jakson kuva sarjan kuvan sijaan riveillä Jatka katsomista ja Seuraavaksi</string>
     <string name="ce_pref_cast_group">Chromecast</string>

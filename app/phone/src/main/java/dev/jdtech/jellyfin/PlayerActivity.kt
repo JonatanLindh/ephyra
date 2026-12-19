@@ -87,6 +87,7 @@ import dev.jdtech.jellyfin.presentation.player.SubtitleSheetTab
 import dev.jdtech.jellyfin.presentation.player.SubtitleSyncDialogFragment
 import dev.jdtech.jellyfin.presentation.player.TrackSelectionDialogFragment
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
+import dev.jdtech.jellyfin.settings.domain.models.Preference
 import dev.jdtech.jellyfin.utils.PlayerGestureHelper
 import dev.jdtech.jellyfin.utils.PreviewScrubListener
 import dev.jdtech.jellyfin.utils.SegmentTimeBar
@@ -382,6 +383,57 @@ class PlayerActivity : BasePlayerActivity() {
         object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() = closeEpisodeSheet()
         }
+
+    /**
+     * CE (#1224): shows the buttons at the top right that the player settings leave on, each with
+     * the space before it, except the first one shown. Picture-in-picture also needs a device that
+     * supports it. The keys (L for the lock) still work for a hidden button. Read again in
+     * [onResume], as the settings can change while the player is in the background.
+     */
+    private fun applyTopButtonSettings() {
+        val view = binding.playerView
+        fun on(preference: Preference<Boolean>) = appPreferences.getValue(preference)
+        val buttons =
+            listOf(
+                Triple(R.id.btn_lockview, null, on(appPreferences.playerButtonLock)),
+                Triple(
+                    R.id.btn_pip,
+                    R.id.space_before_pip,
+                    isPipSupported && on(appPreferences.playerButtonPip),
+                ),
+                Triple(
+                    R.id.btn_quality,
+                    R.id.space_before_quality,
+                    on(appPreferences.playerButtonQuality),
+                ),
+                Triple(
+                    R.id.btn_speed,
+                    R.id.space_before_speed,
+                    on(appPreferences.playerButtonSpeed),
+                ),
+                Triple(
+                    R.id.btn_sleep_timer,
+                    R.id.space_before_sleep_timer,
+                    on(appPreferences.playerButtonSleepTimer),
+                ),
+                Triple(
+                    R.id.btn_audio_track,
+                    R.id.space_before_audio_track,
+                    on(appPreferences.playerButtonAudio),
+                ),
+                Triple(
+                    R.id.btn_subtitle,
+                    R.id.space_before_subtitle,
+                    on(appPreferences.playerButtonSubtitles),
+                ),
+            )
+        var first = true
+        for ((buttonId, spaceId, shown) in buttons) {
+            view.findViewById<View>(buttonId).isVisible = shown
+            spaceId?.let { view.findViewById<View>(it).isVisible = shown && !first }
+            if (shown) first = false
+        }
+    }
 
     /**
      * The episodes button is offered at expanded width (R7's bucket, read from the window, never
@@ -1005,7 +1057,8 @@ class PlayerActivity : BasePlayerActivity() {
                         )
                         sleepTimerButton.setColorFilter(if (active) activeTint else Color.WHITE)
                         val remainingMs = state.remainingMs
-                        sleepTimerRemaining.isVisible = active && remainingMs != null
+                        sleepTimerRemaining.isVisible =
+                            active && remainingMs != null && sleepTimerButton.isVisible
                         if (remainingMs != null) {
                             // Rounded up, so it reads 0:00 only as it pauses.
                             sleepTimerRemaining.text =
@@ -1061,11 +1114,8 @@ class PlayerActivity : BasePlayerActivity() {
         if (isPipSupported) {
             pipButton.isEnabled = false
             pipButton.imageAlpha = 75
-        } else {
-            val pipSpace = binding.playerView.findViewById<Space>(R.id.space_pip)
-            pipButton.isVisible = false
-            pipSpace.isVisible = false
         }
+        applyTopButtonSettings()
 
         audioButton.setOnClickListener {
             TrackSelectionDialogFragment.newInstance(C.TRACK_TYPE_AUDIO)
@@ -1702,6 +1752,8 @@ class PlayerActivity : BasePlayerActivity() {
         // CE (#480): the PiP home gesture may have changed in Settings while the player was in PiP
         // or in the background. After super, which may have given back playWhenReady.
         updatePipParams()
+        // CE (#1224): so are the player's buttons.
+        if (::binding.isInitialized) applyTopButtonSettings()
     }
 
     override fun onStop() {

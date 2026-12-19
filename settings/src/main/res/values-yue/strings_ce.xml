@@ -204,6 +204,14 @@
     <string name="ce_number_off">關閉</string>
     <string name="ce_pref_player_keep_landscape">播放器保持橫向</string>
     <string name="ce_pref_player_keep_landscape_summary">就算將平板電腦轉直，影片都係橫向播放。有啲平板電腦唔支援；咁樣播放器就會跟住平板電腦轉。</string>
+    <string name="ce_pref_player_buttons">播放器嘅按鈕</string>
+    <string name="ce_pref_player_button_lock">鎖定畫面</string>
+    <string name="ce_pref_player_button_pip">畫中畫</string>
+    <string name="ce_pref_player_button_quality">影片畫質</string>
+    <string name="ce_pref_player_button_speed">播放速度</string>
+    <string name="ce_pref_player_button_sleep_timer">睡眠計時器</string>
+    <string name="ce_pref_player_button_audio">音軌</string>
+    <string name="ce_pref_player_button_subtitles">字幕</string>
     <string name="ce_pref_home_episode_images">使用劇集圖片</string>
     <string name="ce_pref_home_episode_images_summary">喺「繼續觀看」同「下一集」顯示單集嘅圖片，而唔係劇集嘅圖片</string>
     <string name="ce_pref_cast_group">Chromecast</string>

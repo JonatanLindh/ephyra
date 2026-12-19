@@ -204,6 +204,14 @@
     <string name="ce_number_off">オフ</string>
     <string name="ce_pref_player_keep_landscape">プレーヤーを横向きに固定</string>
     <string name="ce_pref_player_keep_landscape_summary">タブレットを縦向きにしても、動画を横向きで再生します。一部のタブレットではこの設定が使えず、プレーヤーはタブレットの向きに合わせて回転します。</string>
+    <string name="ce_pref_player_buttons">プレーヤーのボタン</string>
+    <string name="ce_pref_player_button_lock">画面ロック</string>
+    <string name="ce_pref_player_button_pip">ピクチャー・イン・ピクチャー</string>
+    <string name="ce_pref_player_button_quality">画質</string>
+    <string name="ce_pref_player_button_speed">再生速度</string>
+    <string name="ce_pref_player_button_sleep_timer">スリープタイマー</string>
+    <string name="ce_pref_player_button_audio">音声トラック</string>
+    <string name="ce_pref_player_button_subtitles">字幕</string>
     <string name="ce_pref_home_episode_images">エピソードの画像を使用</string>
     <string name="ce_pref_home_episode_images_summary">「続きを見る」と「次のエピソード」で、シリーズの画像の代わりにエピソードの画像を表示</string>
     <string name="ce_pref_cast_group">Chromecast</string>

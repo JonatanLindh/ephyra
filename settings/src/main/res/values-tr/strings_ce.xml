@@ -206,6 +206,14 @@
     <string name="ce_number_off">Kapalı</string>
     <string name="ce_pref_player_keep_landscape">Oynatıcıyı yatay tut</string>
     <string name="ce_pref_player_keep_landscape_summary">Tableti dik çevirseniz bile videoları yatay oynat. Bazı tabletler buna izin vermez; bu durumda oynatıcı tabletle birlikte döner.</string>
+    <string name="ce_pref_player_buttons">Oynatıcıdaki düğmeler</string>
+    <string name="ce_pref_player_button_lock">Ekran kilidi</string>
+    <string name="ce_pref_player_button_pip">Resim içinde resim</string>
+    <string name="ce_pref_player_button_quality">Video kalitesi</string>
+    <string name="ce_pref_player_button_speed">Oynatma hızı</string>
+    <string name="ce_pref_player_button_sleep_timer">Uyku zamanlayıcısı</string>
+    <string name="ce_pref_player_button_audio">Ses parçası</string>
+    <string name="ce_pref_player_button_subtitles">Altyazılar</string>
     <string name="ce_pref_home_episode_images">Bölüm görsellerini kullan</string>
     <string name="ce_pref_home_episode_images_summary">İzlemeye devam et ve Sıradaki satırlarında dizinin görseli yerine bölümün görselini göster</string>
     <string name="ce_pref_cast_group">Chromecast</string>

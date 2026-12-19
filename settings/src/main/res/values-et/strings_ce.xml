@@ -206,6 +206,14 @@
     <string name="ce_number_off">Väljas</string>
     <string name="ce_pref_player_keep_landscape">Hoia mängija rõhtpaigutuses</string>
     <string name="ce_pref_player_keep_landscape_summary">Esita videoid rõhtpaigutuses ka siis, kui pöörad tahvelarvuti püsti. Mõni tahvelarvuti seda ei luba; siis pöörab mängija koos tahvelarvutiga.</string>
+    <string name="ce_pref_player_buttons">Mängija nupud</string>
+    <string name="ce_pref_player_button_lock">Ekraanilukk</string>
+    <string name="ce_pref_player_button_pip">Pilt pildis</string>
+    <string name="ce_pref_player_button_quality">Video kvaliteet</string>
+    <string name="ce_pref_player_button_speed">Taasesituse kiirus</string>
+    <string name="ce_pref_player_button_sleep_timer">Unetaimer</string>
+    <string name="ce_pref_player_button_audio">Helirada</string>
+    <string name="ce_pref_player_button_subtitles">Subtiitrid</string>
     <string name="ce_pref_home_episode_images">Kasuta episoodide pilte</string>
     <string name="ce_pref_home_episode_images_summary">Kuva ridades Jätka vaatamist ja Järgmisena sarja pildi asemel episoodi pilti</string>
     <string name="ce_pref_cast_group">Chromecast</string>

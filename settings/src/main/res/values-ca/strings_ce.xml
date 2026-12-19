@@ -206,6 +206,14 @@
     <string name="ce_number_off">Desactivat</string>
     <string name="ce_pref_player_keep_landscape">Mantén el reproductor en horitzontal</string>
     <string name="ce_pref_player_keep_landscape_summary">Reprodueix els vídeos en horitzontal, encara que posis la tauleta en vertical. Algunes tauletes no ho permeten; aleshores el reproductor gira amb la tauleta.</string>
+    <string name="ce_pref_player_buttons">Botons del reproductor</string>
+    <string name="ce_pref_player_button_lock">Bloqueig de pantalla</string>
+    <string name="ce_pref_player_button_pip">Imatge en imatge</string>
+    <string name="ce_pref_player_button_quality">Qualitat del vídeo</string>
+    <string name="ce_pref_player_button_speed">Velocitat de reproducció</string>
+    <string name="ce_pref_player_button_sleep_timer">Temporitzador per dormir</string>
+    <string name="ce_pref_player_button_audio">Pista d\'àudio</string>
+    <string name="ce_pref_player_button_subtitles">Subtítols</string>
     <string name="ce_pref_home_episode_images">Utilitza imatges dels episodis</string>
     <string name="ce_pref_home_episode_images_summary">Mostra la imatge de l\'episodi en lloc de la imatge de la sèrie a Continua mirant i Següent</string>
     <string name="ce_pref_cast_group">Chromecast</string>

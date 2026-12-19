@@ -206,6 +206,14 @@
     <string name="ce_number_off">Fra</string>
     <string name="ce_pref_player_keep_landscape">Hold afspilleren i liggende format</string>
     <string name="ce_pref_player_keep_landscape_summary">Afspil videoer i liggende format, også når du vender tabletten på højkant. Nogle tablets tillader det ikke; så drejer afspilleren med tabletten.</string>
+    <string name="ce_pref_player_buttons">Knapper i afspilleren</string>
+    <string name="ce_pref_player_button_lock">Skærmlås</string>
+    <string name="ce_pref_player_button_pip">Billede i billede</string>
+    <string name="ce_pref_player_button_quality">Videokvalitet</string>
+    <string name="ce_pref_player_button_speed">Afspilningshastighed</string>
+    <string name="ce_pref_player_button_sleep_timer">Sleep-timer</string>
+    <string name="ce_pref_player_button_audio">Lydspor</string>
+    <string name="ce_pref_player_button_subtitles">Undertekster</string>
     <string name="ce_pref_home_episode_images">Brug episodebilleder</string>
     <string name="ce_pref_home_episode_images_summary">Vis episodens billede i stedet for seriens billede i Fortsæt med at se og Næste</string>
     <string name="ce_pref_cast_group">Chromecast</string>

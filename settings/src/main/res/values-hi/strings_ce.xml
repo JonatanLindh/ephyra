@@ -206,6 +206,14 @@
     <string name="ce_number_off">बंद</string>
     <string name="ce_pref_player_keep_landscape">प्लेयर को लैंडस्केप में रखें</string>
     <string name="ce_pref_player_keep_landscape_summary">टैबलेट को सीधा घुमाने पर भी वीडियो लैंडस्केप में चलाएं। कुछ टैबलेट इसकी अनुमति नहीं देते; तब प्लेयर टैबलेट के साथ घूमता है।</string>
+    <string name="ce_pref_player_buttons">प्लेयर के बटन</string>
+    <string name="ce_pref_player_button_lock">स्क्रीन लॉक</string>
+    <string name="ce_pref_player_button_pip">पिक्चर-इन-पिक्चर</string>
+    <string name="ce_pref_player_button_quality">वीडियो क्वालिटी</string>
+    <string name="ce_pref_player_button_speed">प्लेबैक स्पीड</string>
+    <string name="ce_pref_player_button_sleep_timer">स्लीप टाइमर</string>
+    <string name="ce_pref_player_button_audio">ऑडियो ट्रैक</string>
+    <string name="ce_pref_player_button_subtitles">सबटाइटल</string>
     <string name="ce_pref_home_episode_images">एपिसोड की छवियाँ इस्तेमाल करें</string>
     <string name="ce_pref_home_episode_images_summary">देखना जारी रखें और आगे देखें में सीरीज़ की छवि की जगह एपिसोड की छवि दिखाएँ</string>
     <string name="ce_pref_cast_group">Chromecast</string>

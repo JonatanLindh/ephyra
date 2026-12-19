@@ -208,6 +208,14 @@
     <string name="ce_number_off">כבוי</string>
     <string name="ce_pref_player_keep_landscape">להשאיר את הנגן לרוחב</string>
     <string name="ce_pref_player_keep_landscape_summary">להפעיל סרטונים לרוחב, גם כשמסובבים את הטאבלט לאורך. חלק מהטאבלטים לא מאפשרים זאת; אז הנגן מסתובב יחד עם הטאבלט.</string>
+    <string name="ce_pref_player_buttons">כפתורים בנגן</string>
+    <string name="ce_pref_player_button_lock">נעילת מסך</string>
+    <string name="ce_pref_player_button_pip">תמונה בתוך תמונה</string>
+    <string name="ce_pref_player_button_quality">איכות וידאו</string>
+    <string name="ce_pref_player_button_speed">מהירות הפעלה</string>
+    <string name="ce_pref_player_button_sleep_timer">טיימר שינה</string>
+    <string name="ce_pref_player_button_audio">רצועת שמע</string>
+    <string name="ce_pref_player_button_subtitles">כתוביות</string>
     <string name="ce_pref_home_episode_images">שימוש בתמונות של פרקים</string>
     <string name="ce_pref_home_episode_images_summary">הצגת תמונת הפרק במקום תמונת הסדרה ב\"המשך צפייה\" וב\"הבא בתור\"</string>
     <string name="ce_pref_cast_group">Chromecast</string>

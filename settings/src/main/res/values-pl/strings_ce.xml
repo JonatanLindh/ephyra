@@ -210,6 +210,14 @@
     <string name="ce_number_off">Wyłączone</string>
     <string name="ce_pref_player_keep_landscape">Utrzymuj odtwarzacz w poziomie</string>
     <string name="ce_pref_player_keep_landscape_summary">Odtwarzaj filmy w poziomie, nawet gdy obrócisz tablet pionowo. Niektóre tablety na to nie pozwalają; wtedy odtwarzacz obraca się razem z tabletem.</string>
+    <string name="ce_pref_player_buttons">Przyciski w odtwarzaczu</string>
+    <string name="ce_pref_player_button_lock">Blokada ekranu</string>
+    <string name="ce_pref_player_button_pip">Obraz w obrazie</string>
+    <string name="ce_pref_player_button_quality">Jakość wideo</string>
+    <string name="ce_pref_player_button_speed">Szybkość odtwarzania</string>
+    <string name="ce_pref_player_button_sleep_timer">Wyłącznik czasowy</string>
+    <string name="ce_pref_player_button_audio">Ścieżka dźwiękowa</string>
+    <string name="ce_pref_player_button_subtitles">Napisy</string>
     <string name="ce_pref_home_episode_images">Używaj obrazów odcinków</string>
     <string name="ce_pref_home_episode_images_summary">Pokazuj obraz odcinka zamiast obrazu serialu w sekcjach Kontynuuj oglądanie i Następne</string>
     <string name="ce_pref_cast_group">Chromecast</string>

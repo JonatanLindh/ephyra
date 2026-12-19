@@ -206,6 +206,14 @@
     <string name="ce_number_off">Söndürülüb</string>
     <string name="ce_pref_player_keep_landscape">Pleyeri üfüqi vəziyyətdə saxla</string>
     <string name="ce_pref_player_keep_landscape_summary">Planşeti şaquli çevirsəniz belə videoları üfüqi vəziyyətdə oynat. Bəzi planşetlər buna icazə vermir; o zaman pleyer planşetlə birlikdə dönür.</string>
+    <string name="ce_pref_player_buttons">Pleyerdəki düymələr</string>
+    <string name="ce_pref_player_button_lock">Ekran kilidi</string>
+    <string name="ce_pref_player_button_pip">Şəkil içində şəkil</string>
+    <string name="ce_pref_player_button_quality">Video keyfiyyəti</string>
+    <string name="ce_pref_player_button_speed">Oynatma sürəti</string>
+    <string name="ce_pref_player_button_sleep_timer">Yuxu taymeri</string>
+    <string name="ce_pref_player_button_audio">Audio trek</string>
+    <string name="ce_pref_player_button_subtitles">Altyazılar</string>
     <string name="ce_pref_home_episode_images">Bölüm şəkillərindən istifadə et</string>
     <string name="ce_pref_home_episode_images_summary">\"İzləməyə davam et\" və \"Növbəti\" sıralarında serialın şəkli əvəzinə bölümün şəklini göstər</string>
     <string name="ce_pref_cast_group">Chromecast</string>

@@ -99,6 +99,15 @@ class AppPreferences @Inject constructor(val sharedPreferences: SharedPreference
     // Off: it follows the device (R6). See KeepPlayerLandscape for where it applies.
     val playerKeepLandscape = Preference("pref_player_keep_landscape", false)
 
+    // CE (#1224): which buttons the phone player shows at the top right. All on by default.
+    val playerButtonLock = Preference("pref_player_button_lock", true)
+    val playerButtonPip = Preference("pref_player_button_pip", true)
+    val playerButtonQuality = Preference("pref_player_button_quality", true)
+    val playerButtonSpeed = Preference("pref_player_button_speed", true)
+    val playerButtonSleepTimer = Preference("pref_player_button_sleep_timer", true)
+    val playerButtonAudio = Preference("pref_player_button_audio", true)
+    val playerButtonSubtitles = Preference("pref_player_button_subtitles", true)
+
     // Maximum streaming bitrate in bits per second; the server transcodes
     // anything above it. 0 means no cap (original quality). Set from the
     // player's quality selector.

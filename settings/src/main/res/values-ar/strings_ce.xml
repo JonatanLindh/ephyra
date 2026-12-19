@@ -214,6 +214,14 @@
     <string name="ce_number_off">إيقاف</string>
     <string name="ce_pref_player_keep_landscape">إبقاء المشغّل بالوضع الأفقي</string>
     <string name="ce_pref_player_keep_landscape_summary">تشغيل الفيديوهات بالوضع الأفقي حتى عند تدوير الجهاز اللوحي عموديًا. بعض الأجهزة اللوحية لا تسمح بذلك، وعندها يدور المشغّل مع الجهاز اللوحي.</string>
+    <string name="ce_pref_player_buttons">الأزرار في المشغل</string>
+    <string name="ce_pref_player_button_lock">قفل الشاشة</string>
+    <string name="ce_pref_player_button_pip">صورة داخل صورة</string>
+    <string name="ce_pref_player_button_quality">جودة الفيديو</string>
+    <string name="ce_pref_player_button_speed">سرعة التشغيل</string>
+    <string name="ce_pref_player_button_sleep_timer">مؤقت النوم</string>
+    <string name="ce_pref_player_button_audio">المسار الصوتي</string>
+    <string name="ce_pref_player_button_subtitles">الترجمة</string>
     <string name="ce_pref_home_episode_images">استخدام صور الحلقات</string>
     <string name="ce_pref_home_episode_images_summary">عرض صورة الحلقة بدلًا من صورة المسلسل في «متابعة المشاهدة» و«التالي»</string>
     <string name="ce_pref_cast_group">Chromecast</string>
