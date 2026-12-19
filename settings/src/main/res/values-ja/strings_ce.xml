@@ -258,4 +258,11 @@
     <string name="ce_tv_button_audio_track">音声切替ボタン</string>
     <string name="ce_tv_button_captions">字幕ボタン</string>
     <string name="ce_tv_button_other">ボタン %1$s</string>
+    <string name="ce_export_playback_log">再生ログをエクスポート</string>
+    <string name="ce_export_playback_log_summary">直近 1～2 回の再生中にプレーヤーが記録したログです。バグ報告に使えます。トークンは除かれていますが、サーバーのアドレスは含まれるので、投稿する前に内容を確認してください。</string>
+    <string name="ce_save_playback_log">再生ログを保存</string>
+    <string name="ce_playback_log_copied">再生ログをクリップボードにコピーしました</string>
+    <string name="ce_playback_log_empty">アプリの起動後、まだ何も再生していません</string>
+    <string name="ce_playback_log_saved">再生ログを %1$s に保存しました。</string>
+    <string name="ce_playback_log_save_failed">再生ログを保存できませんでした</string>
 </resources>

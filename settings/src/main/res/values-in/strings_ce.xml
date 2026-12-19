@@ -258,4 +258,11 @@
     <string name="ce_tv_button_audio_track">Tombol trek audio</string>
     <string name="ce_tv_button_captions">Tombol subtitel</string>
     <string name="ce_tv_button_other">Tombol %1$s</string>
+    <string name="ce_export_playback_log">Ekspor log pemutaran</string>
+    <string name="ce_export_playback_log_summary">Apa yang dicatat pemutar selama satu atau dua pemutaran terakhir, untuk laporan bug. Token dihilangkan, tetapi alamat server Anda ada di dalamnya, jadi baca dulu sebelum mempostingnya.</string>
+    <string name="ce_save_playback_log">Simpan log pemutaran</string>
+    <string name="ce_playback_log_copied">Log pemutaran disalin ke papan klip</string>
+    <string name="ce_playback_log_empty">Belum ada yang diputar sejak aplikasi dimulai</string>
+    <string name="ce_playback_log_saved">Log pemutaran disimpan ke %1$s</string>
+    <string name="ce_playback_log_save_failed">Tidak dapat menyimpan log pemutaran</string>
 </resources>

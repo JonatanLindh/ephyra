@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Ljudspårsknapp</string>
     <string name="ce_tv_button_captions">Undertextknapp</string>
     <string name="ce_tv_button_other">Knapp %1$s</string>
+    <string name="ce_export_playback_log">Exportera uppspelningslogg</string>
+    <string name="ce_export_playback_log_summary">Det som spelaren loggade under de senaste en eller två uppspelningarna, för en felrapport. Token är utelämnade, men serverns adress finns med, så läs igenom den innan du publicerar den.</string>
+    <string name="ce_save_playback_log">Spara uppspelningslogg</string>
+    <string name="ce_playback_log_copied">Uppspelningsloggen har kopierats till urklipp</string>
+    <string name="ce_playback_log_empty">Inget har spelats upp sedan appen startade</string>
+    <string name="ce_playback_log_saved">Uppspelningsloggen har sparats i %1$s</string>
+    <string name="ce_playback_log_save_failed">Det gick inte att spara uppspelningsloggen</string>
 </resources>

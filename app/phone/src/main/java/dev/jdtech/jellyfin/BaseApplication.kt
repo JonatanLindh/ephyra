@@ -23,6 +23,7 @@ import com.google.android.material.color.DynamicColors
 import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
 import dev.jdtech.jellyfin.application.downloads.service.DownloadQueue
+import dev.jdtech.jellyfin.application.log.service.PlaybackLog
 import dev.jdtech.jellyfin.core.presentation.downloader.SmartDownloads
 import dev.jdtech.jellyfin.core.reachability.ServerReachability
 import dev.jdtech.jellyfin.core.session.ServerSessionKeeper
@@ -30,6 +31,7 @@ import dev.jdtech.jellyfin.database.ServerDatabaseStartup
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.utils.JellyfinImageCacheStrategy
 import dev.jdtech.jellyfin.utils.JellyfinImageSizeInterceptor
+import dev.jdtech.jellyfin.utils.PlaybackLogTree
 import dev.jdtech.jellyfin.work.MpvCleanupWorker
 import dev.jdtech.jellyfin.work.OrphanSweepWorker
 import dev.jdtech.jellyfin.work.UserDataSync
@@ -48,6 +50,8 @@ import timber.log.Timber
 @HiltAndroidApp
 class BaseApplication : Application(), Configuration.Provider, SingletonImageLoader.Factory {
     @Inject lateinit var appPreferences: AppPreferences
+
+    @Inject lateinit var playbackLog: PlaybackLog
 
     @Inject lateinit var workerFactory: HiltWorkerFactory
 
@@ -76,6 +80,8 @@ class BaseApplication : Application(), Configuration.Provider, SingletonImageLoa
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
+        // CE (#961): every build, for the playback log in About.
+        Timber.plant(PlaybackLogTree(playbackLog))
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             val mode =

@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Botão de faixa de áudio</string>
     <string name="ce_tv_button_captions">Botão de legendas</string>
     <string name="ce_tv_button_other">Botão %1$s</string>
+    <string name="ce_export_playback_log">Exportar registo de reprodução</string>
+    <string name="ce_export_playback_log_summary">O que o leitor registou durante as últimas uma ou duas reproduções, para um relatório de erro. Os tokens são omitidos, mas o endereço do seu servidor está incluído, por isso leia-o antes de o publicar.</string>
+    <string name="ce_save_playback_log">Guardar registo de reprodução</string>
+    <string name="ce_playback_log_copied">Registo de reprodução copiado para a área de transferência</string>
+    <string name="ce_playback_log_empty">Nada foi reproduzido desde que a aplicação foi iniciada</string>
+    <string name="ce_playback_log_saved">Registo de reprodução guardado em %1$s</string>
+    <string name="ce_playback_log_save_failed">Não foi possível guardar o registo de reprodução</string>
 </resources>

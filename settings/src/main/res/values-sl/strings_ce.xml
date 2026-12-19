@@ -264,4 +264,11 @@
     <string name="ce_tv_button_audio_track">Gumb zvočnega posnetka</string>
     <string name="ce_tv_button_captions">Gumb podnapisov</string>
     <string name="ce_tv_button_other">Gumb %1$s</string>
+    <string name="ce_export_playback_log">Izvozi dnevnik predvajanja</string>
+    <string name="ce_export_playback_log_summary">Kar je predvajalnik zabeležil med zadnjim enim ali dvema predvajanjema, za poročilo o napaki. Žetoni so izpuščeni, vendar je v njem naslov vašega strežnika, zato ga pred objavo preberite.</string>
+    <string name="ce_save_playback_log">Shrani dnevnik predvajanja</string>
+    <string name="ce_playback_log_copied">Dnevnik predvajanja je kopiran v odložišče</string>
+    <string name="ce_playback_log_empty">Od zagona aplikacije se ni nič predvajalo</string>
+    <string name="ce_playback_log_saved">Dnevnik predvajanja je shranjen v %1$s</string>
+    <string name="ce_playback_log_save_failed">Dnevnika predvajanja ni bilo mogoče shraniti</string>
 </resources>

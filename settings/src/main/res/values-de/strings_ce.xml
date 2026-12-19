@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Tonspur-Taste</string>
     <string name="ce_tv_button_captions">Untertitel-Taste</string>
     <string name="ce_tv_button_other">Taste %1$s</string>
+    <string name="ce_export_playback_log">Wiedergabeprotokoll exportieren</string>
+    <string name="ce_export_playback_log_summary">Was der Player bei den letzten ein oder zwei Wiedergaben protokolliert hat, für einen Fehlerbericht. Tokens sind entfernt, aber die Adresse deines Servers steht darin, also lies es, bevor du es veröffentlichst.</string>
+    <string name="ce_save_playback_log">Wiedergabeprotokoll speichern</string>
+    <string name="ce_playback_log_copied">Wiedergabeprotokoll in die Zwischenablage kopiert</string>
+    <string name="ce_playback_log_empty">Seit dem Start der App wurde nichts abgespielt</string>
+    <string name="ce_playback_log_saved">Wiedergabeprotokoll unter %1$s gespeichert</string>
+    <string name="ce_playback_log_save_failed">Wiedergabeprotokoll konnte nicht gespeichert werden</string>
 </resources>

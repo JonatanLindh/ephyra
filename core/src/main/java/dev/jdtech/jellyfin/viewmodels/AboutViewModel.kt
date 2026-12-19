@@ -7,6 +7,7 @@ import dev.jdtech.jellyfin.about.AboutInfo
 import dev.jdtech.jellyfin.about.AboutInfoSource
 import dev.jdtech.jellyfin.about.AboutServer
 import dev.jdtech.jellyfin.application.downloads.port.DownloadSettings
+import dev.jdtech.jellyfin.application.log.service.PlaybackLog
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
 import dev.jdtech.jellyfin.application.server.port.StoredServers
@@ -55,6 +56,8 @@ constructor(
     private val storedServers: StoredServers,
     // A Provider, so the repository is only made when the info loads.
     private val account: Provider<CurrentAccount>,
+    /** CE (#961): the lines of the last playbacks, for "Export playback log". */
+    private val playbackLog: PlaybackLog,
     val appVariant: AppVariant,
 ) : ViewModel() {
 
@@ -74,6 +77,45 @@ constructor(
                     target = action.target,
                 )
             }
+            is AboutAction.OnExportPlaybackLog -> {
+                exportPlaybackLog(
+                    appVersion = action.appVersion,
+                    buildType = action.buildType,
+                    target = action.target,
+                )
+            }
+        }
+    }
+
+    /**
+     * CE (#961): the playback log with the app and the device above it. Nothing is kept on disk;
+     * the screen shares, copies or saves the text, as the user picked.
+     */
+    private fun exportPlaybackLog(appVersion: String, buildType: String, target: LogTarget) {
+        viewModelScope.launch {
+            val text =
+                withContext(Dispatchers.Default) {
+                    if (playbackLog.isEmpty()) return@withContext null
+                    val info = _state.value.info ?: aboutInfo.read()
+                    playbackLog.export(
+                        listOf(
+                            "Ephyra $appVersion ($buildType, ${appVariant.name.lowercase()}, " +
+                                "${info.abi}), from ${info.installSource}",
+                            "Device: ${info.device}, Android ${info.androidVersion}",
+                            "Player backend now: ${playerSettings.backend}",
+                            "Tokens and query strings are left out, but the server's address is in it: " +
+                                "read it before you post it.",
+                        ),
+                    )
+                }
+            eventsChannel.send(
+                when {
+                    text == null -> AboutEvent.NoPlaybackLog
+                    target == LogTarget.Share -> AboutEvent.SharePlaybackLog(text)
+                    target == LogTarget.Clipboard -> AboutEvent.CopyPlaybackLog(text)
+                    else -> AboutEvent.SavePlaybackLog(text)
+                },
+            )
         }
     }
 
@@ -168,6 +210,20 @@ sealed interface AboutAction {
         val findroidBuildType: String,
         val target: ExportTarget,
     ) : AboutAction
+
+    /** CE (#961). */
+    data class OnExportPlaybackLog(
+        val appVersion: String,
+        val buildType: String,
+        val target: LogTarget,
+    ) : AboutAction
+}
+
+/** CE (#961): where the playback log goes. The phone shares or copies it, the TV saves it. */
+enum class LogTarget {
+    Share,
+    Clipboard,
+    Save,
 }
 
 enum class ExportTarget {
@@ -181,4 +237,13 @@ sealed interface AboutEvent {
     data class CopyDeviceProfile(val json: String) : AboutEvent
 
     data class ExportFailed(val cause: Throwable) : AboutEvent
+
+    data class SharePlaybackLog(val text: String) : AboutEvent
+
+    data class CopyPlaybackLog(val text: String) : AboutEvent
+
+    data class SavePlaybackLog(val text: String) : AboutEvent
+
+    /** Nothing has played since the app started, so there is no log. */
+    data object NoPlaybackLog : AboutEvent
 }

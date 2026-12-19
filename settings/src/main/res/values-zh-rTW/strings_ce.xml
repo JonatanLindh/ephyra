@@ -258,4 +258,11 @@
     <string name="ce_tv_button_audio_track">音軌按鈕</string>
     <string name="ce_tv_button_captions">字幕按鈕</string>
     <string name="ce_tv_button_other">按鈕 %1$s</string>
+    <string name="ce_export_playback_log">匯出播放紀錄</string>
+    <string name="ce_export_playback_log_summary">播放器在最近一兩次播放中記錄的內容，用於提交錯誤回報。權杖已移除，但其中包含你的伺服器位址，發布前請先檢查。</string>
+    <string name="ce_save_playback_log">儲存播放紀錄</string>
+    <string name="ce_playback_log_copied">播放紀錄已複製到剪貼簿</string>
+    <string name="ce_playback_log_empty">應用程式啟動後尚未播放任何內容</string>
+    <string name="ce_playback_log_saved">播放紀錄已儲存到 %1$s。</string>
+    <string name="ce_playback_log_save_failed">無法儲存播放紀錄</string>
 </resources>

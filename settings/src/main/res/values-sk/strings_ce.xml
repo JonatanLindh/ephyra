@@ -264,4 +264,11 @@
     <string name="ce_tv_button_audio_track">Tlačidlo zvukovej stopy</string>
     <string name="ce_tv_button_captions">Tlačidlo titulkov</string>
     <string name="ce_tv_button_other">Tlačidlo %1$s</string>
+    <string name="ce_export_playback_log">Exportovať záznam prehrávania</string>
+    <string name="ce_export_playback_log_summary">Čo prehrávač zaznamenal počas posledného jedného či dvoch prehrávaní, pre hlásenie chyby. Tokeny sú vynechané, ale adresa vášho servera v ňom je, preto si ho pred zverejnením prečítajte.</string>
+    <string name="ce_save_playback_log">Uložiť záznam prehrávania</string>
+    <string name="ce_playback_log_copied">Záznam prehrávania bol skopírovaný do schránky</string>
+    <string name="ce_playback_log_empty">Od spustenia aplikácie sa nič neprehrávalo</string>
+    <string name="ce_playback_log_saved">Záznam prehrávania bol uložený do %1$s</string>
+    <string name="ce_playback_log_save_failed">Záznam prehrávania sa nepodarilo uložiť</string>
 </resources>

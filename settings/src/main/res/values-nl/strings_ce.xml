@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Audiospoorknop</string>
     <string name="ce_tv_button_captions">Ondertitelingsknop</string>
     <string name="ce_tv_button_other">Knop %1$s</string>
+    <string name="ce_export_playback_log">Afspeellog exporteren</string>
+    <string name="ce_export_playback_log_summary">Wat de speler bij de laatste een of twee keer afspelen heeft gelogd, voor een bugmelding. Tokens zijn weggelaten, maar het adres van je server staat erin, dus lees het na voordat je het plaatst.</string>
+    <string name="ce_save_playback_log">Afspeellog opslaan</string>
+    <string name="ce_playback_log_copied">Afspeellog naar klembord gekopieerd</string>
+    <string name="ce_playback_log_empty">Er is niets afgespeeld sinds de app is gestart</string>
+    <string name="ce_playback_log_saved">Afspeellog opgeslagen in %1$s</string>
+    <string name="ce_playback_log_save_failed">Kan het afspeellog niet opslaan</string>
 </resources>

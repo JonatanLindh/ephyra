@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Hangsáv gomb</string>
     <string name="ce_tv_button_captions">Felirat gomb</string>
     <string name="ce_tv_button_other">%1$s gomb</string>
+    <string name="ce_export_playback_log">Lejátszási napló exportálása</string>
+    <string name="ce_export_playback_log_summary">Amit a lejátszó az utolsó egy-két lejátszás során naplózott, hibajelentéshez. A tokenek kimaradnak, de a szervered címe benne van, ezért közzététel előtt olvasd el.</string>
+    <string name="ce_save_playback_log">Lejátszási napló mentése</string>
+    <string name="ce_playback_log_copied">Lejátszási napló a vágólapra másolva</string>
+    <string name="ce_playback_log_empty">Az alkalmazás indítása óta semmi sem lett lejátszva</string>
+    <string name="ce_playback_log_saved">Lejátszási napló mentve ide: %1$s</string>
+    <string name="ce_playback_log_save_failed">Nem sikerült menteni a lejátszási naplót</string>
 </resources>

@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">ऑडियो ट्रैक बटन</string>
     <string name="ce_tv_button_captions">सबटाइटल बटन</string>
     <string name="ce_tv_button_other">बटन %1$s</string>
+    <string name="ce_export_playback_log">प्लेबैक लॉग निर्यात करें</string>
+    <string name="ce_export_playback_log_summary">पिछले एक या दो प्लेबैक के दौरान प्लेयर ने जो लॉग किया, बग रिपोर्ट के लिए। टोकन हटा दिए गए हैं, लेकिन आपके सर्वर का पता इसमें है, इसलिए पोस्ट करने से पहले इसे पढ़ लें।</string>
+    <string name="ce_save_playback_log">प्लेबैक लॉग सहेजें</string>
+    <string name="ce_playback_log_copied">प्लेबैक लॉग क्लिपबोर्ड पर कॉपी किया गया</string>
+    <string name="ce_playback_log_empty">ऐप शुरू होने के बाद से कुछ भी नहीं चला</string>
+    <string name="ce_playback_log_saved">प्लेबैक लॉग %1$s में सहेजा गया</string>
+    <string name="ce_playback_log_save_failed">प्लेबैक लॉग सहेजा नहीं जा सका</string>
 </resources>

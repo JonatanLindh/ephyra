@@ -264,4 +264,11 @@
     <string name="ce_tv_button_audio_track">Przycisk ścieżki dźwiękowej</string>
     <string name="ce_tv_button_captions">Przycisk napisów</string>
     <string name="ce_tv_button_other">Przycisk %1$s</string>
+    <string name="ce_export_playback_log">Eksportuj dziennik odtwarzania</string>
+    <string name="ce_export_playback_log_summary">To, co odtwarzacz zapisał podczas ostatniego jednego lub dwóch odtworzeń, do zgłoszenia błędu. Tokeny są pominięte, ale adres Twojego serwera jest w nim zawarty, więc przeczytaj go przed opublikowaniem.</string>
+    <string name="ce_save_playback_log">Zapisz dziennik odtwarzania</string>
+    <string name="ce_playback_log_copied">Skopiowano dziennik odtwarzania do schowka</string>
+    <string name="ce_playback_log_empty">Od uruchomienia aplikacji nic nie zostało odtworzone</string>
+    <string name="ce_playback_log_saved">Zapisano dziennik odtwarzania w %1$s</string>
+    <string name="ce_playback_log_save_failed">Nie można zapisać dziennika odtwarzania</string>
 </resources>

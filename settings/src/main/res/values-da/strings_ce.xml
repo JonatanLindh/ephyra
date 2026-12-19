@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Lydsporsknap</string>
     <string name="ce_tv_button_captions">Undertekstknap</string>
     <string name="ce_tv_button_other">Knap %1$s</string>
+    <string name="ce_export_playback_log">Eksportér afspilningslog</string>
+    <string name="ce_export_playback_log_summary">Det, afspilleren loggede under de seneste en eller to afspilninger, til en fejlrapport. Tokens er udeladt, men din servers adresse står i den, så læs den, før du deler den.</string>
+    <string name="ce_save_playback_log">Gem afspilningslog</string>
+    <string name="ce_playback_log_copied">Afspilningslog kopieret til udklipsholderen</string>
+    <string name="ce_playback_log_empty">Intet er blevet afspillet, siden appen startede</string>
+    <string name="ce_playback_log_saved">Afspilningslog gemt i %1$s</string>
+    <string name="ce_playback_log_save_failed">Afspilningsloggen kunne ikke gemmes</string>
 </resources>

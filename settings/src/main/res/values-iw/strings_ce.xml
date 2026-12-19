@@ -262,4 +262,11 @@
     <string name="ce_tv_button_audio_track">כפתור רצועת שמע</string>
     <string name="ce_tv_button_captions">כפתור כתוביות</string>
     <string name="ce_tv_button_other">כפתור %1$s</string>
+    <string name="ce_export_playback_log">ייצוא יומן ההפעלה</string>
+    <string name="ce_export_playback_log_summary">מה שהנגן רשם במהלך ההפעלה האחרונה או שתי האחרונות, לדיווח על באג. האסימונים הושמטו, אבל כתובת השרת שלך מופיעה בו, אז כדאי לקרוא אותו לפני הפרסום.</string>
+    <string name="ce_save_playback_log">שמירת יומן ההפעלה</string>
+    <string name="ce_playback_log_copied">יומן ההפעלה הועתק ללוח</string>
+    <string name="ce_playback_log_empty">לא הופעל דבר מאז שהאפליקציה הופעלה</string>
+    <string name="ce_playback_log_saved">יומן ההפעלה נשמר ב־%1$s</string>
+    <string name="ce_playback_log_save_failed">לא ניתן לשמור את יומן ההפעלה</string>
 </resources>

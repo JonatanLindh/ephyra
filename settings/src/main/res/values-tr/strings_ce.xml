@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Ses parçası düğmesi</string>
     <string name="ce_tv_button_captions">Altyazı düğmesi</string>
     <string name="ce_tv_button_other">Düğme %1$s</string>
+    <string name="ce_export_playback_log">Oynatma günlüğünü dışa aktar</string>
+    <string name="ce_export_playback_log_summary">Oynatıcının son bir iki oynatmada kaydettikleri, hata raporu için. Belirteçler çıkarıldı ama sunucunuzun adresi içinde, bu yüzden paylaşmadan önce okuyun.</string>
+    <string name="ce_save_playback_log">Oynatma günlüğünü kaydet</string>
+    <string name="ce_playback_log_copied">Oynatma günlüğü panoya kopyalandı</string>
+    <string name="ce_playback_log_empty">Uygulama başladığından beri hiçbir şey oynatılmadı</string>
+    <string name="ce_playback_log_saved">Oynatma günlüğü %1$s konumuna kaydedildi</string>
+    <string name="ce_playback_log_save_failed">Oynatma günlüğü kaydedilemedi</string>
 </resources>

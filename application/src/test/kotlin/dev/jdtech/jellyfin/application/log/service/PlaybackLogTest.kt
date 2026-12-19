@@ -1,0 +1,171 @@
+package dev.jdtech.jellyfin.application.log.service
+
+import java.io.IOException
+import java.time.ZoneOffset
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test
+
+class PlaybackLogTest {
+
+    private var clock = 0L
+
+    private fun log(headLines: Int = 100, tailLines: Int = 300, maxLineLength: Int = 400) =
+        PlaybackLog(
+            now = { clock },
+            afterEndMs = 5_000,
+            zone = ZoneOffset.UTC,
+            headLines = headLines,
+            tailLines = tailLines,
+            maxLineLength = maxLineLength,
+        )
+
+    @Test
+    fun `nothing is kept while no playback is open`() {
+        val log = log()
+        log.record('D', null, "before")
+        assertFalse(log.isRecording)
+        assertTrue(log.isEmpty())
+        assertNull(log.export(listOf("Ephyra")))
+
+        log.begin(listOf("Player: mpv"))
+        log.end()
+        clock = 60_000
+        log.record('D', null, "after")
+        val text = assertNotNull(log.export(listOf("Ephyra")))
+        assertFalse("before" in text)
+        assertFalse("after" in text)
+        assertTrue("Player: mpv" in text)
+    }
+
+    @Test
+    fun `lines are kept for a while after the end, for the stop report`() {
+        val log = log()
+        log.begin(emptyList())
+        clock = 10_000
+        log.end()
+        clock = 14_999
+        assertTrue(log.isRecording)
+        log.record('D', null, "Sending stop")
+        clock = 15_000
+        assertFalse(log.isRecording)
+        log.record('D', null, "much later")
+
+        val text = assertNotNull(log.export(emptyList()))
+        assertTrue("Sending stop" in text)
+        assertFalse("much later" in text)
+    }
+
+    @Test
+    fun `the export has the header, each attempt and its lines with time and level`() {
+        val log = log()
+        clock = 3_723_004L // 01:02:03.004
+        log.begin(listOf("Player: exoplayer"))
+        log.record('W', "mpv", "error ffmpeg: Stream ends prematurely")
+        log.end()
+
+        val text = assertNotNull(log.export(listOf("Ephyra 3.0.0")))
+        val lines = text.lines()
+        assertEquals("Ephyra 3.0.0", lines.first())
+        assertTrue(
+            "== Playback 1 of 1: 1970-01-01 01:02:03 to 01:02:03.004 ==" in lines,
+            text,
+        )
+        assertTrue("01:02:03.004 W mpv: error ffmpeg: Stream ends prematurely" in lines, text)
+    }
+
+    @Test
+    fun `each attempt starts with the attempt header, read when it begins`() {
+        var network = "online"
+        val log = PlaybackLog(now = { clock }, attemptHeader = { listOf("Network: $network") })
+        log.begin(listOf("Item: Movie 1"))
+        network = "offline"
+        log.begin(listOf("Item: Movie 2"))
+
+        val text = assertNotNull(log.export(emptyList()))
+        val headers = text.lines().filter { it.startsWith("Network:") || it.startsWith("Item:") }
+        assertEquals(
+            listOf("Network: online", "Item: Movie 1", "Network: offline", "Item: Movie 2"),
+            headers,
+        )
+    }
+
+    @Test
+    fun `only the last two attempts are kept`() {
+        val log = log()
+        for (n in 1..3) {
+            log.begin(listOf("Attempt $n"))
+            log.record('I', null, "line of $n")
+        }
+        val text = assertNotNull(log.export(emptyList()))
+        assertFalse("line of 1" in text)
+        assertTrue("line of 2" in text)
+        assertTrue("line of 3" in text)
+        assertTrue("== Playback 2 of 2:" in text)
+        assertTrue("still open ==" in text)
+    }
+
+    @Test
+    fun `a long attempt keeps its start and its end and counts what was left out`() {
+        val log = log(headLines = 2, tailLines = 3)
+        log.begin(emptyList())
+        for (n in 1..10) log.record('D', null, "line $n")
+
+        val text = assertNotNull(log.export(emptyList()))
+        val kept = text.lines().filter { " D line " in it }.map { it.substringAfter(" D ") }
+        assertEquals(listOf("line 1", "line 2", "line 8", "line 9", "line 10"), kept)
+        assertTrue("… 5 lines left out …" in text)
+    }
+
+    @Test
+    fun `an error adds its causes`() {
+        val log = log()
+        log.begin(emptyList())
+        val error = IllegalStateException("Source error", IOException("Connection reset"))
+        log.record('E', null, "Player error: ERROR_CODE_IO_UNSPECIFIED", error)
+
+        val text = assertNotNull(log.export(emptyList()))
+        assertTrue("E Player error: ERROR_CODE_IO_UNSPECIFIED" in text)
+        assertTrue("    java.lang.IllegalStateException: Source error at " in text, text)
+        assertTrue("    Caused by: java.io.IOException: Connection reset at " in text, text)
+    }
+
+    @Test
+    fun `long lines are cut`() {
+        val log = log(maxLineLength = 10)
+        log.begin(emptyList())
+        log.record('D', null, "x".repeat(50))
+        val text = assertNotNull(log.export(emptyList()))
+        assertTrue("x".repeat(10) + "…" in text)
+        assertFalse("x".repeat(11) in text)
+    }
+
+    @Test
+    fun `tokens and query strings never reach the log`() {
+        val cases =
+            mapOf(
+                "Opening https://jf.example.com/Videos/1/stream.mkv?static=true&api_key=abc123" to
+                    "Opening https://jf.example.com/Videos/1/stream.mkv?…",
+                "http://10.0.2.2:8096/videos/1/master.m3u8?MediaSourceId=2&ApiKey=abc123 failed" to
+                    "http://10.0.2.2:8096/videos/1/master.m3u8?… failed",
+                "api_key=abc123" to "api_key=…",
+                "header X-Emby-Token: abc123" to "header X-Emby-Token: …",
+                "MediaBrowser Client=\"Ephyra\", Token=\"abc123\"" to
+                    "MediaBrowser Client=\"Ephyra\", Token=\"…\"",
+                "Authorization: MediaBrowser Token=\"abc123\", Client=\"Ephyra\"" to
+                    "Authorization: …",
+                "access_token: abc123" to "access_token: …",
+                "no secret here, http://host:8096/web/" to "no secret here, http://host:8096/web/",
+            )
+        for ((line, expected) in cases) assertEquals(expected, PlaybackLog.redact(line))
+
+        val log = log()
+        log.begin(listOf("Item: https://host/x?api_key=abc123"))
+        log.record('E', null, "failed", IOException("GET https://host/a?api_key=abc123"))
+        val text = assertNotNull(log.export(listOf("token=abc123")))
+        assertFalse("abc123" in text, text)
+    }
+}

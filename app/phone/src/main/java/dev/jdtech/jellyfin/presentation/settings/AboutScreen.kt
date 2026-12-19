@@ -72,6 +72,7 @@ import dev.jdtech.jellyfin.viewmodels.AboutEvent
 import dev.jdtech.jellyfin.viewmodels.AboutState
 import dev.jdtech.jellyfin.viewmodels.AboutViewModel
 import dev.jdtech.jellyfin.viewmodels.ExportTarget
+import dev.jdtech.jellyfin.viewmodels.LogTarget
 import timber.log.Timber
 
 private const val REPOSITORY_URL = "https://github.com/midasvo/ephyra"
@@ -99,6 +100,27 @@ fun AboutScreen(
                     )
                     .show()
             }
+            is AboutEvent.SharePlaybackLog -> sharePlaybackLog(context, event.text)
+            is AboutEvent.CopyPlaybackLog -> {
+                val clipboard =
+                    context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                clipboard?.setPrimaryClip(ClipData.newPlainText("Ephyra playback log", event.text))
+                Toast.makeText(
+                        context,
+                        context.getString(SettingsR.string.ce_playback_log_copied),
+                        Toast.LENGTH_SHORT,
+                    )
+                    .show()
+            }
+            // The phone shares or copies it; saving is the TV's.
+            is AboutEvent.SavePlaybackLog -> sharePlaybackLog(context, event.text)
+            AboutEvent.NoPlaybackLog ->
+                Toast.makeText(
+                        context,
+                        context.getString(SettingsR.string.ce_playback_log_empty),
+                        Toast.LENGTH_SHORT,
+                    )
+                    .show()
             is AboutEvent.ExportFailed -> {
                 Timber.e(event.cause, "Failed to build device capability report")
                 Toast.makeText(
@@ -133,6 +155,24 @@ fun AboutScreen(
                 ),
             )
         },
+        onSharePlaybackLog = {
+            viewModel.onAction(
+                AboutAction.OnExportPlaybackLog(
+                    appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    buildType = BuildConfig.BUILD_TYPE,
+                    target = LogTarget.Share,
+                ),
+            )
+        },
+        onCopyPlaybackLog = {
+            viewModel.onAction(
+                AboutAction.OnExportPlaybackLog(
+                    appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    buildType = BuildConfig.BUILD_TYPE,
+                    target = LogTarget.Clipboard,
+                ),
+            )
+        },
     )
 }
 
@@ -148,6 +188,8 @@ private fun AboutScreenLayout(
     onLicensesClick: () -> Unit,
     onShareDeviceProfile: () -> Unit,
     onCopyDeviceProfile: () -> Unit,
+    onSharePlaybackLog: () -> Unit,
+    onCopyPlaybackLog: () -> Unit,
 ) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -241,6 +283,7 @@ private fun AboutScreenLayout(
                         onCopy = onCopyDeviceProfile,
                     )
                 }
+                item { PlaybackLogCard(onShare = onSharePlaybackLog, onCopy = onCopyPlaybackLog) }
             }
         }
     }
@@ -434,6 +477,46 @@ private fun DeviceProfileCard(isExporting: Boolean, onShare: () -> Unit, onCopy:
     }
 }
 
+/** CE (#961): the log of the last playbacks, for a bug report. */
+@Composable
+private fun PlaybackLogCard(onShare: () -> Unit, onCopy: () -> Unit) {
+    AboutCard {
+        Column(modifier = Modifier.padding(MaterialTheme.spacings.medium)) {
+            Text(
+                text = stringResource(SettingsR.string.ce_export_playback_log),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(Modifier.height(MaterialTheme.spacings.extraSmall))
+            Text(
+                text = stringResource(SettingsR.string.ce_export_playback_log_summary),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(MaterialTheme.spacings.small))
+            Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.small)) {
+                FilledTonalButton(onClick = onShare) { Text(stringResource(CoreR.string.share)) }
+                OutlinedButton(onClick = onCopy) {
+                    Text(stringResource(SettingsR.string.export_device_profile_copy))
+                }
+            }
+        }
+    }
+}
+
+private fun sharePlaybackLog(context: Context, text: String) {
+    val sendIntent =
+        Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "Ephyra playback log")
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+    try {
+        context.startActivity(Intent.createChooser(sendIntent, null))
+    } catch (e: Exception) {
+        Timber.e(e, "Failed to launch share intent for the playback log")
+    }
+}
+
 private fun shareJson(context: Context, json: String) {
     val sendIntent =
         Intent(Intent.ACTION_SEND).apply {
@@ -495,6 +578,8 @@ private fun AboutScreenLayoutPreview() {
             onLicensesClick = {},
             onShareDeviceProfile = {},
             onCopyDeviceProfile = {},
+            onSharePlaybackLog = {},
+            onCopyPlaybackLog = {},
         )
     }
 }

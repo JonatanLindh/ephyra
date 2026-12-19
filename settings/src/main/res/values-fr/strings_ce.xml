@@ -260,4 +260,11 @@
     <string name="ce_tv_button_audio_track">Bouton piste audio</string>
     <string name="ce_tv_button_captions">Bouton sous-titres</string>
     <string name="ce_tv_button_other">Bouton %1$s</string>
+    <string name="ce_export_playback_log">Exporter le journal de lecture</string>
+    <string name="ce_export_playback_log_summary">Ce que le lecteur a consigné lors des une ou deux dernières lectures, pour un rapport de bug. Les jetons sont retirés, mais l\'adresse de votre serveur y figure : relisez-le avant de le publier.</string>
+    <string name="ce_save_playback_log">Enregistrer le journal de lecture</string>
+    <string name="ce_playback_log_copied">Journal de lecture copié dans le presse-papiers</string>
+    <string name="ce_playback_log_empty">Rien n\'a été lu depuis le démarrage de l\'application</string>
+    <string name="ce_playback_log_saved">Journal de lecture enregistré dans %1$s</string>
+    <string name="ce_playback_log_save_failed">Impossible d\'enregistrer le journal de lecture</string>
 </resources>
