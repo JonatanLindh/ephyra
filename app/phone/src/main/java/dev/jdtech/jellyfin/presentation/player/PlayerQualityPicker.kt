@@ -2,6 +2,7 @@ package dev.jdtech.jellyfin.presentation.player
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.MutableTransitionState
@@ -120,7 +121,10 @@ private fun AnimatedVisibilityScope.QualityPickerContent(
     val initialFocus = remember { FocusRequester() }
     val focusIndex = VideoQualities.bitrates.indexOf(selectedBitrate).coerceAtLeast(0)
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = focusIndex)
-    LaunchedEffect(Unit) {
+    // Again when the picker opens during its exit animation, which keeps this content.
+    val opening = transition.targetState == EnterExitState.Visible
+    LaunchedEffect(opening) {
+        if (!opening) return@LaunchedEffect
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.any { it.index == focusIndex } }
             .first { it }
         initialFocus.requestFocus()

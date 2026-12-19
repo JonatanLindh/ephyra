@@ -33,6 +33,7 @@ import android.widget.ImageView
 import android.widget.Space
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.compose.animation.core.MutableTransitionState
@@ -668,6 +669,9 @@ class PlayerActivity : BasePlayerActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // #1221: the player is dark in light mode too, as PlayerTheme is, so its Material dialogs
+        // and the seekbar take the dark colours (the wallpaper's, with dynamic colours on).
+        delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES
         super.onCreate(savedInstanceState)
 
         // Without an item the media notification brought us back to a session that is still
@@ -1173,8 +1177,11 @@ class PlayerActivity : BasePlayerActivity() {
                                 selectedBitrate = viewModel.maxBitrate,
                                 nowPlaying = viewModel::nowPlaying,
                                 onSelect = { bitrate ->
-                                    viewModel.selectMaxBitrate(bitrate)
-                                    dismissQualityPicker()
+                                    // A tap during the exit animation changes nothing.
+                                    if (qualityPickerOpen) {
+                                        viewModel.selectMaxBitrate(bitrate)
+                                        dismissQualityPicker()
+                                    }
                                 },
                                 onDismiss = { dismissQualityPicker() },
                             )
