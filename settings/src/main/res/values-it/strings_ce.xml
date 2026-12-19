@@ -229,4 +229,24 @@
     <string name="ce_pref_player_quality_mobile">Su dati mobili</string>
     <string name="ce_pref_player_quality_mobile_summary">Dati mobili e altre reti a consumo, come l\'hotspot di un telefono o una rete impostata come a consumo. I file sotto il limite vengono riprodotti senza modifiche quando il dispositivo li supporta</string>
     <string name="ce_pref_player_quality_original">Qualità originale</string>
+    <string name="ce_pref_player_tv_buttons">Tasti del telecomando</string>
+    <string name="ce_pref_player_tv_button_next_audio">Traccia audio successiva</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Sottotitoli successivi</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Sottotitoli sì o no</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Menu audio</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Menu sottotitoli</string>
+    <string name="ce_pref_player_tv_button_summary">Premi OK, poi il tasto del telecomando che deve fare questo durante la riproduzione. Non si possono usare le frecce, OK, Indietro e i tasti multimediali.</string>
+    <string name="ce_tv_button_press">Premi un tasto del telecomando</string>
+    <string name="ce_tv_button_reserved">Il lettore usa già questo tasto. Premine un altro.</string>
+    <string name="ce_tv_button_in_use">%1$s fa già «%2$s». Premilo di nuovo per usarlo qui.</string>
+    <string name="ce_tv_button_clear">Cancella</string>
+    <string name="ce_tv_button_red">Tasto rosso</string>
+    <string name="ce_tv_button_green">Tasto verde</string>
+    <string name="ce_tv_button_yellow">Tasto giallo</string>
+    <string name="ce_tv_button_blue">Tasto blu</string>
+    <string name="ce_tv_button_channel_up">Canale successivo</string>
+    <string name="ce_tv_button_channel_down">Canale precedente</string>
+    <string name="ce_tv_button_audio_track">Tasto traccia audio</string>
+    <string name="ce_tv_button_captions">Tasto sottotitoli</string>
+    <string name="ce_tv_button_other">Tasto %1$s</string>
 </resources>

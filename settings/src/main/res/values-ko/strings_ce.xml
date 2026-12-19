@@ -227,4 +227,24 @@
     <string name="ce_pref_player_quality_mobile">모바일 데이터 사용 시</string>
     <string name="ce_pref_player_quality_mobile_summary">모바일 데이터 등 데이터 전송량 제한 네트워크입니다. 휴대전화 핫스팟이나 데이터 전송량 제한으로 표시된 네트워크도 포함됩니다. 제한 이하의 파일은 기기가 지원하는 경우 변경 없이 재생됩니다</string>
     <string name="ce_pref_player_quality_original">원본 화질</string>
+    <string name="ce_pref_player_tv_buttons">리모컨 버튼</string>
+    <string name="ce_pref_player_tv_button_next_audio">다음 오디오 트랙</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">다음 자막</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">자막 켜기/끄기</string>
+    <string name="ce_pref_player_tv_button_audio_menu">오디오 메뉴</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">자막 메뉴</string>
+    <string name="ce_pref_player_tv_button_summary">OK를 누른 다음, 재생 중에 이 동작을 할 리모컨 버튼을 누르세요. 방향키, OK, 뒤로, 미디어 키는 사용할 수 없습니다.</string>
+    <string name="ce_tv_button_press">리모컨 버튼을 누르세요</string>
+    <string name="ce_tv_button_reserved">플레이어가 이미 이 버튼을 사용합니다. 다른 버튼을 누르세요.</string>
+    <string name="ce_tv_button_in_use">%1$s 버튼은 이미 \"%2$s\"에 쓰입니다. 여기에 쓰려면 한 번 더 누르세요.</string>
+    <string name="ce_tv_button_clear">지우기</string>
+    <string name="ce_tv_button_red">빨간 버튼</string>
+    <string name="ce_tv_button_green">초록 버튼</string>
+    <string name="ce_tv_button_yellow">노란 버튼</string>
+    <string name="ce_tv_button_blue">파란 버튼</string>
+    <string name="ce_tv_button_channel_up">채널 위</string>
+    <string name="ce_tv_button_channel_down">채널 아래</string>
+    <string name="ce_tv_button_audio_track">오디오 트랙 버튼</string>
+    <string name="ce_tv_button_captions">자막 버튼</string>
+    <string name="ce_tv_button_other">버튼 %1$s</string>
 </resources>

@@ -229,4 +229,24 @@
     <string name="ce_pref_player_quality_mobile">På mobildata</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobildata og andre forbruksmålte nettverk, til dømes tilgangspunktet på ein telefon eller eit nettverk merkt som forbruksmålt. Filer under grensa blir spelte av uendra når eininga di støttar dei</string>
     <string name="ce_pref_player_quality_original">Original kvalitet</string>
+    <string name="ce_pref_player_tv_buttons">Knappar på fjernkontrollen</string>
+    <string name="ce_pref_player_tv_button_next_audio">Neste lydspor</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">Neste teksting</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">Teksting på eller av</string>
+    <string name="ce_pref_player_tv_button_audio_menu">Lydmeny</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">Tekstingsmeny</string>
+    <string name="ce_pref_player_tv_button_summary">Trykk OK og så knappen på fjernkontrollen som skal gjere dette under avspeling. Piltastane, OK, Tilbake og medietastane kan ikkje brukast.</string>
+    <string name="ce_tv_button_press">Trykk på ein knapp på fjernkontrollen</string>
+    <string name="ce_tv_button_reserved">Spelaren brukar alt denne knappen. Trykk på ein annan.</string>
+    <string name="ce_tv_button_in_use">%1$s gjer alt «%2$s». Trykk på han igjen for å bruke han her i staden.</string>
+    <string name="ce_tv_button_clear">Tøm</string>
+    <string name="ce_tv_button_red">Raud knapp</string>
+    <string name="ce_tv_button_green">Grøn knapp</string>
+    <string name="ce_tv_button_yellow">Gul knapp</string>
+    <string name="ce_tv_button_blue">Blå knapp</string>
+    <string name="ce_tv_button_channel_up">Neste kanal</string>
+    <string name="ce_tv_button_channel_down">Førre kanal</string>
+    <string name="ce_tv_button_audio_track">Lydsporknapp</string>
+    <string name="ce_tv_button_captions">Tekstingsknapp</string>
+    <string name="ce_tv_button_other">Knapp %1$s</string>
 </resources>
