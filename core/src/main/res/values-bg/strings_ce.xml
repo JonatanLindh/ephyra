@@ -118,7 +118,7 @@
     <string name="ce_cast_disconnected_from">Връзката с %1$s е прекъсната</string>
     <string name="ce_cast_starting_on">Стартиране на %1$s…</string>
     <string name="ce_cast_pick_something">Изберете какво да пуснете</string>
-    <string name="ce_cast_nothing_playing_hint">Нищо не се възпроизвежда. Натиснете „Пускане“ на филм или епизод, за да го гледате на %1$s.</string>
+    <string name="ce_cast_nothing_playing_hint">Нищо не се възпроизвежда. Натиснете „Пусни“ на филм или епизод, за да го гледате на %1$s.</string>
     <string name="ce_cast_playback_failed">Неуспешно възпроизвеждане на %1$s</string>
     <string name="ce_cast_finished">Край</string>
     <string name="ce_cast_play_again">Пускане отново</string>

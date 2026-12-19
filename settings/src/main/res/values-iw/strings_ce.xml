@@ -211,7 +211,7 @@
     <string name="ce_pref_home_episode_images">שימוש בתמונות של פרקים</string>
     <string name="ce_pref_home_episode_images_summary">הצגת תמונת הפרק במקום תמונת הסדרה ב\"המשך צפייה\" וב\"הבא בתור\"</string>
     <string name="ce_pref_cast_group">Chromecast</string>
-    <string name="ce_pref_cast_enabled">הפעלה בטלוויזיה (Cast)</string>
+    <string name="ce_pref_cast_enabled">העברה לטלוויזיה (Cast)</string>
     <string name="ce_pref_cast_enabled_summary">הצגת לחצן ה-Cast וחיפוש מכשירי Chromecast ברשת שלך</string>
     <string name="ce_pref_cast_max_bitrate">קצב סיביות מרבי</string>
     <string name="ce_pref_cast_max_bitrate_summary">בזמן ההעברה לטלוויזיה השרת מוריד את האיכות של כל מה שמעל הקצב הזה</string>

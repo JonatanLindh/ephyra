@@ -110,7 +110,7 @@
         <item quantity="few">Neuspešno: %d</item>
         <item quantity="other">Neuspešno: %d</item>
     </plurals>
-    <string name="ce_cast_sheet_title">Predvajaj v napravi</string>
+    <string name="ce_cast_sheet_title">Predvajaj na napravi</string>
     <string name="ce_cast_searching">Iskanje naprav…</string>
     <string name="ce_cast_wifi_hint">Preveri, ali je televizor vklopljen in v istem omrežju Wi-Fi kot ta naprava.</string>
     <string name="ce_cast_none_found">Ni najdenih naprav</string>
@@ -124,10 +124,10 @@
     <string name="ce_cast_reconnecting_to">Ponovno povezovanje z napravo %1$s…</string>
     <string name="ce_cast_disconnect">Prekini povezavo</string>
     <string name="ce_cast_disconnected_from">Povezava z napravo %1$s je prekinjena</string>
-    <string name="ce_cast_starting_on">Začenjanje v napravi %1$s…</string>
+    <string name="ce_cast_starting_on">Začenjanje na napravi %1$s…</string>
     <string name="ce_cast_pick_something">Izberi, kaj želiš predvajati</string>
-    <string name="ce_cast_nothing_playing_hint">Nič se ne predvaja. Pritisni Predvajaj pri filmu ali epizodi, da si ga ogledaš v napravi %1$s.</string>
-    <string name="ce_cast_playback_failed">Tega ni bilo mogoče predvajati v napravi %1$s</string>
+    <string name="ce_cast_nothing_playing_hint">Nič se ne predvaja. Pritisni Predvajaj pri filmu ali epizodi, da si ga ogledaš na napravi %1$s.</string>
+    <string name="ce_cast_playback_failed">Tega ni bilo mogoče predvajati na napravi %1$s</string>
     <string name="ce_cast_finished">Končano</string>
     <string name="ce_cast_play_again">Predvajaj znova</string>
     <string name="ce_cast_pause">Premor</string>
