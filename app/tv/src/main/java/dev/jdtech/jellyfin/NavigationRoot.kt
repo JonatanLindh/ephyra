@@ -35,12 +35,7 @@ import dev.jdtech.jellyfin.ce.presentation.settings.about.LicenseScreen
 import dev.jdtech.jellyfin.ce.presentation.settings.about.LicensesScreen
 import dev.jdtech.jellyfin.ce.watchnext.WatchNextItemType
 import dev.jdtech.jellyfin.ce.watchnext.WatchNextLink
-import dev.jdtech.jellyfin.domain.catalog.model.BoxSet
-import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.ItemKind
-import dev.jdtech.jellyfin.domain.catalog.model.Movie
-import dev.jdtech.jellyfin.domain.catalog.model.Season
-import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.toItemId
@@ -188,16 +183,6 @@ private fun episodePlayerAction(
         )
     }
 
-/** CE (#332): the page of a movie, show or collection picked from a row on a detail page. */
-private fun navigateToDetail(navigate: (NavKey) -> Unit, item: Item) {
-    when (item) {
-        is Movie -> navigate(MovieRoute(item.id))
-        is Show -> navigate(ShowRoute(item.id))
-        is BoxSet -> navigate(CollectionRoute(collectionId = item.id, collectionName = item.name))
-        else -> Unit
-    }
-}
-
 /** The item page and the player, resuming, for a Watch Next program (#138). */
 private fun watchNextRoutes(link: WatchNextLink): List<NavKey> =
     when (link.itemType) {
@@ -303,19 +288,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
                         ),
                     )
                 },
-            navigateToMovie = resumedAction { itemId -> navigate(MovieRoute(itemId)) },
-            navigateToShow = resumedAction { itemId -> navigate(ShowRoute(itemId)) },
-            navigateToEpisode =
-                resumedAction { episodeId -> navigate(EpisodeRoute(episodeId = episodeId)) },
-            navigateToCollection =
-                resumedAction { collectionId, collectionName ->
-                    navigate(
-                        CollectionRoute(
-                            collectionId = collectionId,
-                            collectionName = collectionName,
-                        ),
-                    )
-                },
+            navigateToItem = resumedAction { item -> itemRoute(item)?.let(navigate) },
         )
     }
     // CE screens (ADR 0001): library, show and season use the versions in ce/presentation/film.
@@ -334,27 +307,14 @@ private fun EntryProviderScope<NavKey>.tvEntries(
                         ),
                     )
                 },
-            navigateToMovie = resumedAction { itemId -> navigate(MovieRoute(itemId)) },
-            navigateToShow = resumedAction { itemId -> navigate(ShowRoute(itemId)) },
-            navigateToCollection =
-                resumedAction { collectionId, collectionName ->
-                    navigate(
-                        CollectionRoute(
-                            collectionId = collectionId,
-                            collectionName = collectionName,
-                        ),
-                    )
-                },
+            navigateToItem = resumedAction { item -> itemRoute(item)?.let(navigate) },
         )
     }
     entry<CollectionRoute> { key ->
         CollectionScreen(
             collectionId = key.collectionId,
             collectionName = key.collectionName,
-            navigateToMovie = resumedAction { itemId -> navigate(MovieRoute(itemId)) },
-            navigateToShow = resumedAction { itemId -> navigate(ShowRoute(itemId)) },
-            navigateToEpisode =
-                resumedAction { episodeId -> navigate(EpisodeRoute(episodeId = episodeId)) },
+            navigateToItem = resumedAction { item -> itemRoute(item)?.let(navigate) },
         )
     }
     entry<MovieRoute> { key ->
@@ -375,20 +335,13 @@ private fun EntryProviderScope<NavKey>.tvEntries(
             navigateToPerson =
                 resumedAction { personId -> navigate(PersonRoute(personId = personId)) },
             // CE (#332): a collection the movie is in, or one of "More like this".
-            navigateToItem = resumedAction { item -> navigateToDetail(navigate, item) },
+            navigateToItem = resumedAction { item -> itemRoute(item)?.let(navigate) },
         )
     }
     entry<ShowRoute> { key ->
         ShowScreen(
             showId = key.itemId,
-            navigateToItem =
-                resumedAction { item ->
-                    when (item) {
-                        is Season ->
-                            navigate(SeasonRoute(seasonId = item.id, seriesId = item.seriesId))
-                        else -> navigateToDetail(navigate, item)
-                    }
-                },
+            navigateToItem = resumedAction { item -> itemRoute(item)?.let(navigate) },
             // CE (#332): an extra plays as a single video, the way a movie does.
             navigateToExtra =
                 resumedAction { extraId ->
@@ -411,10 +364,7 @@ private fun EntryProviderScope<NavKey>.tvEntries(
     entry<PersonRoute> { key ->
         PersonScreen(
             personId = key.personId,
-            navigateToMovie = resumedAction { itemId -> navigate(MovieRoute(itemId)) },
-            navigateToShow = resumedAction { itemId -> navigate(ShowRoute(itemId)) },
-            navigateToEpisode =
-                resumedAction { episodeId -> navigate(EpisodeRoute(episodeId = episodeId)) },
+            navigateToItem = resumedAction { item -> itemRoute(item)?.let(navigate) },
         )
     }
 

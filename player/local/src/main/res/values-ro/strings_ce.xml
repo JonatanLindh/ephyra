@@ -47,4 +47,6 @@
     <string name="ce_now_playing_converted">Convertit de server</string>
     <string name="ce_now_playing_download">Se redă fișierul descărcat</string>
     <string name="ce_now_playing_up_to">până la %1$s</string>
+    <string name="ce_tv_track_audio">Audio: %1$s</string>
+    <string name="ce_tv_track_subtitles">Subtitrări: %1$s</string>
 </resources>

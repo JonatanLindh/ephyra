@@ -229,4 +229,24 @@
     <string name="ce_pref_player_quality_mobile">मोबाइल डेटा पर</string>
     <string name="ce_pref_player_quality_mobile_summary">मोबाइल डेटा और दूसरे मीटर्ड नेटवर्क, जैसे किसी फ़ोन का हॉटस्पॉट या मीटर्ड के रूप में चिह्नित नेटवर्क. सीमा से कम बिटरेट वाली फ़ाइलें बिना बदलाव के चलती हैं जब आपका डिवाइस उन्हें सपोर्ट करता है</string>
     <string name="ce_pref_player_quality_original">मूल गुणवत्ता</string>
+    <string name="ce_pref_player_tv_buttons">रिमोट बटन</string>
+    <string name="ce_pref_player_tv_button_next_audio">अगला ऑडियो ट्रैक</string>
+    <string name="ce_pref_player_tv_button_next_subtitle">अगला सबटाइटल</string>
+    <string name="ce_pref_player_tv_button_toggle_subtitles">सबटाइटल चालू या बंद</string>
+    <string name="ce_pref_player_tv_button_audio_menu">ऑडियो मेनू</string>
+    <string name="ce_pref_player_tv_button_subtitle_menu">सबटाइटल मेनू</string>
+    <string name="ce_pref_player_tv_button_summary">OK दबाएँ, फिर रिमोट का वह बटन दबाएँ जो प्लेबैक के दौरान यह करे। D-pad, OK, Back और मीडिया बटन इस्तेमाल नहीं किए जा सकते।</string>
+    <string name="ce_tv_button_press">अपने रिमोट का कोई बटन दबाएँ</string>
+    <string name="ce_tv_button_reserved">प्लेयर यह बटन पहले से इस्तेमाल करता है। कोई दूसरा दबाएँ।</string>
+    <string name="ce_tv_button_in_use">%1$s पहले से “%2$s” करता है। इसकी जगह इसे यहाँ इस्तेमाल करने के लिए फिर से दबाएँ।</string>
+    <string name="ce_tv_button_clear">साफ़ करें</string>
+    <string name="ce_tv_button_red">लाल बटन</string>
+    <string name="ce_tv_button_green">हरा बटन</string>
+    <string name="ce_tv_button_yellow">पीला बटन</string>
+    <string name="ce_tv_button_blue">नीला बटन</string>
+    <string name="ce_tv_button_channel_up">अगला चैनल</string>
+    <string name="ce_tv_button_channel_down">पिछला चैनल</string>
+    <string name="ce_tv_button_audio_track">ऑडियो ट्रैक बटन</string>
+    <string name="ce_tv_button_captions">सबटाइटल बटन</string>
+    <string name="ce_tv_button_other">बटन %1$s</string>
 </resources>

@@ -45,4 +45,6 @@
     <string name="ce_now_playing_converted">A szerver átalakította</string>
     <string name="ce_now_playing_download">A letöltött fájl lejátszása</string>
     <string name="ce_now_playing_up_to">legfeljebb %1$s</string>
+    <string name="ce_tv_track_audio">Hang: %1$s</string>
+    <string name="ce_tv_track_subtitles">Felirat: %1$s</string>
 </resources>

@@ -43,4 +43,6 @@
     <string name="ce_now_playing_converted">已由服务器转换</string>
     <string name="ce_now_playing_download">正在播放下载的文件</string>
     <string name="ce_now_playing_up_to">最高 %1$s</string>
+    <string name="ce_tv_track_audio">音频：%1$s</string>
+    <string name="ce_tv_track_subtitles">字幕：%1$s</string>
 </resources>

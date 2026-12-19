@@ -43,4 +43,6 @@
     <string name="ce_now_playing_converted">Dikonversi oleh server</string>
     <string name="ce_now_playing_download">Memutar file unduhan</string>
     <string name="ce_now_playing_up_to">hingga %1$s</string>
+    <string name="ce_tv_track_audio">Audio: %1$s</string>
+    <string name="ce_tv_track_subtitles">Subtitel: %1$s</string>
 </resources>

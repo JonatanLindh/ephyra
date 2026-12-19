@@ -81,6 +81,7 @@ import dev.jdtech.jellyfin.core.presentation.ephyra.EphyraMotion
 import dev.jdtech.jellyfin.core.presentation.ephyra.reducedMotion
 import dev.jdtech.jellyfin.core.presentation.session.LocalServerSession
 import dev.jdtech.jellyfin.domain.catalog.model.CollectionType
+import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.Library
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
@@ -110,10 +111,7 @@ fun MainScreen(
     navigateToUsers: () -> Unit,
     navigateToLibrary:
         (libraryId: ItemId, libraryName: String, libraryType: CollectionType) -> Unit,
-    navigateToMovie: (itemId: ItemId) -> Unit,
-    navigateToShow: (itemId: ItemId) -> Unit,
-    navigateToEpisode: (episodeId: ItemId) -> Unit,
-    navigateToCollection: (collectionId: ItemId, name: String) -> Unit,
+    navigateToItem: (item: Item) -> Unit,
     mainViewModel: MainViewModel = hiltViewModel(),
     mediaViewModel: MediaViewModel = hiltViewModel(),
 ) {
@@ -160,9 +158,7 @@ fun MainScreen(
         homeContent = {
             // CE Home (G13): hero for the focused card. Episodes open in their season (#130).
             HomeScreen(
-                navigateToMovie = navigateToMovie,
-                navigateToShow = navigateToShow,
-                navigateToEpisode = navigateToEpisode,
+                navigateToItem = navigateToItem,
                 // #513: after a failed start the drawer has no libraries; Retry loads them too.
                 onRetry = {
                     val media = mediaViewModel.state.value
@@ -174,17 +170,12 @@ fun MainScreen(
         },
         searchContent = {
             SearchScreen(
-                navigateToMovie = navigateToMovie,
-                navigateToShow = navigateToShow,
-                navigateToEpisode = navigateToEpisode,
-                navigateToCollection = navigateToCollection,
+                navigateToItem = navigateToItem,
             )
         },
         favoritesContent = {
             FavoritesScreen(
-                navigateToMovie = navigateToMovie,
-                navigateToShow = navigateToShow,
-                navigateToEpisode = navigateToEpisode,
+                navigateToItem = navigateToItem,
             )
         },
         libraryContent = { library ->
@@ -193,9 +184,7 @@ fun MainScreen(
                 libraryName = library.name,
                 libraryType = library.type,
                 navigateToLibrary = navigateToLibrary,
-                navigateToMovie = navigateToMovie,
-                navigateToShow = navigateToShow,
-                navigateToCollection = navigateToCollection,
+                navigateToItem = navigateToItem,
             )
         },
     )
