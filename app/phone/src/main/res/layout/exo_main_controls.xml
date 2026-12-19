@@ -101,6 +101,8 @@
             app:layout_constraintStart_toEndOf="@id/title_min_width"
             app:layout_constraintTop_toTopOf="parent">
 
+            <!-- CE (#1224): each Space has the id of the button after it, so a button the settings
+                 hide takes its space with it (PlayerActivity.applyTopButtonSettings). -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -120,6 +122,7 @@
                     app:tint="@android:color/white" />
 
                 <Space
+                    android:id="@+id/space_before_pip"
                     android:layout_width="16dp"
                     android:layout_height="0dp"
                     android:layout_weight="1" />
@@ -137,7 +140,7 @@
                     app:tint="@android:color/white" />
 
                 <Space
-                    android:id="@+id/space_pip"
+                    android:id="@+id/space_before_quality"
                     android:layout_width="16dp"
                     android:layout_height="0dp" />
 
@@ -154,7 +157,7 @@
                     app:tint="@android:color/white" />
 
                 <Space
-                    android:id="@+id/space_quality"
+                    android:id="@+id/space_before_speed"
                     android:layout_width="16dp"
                     android:layout_height="0dp" />
 
@@ -171,6 +174,7 @@
                     app:tint="@android:color/white" />
 
                 <Space
+                    android:id="@+id/space_before_sleep_timer"
                     android:layout_width="16dp"
                     android:layout_height="0dp" />
 
@@ -200,6 +204,7 @@
                     tools:visibility="visible" />
 
                 <Space
+                    android:id="@+id/space_before_audio_track"
                     android:layout_width="16dp"
                     android:layout_height="0dp" />
 
@@ -216,6 +221,7 @@
                     app:tint="@android:color/white" />
 
                 <Space
+                    android:id="@+id/space_before_subtitle"
                     android:layout_width="16dp"
                     android:layout_height="0dp" />
 

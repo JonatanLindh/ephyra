@@ -206,6 +206,14 @@
     <string name="ce_number_off">Изключено</string>
     <string name="ce_pref_player_keep_landscape">Плейърът да остава хоризонтален</string>
     <string name="ce_pref_player_keep_landscape_summary">Видеоклиповете се възпроизвеждат хоризонтално, дори когато обърнете таблета вертикално. Някои таблети не позволяват това; тогава плейърът се завърта заедно с таблета.</string>
+    <string name="ce_pref_player_buttons">Бутони в плейъра</string>
+    <string name="ce_pref_player_button_lock">Заключване на екрана</string>
+    <string name="ce_pref_player_button_pip">Картина в картината</string>
+    <string name="ce_pref_player_button_quality">Качество на видеото</string>
+    <string name="ce_pref_player_button_speed">Скорост на възпроизвеждане</string>
+    <string name="ce_pref_player_button_sleep_timer">Таймер за заспиване</string>
+    <string name="ce_pref_player_button_audio">Аудиопътечка</string>
+    <string name="ce_pref_player_button_subtitles">Субтитри</string>
     <string name="ce_pref_home_episode_images">Използване на изображения на епизодите</string>
     <string name="ce_pref_home_episode_images_summary">Показване на изображението на епизода вместо това на сериала в „Продължете гледането“ и „Следващо“</string>
     <string name="ce_pref_cast_group">Chromecast</string>

@@ -206,6 +206,14 @@
     <string name="ce_number_off">Desativado</string>
     <string name="ce_pref_player_keep_landscape">Manter o leitor na horizontal</string>
     <string name="ce_pref_player_keep_landscape_summary">Reproduzir os vídeos na horizontal, mesmo quando roda o tablet para a vertical. Alguns tablets não o permitem; nesse caso, o leitor roda com o tablet.</string>
+    <string name="ce_pref_player_buttons">Botões no leitor</string>
+    <string name="ce_pref_player_button_lock">Bloqueio do ecrã</string>
+    <string name="ce_pref_player_button_pip">Imagem na imagem</string>
+    <string name="ce_pref_player_button_quality">Qualidade de vídeo</string>
+    <string name="ce_pref_player_button_speed">Velocidade de reprodução</string>
+    <string name="ce_pref_player_button_sleep_timer">Temporizador para dormir</string>
+    <string name="ce_pref_player_button_audio">Faixa de áudio</string>
+    <string name="ce_pref_player_button_subtitles">Legendas</string>
     <string name="ce_pref_home_episode_images">Usar imagens dos episódios</string>
     <string name="ce_pref_home_episode_images_summary">Mostrar a imagem do episódio em vez da imagem da série em Continuar a ver e A seguir</string>
     <string name="ce_pref_cast_group">Chromecast</string>

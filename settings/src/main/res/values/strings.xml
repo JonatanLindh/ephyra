@@ -329,6 +329,14 @@
     <string name="ce_number_off">Off</string>
     <string name="ce_pref_player_keep_landscape">Keep the player in landscape</string>
     <string name="ce_pref_player_keep_landscape_summary">Play videos in landscape, even when you turn the tablet upright. Some tablets do not allow this; the player then turns with the tablet.</string>
+    <string name="ce_pref_player_buttons">Buttons in the player</string>
+    <string name="ce_pref_player_button_lock">Screen lock</string>
+    <string name="ce_pref_player_button_pip">Picture-in-picture</string>
+    <string name="ce_pref_player_button_quality">Video quality</string>
+    <string name="ce_pref_player_button_speed">Playback speed</string>
+    <string name="ce_pref_player_button_sleep_timer">Sleep timer</string>
+    <string name="ce_pref_player_button_audio">Audio track</string>
+    <string name="ce_pref_player_button_subtitles">Subtitles</string>
     <string name="ce_pref_home_episode_images">Use episode images</string>
     <string name="ce_pref_home_episode_images_summary">Show the episode\'s image instead of the show\'s artwork in Continue Watching and Next Up</string>
 

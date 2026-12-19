@@ -204,6 +204,14 @@
     <string name="ce_number_off">사용 안 함</string>
     <string name="ce_pref_player_keep_landscape">플레이어를 가로 모드로 유지</string>
     <string name="ce_pref_player_keep_landscape_summary">태블릿을 세로로 돌려도 동영상을 가로 모드로 재생합니다. 일부 태블릿에서는 지원되지 않으며, 이 경우 플레이어가 태블릿 방향에 따라 회전합니다.</string>
+    <string name="ce_pref_player_buttons">플레이어 버튼</string>
+    <string name="ce_pref_player_button_lock">화면 잠금</string>
+    <string name="ce_pref_player_button_pip">PIP 모드</string>
+    <string name="ce_pref_player_button_quality">동영상 화질</string>
+    <string name="ce_pref_player_button_speed">재생 속도</string>
+    <string name="ce_pref_player_button_sleep_timer">취침 타이머</string>
+    <string name="ce_pref_player_button_audio">오디오 트랙</string>
+    <string name="ce_pref_player_button_subtitles">자막</string>
     <string name="ce_pref_home_episode_images">에피소드 이미지 사용</string>
     <string name="ce_pref_home_episode_images_summary">이어서 보기와 다음 에피소드에서 시리즈 이미지 대신 에피소드 이미지 표시</string>
     <string name="ce_pref_cast_group">Chromecast</string>

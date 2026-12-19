@@ -210,6 +210,14 @@
     <string name="ce_number_off">Выкл.</string>
     <string name="ce_pref_player_keep_landscape">Держать плеер в альбомной ориентации</string>
     <string name="ce_pref_player_keep_landscape_summary">Воспроизводить видео в альбомной ориентации, даже если повернуть планшет вертикально. Некоторые планшеты этого не позволяют; тогда плеер поворачивается вместе с планшетом.</string>
+    <string name="ce_pref_player_buttons">Кнопки в плеере</string>
+    <string name="ce_pref_player_button_lock">Блокировка экрана</string>
+    <string name="ce_pref_player_button_pip">Картинка в картинке</string>
+    <string name="ce_pref_player_button_quality">Качество видео</string>
+    <string name="ce_pref_player_button_speed">Скорость воспроизведения</string>
+    <string name="ce_pref_player_button_sleep_timer">Таймер сна</string>
+    <string name="ce_pref_player_button_audio">Звуковая дорожка</string>
+    <string name="ce_pref_player_button_subtitles">Субтитры</string>
     <string name="ce_pref_home_episode_images">Использовать изображения серий</string>
     <string name="ce_pref_home_episode_images_summary">Показывать изображение серии вместо изображения сериала в «Продолжить просмотр» и «Далее»</string>
     <string name="ce_pref_cast_group">Chromecast</string>

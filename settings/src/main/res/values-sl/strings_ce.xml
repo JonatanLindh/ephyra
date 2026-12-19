@@ -210,6 +210,14 @@
     <string name="ce_number_off">Izklopljeno</string>
     <string name="ce_pref_player_keep_landscape">Ohrani predvajalnik v ležeči postavitvi</string>
     <string name="ce_pref_player_keep_landscape_summary">Predvajaj videoposnetke v ležeči postavitvi, tudi ko tablico obrnete pokonci. Nekatere tablice tega ne dovolijo; predvajalnik se nato obrača s tablico.</string>
+    <string name="ce_pref_player_buttons">Gumbi v predvajalniku</string>
+    <string name="ce_pref_player_button_lock">Zaklep zaslona</string>
+    <string name="ce_pref_player_button_pip">Slika v sliki</string>
+    <string name="ce_pref_player_button_quality">Kakovost videa</string>
+    <string name="ce_pref_player_button_speed">Hitrost predvajanja</string>
+    <string name="ce_pref_player_button_sleep_timer">Časovnik za spanje</string>
+    <string name="ce_pref_player_button_audio">Zvočni posnetek</string>
+    <string name="ce_pref_player_button_subtitles">Podnapisi</string>
     <string name="ce_pref_home_episode_images">Uporabi slike epizod</string>
     <string name="ce_pref_home_episode_images_summary">Prikaži sliko epizode namesto slike serije v vrsticah Nadaljuj z ogledom in Naslednje</string>
     <string name="ce_pref_cast_group">Chromecast</string>

@@ -210,6 +210,14 @@
     <string name="ce_number_off">Vypnuto</string>
     <string name="ce_pref_player_keep_landscape">Ponechat přehrávač na šířku</string>
     <string name="ce_pref_player_keep_landscape_summary">Přehrávat videa na šířku, i když tablet otočíte na výšku. Některé tablety to nedovolují; přehrávač se pak otáčí s tabletem.</string>
+    <string name="ce_pref_player_buttons">Tlačítka v přehrávači</string>
+    <string name="ce_pref_player_button_lock">Zámek obrazovky</string>
+    <string name="ce_pref_player_button_pip">Obraz v obraze</string>
+    <string name="ce_pref_player_button_quality">Kvalita videa</string>
+    <string name="ce_pref_player_button_speed">Rychlost přehrávání</string>
+    <string name="ce_pref_player_button_sleep_timer">Časovač vypnutí</string>
+    <string name="ce_pref_player_button_audio">Zvuková stopa</string>
+    <string name="ce_pref_player_button_subtitles">Titulky</string>
     <string name="ce_pref_home_episode_images">Používat obrázky epizod</string>
     <string name="ce_pref_home_episode_images_summary">Zobrazit obrázek epizody místo obrázku seriálu v řadách Pokračovat ve sledování a Další</string>
     <string name="ce_pref_cast_group">Chromecast</string>

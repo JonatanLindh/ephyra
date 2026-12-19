@@ -181,6 +181,32 @@ constructor(
                         ),
                     ),
             ),
+            // CE (#1224): the buttons at the top right of the phone player, one switch each.
+            PreferenceGroup(
+                nameStringResource = R.string.ce_pref_player_buttons,
+                preferences =
+                    listOf(
+                            R.string.ce_pref_player_button_lock to appPreferences.playerButtonLock,
+                            R.string.ce_pref_player_button_pip to appPreferences.playerButtonPip,
+                            R.string.ce_pref_player_button_quality to
+                                appPreferences.playerButtonQuality,
+                            R.string.ce_pref_player_button_speed to
+                                appPreferences.playerButtonSpeed,
+                            R.string.ce_pref_player_button_sleep_timer to
+                                appPreferences.playerButtonSleepTimer,
+                            R.string.ce_pref_player_button_audio to
+                                appPreferences.playerButtonAudio,
+                            R.string.ce_pref_player_button_subtitles to
+                                appPreferences.playerButtonSubtitles,
+                        )
+                        .map { (name, preference) ->
+                            PreferenceSwitch(
+                                nameStringResource = name,
+                                supportedDeviceTypes = listOf(DeviceType.PHONE),
+                                backendPreference = preference,
+                            )
+                        },
+            ),
             PreferenceGroup(
                 nameStringResource = R.string.seeking,
                 preferences =

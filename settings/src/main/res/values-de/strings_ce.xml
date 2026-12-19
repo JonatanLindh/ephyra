@@ -206,6 +206,14 @@
     <string name="ce_number_off">Aus</string>
     <string name="ce_pref_player_keep_landscape">Player im Querformat halten</string>
     <string name="ce_pref_player_keep_landscape_summary">Videos im Querformat abspielen, auch wenn du das Tablet hochkant drehst. Manche Tablets lassen das nicht zu; dann dreht sich der Player mit dem Tablet.</string>
+    <string name="ce_pref_player_buttons">Tasten im Player</string>
+    <string name="ce_pref_player_button_lock">Bildschirmsperre</string>
+    <string name="ce_pref_player_button_pip">Bild-im-Bild</string>
+    <string name="ce_pref_player_button_quality">Videoqualität</string>
+    <string name="ce_pref_player_button_speed">Wiedergabegeschwindigkeit</string>
+    <string name="ce_pref_player_button_sleep_timer">Sleep-Timer</string>
+    <string name="ce_pref_player_button_audio">Tonspur</string>
+    <string name="ce_pref_player_button_subtitles">Untertitel</string>
     <string name="ce_pref_home_episode_images">Episodenbilder verwenden</string>
     <string name="ce_pref_home_episode_images_summary">In „Weiterschauen“ und „Als Nächstes“ das Bild der Episode statt des Serienbilds anzeigen</string>
     <string name="ce_pref_cast_group">Chromecast</string>

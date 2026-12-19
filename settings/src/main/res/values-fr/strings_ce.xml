@@ -206,6 +206,14 @@
     <string name="ce_number_off">Désactivé</string>
     <string name="ce_pref_player_keep_landscape">Garder le lecteur en paysage</string>
     <string name="ce_pref_player_keep_landscape_summary">Lire les vidéos en mode paysage, même quand vous tournez la tablette à la verticale. Certaines tablettes ne le permettent pas ; le lecteur tourne alors avec la tablette.</string>
+    <string name="ce_pref_player_buttons">Boutons du lecteur</string>
+    <string name="ce_pref_player_button_lock">Verrouillage de l\'écran</string>
+    <string name="ce_pref_player_button_pip">Image dans l\'image</string>
+    <string name="ce_pref_player_button_quality">Qualité vidéo</string>
+    <string name="ce_pref_player_button_speed">Vitesse de lecture</string>
+    <string name="ce_pref_player_button_sleep_timer">Minuteur de mise en veille</string>
+    <string name="ce_pref_player_button_audio">Piste audio</string>
+    <string name="ce_pref_player_button_subtitles">Sous-titres</string>
     <string name="ce_pref_home_episode_images">Utiliser les images des épisodes</string>
     <string name="ce_pref_home_episode_images_summary">Afficher l\'image de l\'épisode au lieu de celle de la série dans Reprendre la lecture et À suivre</string>
     <string name="ce_pref_cast_group">Chromecast</string>

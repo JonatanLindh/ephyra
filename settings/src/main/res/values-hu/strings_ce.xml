@@ -206,6 +206,14 @@
     <string name="ce_number_off">Ki</string>
     <string name="ce_pref_player_keep_landscape">A lejátszó maradjon fekvő módban</string>
     <string name="ce_pref_player_keep_landscape_summary">A videók fekvő módban játszódnak le akkor is, ha álló helyzetbe fordítod a táblagépet. Egyes táblagépek ezt nem engedik; ilyenkor a lejátszó a táblagéppel együtt fordul.</string>
+    <string name="ce_pref_player_buttons">Gombok a lejátszóban</string>
+    <string name="ce_pref_player_button_lock">Képernyőzár</string>
+    <string name="ce_pref_player_button_pip">Kép a képben</string>
+    <string name="ce_pref_player_button_quality">Videóminőség</string>
+    <string name="ce_pref_player_button_speed">Lejátszási sebesség</string>
+    <string name="ce_pref_player_button_sleep_timer">Elalvási időzítő</string>
+    <string name="ce_pref_player_button_audio">Hangsáv</string>
+    <string name="ce_pref_player_button_subtitles">Feliratok</string>
     <string name="ce_pref_home_episode_images">Epizódképek használata</string>
     <string name="ce_pref_home_episode_images_summary">A sorozat képe helyett az epizód képének megjelenítése a Megtekintés folytatása és a Következő sorban</string>
     <string name="ce_pref_cast_group">Chromecast</string>

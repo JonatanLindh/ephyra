@@ -206,6 +206,14 @@
     <string name="ce_number_off">Av</string>
     <string name="ce_pref_player_keep_landscape">Håll spelaren i liggande läge</string>
     <string name="ce_pref_player_keep_landscape_summary">Spela upp videor i liggande läge, även när du vänder surfplattan stående. Vissa surfplattor tillåter inte detta; då vrids spelaren med surfplattan.</string>
+    <string name="ce_pref_player_buttons">Knappar i spelaren</string>
+    <string name="ce_pref_player_button_lock">Skärmlås</string>
+    <string name="ce_pref_player_button_pip">Bild-i-bild</string>
+    <string name="ce_pref_player_button_quality">Videokvalitet</string>
+    <string name="ce_pref_player_button_speed">Uppspelningshastighet</string>
+    <string name="ce_pref_player_button_sleep_timer">Insomningstimer</string>
+    <string name="ce_pref_player_button_audio">Ljudspår</string>
+    <string name="ce_pref_player_button_subtitles">Undertexter</string>
     <string name="ce_pref_home_episode_images">Använd avsnittsbilder</string>
     <string name="ce_pref_home_episode_images_summary">Visa avsnittets bild i stället för seriens bild i Fortsätt titta och Nästa</string>
     <string name="ce_pref_cast_group">Chromecast</string>
