@@ -1,6 +1,6 @@
 # Identity and design
 
-Status: Bioluminescence identity shipped in v2.2.0 (#210) across `app/phone`, `app/tv`, the branding assets, and `site/`. Open: matching Material You dynamic colours and animations across newer player UI ([#1221](https://github.com/midasvo/ephyra/issues/1221)). As of 2026-12-19 (`main`).
+Status: Bioluminescence identity shipped in v2.2.0 (#210) across `app/phone`, `app/tv`, the branding assets, and `site/`. Open: matching Material You dynamic colours and animations across newer player UI ([#1221](https://github.com/midasvo/ephyra/issues/1221)).
 
 ## Start here
 
