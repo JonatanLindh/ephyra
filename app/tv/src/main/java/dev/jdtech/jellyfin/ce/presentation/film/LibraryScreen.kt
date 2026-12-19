@@ -69,12 +69,9 @@ import dev.jdtech.jellyfin.ce.ui.focus.focusPosition
 import dev.jdtech.jellyfin.ce.ui.focus.rememberFocusPosition
 import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovies
-import dev.jdtech.jellyfin.domain.catalog.model.BoxSet
 import dev.jdtech.jellyfin.domain.catalog.model.CollectionType
 import dev.jdtech.jellyfin.domain.catalog.model.Folder
 import dev.jdtech.jellyfin.domain.catalog.model.Item
-import dev.jdtech.jellyfin.domain.catalog.model.Movie
-import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.film.presentation.library.LetterIndex
@@ -103,9 +100,7 @@ fun LibraryScreen(
     libraryType: CollectionType,
     navigateToLibrary:
         (libraryId: ItemId, libraryName: String, libraryType: CollectionType) -> Unit,
-    navigateToMovie: (itemId: ItemId) -> Unit,
-    navigateToShow: (itemId: ItemId) -> Unit,
-    navigateToCollection: (collectionId: ItemId, collectionName: String) -> Unit,
+    navigateToItem: (item: Item) -> Unit,
     viewModel: LibraryViewModel = hiltViewModel(key = libraryId.asString()),
 ) {
     val state by viewModel.state.collectAsState()
@@ -122,12 +117,10 @@ fun LibraryScreen(
         onAction = { action ->
             when (action) {
                 is LibraryAction.OnItemClick -> {
-                    when (action.item) {
-                        is Movie -> navigateToMovie(action.item.id)
-                        is Show -> navigateToShow(action.item.id)
-                        is Folder ->
-                            navigateToLibrary(action.item.id, action.item.name, libraryType)
-                        is BoxSet -> navigateToCollection(action.item.id, action.item.name)
+                    when (val item = action.item) {
+                        // A folder opens as a library; anything else opens its own page.
+                        is Folder -> navigateToLibrary(item.id, item.name, libraryType)
+                        else -> navigateToItem(item)
                     }
                 }
                 else -> Unit

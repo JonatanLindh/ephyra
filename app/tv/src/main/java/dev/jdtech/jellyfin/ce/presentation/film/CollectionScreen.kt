@@ -33,8 +33,6 @@ import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovies
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
-import dev.jdtech.jellyfin.domain.catalog.model.Movie
-import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.film.presentation.collection.CollectionState
@@ -54,9 +52,7 @@ import dev.jdtech.jellyfin.ui.components.ItemCard
 fun CollectionScreen(
     collectionId: ItemId,
     collectionName: String,
-    navigateToMovie: (itemId: ItemId) -> Unit,
-    navigateToShow: (itemId: ItemId) -> Unit,
-    navigateToEpisode: (episodeId: ItemId) -> Unit,
+    navigateToItem: (item: Item) -> Unit,
     viewModel: CollectionViewModel = hiltViewModel(key = collectionId.asString()),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -66,14 +62,7 @@ fun CollectionScreen(
     CollectionScreenLayout(
         collectionName = collectionName,
         state = state,
-        onItemClick = { item ->
-            when (item) {
-                is Movie -> navigateToMovie(item.id)
-                is Show -> navigateToShow(item.id)
-                is Episode -> navigateToEpisode(item.id)
-                else -> Unit
-            }
-        },
+        onItemClick = navigateToItem,
     )
 }
 
