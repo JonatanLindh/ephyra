@@ -24,7 +24,7 @@ areas:
   - id: subtitles-and-tracks
     title: Subtitles and tracks
     summary: "Choosing, styling and timing audio and subtitle streams in the player, on both engines."
-    keywords: [subtitle, subtitles, captions, cc, track, tracks, audio track, audio language, subtitle language, subtitle delay, subtitle sync, subtitle style, ass override, pgs, vobsub, image subtitles, ass, srt, forced, sdh, external subtitle, series choice, jump, out of sync, audio switch, TrackPicks, StreamSwitches, TrackPreferences, TranscodeAudio, SeriesTrackPreference, SubtitleFiles, MpvSubtitleOptions]
+    keywords: [subtitle, subtitles, captions, cc, track, tracks, audio track, audio language, subtitle language, subtitle delay, subtitle sync, subtitle style, ass override, pgs, vobsub, image subtitles, ass, srt, forced, sdh, external subtitle, series choice, jump, out of sync, audio switch, original language, OriginalAudioLanguage, TrackPicks, StreamSwitches, TrackPreferences, TranscodeAudio, SeriesTrackPreference, SubtitleFiles, MpvSubtitleOptions]
     paths:
       - domain/src/main/kotlin/dev/jdtech/jellyfin/domain/playback/rule/SeriesTrackPreference.kt
       - application/src/main/kotlin/dev/jdtech/jellyfin/application/playback/service/TrackPreferences.kt
@@ -38,7 +38,7 @@ areas:
     rules: [R6, R1, R2, R3, R4, R10, R12, R27]
     tests:
       - ./gradlew :player:local:testDebugUnitTest --tests '*Subtitle*' --tests '*Track*' :domain:test --tests '*SeriesTrackPreference*'
-      - ./gradlew :application:test --tests '*MediaRepositoryImplTest' --tests '*TrackPreferences*' --tests '*TranscodeAudio*'
+      - ./gradlew :application:test --tests '*MediaRepositoryImplTest' --tests '*TrackPreferences*' --tests '*TranscodeAudio*' --tests '*OriginalAudioLanguage*' :domain:test --tests '*OriginalLanguage*'
 
   - id: player
     title: Player

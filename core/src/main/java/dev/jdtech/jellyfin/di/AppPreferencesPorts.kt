@@ -134,7 +134,15 @@ class AppPreferencesPlayerSettings @Inject constructor(private val preferences: 
         get() = preferences.getValue(preferences.playerDirectPlayDolbyVision)
 
     override val preferredAudioLanguage: String?
-        get() = preferences.getValue(preferences.preferredAudioLanguage)
+        get() =
+            preferences.getValue(preferences.preferredAudioLanguage).takeUnless {
+                it == AppPreferences.ORIGINAL_LANGUAGE
+            }
+
+    override val preferOriginalAudioLanguage: Boolean
+        get() =
+            preferences.getValue(preferences.preferredAudioLanguage) ==
+                AppPreferences.ORIGINAL_LANGUAGE
 
     override fun maxBitrate(network: QualityNetwork): Int =
         preferences.getValue(preferences.maxBitrate(network))

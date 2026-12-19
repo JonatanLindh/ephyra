@@ -353,6 +353,7 @@
     <!-- CE (#618) -->
     <string name="ce_pref_hide_spoilers">Hide spoilers</string>
     <string name="ce_pref_hide_spoilers_summary">Blur the image and hide the title and overview of episodes you haven\'t watched. Press and hold one to reveal it</string>
+    <string name="ce_pref_audio_language_original">Original language</string>
     <!-- CE (#1216): the TV player settings that assign remote buttons to player actions, and the dialog that picks a button by pressing it. ce_tv_button_in_use: %1$s is the button's name, %2$s the action it does now. -->
     <string name="ce_pref_player_tv_buttons">Remote buttons</string>
     <string name="ce_pref_player_tv_button_next_audio">Next audio track</string>

@@ -24,6 +24,7 @@ internal suspend fun BaseItemDto.toEpisode(
             id = id.toItemId(),
             name = name.orEmpty(),
             originalTitle = originalTitle,
+            originalLanguage = originalLanguage?.takeIf { it.isNotBlank() },
             overview = overview.orEmpty(),
             indexNumber = indexNumber ?: 0,
             indexNumberEnd = indexNumberEnd,

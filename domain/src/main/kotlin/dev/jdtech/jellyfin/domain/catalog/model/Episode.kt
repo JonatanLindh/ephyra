@@ -34,6 +34,12 @@ data class Episode(
     val externalLinks: List<ExternalLink> = emptyList(),
     /** How often the server saw this episode played to the end. */
     val playCount: Int = 0,
+    /**
+     * CE (#1215): the language the item was made in, as the server's metadata has it (Jellyfin 12.0
+     * and later): mostly a two-letter code such as "en", from TMDB, or language names such as
+     * "English, Spanish", from OMDb. Null when the server does not know it.
+     */
+    val originalLanguage: String? = null,
     override val images: ItemImages,
     override val chapters: List<Chapter>,
     override val trickplayInfo: Map<MediaSourceId, ItemTrickplayInfo>?,

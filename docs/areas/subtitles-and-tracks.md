@@ -16,7 +16,7 @@ Status: works on both engines, phone and TV. Open: a subtitle file from the devi
 ## What it does
 
 - Lists the audio and subtitle streams of the playing item in the track dialogs, with readable names that are the same on ExoPlayer and mpv.
-- Picks the start tracks: the saved choice of the series, else the preferred audio and subtitle languages (Settings → Language), else the file's defaults.
+- Picks the start tracks: the saved choice of the series, else the preferred audio and subtitle languages (Settings → Language), else the file's defaults. The preferred audio language can be "Original language" (#1215): each item then starts in its own original language, which comes from the server's metadata (Jellyfin 12.0 and later).
 - Remembers a track picked by hand: per series and user in Room, or for a movie while the player is open.
 - Loads subtitles that do not come with the stream as files of their own: external files, the tracks the server extracts during a transcode, image subtitles (PGS, VobSub, DVB).
 - Switches audio during a transcode by asking the server for a new stream.
@@ -32,6 +32,8 @@ Both engines are a media3 `Player` to the rest of the app: `MPVPlayer` extends `
 | [PlayerViewModel.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/presentation/PlayerViewModel.kt) | `trackChoices`, `switchToTrack`, `rememberTrackChoice`, `onTracksChanged` (the reset, and the picks `TrackPreferences` returns carried out on media3's groups), `setSubtitleDelay`, the sync cues |
 | [application/.../TrackPreferences.kt](../../application/src/main/kotlin/dev/jdtech/jellyfin/application/playback/service/TrackPreferences.kt) | `TrackPreferences` (`onTracks`: reset alone or the picks, ready now or once read; `remember`, `awaitSaved`, `readAhead`, `tracksReplaced`), `trackSelections`, `TrackKind`, `TrackPick`, `SessionTrackPicks` (movies), `trackPreferenceKey`. One per player, built by the view model with its scope |
 | [application/.../TranscodeAudio.kt](../../application/src/main/kotlin/dev/jdtech/jellyfin/application/playback/service/TranscodeAudio.kt) | `TranscodeAudio.choose`: the audio index a transcode is asked for (the pick, the playing track, the saved series choice, the last request, the preferred language) and the second request; `audioStreamIndex`, `transcodeAudioStreams`. One per `PlaylistManager` |
+| [application/.../OriginalAudioLanguage.kt](../../application/src/main/kotlin/dev/jdtech/jellyfin/application/playback/service/OriginalAudioLanguage.kt) | #1215: the language an item starts in with "Original language": the item's `originalLanguage`, an episode's series' one (read once per series), then the audio stream marked `isOriginal` (in the source played, then the item's server sources). A download stores the marked stream's language as the item's `originalLanguage` when the metadata has no language, since it keeps no rows for embedded audio (`storedOriginalLanguage`). Codes that say there is no language (`xx`, `N/A`) count as none (`originalLanguageCode`). `PlaylistManager` puts it on `PlayerItem.originalAudioLanguage` (for a transcode, the language of the one track `TranscodeAudio` chose, which a saved choice can make another), which `TrackPreferences` applies as a start pick (`TrackedItem.audioLanguage`) when nothing was picked, and gives it to `TranscodeAudio` as the language to ask for. The setting's value is `AppPreferences.ORIGINAL_LANGUAGE`; `PlayerSettings.preferredAudioLanguage` is null then and the engines get no global audio language, so mpv reads the item's language from the `MediaItem`'s extras (`startAudioLanguage()` in `mapping/ItemMetadata.kt`) for a forced subtitle file (#1134). A hand pick of audio, or audio turned off, while the series' choice is still read drops the audio pick that read returns |
+| [domain/.../playback/rule/OriginalLanguage.kt](../../domain/src/main/kotlin/dev/jdtech/jellyfin/domain/playback/rule/OriginalLanguage.kt) | `originalLanguageCode`: the server's value as a code. TMDB gives "en", OMDb "English, Spanish" (the first is the original, a name is looked up in English) |
 | [domain/.../playback/rule/SeriesTrackPreference.kt](../../domain/src/main/kotlin/dev/jdtech/jellyfin/domain/playback/rule/SeriesTrackPreference.kt) | `normalizeLanguage`, `matchSeriesTrack`, `seriesTrackChoice`: finding a stored choice again in the next file. Tested in `:domain:test` |
 | [domain/ServerAudioTracks.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/domain/ServerAudioTracks.kt) | `serverAudioTracks`: the server's audio streams of a transcode as the audio dialog lists them |
 | [mapping/TrackPicks.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/mapping/TrackPicks.kt) | `TrackChoices` (what a dialog lists), `TrackKind.trackType` and `trackKindOf` (our kinds to media3's track types) |
@@ -71,8 +73,8 @@ Unit tests, no device (`player/local`, `data` and `server/jellyfin` have no flav
 
 ```bash
 ./gradlew :player:local:testDebugUnitTest --tests '*Subtitle*' --tests '*Track*' --tests '*AudioChoice*' --tests '*SwitchFailureText*' --tests '*PlayerInvariantsTest'
-./gradlew :domain:test --tests '*SeriesTrackPreference*'
-./gradlew :application:test --tests '*MediaRepositoryImplTest' --tests '*TrackPreferences*' --tests '*TranscodeAudio*' --tests '*SessionTrackPicks*' --tests '*StreamSwitches*'
+./gradlew :domain:test --tests '*SeriesTrackPreference*' --tests '*OriginalLanguage*'
+./gradlew :application:test --tests '*MediaRepositoryImplTest' --tests '*TrackPreferences*' --tests '*TranscodeAudio*' --tests '*SessionTrackPicks*' --tests '*StreamSwitches*' --tests '*OriginalAudioLanguage*'
 ./gradlew :data:testDebugUnitTest --tests '*RoomStoredReadsTest'
 ./gradlew :server:jellyfin:testDebugUnitTest --tests '*JellyfinDeviceProfilesTest' --tests '*PlaybackSourceMappingTest'
 ./gradlew :core:testLibreDebugUnitTest --tests '*SubtitleStyleTest'
@@ -118,6 +120,7 @@ Add `:app:phone:compileProprietaryDebugKotlin` when Cast's `Track` or `TrackForm
 - [#597](https://github.com/midasvo/ephyra/issues/597), [#613](https://github.com/midasvo/ephyra/issues/613): embedded text and image subtitles offered during a transcode.
 - [#612](https://github.com/midasvo/ephyra/issues/612): mpv's capped profile never lets the server burn in a subtitle.
 - [#617](https://github.com/midasvo/ephyra/issues/617), [#711](https://github.com/midasvo/ephyra/issues/711): subtitle files load off the main thread and only when wanted.
+- [#1215](https://github.com/midasvo/ephyra/issues/1215): "Original language" as the preferred audio language. Ephyra picks the track itself instead of following the server's default track: its preferred language is an app setting, not the user's server setting, and a direct stream plays whatever track the engine selects. Downloads keep the language (schema 24).
 - [#619](https://github.com/midasvo/ephyra/issues/619), [#650](https://github.com/midasvo/ephyra/issues/650): subtitle delay and sync sheet; cues after a seek with a delay.
 - [#833](https://github.com/midasvo/ephyra/issues/833): toggling the ASS override during mpv playback.
 - [#750](https://github.com/midasvo/ephyra/issues/750): the series choice through the repository, not the DAO. [ADR 0001](../architecture/adr/0001-ports-and-adapters.md), [ADR 0002](../architecture/adr/0002-hexagonal-ddd.md).

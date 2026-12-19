@@ -227,6 +227,7 @@
     <string name="ce_pref_player_quality_mobile">用流動數據時</string>
     <string name="ce_pref_player_quality_mobile_summary">流動數據同其他按用量計費嘅網絡，例如手機熱點，或者標示咗按用量計費嘅網絡。當你嘅裝置支援時，低過上限嘅檔案會原封不動播放</string>
     <string name="ce_pref_player_quality_original">原始畫質</string>
+    <string name="ce_pref_audio_language_original">原版語言</string>
     <string name="ce_pref_player_tv_buttons">遙控器按鈕</string>
     <string name="ce_pref_player_tv_button_next_audio">下一條音軌</string>
     <string name="ce_pref_player_tv_button_next_subtitle">下一個字幕</string>

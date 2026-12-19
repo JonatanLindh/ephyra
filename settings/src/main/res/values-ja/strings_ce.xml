@@ -227,6 +227,7 @@
     <string name="ce_pref_player_quality_mobile">モバイルデータ通信時</string>
     <string name="ce_pref_player_quality_mobile_summary">モバイルデータ通信など従量制のネットワーク。スマートフォンのテザリングや、従量制に設定したネットワークも含みます。上限以下のファイルは、デバイスが対応している場合は変換されずに再生されます</string>
     <string name="ce_pref_player_quality_original">オリジナル画質</string>
+    <string name="ce_pref_audio_language_original">元の言語</string>
     <string name="ce_pref_player_tv_buttons">リモコンのボタン</string>
     <string name="ce_pref_player_tv_button_next_audio">次の音声トラック</string>
     <string name="ce_pref_player_tv_button_next_subtitle">次の字幕</string>

@@ -229,6 +229,7 @@
     <string name="ce_pref_player_quality_mobile">मोबाइल डेटा पर</string>
     <string name="ce_pref_player_quality_mobile_summary">मोबाइल डेटा और दूसरे मीटर्ड नेटवर्क, जैसे किसी फ़ोन का हॉटस्पॉट या मीटर्ड के रूप में चिह्नित नेटवर्क. सीमा से कम बिटरेट वाली फ़ाइलें बिना बदलाव के चलती हैं जब आपका डिवाइस उन्हें सपोर्ट करता है</string>
     <string name="ce_pref_player_quality_original">मूल गुणवत्ता</string>
+    <string name="ce_pref_audio_language_original">मूल भाषा</string>
     <string name="ce_pref_player_tv_buttons">रिमोट बटन</string>
     <string name="ce_pref_player_tv_button_next_audio">अगला ऑडियो ट्रैक</string>
     <string name="ce_pref_player_tv_button_next_subtitle">अगला सबटाइटल</string>

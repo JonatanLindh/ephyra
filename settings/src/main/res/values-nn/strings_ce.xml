@@ -229,6 +229,7 @@
     <string name="ce_pref_player_quality_mobile">På mobildata</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobildata og andre forbruksmålte nettverk, til dømes tilgangspunktet på ein telefon eller eit nettverk merkt som forbruksmålt. Filer under grensa blir spelte av uendra når eininga di støttar dei</string>
     <string name="ce_pref_player_quality_original">Original kvalitet</string>
+    <string name="ce_pref_audio_language_original">Originalspråk</string>
     <string name="ce_pref_player_tv_buttons">Knappar på fjernkontrollen</string>
     <string name="ce_pref_player_tv_button_next_audio">Neste lydspor</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Neste teksting</string>

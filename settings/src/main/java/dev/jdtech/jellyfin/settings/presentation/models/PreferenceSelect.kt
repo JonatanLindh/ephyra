@@ -17,5 +17,10 @@ data class PreferenceSelect(
     val options: Int,
     val optionValues: Int,
     val optionsIncludeNull: Boolean = false,
+    /**
+     * CE (#1215): options listed before [options], as a value and the name's string resource, such
+     * as "Original language" above the languages.
+     */
+    val leadingOptions: List<Pair<String, Int>> = emptyList(),
     val value: String? = null,
 ) : Preference

@@ -227,6 +227,7 @@
     <string name="ce_pref_player_quality_mobile">모바일 데이터 사용 시</string>
     <string name="ce_pref_player_quality_mobile_summary">모바일 데이터 등 데이터 전송량 제한 네트워크입니다. 휴대전화 핫스팟이나 데이터 전송량 제한으로 표시된 네트워크도 포함됩니다. 제한 이하의 파일은 기기가 지원하는 경우 변경 없이 재생됩니다</string>
     <string name="ce_pref_player_quality_original">원본 화질</string>
+    <string name="ce_pref_audio_language_original">원어</string>
     <string name="ce_pref_player_tv_buttons">리모컨 버튼</string>
     <string name="ce_pref_player_tv_button_next_audio">다음 오디오 트랙</string>
     <string name="ce_pref_player_tv_button_next_subtitle">다음 자막</string>

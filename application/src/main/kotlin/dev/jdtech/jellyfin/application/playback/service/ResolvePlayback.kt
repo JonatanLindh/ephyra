@@ -71,6 +71,9 @@ class ResolvePlayback(
      */
     fun preferredAudioLanguage(): String? = settings.preferredAudioLanguage
 
+    /** CE (#1215): whether each item starts in its original language instead. */
+    fun preferOriginalAudioLanguage(): Boolean = settings.preferOriginalAudioLanguage
+
     /**
      * The sources to play [itemId] on the local player, with the target the settings have and the
      * cap [maxBitrate] (0 = original), by default the setting for the network in use when this is

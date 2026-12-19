@@ -29,8 +29,12 @@ interface PlayerSettings {
 
     /**
      * CE (#834): the audio language the user prefers, as the settings store it ("nld"), or null.
+     * Null too when the user prefers each item's original language ([preferOriginalAudioLanguage]).
      */
     val preferredAudioLanguage: String?
+
+    /** CE (#1215): whether each item starts in its original language ("Original language"). */
+    val preferOriginalAudioLanguage: Boolean
 
     /** CE (#837): the streaming cap stored for [network], in bits per second. 0 is the original. */
     fun maxBitrate(network: QualityNetwork): Int

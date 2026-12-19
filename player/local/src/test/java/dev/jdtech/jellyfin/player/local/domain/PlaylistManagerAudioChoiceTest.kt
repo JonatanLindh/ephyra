@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Test
  * request. The fake server here answers a request that names an audio stream with a stream for it.
  */
 class PlaylistManagerAudioChoiceTest {
-    private val episode = episode()
+    private var episode = episode()
 
     /** The audio stream index of every playback request, null for one without. */
     private val requests = mutableListOf<Int?>()
@@ -302,6 +302,27 @@ class PlaylistManagerAudioChoiceTest {
 
         assertEquals(listOf<Int?>(null), requests)
         assertNull(item.audioStreamIndex)
+    }
+
+    @Test
+    fun `with the original language a transcode starts in it, unless a saved track wins`() {
+        // #1215: the item starts in the language of the one track its transcode carries.
+        episode = episode.copy(originalLanguage = "nl")
+        val original = FakePlayerSettings(preferOriginalAudioLanguage = true)
+        val dutchStart = runBlocking {
+            playlistManager(repository(transcodes = true, saved = null), original)
+                .getInitialItem(episode.id, ItemKind.EPISODE)!!
+        }
+        val saved = dutch().copy(language = "eng", title = "English")
+        val englishStart = runBlocking {
+            playlistManager(repository(transcodes = true, saved = saved), original)
+                .getInitialItem(episode.id, ItemKind.EPISODE)!!
+        }
+
+        assertEquals(DUTCH, dutchStart.audioStreamIndex)
+        assertEquals("nld", dutchStart.originalAudioLanguage)
+        assertEquals(ENGLISH, englishStart.audioStreamIndex)
+        assertEquals("eng", englishStart.originalAudioLanguage)
     }
 
     /** A [PlaylistManager] over [repository] with [language] as the preferred audio language. */
