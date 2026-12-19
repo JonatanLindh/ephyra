@@ -13,6 +13,7 @@ class FakePlayerSettings(
     override var backend: String = "exoplayer",
     override var backgroundAudio: Boolean = false,
     override var autoPlayNext: AutoPlayNextSetting = AutoPlayNextSetting.SERVER,
+    override var upNextCard: Boolean = true,
     override var trickplay: Boolean = true,
     override var matchRefreshRate: Boolean = false,
     override var directPlayDolbyVision: Boolean = true,

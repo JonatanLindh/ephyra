@@ -229,6 +229,8 @@
     <string name="ce_pref_player_quality_mobile">Mobiilse andmesidega</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobiilne andmeside ja muud mahupõhised võrgud, näiteks telefoni kuumkoht või mahupõhiseks märgitud võrk. Piirist väiksemad failid esitatakse muutmata kujul, kui su seade neid toetab</string>
     <string name="ce_pref_player_quality_original">Originaalkvaliteet</string>
+    <string name="ce_pref_player_up_next_card">Näita kaarti „Järgmisena“</string>
+    <string name="ce_pref_player_up_next_card_summary">Osa lõpu poole näitab kaart järgmist osa. Kui see on välja lülitatud, mängib osa lõpuni ja ülemine seade otsustab, kas järgmine algab</string>
     <string name="ce_pref_audio_language_original">Originaalkeel</string>
     <string name="ce_pref_player_tv_buttons">Puldi nupud</string>
     <string name="ce_pref_player_tv_button_next_audio">Järgmine helirada</string>

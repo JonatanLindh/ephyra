@@ -219,6 +219,10 @@ class AppPreferences @Inject constructor(val sharedPreferences: SharedPreference
     val playerAutoPlayNext =
         Preference<String?>("pref_player_autoplay_next", Constants.PlayerAutoPlayNext.SERVER)
 
+    // CE (#1222): the "Up next" card at the end of an episode. Off hides it; whether the next
+    // episode starts at the end is still playerAutoPlayNext.
+    val playerUpNextCard = Preference("pref_player_up_next_card", true)
+
     // Player - Media Segments per-type action (MediaSegmentsMigration.SKIP / ASK / IGNORE).
     // CE (#271): always set. Existing installs get their values from the old switches through
     // migrateMediaSegmentActions; the defaults are what a fresh install had before.

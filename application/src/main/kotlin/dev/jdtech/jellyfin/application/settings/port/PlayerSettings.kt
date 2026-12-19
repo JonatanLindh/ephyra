@@ -18,6 +18,12 @@ interface PlayerSettings {
     /** "Play next episode automatically". */
     val autoPlayNext: AutoPlayNextSetting
 
+    /**
+     * CE (#1222): whether the "Up next" card shows at the end of an episode. Off, the episode plays
+     * to its end and [autoPlayNext] alone decides what comes after.
+     */
+    val upNextCard: Boolean
+
     /** Whether the player loads the trickplay images. */
     val trickplay: Boolean
 

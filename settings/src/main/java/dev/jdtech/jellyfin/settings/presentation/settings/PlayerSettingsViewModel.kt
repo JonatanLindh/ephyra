@@ -344,6 +344,12 @@ constructor(
                             options = R.array.player_autoplay_next,
                             optionValues = R.array.player_autoplay_next_values,
                         ),
+                        // CE (#1222): the card can be turned off; autoplay above stays as it is.
+                        PreferenceSwitch(
+                            nameStringResource = R.string.ce_pref_player_up_next_card,
+                            descriptionStringRes = R.string.ce_pref_player_up_next_card_summary,
+                            backendPreference = appPreferences.playerUpNextCard,
+                        ),
                     ),
             ),
             PreferenceGroup(

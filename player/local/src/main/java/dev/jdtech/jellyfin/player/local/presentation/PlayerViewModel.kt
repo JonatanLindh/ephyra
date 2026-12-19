@@ -1304,6 +1304,7 @@ constructor(
                 outroStartMs =
                     segmentTracker.closingOutroStartMs(duration ?: 0L, hasNextItem = true),
                 speed = playbackSpeed,
+                cardTurnedOn = playerSettings.upNextCard,
             )
         val decision = endOfItem.upNext(facts, autoPlay, System.currentTimeMillis())
         when (decision) {

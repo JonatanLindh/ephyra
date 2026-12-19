@@ -73,10 +73,15 @@ class EndOfItemSteps(
      * The "Up next" card at the current position, a few times a second and at an outro skip. The
      * caller awaits [autoPlay] before this step, every time. On [UpNextDecision.Advance] the caller
      * hides the card and calls [advance].
+     *
+     * With the card turned off ([UpNextFacts.cardTurnedOn], #1222) it never shows and never counts
+     * down: the item plays to its end, where [atEnd] goes on as autoplay says, and an outro skip
+     * goes on through [afterOutroUpNext] as when there is no card.
      */
     fun upNext(facts: UpNextFacts, autoPlay: Boolean, wallNowMs: Long): UpNextDecision {
         val eligible =
-            facts.isEpisode &&
+            facts.cardTurnedOn &&
+                facts.isEpisode &&
                 facts.nextInQueue &&
                 facts.hasNextItem &&
                 !facts.idleOrEnded &&
@@ -153,6 +158,7 @@ class EndOfItemSteps(
      * @param durationMs the item's duration, or null when it is not known yet.
      * @param outroStartMs where an outro that runs to the end starts, or null.
      * @param speed the playback speed.
+     * @param cardTurnedOn the user's setting for the "Up next" card (#1222): false hides it.
      */
     data class UpNextFacts(
         val itemId: String?,
@@ -165,6 +171,7 @@ class EndOfItemSteps(
         val durationMs: Long?,
         val outroStartMs: Long?,
         val speed: Float = 1f,
+        val cardTurnedOn: Boolean = true,
     )
 
     /** The first step at the end of an item. */

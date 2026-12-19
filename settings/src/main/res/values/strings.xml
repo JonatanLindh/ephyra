@@ -353,6 +353,8 @@
     <!-- CE (#618) -->
     <string name="ce_pref_hide_spoilers">Hide spoilers</string>
     <string name="ce_pref_hide_spoilers_summary">Blur the image and hide the title and overview of episodes you haven\'t watched. Press and hold one to reveal it</string>
+    <string name="ce_pref_player_up_next_card">Show the \"Up next\" card</string>
+    <string name="ce_pref_player_up_next_card_summary">Near the end of an episode, a card shows the next one. When it is off, the episode plays to the end, and the setting above decides whether the next one starts</string>
     <string name="ce_pref_audio_language_original">Original language</string>
     <!-- CE (#1216): the TV player settings that assign remote buttons to player actions, and the dialog that picks a button by pressing it. ce_tv_button_in_use: %1$s is the button's name, %2$s the action it does now. -->
     <string name="ce_pref_player_tv_buttons">Remote buttons</string>

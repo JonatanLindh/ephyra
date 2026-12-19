@@ -229,6 +229,8 @@
     <string name="ce_pref_player_quality_mobile">På mobildata</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobildata och andra nätverk med datapriser, till exempel en telefons surfzon eller ett nätverk som är markerat som med datapriser. Filer under gränsen spelas upp oförändrade när din enhet stöder dem</string>
     <string name="ce_pref_player_quality_original">Originalkvalitet</string>
+    <string name="ce_pref_player_up_next_card">Visa kortet ”Härnäst”</string>
+    <string name="ce_pref_player_up_next_card_summary">Mot slutet av ett avsnitt visar ett kort nästa avsnitt. När det är av spelas avsnittet till slutet, och inställningen ovan avgör om nästa startar</string>
     <string name="ce_pref_audio_language_original">Originalspråk</string>
     <string name="ce_pref_player_tv_buttons">Fjärrkontrollens knappar</string>
     <string name="ce_pref_player_tv_button_next_audio">Nästa ljudspår</string>

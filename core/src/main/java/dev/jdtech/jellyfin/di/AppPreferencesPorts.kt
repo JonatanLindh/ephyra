@@ -124,6 +124,9 @@ class AppPreferencesPlayerSettings @Inject constructor(private val preferences: 
     override val autoPlayNext: AutoPlayNextSetting
         get() = autoPlayNextSetting(preferences.getValue(preferences.playerAutoPlayNext))
 
+    override val upNextCard: Boolean
+        get() = preferences.getValue(preferences.playerUpNextCard)
+
     override val trickplay: Boolean
         get() = preferences.getValue(preferences.playerTrickplay)
 

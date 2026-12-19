@@ -227,6 +227,8 @@
     <string name="ce_pref_player_quality_mobile">使用行動數據時</string>
     <string name="ce_pref_player_quality_mobile_summary">行動數據和其他計量付費的網路，例如手機熱點或標示為計量付費的網路。當裝置支援時，低於此限制的檔案會原樣播放</string>
     <string name="ce_pref_player_quality_original">原始畫質</string>
+    <string name="ce_pref_player_up_next_card">顯示「接著播放」卡片</string>
+    <string name="ce_pref_player_up_next_card_summary">在一集快結束時，用卡片顯示下一集。關閉後，本集會播放到結束，是否開始下一集由上面的設定決定</string>
     <string name="ce_pref_audio_language_original">原始語言</string>
     <string name="ce_pref_player_tv_buttons">遙控器按鈕</string>
     <string name="ce_pref_player_tv_button_next_audio">下一個音軌</string>

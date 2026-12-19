@@ -233,6 +233,8 @@
     <string name="ce_pref_player_quality_mobile">Na mobilnih podatkih</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobilni podatki in druga omejena omrežja, na primer dostopna točka telefona ali omrežje, označeno kot omejeno. Datoteke pod omejitvijo se predvajajo nespremenjeno, če jih vaša naprava podpira</string>
     <string name="ce_pref_player_quality_original">Izvirna kakovost</string>
+    <string name="ce_pref_player_up_next_card">Pokaži kartico »Naslednje«</string>
+    <string name="ce_pref_player_up_next_card_summary">Proti koncu epizode kartica pokaže naslednjo. Ko je izklopljena, se epizoda predvaja do konca, nastavitev zgoraj pa odloči, ali se začne naslednja</string>
     <string name="ce_pref_audio_language_original">Izvirni jezik</string>
     <string name="ce_pref_player_tv_buttons">Gumbi daljinskega upravljalnika</string>
     <string name="ce_pref_player_tv_button_next_audio">Naslednji zvočni posnetek</string>

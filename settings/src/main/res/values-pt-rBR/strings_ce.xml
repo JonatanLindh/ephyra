@@ -229,6 +229,8 @@
     <string name="ce_pref_player_quality_mobile">Nos dados móveis</string>
     <string name="ce_pref_player_quality_mobile_summary">Dados móveis e outras redes limitadas, como o ponto de acesso de um celular ou uma rede marcada como limitada. Arquivos abaixo do limite são reproduzidos sem alterações quando o dispositivo os suporta</string>
     <string name="ce_pref_player_quality_original">Qualidade original</string>
+    <string name="ce_pref_player_up_next_card">Mostrar o cartão \"A seguir\"</string>
+    <string name="ce_pref_player_up_next_card_summary">Perto do fim de um episódio, um cartão mostra o próximo. Desligado, o episódio é reproduzido até o fim e a configuração acima decide se o próximo começa</string>
     <string name="ce_pref_audio_language_original">Idioma original</string>
     <string name="ce_pref_player_tv_buttons">Botões do controle remoto</string>
     <string name="ce_pref_player_tv_button_next_audio">Próxima faixa de áudio</string>
