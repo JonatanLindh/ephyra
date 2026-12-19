@@ -1,6 +1,6 @@
 # Performance
 
-Status: baseline profiles and startup benchmarks exist for both `app/phone` (`:baselineprofile`) and `app/tv` (`:baselineprofile-tv`), alongside R8 shrinking in both apps, deferred startup in `BaseApplication`, and cached Home rows in `HomeCache`. As of 2026-12-19 (`main`).
+Status: baseline profiles and startup benchmarks exist for both `app/phone` (`:baselineprofile`) and `app/tv` (`:baselineprofile-tv`), alongside R8 shrinking in both apps, deferred startup in `BaseApplication`, and cached Home rows in `HomeCache`.
 
 ## Start here
 
