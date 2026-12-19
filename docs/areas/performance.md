@@ -10,7 +10,7 @@ Status: baseline profiles and startup benchmarks exist for both `app/phone` (`:b
 - R8 rules: [`app/phone/proguard-rules.pro`](../../app/phone/proguard-rules.pro) and [`app/tv/proguard-rules.pro`](../../app/tv/proguard-rules.pro).
 - Startup and caches: [`app/phone/src/main/java/dev/jdtech/jellyfin/BaseApplication.kt`](../../app/phone/src/main/java/dev/jdtech/jellyfin/BaseApplication.kt), [`app/tv/src/main/java/dev/jdtech/jellyfin/BaseApplication.kt`](../../app/tv/src/main/java/dev/jdtech/jellyfin/BaseApplication.kt), and [`HomeCache.kt`](../../modes/film/src/main/java/dev/jdtech/jellyfin/film/presentation/home/HomeCache.kt).
 - Measurement log and commands: [docs/performance.md](../performance.md), [baselineprofile/README.md](../../baselineprofile/README.md), and [baselineprofile-tv/README.md](../../baselineprofile-tv/README.md).
-- Test fast (needs a logged-in device or emulator): `./gradlew :baselineprofile:connectedLibreBenchmarkReleaseAndroidTest`.
+- Test fast, without a device (the Home cache only): `./gradlew :app:phone:testLibreDebugUnitTest --tests '*HomeCacheIdsTest'`. The benchmark needs a logged-in device or emulator: `./gradlew :baselineprofile:connectedLibreBenchmarkReleaseAndroidTest`.
 
 ## What it does
 
@@ -60,8 +60,12 @@ Unit tests (no device):
 
 ```bash
 ./gradlew :modes:film:testDebugUnitTest --tests '*HomeViewModelOfflineRowsTest' --tests '*HomeViewModelDownloadsAwayTest'
+./gradlew :app:phone:testLibreDebugUnitTest --tests '*HomeCacheIdsTest'
+./gradlew :app:tv:testLibreDebugUnitTest --tests '*TvImageCacheSizeTest' --tests '*HeroImagesTest'
 ./gradlew :server:jellyfin:testDebugUnitTest --tests '*JellyfinImage*'
 ```
+
+`HomeCacheIdsTest` checks that the ids in a `HomeCache` file read back as the same ids (#773); it runs under Robolectric in `app/phone`. `TvImageCacheSizeTest` covers `useTvImageCacheSize()` and `HeroImagesTest` the TV memory cache size (`imageMemoryCacheBytes`). Nothing tests the startup order in `BaseApplication` or the R8 rules: check those on a release build.
 
 Profile generation and benchmarks require a connected phone, TV box, or emulator:
 
@@ -91,6 +95,8 @@ For a performance PR, record `timeToInitialDisplayMs` median, `frameDurationCpuM
 ```bash
 ./gradlew ktfmtCheck
 ./gradlew :modes:film:testDebugUnitTest --tests '*HomeViewModelOfflineRowsTest' --tests '*HomeViewModelDownloadsAwayTest'
+./gradlew :app:phone:testLibreDebugUnitTest --tests '*HomeCacheIdsTest'
+./gradlew :app:tv:testLibreDebugUnitTest --tests '*TvImageCacheSizeTest' --tests '*HeroImagesTest'
 ./gradlew :server:jellyfin:testDebugUnitTest --tests '*JellyfinImage*'
 ```
 
