@@ -33,9 +33,9 @@ import android.widget.ImageView
 import android.widget.Space
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -58,6 +58,7 @@ import androidx.media3.ui.PlayerView
 import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowInfoTracker
 import androidx.window.layout.WindowMetricsCalculator
+import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.MaterialColors
 import dagger.hilt.android.AndroidEntryPoint
 import dev.jdtech.jellyfin.core.R as CoreR
@@ -673,6 +674,8 @@ class PlayerActivity : BasePlayerActivity() {
         // and the seekbar take the dark colours (the wallpaper's, with dynamic colours on).
         delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES
         super.onCreate(savedInstanceState)
+        // Switching to night mode drops the overlay BaseApplication put on the theme before.
+        if (dynamicColors) DynamicColors.applyToActivityIfAvailable(this)
 
         // Without an item the media notification brought us back to a session that is still
         // playing in the background. If it is gone by now there is nothing to show.
