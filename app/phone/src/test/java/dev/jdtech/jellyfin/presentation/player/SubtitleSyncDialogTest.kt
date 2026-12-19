@@ -23,10 +23,11 @@ import org.robolectric.junit.jupiter.RobolectricExtension
 @Config(sdk = [34], application = Application::class, qualifiers = "en-rUS")
 class SubtitleSyncDialogTest {
     @Test
-    fun `shows tracks and switches to sync tab`() =
+    fun `opens on the track list and stays there after a pick`() =
         runAndroidComposeUiTest<ComponentActivity> {
             var selectedTrack by mutableIntStateOf(-1)
             var delayMs by mutableIntStateOf(0)
+            var lastTab: SubtitleSheetTab? = null
 
             val tracks =
                 listOf(
@@ -42,6 +43,7 @@ class SubtitleSyncDialogTest {
                         subtitleDelayMs = delayMs,
                         currentPlaybackPositionMs = 60_000L,
                         availableCues = emptyList(),
+                        onTabChanged = { lastTab = it },
                         onTrackSelected = { selectedTrack = it },
                         onDelayChanged = { delayMs = it },
                         onDismiss = {},
@@ -53,14 +55,26 @@ class SubtitleSyncDialogTest {
             onNodeWithText("English [CC]").assertIsDisplayed()
             onNodeWithText("None").assertIsDisplayed()
 
-            // Selecting a track activates the timing and sync controls
+            // #1223: a pick stays on the list; the sync tab is one tap away.
             onNodeWithText("English [CC]").performClick()
             assertEquals(0, selectedTrack)
-
             waitForIdle()
+            onNodeWithText("Spanish").assertIsDisplayed()
+            onNodeWithText("Subtitle delay").assertDoesNotExist()
+
+            onNodeWithText("Subtitle sync").performClick()
+            waitForIdle()
+            assertEquals(SubtitleSheetTab.SYNC, lastTab)
             onNodeWithText("Subtitle delay").assertIsDisplayed()
             onNodeWithText("0.0s").assertIsDisplayed()
         }
+
+    @Test
+    fun `opens on the sync tab used last, unless no subtitle plays`() {
+        assertEquals(SubtitleSheetTab.SYNC, openingTab(SubtitleSheetTab.SYNC, 0))
+        assertEquals(SubtitleSheetTab.TRACKS, openingTab(SubtitleSheetTab.SYNC, -1))
+        assertEquals(SubtitleSheetTab.TRACKS, openingTab(SubtitleSheetTab.TRACKS, 0))
+    }
 
     @Test
     fun `manual delay stepper adjusts and resets delay`() =
@@ -76,6 +90,7 @@ class SubtitleSyncDialogTest {
                         subtitleDelayMs = appliedDelayMs,
                         currentPlaybackPositionMs = 0L,
                         availableCues = emptyList(),
+                        initialTab = SubtitleSheetTab.SYNC,
                         onTrackSelected = {},
                         onDelayChanged = { appliedDelayMs = it },
                         onDismiss = {},
@@ -130,6 +145,7 @@ class SubtitleSyncDialogTest {
                         currentPlaybackPositionMs = playbackTimeMs,
                         availableCues = cues,
                         isLoadingCues = false,
+                        initialTab = SubtitleSheetTab.SYNC,
                         onTrackSelected = {},
                         onDelayChanged = { appliedDelayMs = it },
                         onDismiss = {},

@@ -44,7 +44,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -92,6 +91,20 @@ fun formatCueTimestamp(millis: Long): String {
     return "%02d:%02d".format(minutes, seconds)
 }
 
+/** The two tabs of the subtitle sheet. */
+enum class SubtitleSheetTab {
+    TRACKS,
+    SYNC,
+}
+
+/**
+ * The tab the sheet opens on: the one used last ([remembered]), unless that is the sync tab and no
+ * subtitle plays, which leaves nothing to sync (#1223).
+ */
+internal fun openingTab(remembered: SubtitleSheetTab, selectedTrackIndex: Int): SubtitleSheetTab =
+    if (remembered == SubtitleSheetTab.SYNC && selectedTrackIndex < 0) SubtitleSheetTab.TRACKS
+    else remembered
+
 /**
  * CE (#619): A sleek right-side sheet for subtitle track selection and real-time subtitle sync.
  * Matches [PlayerEpisodeSheet] styling with translucent background and edge docking so playback
@@ -106,6 +119,8 @@ fun PlayerSubtitleSyncSheet(
     getCurrentPositionMs: () -> Long = { currentPlaybackPositionMs },
     availableCues: List<SubtitleSyncCue>,
     isLoadingCues: Boolean = false,
+    initialTab: SubtitleSheetTab = SubtitleSheetTab.TRACKS,
+    onTabChanged: (SubtitleSheetTab) -> Unit = {},
     onTrackSelected: (Int) -> Unit,
     onDelayChanged: (Int) -> Unit,
     onDismiss: () -> Unit,
@@ -135,6 +150,8 @@ fun PlayerSubtitleSyncSheet(
                 getCurrentPositionMs = getCurrentPositionMs,
                 availableCues = availableCues,
                 isLoadingCues = isLoadingCues,
+                initialTab = initialTab,
+                onTabChanged = onTabChanged,
                 onTrackSelected = onTrackSelected,
                 onDelayChanged = onDelayChanged,
                 onDismiss = onDismiss,
@@ -151,11 +168,18 @@ private fun SubtitleSyncSheetContent(
     getCurrentPositionMs: () -> Long,
     availableCues: List<SubtitleSyncCue>,
     isLoadingCues: Boolean,
+    initialTab: SubtitleSheetTab,
+    onTabChanged: (SubtitleSheetTab) -> Unit,
     onTrackSelected: (Int) -> Unit,
     onDelayChanged: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var selectedTab by remember { mutableIntStateOf(if (selectedTrackIndex >= 0) 1 else 0) }
+    // #1223: the sheet opens on the track list, or on the tab used last in this playback.
+    var selectedTab by remember { mutableStateOf(openingTab(initialTab, selectedTrackIndex)) }
+    val selectTab = { tab: SubtitleSheetTab ->
+        selectedTab = tab
+        onTabChanged(tab)
+    }
 
     Column(modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
         // Top Header
@@ -199,8 +223,8 @@ private fun SubtitleSyncSheetContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             FilterChip(
-                selected = selectedTab == 0,
-                onClick = { selectedTab = 0 },
+                selected = selectedTab == SubtitleSheetTab.TRACKS,
+                onClick = { selectTab(SubtitleSheetTab.TRACKS) },
                 label = { Text(stringResource(CoreR.string.subtitle)) },
                 modifier = Modifier.weight(1f),
                 colors =
@@ -210,8 +234,8 @@ private fun SubtitleSyncSheetContent(
                     ),
             )
             FilterChip(
-                selected = selectedTab == 1,
-                onClick = { selectedTab = 1 },
+                selected = selectedTab == SubtitleSheetTab.SYNC,
+                onClick = { selectTab(SubtitleSheetTab.SYNC) },
                 enabled = selectedTrackIndex >= 0,
                 label = {
                     Row(
@@ -255,14 +279,13 @@ private fun SubtitleSyncSheetContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         // Content
-        if (selectedTab == 0) {
+        // A pick stays on the list (#1223): switching tracks is the common case, and the sheet
+        // used to jump to the sync tab, which it then reopened on.
+        if (selectedTab == SubtitleSheetTab.TRACKS) {
             SubtitleTrackPicker(
                 tracks = tracks,
                 selectedTrackIndex = selectedTrackIndex,
-                onTrackSelected = { index ->
-                    onTrackSelected(index)
-                    if (index >= 0) selectedTab = 1
-                },
+                onTrackSelected = onTrackSelected,
             )
         } else {
             SubtitleTimingPanel(

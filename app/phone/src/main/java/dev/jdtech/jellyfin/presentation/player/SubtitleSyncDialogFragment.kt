@@ -24,7 +24,8 @@ import dev.jdtech.jellyfin.BasePlayerActivity
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 
 class SubtitleSyncDialogFragment : DialogFragment() {
-    private val viewModel by lazy { (requireActivity() as BasePlayerActivity).viewModel }
+    private val playerActivity by lazy { requireActivity() as BasePlayerActivity }
+    private val viewModel by lazy { playerActivity.viewModel }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -76,6 +77,8 @@ class SubtitleSyncDialogFragment : DialogFragment() {
                             },
                             availableCues = cues,
                             isLoadingCues = isLoadingCues,
+                            initialTab = playerActivity.subtitleSheetTab,
+                            onTabChanged = { playerActivity.subtitleSheetTab = it },
                             onTrackSelected = { newIndex ->
                                 selectedTrackIndex = newIndex
                                 viewModel.switchToTrack(C.TRACK_TYPE_TEXT, newIndex)

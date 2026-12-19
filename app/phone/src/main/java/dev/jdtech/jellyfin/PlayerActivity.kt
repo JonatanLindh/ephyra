@@ -79,6 +79,7 @@ import dev.jdtech.jellyfin.presentation.player.PlayerUpNextCard
 import dev.jdtech.jellyfin.presentation.player.SleepTimerDialogFragment
 import dev.jdtech.jellyfin.presentation.player.SpeedSelectionDialogFragment
 import dev.jdtech.jellyfin.presentation.player.StillWatchingDialogFragment
+import dev.jdtech.jellyfin.presentation.player.SubtitleSheetTab
 import dev.jdtech.jellyfin.presentation.player.SubtitleSyncDialogFragment
 import dev.jdtech.jellyfin.presentation.player.TrackSelectionDialogFragment
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
@@ -1524,6 +1525,8 @@ class PlayerActivity : BasePlayerActivity() {
         val startFromBeginning = intent.extras!!.getBoolean("startFromBeginning")
         val mediaSourceId = intent.extras!!.getString("mediaSourceId")?.toMediaSourceId()
         val shuffle = intent.extras!!.getBoolean("shuffle")
+        // #1223: a new playback opens the subtitle sheet on the track list again.
+        subtitleSheetTab = SubtitleSheetTab.TRACKS
 
         viewModel.initializePlayer(
             itemId = itemId,
