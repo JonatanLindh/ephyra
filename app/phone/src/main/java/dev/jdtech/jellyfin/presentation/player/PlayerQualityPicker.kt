@@ -1,5 +1,13 @@
 package dev.jdtech.jellyfin.presentation.player
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -45,14 +53,36 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import dev.jdtech.jellyfin.core.presentation.ephyra.EphyraMotion
 import dev.jdtech.jellyfin.player.local.R
 import dev.jdtech.jellyfin.player.local.domain.NowPlaying
 import dev.jdtech.jellyfin.settings.domain.VideoQualities
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
+/**
+ * The quality picker over the player. It opens and closes with [visibleState] as the player's
+ * Material dialogs do (#1221): the dim fades, the dialog fades in while it grows.
+ */
 @Composable
 internal fun PlayerQualityPicker(
+    visibleState: MutableTransitionState<Boolean>,
+    selectedBitrate: Int,
+    nowPlaying: () -> NowPlaying?,
+    onSelect: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AnimatedVisibility(
+        visibleState = visibleState,
+        enter = EnterTransition.None,
+        exit = ExitTransition.None,
+    ) {
+        QualityPickerContent(selectedBitrate, nowPlaying, onSelect, onDismiss)
+    }
+}
+
+@Composable
+private fun AnimatedVisibilityScope.QualityPickerContent(
     selectedBitrate: Int,
     nowPlaying: () -> NowPlaying?,
     onSelect: (Int) -> Unit,
@@ -91,7 +121,12 @@ internal fun PlayerQualityPicker(
     val initialFocus = remember { FocusRequester() }
     val focusIndex = VideoQualities.bitrates.indexOf(selectedBitrate).coerceAtLeast(0)
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = focusIndex)
-    LaunchedEffect(Unit) {
+    // Again when the picker opens during its exit animation, which keeps this content.
+    val opening = transition.targetState == EnterExitState.Visible
+    LaunchedEffect(opening) {
+        if (!opening) return@LaunchedEffect
+        // The list kept its scroll from before the exit: bring the selected row back.
+        listState.scrollToItem(focusIndex)
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.any { it.index == focusIndex } }
             .first { it }
         initialFocus.requestFocus()
@@ -99,13 +134,24 @@ internal fun PlayerQualityPicker(
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Spacer(
-            Modifier.fillMaxSize()
+            Modifier.animateEnterExit(
+                    enter =
+                        fadeIn(
+                            tween(EphyraMotion.DURATION_MEDIUM, easing = EphyraMotion.EasingEnter),
+                        ),
+                    exit = PlayerDialogMotion.exit(),
+                )
+                .fillMaxSize()
                 .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.6f))
                 .pointerInput(onDismiss) { detectTapGestures { onDismiss() } },
         )
         Surface(
             modifier =
-                Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
+                Modifier.animateEnterExit(
+                        enter = PlayerDialogMotion.enter(),
+                        exit = PlayerDialogMotion.exit(),
+                    )
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
                     .padding(24.dp)
                     .widthIn(max = 400.dp)
                     .fillMaxWidth()

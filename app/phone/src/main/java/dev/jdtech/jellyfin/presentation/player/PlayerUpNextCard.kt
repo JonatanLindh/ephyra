@@ -3,9 +3,6 @@ package dev.jdtech.jellyfin.presentation.player
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,7 +35,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -46,6 +44,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.randomItemId
@@ -83,18 +82,15 @@ fun PlayerUpNextCard(
 ) {
     val last = remember { LastValue<UpNextState>() }
     state?.let { last.value = it }
-    val drift = with(LocalDensity.current) { EphyraMotion.EnterDrift.roundToPx() }
+    // #1221: in and out as the player's dialogs, growing from the corner it sits in.
+    val corner =
+        if (LocalLayoutDirection.current == LayoutDirection.Ltr) TransformOrigin(1f, 1f)
+        else TransformOrigin(0f, 1f)
 
     AnimatedVisibility(
         visible = visible && state != null,
-        enter =
-            fadeIn(tween(EphyraMotion.DURATION_MEDIUM, easing = EphyraMotion.EasingEnter)) +
-                slideInVertically(
-                    tween(EphyraMotion.DURATION_MEDIUM, easing = EphyraMotion.EasingEnter),
-                ) {
-                    drift
-                },
-        exit = fadeOut(tween(EphyraMotion.DURATION_SHORT, easing = EphyraMotion.EasingExit)),
+        enter = PlayerDialogMotion.enter(corner),
+        exit = PlayerDialogMotion.exit(),
         modifier =
             modifier.windowInsetsPadding(
                 WindowInsets.safeDrawing.only(WindowInsetsSides.End + WindowInsetsSides.Bottom),

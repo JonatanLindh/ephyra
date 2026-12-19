@@ -35,8 +35,10 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -56,6 +58,7 @@ import androidx.media3.ui.PlayerView
 import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowInfoTracker
 import androidx.window.layout.WindowMetricsCalculator
+import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.MaterialColors
 import dagger.hilt.android.AndroidEntryPoint
 import dev.jdtech.jellyfin.core.R as CoreR
@@ -75,6 +78,7 @@ import dev.jdtech.jellyfin.player.local.presentation.PlayerViewModel
 import dev.jdtech.jellyfin.presentation.player.ChapterListDialogFragment
 import dev.jdtech.jellyfin.presentation.player.PlayerEpisodeSheet
 import dev.jdtech.jellyfin.presentation.player.PlayerQualityPicker
+import dev.jdtech.jellyfin.presentation.player.PlayerTheme
 import dev.jdtech.jellyfin.presentation.player.PlayerUpNextCard
 import dev.jdtech.jellyfin.presentation.player.SleepTimerDialogFragment
 import dev.jdtech.jellyfin.presentation.player.SpeedSelectionDialogFragment
@@ -82,7 +86,6 @@ import dev.jdtech.jellyfin.presentation.player.StillWatchingDialogFragment
 import dev.jdtech.jellyfin.presentation.player.SubtitleSheetTab
 import dev.jdtech.jellyfin.presentation.player.SubtitleSyncDialogFragment
 import dev.jdtech.jellyfin.presentation.player.TrackSelectionDialogFragment
-import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.utils.PlayerGestureHelper
 import dev.jdtech.jellyfin.utils.PreviewScrubListener
@@ -102,6 +105,11 @@ class PlayerActivity : BasePlayerActivity() {
 
     @Inject lateinit var appPreferences: AppPreferences
 
+    /** #1221: the player's Compose UI follows Dynamic colours, read when the player opens. */
+    override val dynamicColors: Boolean by lazy {
+        appPreferences.getValue(appPreferences.dynamicColors)
+    }
+
     lateinit var binding: ActivityPlayerBinding
     private var playerGestureHelper: PlayerGestureHelper? = null
     @Inject override lateinit var sessionStore: PlaybackSessionStore
@@ -119,6 +127,8 @@ class PlayerActivity : BasePlayerActivity() {
 
     private var stillWatchingDialog: StillWatchingDialogFragment? = null
     private var qualityPickerOpen by mutableStateOf(false)
+    /** #1221: the picker stays on screen until its exit animation ends. */
+    private val qualityPickerShown = MutableTransitionState(false)
     private lateinit var qualityPicker: ComposeView
     private var restoreFocusAfterQualityPicker: () -> Unit = {}
     private val qualityPickerBackCallback =
@@ -399,7 +409,7 @@ class PlayerActivity : BasePlayerActivity() {
         if (!episodeSheetComposed) {
             episodeSheetComposed = true
             binding.episodeSheet.setContent {
-                FindroidTheme(darkTheme = true) {
+                PlayerTheme(dynamicColors) {
                     val seasonState by seasonViewModel.state.collectAsStateWithLifecycle()
                     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
                     val currentItem = uiState.currentItem
@@ -660,7 +670,12 @@ class PlayerActivity : BasePlayerActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // #1221: the player is dark in light mode too, as PlayerTheme is, so its Material dialogs
+        // and the seekbar take the dark colours (the wallpaper's, with dynamic colours on).
+        delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_YES
         super.onCreate(savedInstanceState)
+        // Switching to night mode drops the overlay BaseApplication put on the theme before.
+        if (dynamicColors) DynamicColors.applyToActivityIfAvailable(this)
 
         // Without an item the media notification brought us back to a session that is still
         // playing in the background. If it is gone by now there is nothing to show.
@@ -785,7 +800,7 @@ class PlayerActivity : BasePlayerActivity() {
         // CE (#272): the "Up next" card, over the video whether or not the controls show.
         updateUpNextCardAllowed()
         binding.upNextCard.setContent {
-            FindroidTheme(darkTheme = true) {
+            PlayerTheme(dynamicColors) {
                 val upNext by viewModel.upNext.collectAsStateWithLifecycle()
                 val queue by viewModel.queue.collectAsStateWithLifecycle()
                 // CE (#856): the card hides the next episode as the episode list does.
@@ -1144,20 +1159,35 @@ class PlayerActivity : BasePlayerActivity() {
             // #1132: keep the picker's input in the player window as it opens and closes.
             qualityPicker =
                 ComposeView(this).apply {
+                    val pickerView = this
                     isVisible = false
                     setContent {
-                        if (qualityPickerOpen) {
-                            FindroidTheme(darkTheme = true) {
-                                PlayerQualityPicker(
-                                    selectedBitrate = viewModel.maxBitrate,
-                                    nowPlaying = viewModel::nowPlaying,
-                                    onSelect = { bitrate ->
+                        qualityPickerShown.targetState = qualityPickerOpen
+                        // The view composes as it is added, while still closed: that effect
+                        // runs after the picker opened, and must not hide it then.
+                        LaunchedEffect(qualityPickerShown.isIdle) {
+                            if (
+                                !qualityPickerOpen &&
+                                    qualityPickerShown.isIdle &&
+                                    !qualityPickerShown.currentState
+                            ) {
+                                pickerView.isVisible = false
+                            }
+                        }
+                        PlayerTheme(dynamicColors) {
+                            PlayerQualityPicker(
+                                visibleState = qualityPickerShown,
+                                selectedBitrate = viewModel.maxBitrate,
+                                nowPlaying = viewModel::nowPlaying,
+                                onSelect = { bitrate ->
+                                    // A tap during the exit animation changes nothing.
+                                    if (qualityPickerOpen) {
                                         viewModel.selectMaxBitrate(bitrate)
                                         dismissQualityPicker()
-                                    },
-                                    onDismiss = ::dismissQualityPicker,
-                                )
-                            }
+                                    }
+                                },
+                                onDismiss = { dismissQualityPicker() },
+                            )
                         }
                     }
                 }
@@ -1186,11 +1216,14 @@ class PlayerActivity : BasePlayerActivity() {
         qualityPicker.isVisible = true
     }
 
-    private fun dismissQualityPicker() {
+    /** [animate] false hides the picker at once, as on the way into picture-in-picture. */
+    private fun dismissQualityPicker(animate: Boolean = true) {
+        // With the animation, the view hides itself once the exit ends. Without it, it hides now,
+        // also when that exit is still running.
+        if (!animate && ::qualityPicker.isInitialized) qualityPicker.isVisible = false
         if (!qualityPickerOpen) return
         qualityPickerOpen = false
         qualityPickerBackCallback.isEnabled = false
-        qualityPicker.isVisible = false
         restoreFocusAfterQualityPicker()
         restoreFocusAfterQualityPicker = {}
     }
@@ -1706,7 +1739,7 @@ class PlayerActivity : BasePlayerActivity() {
         updateEpisodesButton()
         when (isInPictureInPictureMode) {
             true -> {
-                dismissQualityPicker()
+                dismissQualityPicker(animate = false)
                 binding.playerView.useController = false
                 skipSegmentButton.isVisible = false
 

@@ -26,6 +26,9 @@ abstract class BasePlayerActivity : AppCompatActivity() {
      */
     var subtitleSheetTab: SubtitleSheetTab = SubtitleSheetTab.TRACKS
 
+    /** Whether the player's Compose UI uses the wallpaper's colours (#1221). */
+    abstract val dynamicColors: Boolean
+
     private var wasPip: Boolean = false
 
     /** The user closed the player, as opposed to the activity being removed from under it. */
