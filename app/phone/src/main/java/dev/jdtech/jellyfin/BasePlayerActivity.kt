@@ -10,6 +10,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
 import dev.jdtech.jellyfin.player.local.PlaybackSessionStore
 import dev.jdtech.jellyfin.player.local.presentation.PlayerViewModel
+import dev.jdtech.jellyfin.presentation.player.SubtitleSheetTab
 
 abstract class BasePlayerActivity : AppCompatActivity() {
 
@@ -17,6 +18,13 @@ abstract class BasePlayerActivity : AppCompatActivity() {
 
     /** Owns [viewModel], and with it the player, so a session can outlive this activity. */
     abstract val sessionStore: PlaybackSessionStore
+
+    /**
+     * The subtitle sheet's tab used last, so it opens there again while this player screen lives
+     * (#1223). Kept across a recreated activity; a new playback starts on the track list, and so
+     * does a new player screen on a playback that went on in the background.
+     */
+    var subtitleSheetTab: SubtitleSheetTab = SubtitleSheetTab.TRACKS
 
     private var wasPip: Boolean = false
 
@@ -27,6 +35,14 @@ abstract class BasePlayerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         sessionStore.onUiAttached()
+        savedInstanceState?.getString(SUBTITLE_SHEET_TAB)?.let { saved ->
+            SubtitleSheetTab.entries.firstOrNull { it.name == saved }?.let { subtitleSheetTab = it }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(SUBTITLE_SHEET_TAB, subtitleSheetTab.name)
     }
 
     override fun finish() {
@@ -137,3 +153,5 @@ abstract class BasePlayerActivity : AppCompatActivity() {
         }
     }
 }
+
+private const val SUBTITLE_SHEET_TAB = "subtitle_sheet_tab"
