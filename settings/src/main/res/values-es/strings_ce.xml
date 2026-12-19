@@ -237,6 +237,7 @@
     <string name="ce_pref_player_quality_mobile">Con datos móviles</string>
     <string name="ce_pref_player_quality_mobile_summary">Datos móviles y otras redes de uso medido, como el punto de acceso de un teléfono o una red marcada como de uso medido. Los archivos por debajo del límite se reproducen sin cambios cuando tu dispositivo los admite</string>
     <string name="ce_pref_player_quality_original">Calidad original</string>
+    <string name="ce_pref_audio_language_original">Idioma original</string>
     <string name="ce_pref_player_tv_buttons">Botones del mando</string>
     <string name="ce_pref_player_tv_button_next_audio">Siguiente pista de audio</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Siguientes subtítulos</string>

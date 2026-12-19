@@ -239,6 +239,7 @@
     <string name="ce_pref_player_quality_mobile">Pe date mobile</string>
     <string name="ce_pref_player_quality_mobile_summary">Date mobile și alte rețele contorizate, cum ar fi hotspotul unui telefon sau o rețea marcată ca contorizată. Fișierele sub limită sunt redate fără modificări atunci când dispozitivul le acceptă</string>
     <string name="ce_pref_player_quality_original">Calitate originală</string>
+    <string name="ce_pref_audio_language_original">Limba originală</string>
     <string name="ce_pref_player_tv_buttons">Butoanele telecomenzii</string>
     <string name="ce_pref_player_tv_button_next_audio">Pista audio următoare</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Subtitrarea următoare</string>

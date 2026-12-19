@@ -31,5 +31,6 @@ internal fun SdkMediaStream.toMediaStream(baseUrl: String): MediaStream {
         isForced = isForced,
         isDefault = isDefault,
         isHearingImpaired = isHearingImpaired,
+        isOriginal = isOriginal,
     )
 }

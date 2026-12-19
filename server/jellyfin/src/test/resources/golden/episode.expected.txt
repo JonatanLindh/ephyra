@@ -38,6 +38,7 @@ Episode(
               isForced = false
               isDefault = false
               isHearingImpaired = false
+              isOriginal = false
             )
           - MediaStream(
               title = ""
@@ -63,6 +64,7 @@ Episode(
               isForced = false
               isDefault = false
               isHearingImpaired = false
+              isOriginal = false
             )
         ]
         downloadId = null
@@ -333,6 +335,7 @@ Episode(
       )
   ]
   playCount = 1
+  originalLanguage = "en"
   images = ItemImages(
     primary = "https://server.test/items/4e38ea74-3dcd-9230-7b5a-9b05e5d57312/Images/Primary?tag=3aebb237c31e89f9664ecaa475dc4236"
     backdrop = null

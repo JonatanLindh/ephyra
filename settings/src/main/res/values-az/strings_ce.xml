@@ -237,6 +237,7 @@
     <string name="ce_pref_player_quality_mobile">Mobil internetdə</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobil internet və ölçülən digər şəbəkələr, məsələn telefonun hotspotu və ya ölçülən kimi qeyd edilmiş şəbəkə. Limitdən aşağı olan fayllar cihazınız dəstəklədikdə dəyişdirilmədən oxudulur</string>
     <string name="ce_pref_player_quality_original">Orijinal keyfiyyət</string>
+    <string name="ce_pref_audio_language_original">Orijinal dil</string>
     <string name="ce_pref_player_tv_buttons">Pult düymələri</string>
     <string name="ce_pref_player_tv_button_next_audio">Növbəti səs yolu</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Növbəti altyazı</string>

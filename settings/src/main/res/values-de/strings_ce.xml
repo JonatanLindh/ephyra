@@ -237,6 +237,7 @@
     <string name="ce_pref_player_quality_mobile">Mit mobilen Daten</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobile Daten und andere getaktete Netzwerke, etwa der Hotspot eines Handys oder ein als getaktet markiertes Netzwerk. Dateien unterhalb des Limits werden unverändert abgespielt, wenn dein Gerät sie unterstützt</string>
     <string name="ce_pref_player_quality_original">Originalqualität</string>
+    <string name="ce_pref_audio_language_original">Originalsprache</string>
     <string name="ce_pref_player_tv_buttons">Fernbedienungstasten</string>
     <string name="ce_pref_player_tv_button_next_audio">Nächste Tonspur</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Nächster Untertitel</string>

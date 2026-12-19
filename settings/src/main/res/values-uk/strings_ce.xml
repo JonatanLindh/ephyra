@@ -241,6 +241,7 @@
     <string name="ce_pref_player_quality_mobile">Через мобільний інтернет</string>
     <string name="ce_pref_player_quality_mobile_summary">Мобільний інтернет та інші лімітні мережі, наприклад точка доступу телефона або мережа, позначена як лімітна. Файли нижче цього ліміту відтворюються без змін, якщо ваш пристрій їх підтримує</string>
     <string name="ce_pref_player_quality_original">Оригінальна якість</string>
+    <string name="ce_pref_audio_language_original">Мова оригіналу</string>
     <string name="ce_pref_player_tv_buttons">Кнопки пульта</string>
     <string name="ce_pref_player_tv_button_next_audio">Наступна звукова доріжка</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Наступні субтитри</string>

@@ -8,6 +8,8 @@ import dev.jdtech.jellyfin.application.catalog.service.StoredLibraries
 import dev.jdtech.jellyfin.domain.catalog.model.CollectionType
 import dev.jdtech.jellyfin.domain.catalog.model.ItemFilter
 import dev.jdtech.jellyfin.domain.catalog.model.ItemKind
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
 import dev.jdtech.jellyfin.domain.catalog.model.Movie
 import dev.jdtech.jellyfin.domain.catalog.model.Segment
 import dev.jdtech.jellyfin.domain.catalog.model.SegmentType
@@ -123,6 +125,72 @@ class RoomStoredReadsTest {
                 store.showsOfServer(serverId).load(userId).map { it.id },
             )
         }
+
+    @Test
+    fun `a download keeps the original language, or the one of the audio marked original`() =
+        runBlocking {
+            store.insertMovie(movie.copy(originalLanguage = "en"), serverId)
+            val marked =
+                favorite.copy(
+                    originalLanguage = null,
+                    sources =
+                        favorite.sources.map { source ->
+                            source.copy(
+                                mediaStreams =
+                                    source.mediaStreams +
+                                        audio("eng") +
+                                        audio("jpn", original = true),
+                            )
+                        },
+                )
+            store.insertMovie(marked, serverId)
+
+            assertEquals(
+                "en",
+                store.movieOfServer(movie.id, serverId)?.load(userId)?.originalLanguage,
+            )
+            assertEquals(
+                "jpn",
+                store.movieOfServer(favorite.id, serverId)?.load(userId)?.originalLanguage,
+            )
+        }
+
+    @Test
+    fun `a show stored before it had a language gets it with a later download`() = runBlocking {
+        val show = ContractLibrary.series
+        store.insertEpisode(
+            episode,
+            show.copy(originalLanguage = null),
+            ContractLibrary.season1,
+            serverId,
+        )
+        store.insertEpisode(
+            secondEpisode,
+            show.copy(originalLanguage = "ja"),
+            ContractLibrary.season1,
+            serverId,
+        )
+
+        assertEquals("ja", store.showOfServer(show.id, serverId)?.load(userId)?.originalLanguage)
+    }
+
+    private fun audio(language: String, original: Boolean = false) =
+        MediaStream(
+            title = "",
+            displayTitle = null,
+            language = language,
+            type = MediaStreamType.AUDIO,
+            codec = "aac",
+            profile = null,
+            isExternal = false,
+            path = null,
+            channelLayout = null,
+            videoRangeType = null,
+            height = null,
+            width = null,
+            videoDoViTitle = null,
+            isOriginal = original,
+        )
 
     @Test
     fun `only a finished download is a completed source`() = runBlocking {

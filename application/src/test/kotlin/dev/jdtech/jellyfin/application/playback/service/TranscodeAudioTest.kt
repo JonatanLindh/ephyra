@@ -65,6 +65,7 @@ class TranscodeAudioTest {
         transcodes: Boolean = true,
         playing: StoredChoice? = null,
         picked: Int? = null,
+        preferredLanguage: String? = settings.preferredAudioLanguage,
     ) =
         transcodeAudio.choose(
             item,
@@ -72,6 +73,7 @@ class TranscodeAudioTest {
             playing,
             picked,
             maxBitrate = 0,
+            preferredLanguage = preferredLanguage,
         )
 
     @Test
@@ -117,6 +119,15 @@ class TranscodeAudioTest {
             settings.preferredAudioLanguage = "nld"
             assertEquals(ENGLISH, choose().audioStreamIndex)
         }
+
+    @Test
+    fun `the language given for the item is the one asked for`() = runTest {
+        // #1215: with "Original language" the player gives the item's own, not the setting's.
+        settings.preferredAudioLanguage = "eng"
+
+        assertEquals(DUTCH, choose(preferredLanguage = "nld").audioStreamIndex)
+        assertEquals(listOf<Int?>(DUTCH), requests)
+    }
 
     @Test
     fun `the track of the last request is kept per item`() = runTest {

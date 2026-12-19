@@ -235,6 +235,7 @@
     <string name="ce_pref_player_quality_mobile">使用移动数据时</string>
     <string name="ce_pref_player_quality_mobile_summary">移动数据和其他按流量计费的网络，例如手机热点或标记为按流量计费的网络。当你的设备支持时，低于此限制的文件将原样播放</string>
     <string name="ce_pref_player_quality_original">原始画质</string>
+    <string name="ce_pref_audio_language_original">原始语言</string>
     <string name="ce_pref_player_tv_buttons">遥控器按钮</string>
     <string name="ce_pref_player_tv_button_next_audio">下一条音轨</string>
     <string name="ce_pref_player_tv_button_next_subtitle">下一个字幕</string>

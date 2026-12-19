@@ -237,6 +237,7 @@
     <string name="ce_pref_player_quality_mobile">Mobiilse andmesidega</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobiilne andmeside ja muud mahupõhised võrgud, näiteks telefoni kuumkoht või mahupõhiseks märgitud võrk. Piirist väiksemad failid esitatakse muutmata kujul, kui su seade neid toetab</string>
     <string name="ce_pref_player_quality_original">Originaalkvaliteet</string>
+    <string name="ce_pref_audio_language_original">Originaalkeel</string>
     <string name="ce_pref_player_tv_buttons">Puldi nupud</string>
     <string name="ce_pref_player_tv_button_next_audio">Järgmine helirada</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Järgmised subtiitrid</string>

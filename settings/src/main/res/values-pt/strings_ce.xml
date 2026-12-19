@@ -237,6 +237,7 @@
     <string name="ce_pref_player_quality_mobile">Em dados móveis</string>
     <string name="ce_pref_player_quality_mobile_summary">Dados móveis e outras redes limitadas, como o hotspot de um telemóvel ou uma rede marcada como limitada. Os ficheiros abaixo do limite são reproduzidos sem alterações quando o seu dispositivo os suporta</string>
     <string name="ce_pref_player_quality_original">Qualidade original</string>
+    <string name="ce_pref_audio_language_original">Idioma original</string>
     <string name="ce_pref_player_tv_buttons">Botões do comando</string>
     <string name="ce_pref_player_tv_button_next_audio">Faixa de áudio seguinte</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Legendas seguintes</string>

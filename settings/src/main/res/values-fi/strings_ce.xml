@@ -237,6 +237,7 @@
     <string name="ce_pref_player_quality_mobile">Mobiilidatalla</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobiilidata ja muut käyttöpohjaiset verkot, kuten puhelimen hotspot tai käyttöpohjaiseksi merkitty verkko. Rajan alle jäävät tiedostot toistetaan sellaisinaan, kun laitteesi tukee niitä</string>
     <string name="ce_pref_player_quality_original">Alkuperäinen laatu</string>
+    <string name="ce_pref_audio_language_original">Alkuperäinen kieli</string>
     <string name="ce_pref_player_tv_buttons">Kaukosäätimen painikkeet</string>
     <string name="ce_pref_player_tv_button_next_audio">Seuraava ääniraita</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Seuraava tekstitys</string>

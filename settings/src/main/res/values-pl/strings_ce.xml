@@ -241,6 +241,7 @@
     <string name="ce_pref_player_quality_mobile">Przez dane komórkowe</string>
     <string name="ce_pref_player_quality_mobile_summary">Dane komórkowe i inne sieci taryfowe, na przykład hotspot telefonu lub sieć oznaczona jako taryfowa. Pliki poniżej limitu są odtwarzane bez zmian, jeśli urządzenie je obsługuje</string>
     <string name="ce_pref_player_quality_original">Oryginalna jakość</string>
+    <string name="ce_pref_audio_language_original">Język oryginalny</string>
     <string name="ce_pref_player_tv_buttons">Przyciski pilota</string>
     <string name="ce_pref_player_tv_button_next_audio">Następna ścieżka dźwiękowa</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Następne napisy</string>
