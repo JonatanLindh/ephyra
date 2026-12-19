@@ -29,6 +29,7 @@ internal suspend fun BaseItemDto.toMovie(
         id = id.toItemId(),
         name = name.orEmpty(),
         originalTitle = originalTitle,
+        originalLanguage = originalLanguage?.takeIf { it.isNotBlank() },
         overview = overview.orEmpty(),
         sources = sources,
         played = userData?.played == true,

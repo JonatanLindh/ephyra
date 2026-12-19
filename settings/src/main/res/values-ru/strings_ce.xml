@@ -233,6 +233,7 @@
     <string name="ce_pref_player_quality_mobile">По мобильной сети</string>
     <string name="ce_pref_player_quality_mobile_summary">Мобильная сеть и другие лимитные сети, например точка доступа телефона или сеть, отмеченная как лимитная. Файлы ниже этого предела воспроизводятся без изменений, если устройство их поддерживает</string>
     <string name="ce_pref_player_quality_original">Исходное качество</string>
+    <string name="ce_pref_audio_language_original">Язык оригинала</string>
     <string name="ce_pref_player_tv_buttons">Кнопки пульта</string>
     <string name="ce_pref_player_tv_button_next_audio">Следующая звуковая дорожка</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Следующие субтитры</string>

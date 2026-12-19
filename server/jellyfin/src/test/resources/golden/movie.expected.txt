@@ -35,6 +35,7 @@ Movie(
               isForced = false
               isDefault = false
               isHearingImpaired = false
+              isOriginal = false
             )
           - MediaStream(
               title = ""
@@ -60,6 +61,7 @@ Movie(
               isForced = false
               isDefault = false
               isHearingImpaired = false
+              isOriginal = false
             )
         ]
         downloadId = null
@@ -392,6 +394,7 @@ Movie(
     tmdb = "27205"
     tvdb = null
   )
+  originalLanguage = "en"
   images = ItemImages(
     primary = "https://server.test/items/d10943c9-a35f-58d6-1542-dc562fdabcf2/Images/Primary?tag=8475cfb09a2ebb59ef5fc5c7ded42769"
     backdrop = "https://server.test/items/d10943c9-a35f-58d6-1542-dc562fdabcf2/Images/Backdrop/0?tag=8475cfb09a2ebb59ef5fc5c7ded42769"

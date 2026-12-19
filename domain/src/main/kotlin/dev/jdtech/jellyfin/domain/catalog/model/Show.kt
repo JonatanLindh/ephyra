@@ -42,6 +42,11 @@ data class Show(
     val specialFeatureCount: Int? = null,
     /** CE (#331): the ids at outside sites, for the external ratings. Empty for a download. */
     val externalIds: ExternalIds = ExternalIds(),
+    /**
+     * CE (#1215): the language the show was made in, as the server's metadata has it (Jellyfin 12.0
+     * and later). Its episodes mostly have none of their own and use this one.
+     */
+    val originalLanguage: String? = null,
     override val images: ItemImages,
     override val chapters: List<Chapter> = emptyList(),
 ) : Item

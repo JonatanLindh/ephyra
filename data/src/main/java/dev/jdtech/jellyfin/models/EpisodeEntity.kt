@@ -1,5 +1,6 @@
 package dev.jdtech.jellyfin.models
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.Index
@@ -51,6 +52,8 @@ data class EpisodeEntity(
     val premiereDate: LocalDateTime?,
     val communityRating: Float?,
     val chapters: List<Chapter>?,
+    /** CE (#1215): [Episode.originalLanguage], for the audio choice of a download. */
+    @ColumnInfo(defaultValue = "NULL") val originalLanguage: String? = null,
 )
 
 fun Episode.toEpisodeEntity(serverId: ServerId? = null): EpisodeEntity {
@@ -69,6 +72,7 @@ fun Episode.toEpisodeEntity(serverId: ServerId? = null): EpisodeEntity {
         premiereDate = premiereDate,
         communityRating = communityRating,
         chapters = chapters,
+        originalLanguage = originalLanguage,
     )
 }
 
@@ -114,6 +118,7 @@ suspend fun EpisodeEntity.toEpisode(
         images = toLocalItemImages(itemId = id),
         chapters = chapters ?: emptyList(),
         trickplayInfo = trickplayInfos,
+        originalLanguage = originalLanguage,
     )
 }
 

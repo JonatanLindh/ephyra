@@ -227,6 +227,7 @@
     <string name="ce_pref_player_quality_mobile">Di data seluler</string>
     <string name="ce_pref_player_quality_mobile_summary">Data seluler dan jaringan berkuota lainnya, seperti hotspot ponsel atau jaringan yang ditandai sebagai berkuota. Berkas di bawah batas diputar tanpa perubahan bila perangkat Anda mendukungnya</string>
     <string name="ce_pref_player_quality_original">Kualitas asli</string>
+    <string name="ce_pref_audio_language_original">Bahasa asli</string>
     <string name="ce_pref_player_tv_buttons">Tombol remote</string>
     <string name="ce_pref_player_tv_button_next_audio">Trek audio berikutnya</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Subtitel berikutnya</string>

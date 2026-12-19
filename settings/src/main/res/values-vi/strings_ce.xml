@@ -227,6 +227,7 @@
     <string name="ce_pref_player_quality_mobile">Khi dùng dữ liệu di động</string>
     <string name="ce_pref_player_quality_mobile_summary">Dữ liệu di động và các mạng đo lượng dữ liệu khác, như điểm phát sóng của điện thoại hoặc mạng được đánh dấu là mạng đo lượng dữ liệu. Các tệp dưới mức giới hạn sẽ phát nguyên bản khi thiết bị hỗ trợ</string>
     <string name="ce_pref_player_quality_original">Chất lượng gốc</string>
+    <string name="ce_pref_audio_language_original">Ngôn ngữ gốc</string>
     <string name="ce_pref_player_tv_buttons">Nút điều khiển từ xa</string>
     <string name="ce_pref_player_tv_button_next_audio">Bản âm thanh tiếp theo</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Phụ đề tiếp theo</string>

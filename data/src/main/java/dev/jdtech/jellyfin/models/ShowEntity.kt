@@ -1,5 +1,6 @@
 package dev.jdtech.jellyfin.models
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 import dev.jdtech.jellyfin.database.ServerDatabaseDao
@@ -25,6 +26,8 @@ data class ShowEntity(
     val productionYear: Int?,
     val endDate: LocalDateTime?,
     val genres: List<String>? = null,
+    /** CE (#1215): [Show.originalLanguage], for the audio choice of its downloaded episodes. */
+    @ColumnInfo(defaultValue = "NULL") val originalLanguage: String? = null,
 )
 
 fun Show.toShowEntity(serverId: ServerId? = null): ShowEntity {
@@ -41,6 +44,7 @@ fun Show.toShowEntity(serverId: ServerId? = null): ShowEntity {
         productionYear = productionYear,
         endDate = endDate,
         genres = genres,
+        originalLanguage = originalLanguage,
     )
 }
 
@@ -68,6 +72,7 @@ suspend fun ShowEntity.toShow(database: ServerDatabaseDao, userId: UserId): Show
         endDate = endDate,
         trailer = null,
         images = toLocalItemImages(itemId = id),
+        originalLanguage = originalLanguage,
     )
 }
 

@@ -3,6 +3,7 @@ package dev.jdtech.jellyfin.player.local.domain
 import androidx.core.net.toUri
 import dev.jdtech.jellyfin.application.catalog.port.ItemCatalog
 import dev.jdtech.jellyfin.application.playback.port.SeriesTrackPreferences
+import dev.jdtech.jellyfin.application.playback.service.OriginalAudioLanguage
 import dev.jdtech.jellyfin.application.playback.service.PlayQueue
 import dev.jdtech.jellyfin.application.playback.service.ResolvePlayback
 import dev.jdtech.jellyfin.application.playback.service.TranscodeAudio
@@ -16,6 +17,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.Playable
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.playback.rule.StoredChoice
+import dev.jdtech.jellyfin.domain.playback.rule.normalizeLanguage
 import dev.jdtech.jellyfin.player.core.domain.models.ExternalSubtitle
 import dev.jdtech.jellyfin.player.core.domain.models.PlayerChapter
 import dev.jdtech.jellyfin.player.core.domain.models.PlayerItem
@@ -45,6 +47,9 @@ internal constructor(
      */
     private val transcodeAudio =
         TranscodeAudio(resolvePlayback, trackPreferences, TimberAppLog("PlaylistManager"))
+
+    /** CE (#1215): each item's original language, for "Original language" as the audio. */
+    private val originalAudio = OriginalAudioLanguage(catalog, TimberAppLog("PlaylistManager"))
 
     /** #970 (step 17): the queue itself; this class turns its items into the player's. */
     private val queue = PlayQueue(catalog, resolvePlayback, TimberAppLog("PlaylistManager"))
@@ -154,12 +159,26 @@ internal constructor(
                 resolvePlayback.resolve(id, mediaSourceId, maxBitrate)
             }
         val local = resolved?.takeIf { it.downloaded }
+        // CE (#1215): with "Original language", the item's own; else the setting's language.
+        val preferOriginal = resolvePlayback.preferOriginalAudioLanguage()
+        val originalLanguage =
+            if (resolved != null && preferOriginal) originalAudio.of(this, resolved.source)
+            else null
         val remote =
             if (local != null) {
                 null
             } else {
                 resolved?.let {
-                    transcodeAudio.choose(this, it, selectedAudio, audioStreamIndex, maxBitrate)
+                    transcodeAudio.choose(
+                        this,
+                        it,
+                        selectedAudio,
+                        audioStreamIndex,
+                        maxBitrate,
+                        preferredLanguage =
+                            if (preferOriginal) originalLanguage
+                            else resolvePlayback.preferredAudioLanguage(),
+                    )
                 }
             }
         val stream = local ?: remote?.stream ?: throw NoSuchElementException()
@@ -228,6 +247,19 @@ internal constructor(
                     emptyList()
                 },
             audioStreamIndex = remote?.audioStreamIndex,
+            // A transcode carries the one track TranscodeAudio chose, which a saved choice can
+            // have made another language: its language is the one the item starts in then.
+            originalAudioLanguage =
+                if (originalLanguage != null && mediaSource.transcoded) {
+                    val index = remote?.audioStreamIndex ?: mediaSource.defaultAudioStreamIndex
+                    mediaSource.mediaStreams
+                        .firstOrNull { it.type == MediaStreamType.AUDIO && it.index == index }
+                        ?.language
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let { normalizeLanguage(it) } ?: originalLanguage
+                } else {
+                    originalLanguage
+                },
             playbackPosition = playbackPosition,
             parentIndexNumber = if (this is Episode) parentIndexNumber else null,
             indexNumber = if (this is Episode) indexNumber else null,

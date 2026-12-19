@@ -233,6 +233,7 @@
     <string name="ce_pref_player_quality_mobile">Na mobilních datech</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobilní data a další měřené sítě, například hotspot telefonu nebo síť označená jako měřená. Soubory pod limitem se přehrají beze změny, pokud je vaše zařízení podporuje</string>
     <string name="ce_pref_player_quality_original">Původní kvalita</string>
+    <string name="ce_pref_audio_language_original">Původní jazyk</string>
     <string name="ce_pref_player_tv_buttons">Tlačítka dálkového ovladače</string>
     <string name="ce_pref_player_tv_button_next_audio">Další zvuková stopa</string>
     <string name="ce_pref_player_tv_button_next_subtitle">Další titulky</string>

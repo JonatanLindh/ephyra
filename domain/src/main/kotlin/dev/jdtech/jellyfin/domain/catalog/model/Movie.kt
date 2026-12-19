@@ -44,6 +44,12 @@ data class Movie(
     val specialFeatureCount: Int? = null,
     /** CE (#331): the ids at outside sites, for the external ratings. Empty for a download. */
     val externalIds: ExternalIds = ExternalIds(),
+    /**
+     * CE (#1215): the language the item was made in, as the server's metadata has it (Jellyfin 12.0
+     * and later): mostly a two-letter code such as "en", from TMDB, or language names such as
+     * "English, Spanish", from OMDb. Null when the server does not know it.
+     */
+    val originalLanguage: String? = null,
     override val images: ItemImages,
     override val chapters: List<Chapter>,
     override val trickplayInfo: Map<MediaSourceId, ItemTrickplayInfo>?,
