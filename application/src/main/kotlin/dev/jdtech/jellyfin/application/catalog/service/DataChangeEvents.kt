@@ -60,10 +60,10 @@ class DataChangeEvents {
 
     /**
      * CE (#660): the current user's watch data the server pushed, by item. A page that shows one of
-     * these items copies the values into it in place. A push does not change [version]: Ephyra's own
-     * marks and stops come back as the same message, and counting them again would reload the pages
-     * a second time. A page whose parent values (a season's badge, the show's Next Up) depend on a
-     * pushed child marks itself stale instead.
+     * these items copies the values into it in place. A push does not change [version]: Ephyra's
+     * own marks and stops come back as the same message, and counting them again would reload the
+     * pages a second time. A page whose parent values (a season's badge, the show's Next Up) depend
+     * on a pushed child marks itself stale instead.
      */
     val userDataPushed: SharedFlow<Map<ItemId, PushedUserData>> = _userDataPushed.asSharedFlow()
 

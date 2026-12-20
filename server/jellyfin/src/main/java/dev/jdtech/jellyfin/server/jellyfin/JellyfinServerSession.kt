@@ -8,6 +8,9 @@ import dev.jdtech.jellyfin.domain.server.model.ServerException
 import dev.jdtech.jellyfin.domain.server.port.RequestWatcher
 import dev.jdtech.jellyfin.domain.server.port.ServerSession
 import dev.jdtech.jellyfin.domain.server.port.UserImage
+import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
+import dev.jdtech.jellyfin.domain.userdata.port.UserDataPush
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -15,9 +18,12 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import org.jellyfin.sdk.api.sockets.subscribe
 import org.jellyfin.sdk.model.api.PlaystateMessage
+import org.jellyfin.sdk.model.api.UserDataChangeInfo
+import org.jellyfin.sdk.model.api.UserDataChangedMessage
 import timber.log.Timber
 
 /**
@@ -101,6 +107,23 @@ class JellyfinServerSession(private val api: JellyfinApi) : ServerSession {
         }
     }
 
+    /**
+     * CE (#660): a subscription of its own, next to [keepAlive]'s: it keeps the socket open while
+     * collected, and its end or failure does not touch the other one. A message the SDK cannot read
+     * never gets here (#1011); one that cannot be mapped is logged and skipped.
+     */
+    override fun userDataChanges(): Flow<UserDataPush> =
+        api.api.webSocket.subscribe<UserDataChangedMessage>().mapNotNull { message ->
+            try {
+                message.data?.toUserDataPush()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.w(e, "Skipping a user data message that could not be read")
+                null
+            }
+        }
+
     /** The server hands the picture out without authentication. */
     override fun userImageUrl(userId: UserId, tag: String): String? {
         val base = baseUrl?.trimEnd('/') ?: return null
@@ -122,3 +145,13 @@ class JellyfinServerSession(private val api: JellyfinApi) : ServerSession {
         const val HTTP_UNAUTHORIZED = 401
     }
 }
+
+/** CE (#660): the server's pushed user data in our types. */
+internal fun UserDataChangeInfo.toUserDataPush(): UserDataPush =
+    UserDataPush(
+        userId = userId.toUserId(),
+        items =
+            userDataList.map {
+                PushedUserData(it.toServerUserData(), it.unplayedItemCount, it.playCount)
+            },
+    )

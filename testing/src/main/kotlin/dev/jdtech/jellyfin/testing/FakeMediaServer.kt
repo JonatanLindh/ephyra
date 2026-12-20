@@ -42,6 +42,7 @@ import dev.jdtech.jellyfin.domain.server.port.UserImage
 import dev.jdtech.jellyfin.domain.userdata.model.PlayStop
 import dev.jdtech.jellyfin.domain.userdata.model.ResumeThresholds
 import dev.jdtech.jellyfin.domain.userdata.port.UserDataPort
+import dev.jdtech.jellyfin.domain.userdata.port.UserDataPush
 import java.time.LocalDateTime
 import java.util.Collections
 import kotlin.uuid.Uuid
@@ -141,6 +142,17 @@ class FakeMediaServer(
     }
 
     private val unauthorizedTokens = MutableSharedFlow<String>(extraBufferCapacity = 64)
+
+    private val userDataPushes = MutableSharedFlow<UserDataPush>(extraBufferCapacity = 64)
+
+    /**
+     * CE (#660): sends [push] to the collectors of [ServerSession.userDataChanges], as the server's
+     * socket would. Nothing is kept: with no collector it is lost. The server's own marks are left
+     * as they are.
+     */
+    fun pushUserData(push: UserDataPush) {
+        check(userDataPushes.tryEmit(push)) { "the push buffer is full" }
+    }
 
     // The library as the user sees it now.
 
@@ -626,6 +638,8 @@ class FakeMediaServer(
         override suspend fun isTokenValid(): Boolean = call("isTokenValid") { accessToken != null }
 
         override fun keepAlive(): Flow<Nothing> = emptyFlow()
+
+        override fun userDataChanges(): Flow<UserDataPush> = userDataPushes
 
         override fun userImageUrl(userId: UserId, tag: String): String? = baseUrl?.let {
             "$it/Users/${userId.asString()}/Images/Primary?tag=$tag"

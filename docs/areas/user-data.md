@@ -18,6 +18,8 @@ A change goes to the row first and is marked `toBeSynced` in the same transactio
 
 Marking a download played clears its resume position in the same write as the played flag. A later partial rewatch can create a new resume position while the item stays marked played. [#1169](https://github.com/midasvo/ephyra/issues/1169)
 
+While the app is in the foreground, the server's own changes come in over the session socket ([#660](https://github.com/midasvo/ephyra/issues/660)). Jellyfin sends `UserDataChanged` to every session of the user when a device stops playing or something is marked. `JellyfinServerSession.userDataChanges` maps it to a `UserDataPush`, and `UserDataPushListener` in `core` drops a push for any user but the current one. The rest goes to the open pages through `DataChangeEvents.onUserDataPushed` and to the rows of downloads, by the refresh rule above: a marked row and the item open in the player stay as they are.
+
 Playback reports are the other flow: [playback-reporting](playback-reporting.md). Its progress and stop write user data through the same `reportUserData`; a stop becomes a `PlayState` through `PlayStop.of`, with the server's resume thresholds (#637).
 
 ## Syncing a change made while the server is away
@@ -71,6 +73,7 @@ The worker also ends a stale play session for this device before applying the me
 | [`application/.../application/userdata/port/PendingUserDataStore.kt`](../../application/src/main/kotlin/dev/jdtech/jellyfin/application/userdata/port/PendingUserDataStore.kt) | The sync's store port; Room in [`data/.../database/RoomPendingUserDataStore.kt`](../../data/src/main/java/dev/jdtech/jellyfin/database/RoomPendingUserDataStore.kt) |
 | [`core/.../work/UserDataSync.kt`](../../core/src/main/java/dev/jdtech/jellyfin/work/UserDataSync.kt) | The `UserDataSyncRequester`: unique work, restart when the server is back |
 | [`core/.../work/SyncWorker.kt`](../../core/src/main/java/dev/jdtech/jellyfin/work/SyncWorker.kt) | `doWork`, `syncUserData`, `refreshFromServer`, retry rules |
+| [`core/.../core/session/UserDataPushListener.kt`](../../core/src/main/java/dev/jdtech/jellyfin/core/session/UserDataPushListener.kt) | The server's pushed user data (#660): the user check, the pages, the rows of downloads; `UserDataPushListenerTest` |
 | [`domain/.../domain/userdata/port/UserDataPort.kt`](../../domain/src/main/kotlin/dev/jdtech/jellyfin/domain/userdata/port/UserDataPort.kt), [`UserDataSyncPort.kt`](../../domain/src/main/kotlin/dev/jdtech/jellyfin/domain/userdata/port/UserDataSyncPort.kt) | The server ports |
 | [`server/jellyfin/.../JellyfinUserData.kt`](../../server/jellyfin/src/main/java/dev/jdtech/jellyfin/server/jellyfin/JellyfinUserData.kt), [`JellyfinUserDataSync.kt`](../../server/jellyfin/src/main/java/dev/jdtech/jellyfin/server/jellyfin/JellyfinUserDataSync.kt) | The Jellyfin adapters |
 | [`domain/.../domain/server/model/AccountKey.kt`](../../domain/src/main/kotlin/dev/jdtech/jellyfin/domain/server/model/AccountKey.kt) | One user on one server |
@@ -90,6 +93,8 @@ The worker also ends a stale play session for this device before applying the me
 ./gradlew :application:test --tests '*MediaRepositoryImplTest'   # the writes over fakes
 ./gradlew :data:testDebugUnitTest --tests '*PlayStateWritesTest' --tests '*PendingUserDataSyncTest' --tests '*UserDataReportTest'
 ./gradlew :core:testLibreDebugUnitTest --tests '*Sync*'       # SyncWorkerRunTest, SyncWorkerDecisionsTest, LastPlayedDateSyncTest
+./gradlew :core:testLibreDebugUnitTest --tests '*UserDataPush*'   # UserDataPushListenerTest
+./gradlew :server:jellyfin:testDebugUnitTest --tests '*SocketUserDataChanges*'   # the socket messages
 ```
 
 On a device (`docs/dev-environment.md`, `test-server` skill): users `tester` and `second` on one server, a downloaded Short Movie for both (so both have a row), Resume Show for positions. Marking items on the server is free during tests.

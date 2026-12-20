@@ -6,6 +6,7 @@ import dev.jdtech.jellyfin.domain.server.model.ServerException
 import dev.jdtech.jellyfin.domain.server.port.RequestWatcher
 import dev.jdtech.jellyfin.domain.server.port.ServerSession
 import dev.jdtech.jellyfin.domain.server.port.UserImage
+import dev.jdtech.jellyfin.domain.userdata.port.UserDataPush
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 
@@ -40,6 +41,8 @@ object NoServerSession : ServerSession {
     override suspend fun isTokenValid(): Boolean = throw ServerException.Unreachable()
 
     override fun keepAlive(): Flow<Nothing> = emptyFlow()
+
+    override fun userDataChanges(): Flow<UserDataPush> = emptyFlow()
 
     override fun userImageUrl(userId: UserId, tag: String): String? = null
 

@@ -6,6 +6,7 @@ import dev.jdtech.jellyfin.domain.server.port.ActiveServerHolder
 import dev.jdtech.jellyfin.domain.server.port.RequestWatcher
 import dev.jdtech.jellyfin.domain.server.port.ServerSession
 import dev.jdtech.jellyfin.domain.server.port.UserImage
+import dev.jdtech.jellyfin.domain.userdata.port.UserDataPush
 import java.util.Collections
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -102,6 +103,7 @@ internal class FakeServerSession(
     val keepingAlive = java.util.concurrent.atomic.AtomicInteger()
 
     override fun keepAlive(): Flow<Nothing> = flow {
+        keepAliveCalls.incrementAndGet()
         keepingAlive.incrementAndGet()
         try {
             awaitCancellation()
@@ -109,6 +111,22 @@ internal class FakeServerSession(
             keepingAlive.decrementAndGet()
         }
     }
+
+    /**
+     * CE (#660): what [userDataChanges] delivers, by default the pushes put on [userDataPushes].
+     */
+    val userDataPushes = MutableSharedFlow<UserDataPush>(extraBufferCapacity = 64)
+    var userDataFlow: () -> Flow<UserDataPush> = { userDataPushes }
+    /** How many times [userDataChanges] was asked for. */
+    val userDataSubscriptions = java.util.concurrent.atomic.AtomicInteger()
+
+    override fun userDataChanges(): Flow<UserDataPush> {
+        userDataSubscriptions.incrementAndGet()
+        return userDataFlow()
+    }
+
+    /** How many times [keepAlive] was collected. */
+    val keepAliveCalls = java.util.concurrent.atomic.AtomicInteger()
 
     override fun userImageUrl(userId: UserId, tag: String): String? = null
 

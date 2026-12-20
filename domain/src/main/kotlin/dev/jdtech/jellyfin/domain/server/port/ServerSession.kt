@@ -56,10 +56,10 @@ interface ServerSession {
     fun keepAlive(): Flow<Nothing>
 
     /**
-     * CE (#660): the server's messages that the current user's watch data changed, while
-     * collected. A subscription of its own on the same socket as [keepAlive], so a failure here
-     * cannot close the socket that keeps the session. A message that cannot be read is skipped.
-     * Completes at once when the server has no session socket.
+     * CE (#660): the server's messages that the current user's watch data changed, while collected.
+     * A subscription of its own on the same socket as [keepAlive], so a failure here cannot close
+     * the socket that keeps the session. A message that cannot be read is skipped. Completes at
+     * once when the server has no session socket.
      */
     fun userDataChanges(): Flow<UserDataPush>
 

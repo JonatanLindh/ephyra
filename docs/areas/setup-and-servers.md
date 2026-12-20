@@ -13,7 +13,7 @@ Status: built, on phone and TV; Jellyfin is the only server type with an adapter
 
 ## What it does
 
-Setup finds a server (discovery on the local network, or an address typed in), checks it, saves it and signs a user in: with a password, a public user's tile or Quick Connect. Later the user adds and removes servers, addresses and users, and switches between them. The server in use is one `ActiveServer` value (type, address, token, user) on `ActiveServerHolder`: a switch replaces it whole, so a request never sees one server's adapter with another's address or token ([#899](https://github.com/midasvo/ephyra/issues/899)). `CurrentMediaServer` picks the adapter by the server's type. At start, `SavedSessionRestorer` puts the last session back from a copy in preferences, without waiting for Room. While the app runs, `ServerSessionKeeper` keeps the server's session open and signs out a revoked token, and `ServerReachability` follows whether the server answers (phone only). Profiles and the PIN lock are their own area (`profiles`: `setup/.../presentation/pin/`, `docs/profiles/`).
+Setup finds a server (discovery on the local network, or an address typed in), checks it, saves it and signs a user in: with a password, a public user's tile or Quick Connect. Later the user adds and removes servers, addresses and users, and switches between them. The server in use is one `ActiveServer` value (type, address, token, user) on `ActiveServerHolder`: a switch replaces it whole, so a request never sees one server's adapter with another's address or token ([#899](https://github.com/midasvo/ephyra/issues/899)). `CurrentMediaServer` picks the adapter by the server's type. At start, `SavedSessionRestorer` puts the last session back from a copy in preferences, without waiting for Room. While the app runs, `ServerSessionKeeper` keeps the server's session open and signs out a revoked token, `UserDataPushListener` passes on the user data the server pushes over the same socket (a subscription of its own, so it cannot close the socket that keeps the session, [#660](https://github.com/midasvo/ephyra/issues/660)), and `ServerReachability` follows whether the server answers (phone only). Profiles and the PIN lock are their own area (`profiles`: `setup/.../presentation/pin/`, `docs/profiles/`).
 
 ## Where the code is
 
@@ -28,6 +28,7 @@ Setup finds a server (discovery on the local network, or an address typed in), c
 | [`core/.../core/server/`](../../core/src/main/java/dev/jdtech/jellyfin/core/server/) | `CurrentMediaServer`, `ServerConnectors` (by `ServerType`), `UnsupportedMediaServer`, `StoredType.kt` |
 | [`core/.../di/ApiSession.kt`](../../core/src/main/java/dev/jdtech/jellyfin/di/ApiSession.kt) | `SavedSessionRestorer`: the session at start, and its copy in preferences; the other `switchTo` caller |
 | [`core/.../core/session/ServerSessionKeeper.kt`](../../core/src/main/java/dev/jdtech/jellyfin/core/session/ServerSessionKeeper.kt) | The WebSocket that keeps the server's session; sign-out after a revoked token ([#334](https://github.com/midasvo/ephyra/issues/334)) |
+| [`core/.../core/session/UserDataPushListener.kt`](../../core/src/main/java/dev/jdtech/jellyfin/core/session/UserDataPushListener.kt) | The server's pushed user data on the same socket, for the current user only ([#660](https://github.com/midasvo/ephyra/issues/660), see [user data](user-data.md)) |
 | [`core/.../core/reachability/`](../../core/src/main/java/dev/jdtech/jellyfin/core/reachability/) | `ServerReachability`, `ServerReachabilityMonitor`, `ServerReachabilityTracker` (the pure rules); the network itself comes from `NetworkSignals` (#998) |
 | [`application/.../application/server/port/StoredServers.kt`](../../application/src/main/kotlin/dev/jdtech/jellyfin/application/server/port/StoredServers.kt) | One of the roles of the server store (#967: `StoredServers`, `ServerAddresses`, `StoredUsers`, `UserLocks`); Room in [`data/.../database/RoomServerStore.kt`](../../data/src/main/java/dev/jdtech/jellyfin/database/RoomServerStore.kt) |
 | [`core/.../viewmodels/MainViewModel.kt`](../../core/src/main/java/dev/jdtech/jellyfin/viewmodels/MainViewModel.kt) | Whether there are servers and a user at start, the unreachable banner |
@@ -54,9 +55,9 @@ Unit tests:
 ./gradlew :domain:test :application:test :architecture:test   # ServerTypeTest, ServerFailuresTest, R16
 ./gradlew :setup:testDebugUnitTest                             # SetupRepositoryConnectorTest, AddSavedServerSessionTest, Login*, AddServer*, ServerAddressesFeedbackTest, ServerAddressSelectTest
 ./gradlew :application:test --tests '*AddressFallbackTest*'     # the fallback's order, timeouts, switch and the move back after a network change
-./gradlew :core:testLibreDebugUnitTest                         # CurrentMediaServer*Test, ServerConnectorsTest, ServerSessionKeeperTest, ServerReachability*Test, SavedSessionRestorerTest
+./gradlew :core:testLibreDebugUnitTest                         # CurrentMediaServer*Test, ServerConnectorsTest, ServerSessionKeeperTest, UserDataPushListenerTest, ServerReachability*Test, SavedSessionRestorerTest
 ./gradlew :data:testDebugUnitTest --tests '*RoomServerStoreTest*'
-./gradlew :server:jellyfin:testDebugUnitTest                   # JellyfinServerConnector*Test, SwitchDuringRequestTest, SocketAcrossASwitchTest, contract tests
+./gradlew :server:jellyfin:testDebugUnitTest                   # JellyfinServerConnector*Test, SwitchDuringRequestTest, SocketAcrossASwitchTest, SocketUserDataChangesTest, contract tests
 ./gradlew :testing:test                                        # the fake against the contract suites
 ./gradlew :app:tv:testLibreDebugUnitTest                       # LoginKeyboardTest, LoginServerButtonFocusTest, UsersFocusRestoreTest
 ```
