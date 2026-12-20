@@ -22,7 +22,6 @@ import dev.jdtech.jellyfin.application.playback.port.PlaybackReports
 import dev.jdtech.jellyfin.application.playback.service.PlaybackReporter
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.ItemKind
-import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.Movie
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
@@ -88,6 +87,7 @@ constructor(
     private val sessionManager: CastSessionManager,
     private val playlistManagers: Provider<PlaylistManager>,
     private val appPreferences: AppPreferences,
+    private val castAudio: CastAudioChoice,
 ) : CastPlayerController {
 
     internal var mainDispatcher: CoroutineDispatcher = Dispatchers.Main.immediate
@@ -387,6 +387,7 @@ constructor(
         itemCache.clear()
         reporter.forget()
         playlist.clear()
+        castAudio.forget()
     }
 
     /** The Jellyfin id of the item the receiver has loaded now, from its custom data. */
@@ -673,28 +674,22 @@ constructor(
     /**
      * The server's source for the receiver: straight from the server, never a download, which the
      * receiver cannot read. Its URLs are ready for the receiver (see `toReceiverSource` in the
-     * Jellyfin adapter).
+     * Jellyfin adapter). The audio track it is asked for is [CastAudioChoice]'s (#1225).
      */
-    private suspend fun receiverSource(item: PlayerItem, audioStreamIndex: Int?): ItemSource? =
+    private suspend fun receiverSource(item: PlayerItem, audioIndex: Int?): CastReceiverSource? =
         withContext(ioDispatcher) {
             // A model known to play HEVC, or the user saying theirs does: the receiver itself
             // tells a sender nothing about its codecs.
             val hevc =
                 sessionManager.connectedDevice.value?.supportsH265 == true ||
                     appPreferences.getValue(appPreferences.castReceiverHevc)
-            val maxBitrateMbps = appPreferences.getValue(appPreferences.castMaxBitrateMbps)
-
-            mediaServer.playback
-                .sources(
-                    PlaybackRequest(
-                        itemId = item.itemId,
-                        target = PlaybackTarget.CastReceiver(supportsHevc = hevc),
-                        mediaSourceId = item.mediaSourceId,
-                        audioStreamIndex = audioStreamIndex,
-                        maxBitrate = capMbpsToBitsPerSecond(maxBitrateMbps),
-                    ),
-                )
-                .firstOrNull()
+            val target = PlaybackTarget.CastReceiver(supportsHevc = hevc)
+            val cap =
+                capMbpsToBitsPerSecond(appPreferences.getValue(appPreferences.castMaxBitrateMbps))
+            castAudio.source(item, audioIndex) { index ->
+                val request = PlaybackRequest(item.itemId, target, item.mediaSourceId, index, cap)
+                mediaServer.playback.sources(request).firstOrNull()
+            }
         }
 
     private fun Uri.toCastOptimizeImageUri(isEpisodeOrBackdrop: Boolean = false): Uri {
@@ -721,7 +716,7 @@ constructor(
     ): BuiltMedia? {
         if (mediaServer.session.baseUrl.isNullOrEmpty()) return null
 
-        val source = receiverSource(item, audioStreamIndex) ?: return null
+        val (source, audioIndex) = receiverSource(item, audioStreamIndex) ?: return null
         val isTranscoded = source.transcoded
         playbackReports.setPlaySession(item.itemId, source.playSessionId, isTranscoded, source.id)
 
@@ -744,7 +739,7 @@ constructor(
                 }
 
         val subtitleId = if (defaultSubtitle) defaultSubtitleTrackId(source) else subtitleTrackId
-        val tracks = castTracks(source, audioStreamIndex, subtitleId)
+        val tracks = castTracks(source, audioIndex, subtitleId)
         val mediaTracks =
             tracks.receiverTracks.map {
                 MediaTrack.Builder(it.id, MediaTrack.TYPE_TEXT)
@@ -1163,6 +1158,7 @@ constructor(
                     }
                     pendingLoad = null
                     if (result.status.isSuccess) {
+                        castAudio.picked(currentItemId, track.id)
                         takePosition(client)
                         onCurrentItemSet(currentItemId, built.mediaInfo.castMediaToken())
                     } else {
