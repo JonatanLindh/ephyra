@@ -268,4 +268,7 @@
     <string name="ce_pref_download_quality">下载画质</string>
     <string name="ce_pref_download_quality_summary">新下载开始时使用的画质。选择“每次询问”可为每次下载单独选择。</string>
     <string name="ce_pref_download_quality_ask">每次询问</string>
+    <string name="ce_pref_poster_size">海报大小</string>
+    <string name="ce_poster_size_small">小</string>
+    <string name="ce_poster_size_medium">中</string>
 </resources>

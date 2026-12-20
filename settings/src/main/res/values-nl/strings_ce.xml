@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Downloadkwaliteit</string>
     <string name="ce_pref_download_quality_summary">De kwaliteit waarmee nieuwe downloads starten. Kies Elke keer vragen om die per download te kiezen.</string>
     <string name="ce_pref_download_quality_ask">Elke keer vragen</string>
+    <string name="ce_pref_poster_size">Postergrootte</string>
+    <string name="ce_poster_size_small">Klein</string>
+    <string name="ce_poster_size_medium">Gemiddeld</string>
 </resources>

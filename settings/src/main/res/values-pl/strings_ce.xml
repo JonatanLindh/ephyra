@@ -274,4 +274,7 @@
     <string name="ce_pref_download_quality">Jakość pobierania</string>
     <string name="ce_pref_download_quality_summary">Jakość, w jakiej zaczynają się nowe pobierania. Wybierz Pytaj za każdym razem, aby wybierać ją przy każdym pobieraniu.</string>
     <string name="ce_pref_download_quality_ask">Pytaj za każdym razem</string>
+    <string name="ce_pref_poster_size">Rozmiar plakatów</string>
+    <string name="ce_poster_size_small">Mały</string>
+    <string name="ce_poster_size_medium">Średni</string>
 </resources>

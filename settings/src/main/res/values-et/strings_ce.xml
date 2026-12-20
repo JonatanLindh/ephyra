@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Allalaadimise kvaliteet</string>
     <string name="ce_pref_download_quality_summary">Kvaliteet, millega uued allalaadimised algavad. Vali „Küsi iga kord“, et valida see iga allalaadimise jaoks.</string>
     <string name="ce_pref_download_quality_ask">Küsi iga kord</string>
+    <string name="ce_pref_poster_size">Plakati suurus</string>
+    <string name="ce_poster_size_small">Väike</string>
+    <string name="ce_poster_size_medium">Keskmine</string>
 </resources>

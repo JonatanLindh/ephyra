@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Downloadqualität</string>
     <string name="ce_pref_download_quality_summary">Die Qualität, mit der neue Downloads starten. Wähle „Jedes Mal fragen“, um sie bei jedem Download auszuwählen.</string>
     <string name="ce_pref_download_quality_ask">Jedes Mal fragen</string>
+    <string name="ce_pref_poster_size">Postergröße</string>
+    <string name="ce_poster_size_small">Klein</string>
+    <string name="ce_poster_size_medium">Mittel</string>
 </resources>

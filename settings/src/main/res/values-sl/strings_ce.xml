@@ -274,4 +274,7 @@
     <string name="ce_pref_download_quality">Kakovost prenosa</string>
     <string name="ce_pref_download_quality_summary">Kakovost, s katero se začnejo novi prenosi. Izberite Vprašaj vsakič, če jo želite izbrati za vsak prenos.</string>
     <string name="ce_pref_download_quality_ask">Vprašaj vsakič</string>
+    <string name="ce_pref_poster_size">Velikost plakatov</string>
+    <string name="ce_poster_size_small">Majhna</string>
+    <string name="ce_poster_size_medium">Srednja</string>
 </resources>
