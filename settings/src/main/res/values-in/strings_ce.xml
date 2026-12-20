@@ -268,4 +268,7 @@
     <string name="ce_pref_download_quality">Kualitas unduhan</string>
     <string name="ce_pref_download_quality_summary">Kualitas awal unduhan baru. Pilih Tanya setiap kali untuk memilihnya di setiap unduhan.</string>
     <string name="ce_pref_download_quality_ask">Tanya setiap kali</string>
+    <string name="ce_pref_poster_size">Ukuran poster</string>
+    <string name="ce_poster_size_small">Kecil</string>
+    <string name="ce_poster_size_medium">Sedang</string>
 </resources>

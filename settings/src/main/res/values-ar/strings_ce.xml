@@ -278,4 +278,7 @@
     <string name="ce_pref_download_quality">جودة التنزيل</string>
     <string name="ce_pref_download_quality_summary">الجودة التي تبدأ بها التنزيلات الجديدة. اختر «السؤال في كل مرة» لاختيار جودة لكل تنزيل.</string>
     <string name="ce_pref_download_quality_ask">السؤال في كل مرة</string>
+    <string name="ce_pref_poster_size">حجم الملصق</string>
+    <string name="ce_poster_size_small">صغير</string>
+    <string name="ce_poster_size_medium">متوسط</string>
 </resources>

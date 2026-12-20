@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Latauksen laatu</string>
     <string name="ce_pref_download_quality_summary">Laatu, jolla uudet lataukset alkavat. Valitse Kysy joka kerta, jos haluat valita sen jokaiselle lataukselle.</string>
     <string name="ce_pref_download_quality_ask">Kysy joka kerta</string>
+    <string name="ce_pref_poster_size">Julisteen koko</string>
+    <string name="ce_poster_size_small">Pieni</string>
+    <string name="ce_poster_size_medium">Keskikokoinen</string>
 </resources>

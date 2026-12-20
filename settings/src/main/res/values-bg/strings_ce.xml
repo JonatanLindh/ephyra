@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Качество на изтеглянето</string>
     <string name="ce_pref_download_quality_summary">Качеството, с което започват новите изтегляния. Изберете „Питай всеки път“, за да го избирате за всяко изтегляне.</string>
     <string name="ce_pref_download_quality_ask">Питай всеки път</string>
+    <string name="ce_pref_poster_size">Размер на плакатите</string>
+    <string name="ce_poster_size_small">Малък</string>
+    <string name="ce_poster_size_medium">Среден</string>
 </resources>

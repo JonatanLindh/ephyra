@@ -123,7 +123,7 @@ areas:
   - id: cast
     title: Cast
     summary: "Google Cast in the proprietary flavour: the device sheet, the mini player, playback on a receiver; stubs in libre."
-    keywords: [cast, casting, chromecast, google cast, receiver, cast button, mini player, device sheet, proprietary, play services, skip intro, auto-skip, media segments, CastViewModel, CastPlayerController, CastSessionManager, CastHost, FakeCast, CastSegmentSkipper, CastPlaylistOrder, PlayQueue, queue]
+    keywords: [cast, casting, chromecast, google cast, receiver, cast button, mini player, device sheet, proprietary, play services, skip intro, auto-skip, media segments, CastViewModel, CastPlayerController, CastSessionManager, CastHost, FakeCast, CastSegmentSkipper, CastPlaylistOrder, CastAudioChoice, original language, audio track, PlayQueue, queue]
     paths:
       - player/cast/src/main/java/dev/jdtech/jellyfin/player/cast/presentation/CastViewModel.kt
       - player/cast/src/main/java/dev/jdtech/jellyfin/player/cast/CastPlayerController.kt

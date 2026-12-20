@@ -59,6 +59,18 @@ class CastCustomDataTest {
     }
 
     @Test
+    fun `read back, a direct play gives the track that plays, not the server's default`() {
+        // #1225: the receiver plays the file's own default (1), the server's default is 2.
+        val direct = source.copy(transcoded = false, defaultAudioStreamIndex = 2)
+        val tracks = castTracks(direct, audioStreamIndex = 1, subtitleTrackId = null)
+        val data = CastCustomData.decode(CastCustomData.of(direct, tracks).encode())!!
+
+        // The URL of a direct play names no audio stream.
+        assertEquals(tracks.audio, data.tracks(null, null).second)
+        assertEquals(listOf(true, false), data.tracks(null, null).second.map { it.selected })
+    }
+
+    @Test
     fun `read back, it gives the play session and whether it is a transcode`() {
         val data =
             CastCustomData.decode(

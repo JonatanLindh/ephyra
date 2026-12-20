@@ -211,6 +211,20 @@ class TranscodeAudioTest {
     }
 
     @Test
+    fun `a source with one audio track has no preferred track to ask for`() {
+        // #1225: nothing to choose; the server's default index here names no stream at all.
+        val one =
+            source(transcodes = true, audio = 9)
+                .copy(
+                    mediaStreams = listOf(stream(DUTCH, "dut"), stream(3, "dut", external = true)),
+                )
+        assertNull(preferredAudioStreamIndex(one, "nld"))
+
+        val two = one.copy(mediaStreams = one.mediaStreams + stream(ENGLISH, "eng"))
+        assertEquals(DUTCH, preferredAudioStreamIndex(two, "nld"))
+    }
+
+    @Test
     fun `external audio and streams without an index are not requested`() {
         val streams =
             listOf(stream(1, "eng"), stream(2, "nld", external = true), stream(null, "deu"))

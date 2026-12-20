@@ -24,6 +24,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import dev.jdtech.jellyfin.ce.ui.TvPosterSizes
 import dev.jdtech.jellyfin.ce.ui.TvSafeArea
 import dev.jdtech.jellyfin.ce.ui.focus.FocusPosition
 import dev.jdtech.jellyfin.ce.ui.focus.RestoreFocus
@@ -31,6 +32,7 @@ import dev.jdtech.jellyfin.ce.ui.focus.focusPosition
 import dev.jdtech.jellyfin.ce.ui.focus.rememberFocusPosition
 import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovies
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.common.model.ItemId
@@ -74,6 +76,8 @@ internal fun CollectionScreenLayout(
     gridState: LazyGridState = rememberLazyGridState(),
     focusPosition: FocusPosition = rememberFocusPosition(row = 0, column = 0),
 ) {
+    // CE (#1240)
+    val posterSize = LocalPosterSize.current
     Box(modifier = Modifier.fillMaxSize()) {
         when {
             state.isLoading -> {
@@ -89,7 +93,7 @@ internal fun CollectionScreenLayout(
             }
             else -> {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(5),
+                    columns = GridCells.Fixed(TvPosterSizes.gridColumns(posterSize)),
                     state = gridState,
                     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.default),
                     verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.default),
@@ -121,6 +125,7 @@ internal fun CollectionScreenLayout(
                             ItemCard(
                                 item = item,
                                 direction = direction,
+                                size = posterSize,
                                 onClick = { onItemClick(item) },
                                 modifier =
                                     Modifier.animateItem()

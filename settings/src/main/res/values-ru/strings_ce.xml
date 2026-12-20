@@ -274,4 +274,7 @@
     <string name="ce_pref_download_quality">Качество загрузки</string>
     <string name="ce_pref_download_quality_summary">Качество, с которым начинаются новые загрузки. Выберите «Спрашивать каждый раз», чтобы выбирать его для каждой загрузки.</string>
     <string name="ce_pref_download_quality_ask">Спрашивать каждый раз</string>
+    <string name="ce_pref_poster_size">Размер постеров</string>
+    <string name="ce_poster_size_small">Маленький</string>
+    <string name="ce_poster_size_medium">Средний</string>
 </resources>

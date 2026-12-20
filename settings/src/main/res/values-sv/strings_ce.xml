@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Nedladdningskvalitet</string>
     <string name="ce_pref_download_quality_summary">Kvaliteten som nya nedladdningar startar med. Välj Fråga varje gång för att välja den för varje nedladdning.</string>
     <string name="ce_pref_download_quality_ask">Fråga varje gång</string>
+    <string name="ce_pref_poster_size">Affischstorlek</string>
+    <string name="ce_poster_size_small">Liten</string>
+    <string name="ce_poster_size_medium">Medel</string>
 </resources>

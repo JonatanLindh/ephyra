@@ -50,8 +50,10 @@ import dev.jdtech.jellyfin.core.Constants
 import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyEpisodes
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovies
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.core.presentation.session.LocalServerSession
 import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.film.presentation.collection.CollectionState
@@ -116,6 +118,8 @@ internal fun FavoritesScreenLayout(
     focusPosition: FocusPosition = rememberFocusPosition(row = 0, column = 0),
 ) {
     val rowStates = remember { mutableMapOf<Int, LazyListState>() }
+    // CE (#1240)
+    val posterSize = LocalPosterSize.current
 
     Box(modifier = modifier.fillMaxSize().testTag(FAVORITES_SCREEN_TAG)) {
         when {
@@ -187,6 +191,7 @@ internal fun FavoritesScreenLayout(
                             rowIndex = rowIndex,
                             focusPosition = focusPosition,
                             rowStates = rowStates,
+                            posterSize = posterSize,
                             onItemClick = onItemClick,
                         )
                     }
@@ -239,6 +244,7 @@ private fun FavoritesRowContent(
     rowIndex: Int,
     focusPosition: FocusPosition,
     rowStates: MutableMap<Int, LazyListState>,
+    posterSize: PosterSize,
     onItemClick: (Item) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -276,6 +282,7 @@ private fun FavoritesRowContent(
                     item = item,
                     direction = direction,
                     showSeriesName = direction == Direction.HORIZONTAL,
+                    size = posterSize,
                     onClick = { onItemClick(item) },
                     modifier =
                         Modifier.focusPosition(focusPosition, rowIndex, column, item.id.asString())

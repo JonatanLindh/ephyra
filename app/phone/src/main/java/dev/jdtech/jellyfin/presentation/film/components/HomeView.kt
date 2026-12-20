@@ -21,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.jdtech.jellyfin.core.R as CoreR
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.core.presentation.rows.animateRowItem
 import dev.jdtech.jellyfin.core.presentation.rows.rememberLazyListStateAtStart
 import dev.jdtech.jellyfin.domain.catalog.model.ItemImages
@@ -37,6 +38,8 @@ fun HomeView(
     onAction: (HomeAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // CE (#1240)
+    val posterSize = LocalPosterSize.current
     Column(modifier = modifier) {
         Box(modifier = Modifier.fillMaxWidth().height(42.dp).padding(itemsPadding)) {
             Text(
@@ -76,6 +79,7 @@ fun HomeView(
                     item = item,
                     direction = Direction.VERTICAL,
                     showSeriesName = true,
+                    size = posterSize,
                     onClick = { onAction(HomeAction.OnItemClick(item)) },
                     // CE (#640): a card that joins or moves fades and slides into place.
                     modifier = animateRowItem(),
