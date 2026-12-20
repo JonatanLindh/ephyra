@@ -1096,7 +1096,6 @@ constructor(
         // Every item change goes through here, whatever caused it, so this is where the item being
         // left is reported as stopped (PlaybackReporter.onItemTransition).
         val newId = mediaItem?.mediaId?.takeIf { it.isNotEmpty() }?.toItemId()
-        deviceSubtitles.keepOnly(newId)
         // CE (#853): the same stream with another subtitle file is no new start.
         val transition =
             if (reloadingSameStreams) null else playbackReporter.onItemTransition(newId)

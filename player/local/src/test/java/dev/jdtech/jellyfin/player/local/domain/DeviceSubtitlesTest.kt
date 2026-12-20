@@ -160,7 +160,7 @@ class DeviceSubtitlesTest {
     }
 
     @Test
-    fun `another item drops the files of the one before, to delete`() {
+    fun `a new playback keeps only its item's files and returns the rest, to delete`() {
         val list = DeviceSubtitleList()
         val subtitle = copied("a.srt", SRT)
         list.add(MOVIE, subtitle)

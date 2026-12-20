@@ -162,8 +162,9 @@ class DeviceSubtitleImport(
 }
 
 /**
- * CE (#853): the subtitle files loaded from the device, per item. They belong to the playing item
- * only: moving on to another drops them, and the caller deletes their copies.
+ * CE (#853): the subtitle files loaded from the device, per item. They stay with their item while
+ * the player lives, so Previous back to it still finds its files; a new playback keeps only the
+ * files of the item it starts with, and the caller deletes the copies of the rest.
  *
  * Not thread-safe: the player uses it on the main thread.
  */
