@@ -10,6 +10,7 @@ import java.io.Closeable
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.util.Collections
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -108,6 +109,20 @@ class JellyfinServerSessionRequestTest {
         assertEquals(false, session.probe())
     }
 
+    // CE (#1168): a kept connection may be one from before a change of network, which carries
+    // nothing any more and gives no error either.
+    @Test
+    fun `every probe goes over a connection of its own`() = runBlocking {
+        KeepAliveServer().use { server ->
+            session.use(server.baseUrl, TOKEN, USER)
+
+            assertEquals(true, session.probe())
+            assertEquals(true, session.probe())
+
+            assertEquals(2, server.connections.get())
+        }
+    }
+
     @Test
     fun `no server, no probe`() = runBlocking {
         session.use(null, null, null)
@@ -140,6 +155,44 @@ class JellyfinServerSessionRequestTest {
                                         "Content-Length: ${bytes.size}\r\nConnection: close\r\n\r\n")
                                     .toByteArray() + bytes,
                             )
+                    }
+                }
+            }
+        }
+
+        override fun close() = socket.close()
+    }
+
+    /** Answers 200 to every request and keeps the connection open for the next one. */
+    private class KeepAliveServer : Closeable {
+        private val socket = ServerSocket(0, 50, InetAddress.getLoopbackAddress())
+
+        /** How many connections were made. */
+        val connections = AtomicInteger()
+
+        val baseUrl: String = "http://127.0.0.1:${socket.localPort}"
+
+        init {
+            thread(isDaemon = true) {
+                while (!socket.isClosed) {
+                    val connection = runCatching { socket.accept() }.getOrNull() ?: break
+                    connections.incrementAndGet()
+                    thread(isDaemon = true) {
+                        runCatching {
+                            connection.use {
+                                val reader = it.getInputStream().bufferedReader()
+                                while (reader.readLine() != null) {
+                                    while (!reader.readLine().isNullOrEmpty()) Unit
+                                    it.getOutputStream()
+                                        .write(
+                                            ("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n" +
+                                                    "Content-Length: 2\r\n\r\n{}")
+                                                .toByteArray(),
+                                        )
+                                    it.getOutputStream().flush()
+                                }
+                            }
+                        }
                     }
                 }
             }

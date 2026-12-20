@@ -28,6 +28,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.ConnectionPool
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -157,6 +158,11 @@ class JellyfinApi(
             // A redirect is an answer already; the probe goes nowhere the server sends it.
             .followRedirects(false)
             .followSslRedirects(false)
+            // CE (#1168): a connection of its own for every probe, never one from the shared pool.
+            // After a change of network the pool still holds connections made over the old one;
+            // a probe written to such a connection got no answer and no error, and said
+            // "unreachable" after its full timeout while the server was there.
+            .connectionPool(ConnectionPool(0, 1, TimeUnit.MILLISECONDS))
             .connectTimeout(PROBE_TIMEOUT_MS, TimeUnit.MILLISECONDS)
             .readTimeout(PROBE_TIMEOUT_MS, TimeUnit.MILLISECONDS)
             .callTimeout(PROBE_TIMEOUT_MS, TimeUnit.MILLISECONDS)
