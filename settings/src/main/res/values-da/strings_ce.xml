@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Intet er blevet afspillet, siden appen startede</string>
     <string name="ce_playback_log_saved">Afspilningslog gemt i %1$s</string>
     <string name="ce_playback_log_save_failed">Afspilningsloggen kunne ikke gemmes</string>
+    <string name="ce_pref_download_quality">Downloadkvalitet</string>
+    <string name="ce_pref_download_quality_summary">Den kvalitet nye downloads starter med. Vælg Spørg hver gang for at vælge den for hver download.</string>
+    <string name="ce_pref_download_quality_ask">Spørg hver gang</string>
 </resources>

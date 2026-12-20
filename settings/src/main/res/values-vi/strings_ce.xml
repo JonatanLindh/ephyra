@@ -265,4 +265,7 @@
     <string name="ce_playback_log_empty">Chưa phát nội dung nào kể từ khi ứng dụng khởi động</string>
     <string name="ce_playback_log_saved">Đã lưu nhật ký phát vào %1$s</string>
     <string name="ce_playback_log_save_failed">Không thể lưu nhật ký phát</string>
+    <string name="ce_pref_download_quality">Chất lượng tải xuống</string>
+    <string name="ce_pref_download_quality_summary">Chất lượng mà các lượt tải xuống mới bắt đầu. Chọn Hỏi mỗi lần để chọn cho từng lượt tải xuống.</string>
+    <string name="ce_pref_download_quality_ask">Hỏi mỗi lần</string>
 </resources>

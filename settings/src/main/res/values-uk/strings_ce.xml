@@ -271,4 +271,7 @@
     <string name="ce_playback_log_empty">Від запуску застосунку нічого не відтворювалося</string>
     <string name="ce_playback_log_saved">Журнал відтворення збережено в %1$s</string>
     <string name="ce_playback_log_save_failed">Не вдалося зберегти журнал відтворення</string>
+    <string name="ce_pref_download_quality">Якість завантаження</string>
+    <string name="ce_pref_download_quality_summary">Якість, з якою починаються нові завантаження. Виберіть «Питати щоразу», щоб вибирати її для кожного завантаження.</string>
+    <string name="ce_pref_download_quality_ask">Питати щоразу</string>
 </resources>

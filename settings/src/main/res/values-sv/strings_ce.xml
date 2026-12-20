@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Inget har spelats upp sedan appen startade</string>
     <string name="ce_playback_log_saved">Uppspelningsloggen har sparats i %1$s</string>
     <string name="ce_playback_log_save_failed">Det gick inte att spara uppspelningsloggen</string>
+    <string name="ce_pref_download_quality">Nedladdningskvalitet</string>
+    <string name="ce_pref_download_quality_summary">Kvaliteten som nya nedladdningar startar med. Välj Fråga varje gång för att välja den för varje nedladdning.</string>
+    <string name="ce_pref_download_quality_ask">Fråga varje gång</string>
 </resources>

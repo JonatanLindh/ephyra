@@ -271,4 +271,7 @@
     <string name="ce_playback_log_empty">Od spustenia aplikácie sa nič neprehrávalo</string>
     <string name="ce_playback_log_saved">Záznam prehrávania bol uložený do %1$s</string>
     <string name="ce_playback_log_save_failed">Záznam prehrávania sa nepodarilo uložiť</string>
+    <string name="ce_pref_download_quality">Kvalita sťahovania</string>
+    <string name="ce_pref_download_quality_summary">Kvalita, v ktorej začínajú nové sťahovania. Zvoľte Zakaždým sa opýtať, ak ju chcete vyberať pri každom sťahovaní.</string>
+    <string name="ce_pref_download_quality_ask">Zakaždým sa opýtať</string>
 </resources>

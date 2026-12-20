@@ -269,4 +269,7 @@
     <string name="ce_playback_log_empty">לא הופעל דבר מאז שהאפליקציה הופעלה</string>
     <string name="ce_playback_log_saved">יומן ההפעלה נשמר ב־%1$s</string>
     <string name="ce_playback_log_save_failed">לא ניתן לשמור את יומן ההפעלה</string>
+    <string name="ce_pref_download_quality">איכות ההורדה</string>
+    <string name="ce_pref_download_quality_summary">האיכות שבה מתחילות הורדות חדשות. בחרו ״לשאול בכל פעם״ כדי לבחור אותה בכל הורדה.</string>
+    <string name="ce_pref_download_quality_ask">לשאול בכל פעם</string>
 </resources>

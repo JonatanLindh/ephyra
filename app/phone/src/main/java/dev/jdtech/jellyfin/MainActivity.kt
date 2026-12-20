@@ -27,11 +27,13 @@ import dev.jdtech.jellyfin.core.presentation.spoiler.Spoilers
 import dev.jdtech.jellyfin.domain.server.port.ServerSession
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.presentation.utils.KeyboardShortcuts
+import dev.jdtech.jellyfin.presentation.utils.LocalDownloadQuality
 import dev.jdtech.jellyfin.presentation.utils.LocalNotificationPermissionRequest
 import dev.jdtech.jellyfin.presentation.utils.LocalServerStatus
 import dev.jdtech.jellyfin.presentation.utils.LocalSideBackdrop
 import dev.jdtech.jellyfin.presentation.utils.ProvideLocalNetworkBlock
 import dev.jdtech.jellyfin.presentation.utils.ServerStatusUi
+import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.utils.LocalPlaybackStopped
 import dev.jdtech.jellyfin.utils.shouldRequestNotificationPermission
 import dev.jdtech.jellyfin.viewmodels.MainViewModel
@@ -49,6 +51,8 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var dataChangeEvents: DataChangeEvents
 
     @Inject lateinit var serverSession: Lazy<ServerSession>
+
+    @Inject lateinit var appPreferences: AppPreferences
 
     // CE (#372): registered here rather than in the download quality dialog, which closes on the
     // tap that asks. The download has already started; once allowed, its notification is posted
@@ -101,6 +105,10 @@ class MainActivity : AppCompatActivity() {
                         LocalServerSession provides serverSession.get(),
                         LocalPlaybackStopped provides stopped,
                         LocalNotificationPermissionRequest provides ::requestNotificationPermission,
+                        LocalDownloadQuality provides
+                            {
+                                appPreferences.getValue(appPreferences.downloadQuality)
+                            },
                     ) {
                         // CE (#571): the error screens know when local network access is what
                         // keeps the server out of reach, and can ask for it.
