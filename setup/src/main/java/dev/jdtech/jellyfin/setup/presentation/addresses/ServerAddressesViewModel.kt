@@ -112,15 +112,22 @@ constructor(
         viewModelScope.launch(Dispatchers.IO) {
             addressWork.withLock {
                 _state.emit(_state.value.copy(error = null))
-                if (!repository.deleteAddress(addressId)) {
-                    // CE (#390): say why instead of dropping the removal without a word. The
-                    // repository checks it under its own lock (#1167): the automatic switch may
-                    // have made this address current since the list was read.
+                try {
+                    if (!repository.deleteAddress(addressId)) {
+                        // CE (#390): say why instead of dropping the removal without a word. The
+                        // repository checks it under its own lock (#1167): the automatic switch
+                        // may have made this address current since the list was read.
+                        reload(currentServerId)
+                        setError(SetupR.string.ce_server_address_in_use)
+                        return@withLock
+                    }
                     reload(currentServerId)
-                    setError(SetupR.string.ce_server_address_in_use)
-                    return@withLock
+                } catch (e: Exception) {
+                    // The repository reads the address first (#1167), which throws when it is
+                    // already gone: a second removal of the same row.
+                    Timber.e(e)
+                    _state.emit(_state.value.copy(error = listOf(LoadErrorText.reason(e))))
                 }
-                reload(currentServerId)
             }
         }
     }

@@ -152,6 +152,19 @@ class ServerAddressesFeedbackTest {
         assertNull(viewModel.state.value.error)
     }
 
+    // CE (#1167): the repository reads the address before it removes it, and that read throws.
+    @Test
+    fun `removing an address that is already gone is told in plain words`() = runBlocking {
+        addresses.remove(other)
+
+        viewModel.onAction(ServerAddressesAction.DeleteAddress(other.id))
+
+        val error = withTimeout(5_000) { viewModel.state.first { it.error != null } }.error!!
+        val message = error.single() as UiText.StringResource
+        assertEquals(CoreR.string.unknown_error, message.resId)
+        assertTrue(deleted.isEmpty())
+    }
+
     @Test
     fun `adding an address that is already there says so`() = runBlocking {
         addresses.add(ServerAddress(ServerAddressId.random(), serverId.toServerId(), stubAddress))
