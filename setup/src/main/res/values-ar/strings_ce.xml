@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">تمت الموافقة. تم تسجيل دخول الجهاز الآخر الآن.</string>
     <string name="ce_quick_connect_approve_unknown">لا يوجد جهاز ينتظر بهذا الرمز. تحقق من الرمز، أو احصل على رمز جديد من الجهاز الآخر.</string>
     <string name="ce_quick_connect_approve_refused">رفض الخادم الرمز. قد يكون الاتصال السريع متوقفًا، أو قد لا يُسمح لهذا المستخدم بالموافقة على الرموز.</string>
+    <string name="ce_address_auto_switch">التبديل بين العناوين تلقائيًا</string>
+    <string name="ce_address_auto_switch_summary">عندما يتوقف العنوان المستخدم عن الاستجابة، يجرّب التطبيق العناوين الأخرى من الأعلى. وبعد تغيّر الشبكة يعود إلى عنوان أعلى يستجيب.</string>
+    <string name="ce_address_move_up">نقل لأعلى</string>
+    <string name="ce_address_move_down">نقل لأسفل</string>
 </resources>

@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Đã chấp thuận. Thiết bị kia hiện đã đăng nhập.</string>
     <string name="ce_quick_connect_approve_unknown">Không có thiết bị nào đang chờ với mã này. Hãy kiểm tra mã hoặc lấy mã mới trên thiết bị kia.</string>
     <string name="ce_quick_connect_approve_refused">Máy chủ đã từ chối mã. Kết nối nhanh có thể đã bị tắt, hoặc người dùng này không được chấp thuận mã.</string>
+    <string name="ce_address_auto_switch">Tự động chuyển địa chỉ</string>
+    <string name="ce_address_auto_switch_summary">Khi địa chỉ đang dùng ngừng phản hồi, ứng dụng thử các địa chỉ khác từ trên xuống. Sau khi đổi mạng, ứng dụng quay lại một địa chỉ ở trên có phản hồi.</string>
+    <string name="ce_address_move_up">Chuyển lên</string>
+    <string name="ce_address_move_down">Chuyển xuống</string>
 </resources>

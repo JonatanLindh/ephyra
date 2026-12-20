@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Təsdiqləndi. Digər cihaz indi daxil olub.</string>
     <string name="ce_quick_connect_approve_unknown">Bu kodla gözləyən cihaz yoxdur. Kodu yoxlayın və ya digər cihazda yeni kod alın.</string>
     <string name="ce_quick_connect_approve_refused">Server kodu rədd etdi. Quick Connect söndürülmüş ola bilər, ya da bu istifadəçi kodları təsdiqləyə bilməz.</string>
+    <string name="ce_address_auto_switch">Ünvanları avtomatik dəyiş</string>
+    <string name="ce_address_auto_switch_summary">İstifadə olunan ünvan cavab verməyəndə tətbiq digərlərini yuxarıdan başlayaraq yoxlayır. Şəbəkə dəyişəndən sonra cavab verən daha yuxarıdakı ünvana qayıdır.</string>
+    <string name="ce_address_move_up">Yuxarı köçür</string>
+    <string name="ce_address_move_down">Aşağı köçür</string>
 </resources>

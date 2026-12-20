@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Schváleno. Druhé zařízení je nyní přihlášené.</string>
     <string name="ce_quick_connect_approve_unknown">S tímto kódem nečeká žádné zařízení. Zkontrolujte kód nebo si na druhém zařízení vyžádejte nový.</string>
     <string name="ce_quick_connect_approve_refused">Server kód odmítl. Rychlé připojení může být vypnuté, nebo tento uživatel nesmí schvalovat kódy.</string>
+    <string name="ce_address_auto_switch">Přepínat adresy automaticky</string>
+    <string name="ce_address_auto_switch_summary">Když používaná adresa přestane odpovídat, aplikace zkusí ostatní odshora. Po změně sítě se vrátí k výše uvedené adrese, která odpovídá.</string>
+    <string name="ce_address_move_up">Posunout nahoru</string>
+    <string name="ce_address_move_down">Posunout dolů</string>
 </resources>

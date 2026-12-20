@@ -10,6 +10,7 @@ import dev.jdtech.jellyfin.domain.server.model.ServerAddress
 import dev.jdtech.jellyfin.domain.server.model.ServerCapabilities
 import dev.jdtech.jellyfin.domain.server.model.ServerWithAddresses
 import dev.jdtech.jellyfin.domain.server.model.User
+import dev.jdtech.jellyfin.domain.server.port.ActiveServer
 import dev.jdtech.jellyfin.domain.server.port.QuickConnectApproval
 import kotlinx.coroutines.flow.Flow
 
@@ -65,6 +66,12 @@ interface SetupRepository {
     suspend fun setCurrentAddress(addressId: ServerAddressId)
 
     /**
+     * CE (#1167): as [setCurrentAddress], but only while the server in use is still [from], checked
+     * under the same lock; false when it was not. For the automatic switch, so a pick by hand wins.
+     */
+    suspend fun setCurrentAddressIfStill(addressId: ServerAddressId, from: ActiveServer): Boolean
+
+    /**
      * Adds [address] to the saved server [serverId] after checking that the server answering there
      * is that server. Checking never changes the base URL of the client the app is using.
      *
@@ -72,10 +79,23 @@ interface SetupRepository {
      */
     suspend fun addAddress(serverId: ServerId, address: String): ServerAddress
 
+    /** CE (#1167): in the server's order, the preferred one first. */
     suspend fun getAddresses(serverId: ServerId): List<ServerAddress>
+
+    /**
+     * CE (#1167): moves [addressId] one place earlier ([up]) or later in its server's order.
+     * Nothing at either end.
+     */
+    suspend fun moveAddress(serverId: ServerId, addressId: ServerAddressId, up: Boolean)
+
+    /** CE (#1167): whether the app moves between the addresses of [serverId] by itself. */
+    suspend fun getAutoSwitchAddress(serverId: ServerId): Boolean
+
+    suspend fun setAutoSwitchAddress(serverId: ServerId, on: Boolean)
 
     /** The address the app uses for [serverId]. */
     suspend fun getCurrentAddress(serverId: ServerId): ServerAddress?
 
-    suspend fun deleteAddress(addressId: ServerAddressId)
+    /** False, and nothing removed, when [addressId] is the address its server uses. */
+    suspend fun deleteAddress(addressId: ServerAddressId): Boolean
 }

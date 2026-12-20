@@ -32,6 +32,7 @@ import dev.jdtech.jellyfin.setup.R as SetupR
 import dev.jdtech.jellyfin.setup.domain.AddressRejected
 import dev.jdtech.jellyfin.setup.domain.SetupRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -397,20 +398,40 @@ class SetupRepositoryImpl(
      * Addresses screen opens for each; the client moves there only when that server is the one in
      * use.
      */
-    override suspend fun setCurrentAddress(addressId: ServerAddressId) =
-        // Two selections at once (two quick taps) must not end with Room on one address and the
-        // client on the other: each writes both before the next starts.
+    override suspend fun setCurrentAddress(addressId: ServerAddressId) {
+        select(addressId, from = null)
+    }
+
+    override suspend fun setCurrentAddressIfStill(
+        addressId: ServerAddressId,
+        from: ActiveServer,
+    ): Boolean = select(addressId, from)
+
+    /**
+     * Two selections at once (two quick taps, or a tap and the automatic switch of #1167) must not
+     * end with Room on one address and the client on the other: each writes both before the next
+     * starts, and a selection once begun ends, also when its caller is cancelled (a reachability
+     * probe that ran out of time). With [from], only while the server in use is still that one.
+     */
+    private suspend fun select(addressId: ServerAddressId, from: ActiveServer?): Boolean =
         addressSelection.withLock {
-            val address = serverAddresses.address(addressId)
-            val server = storedServers.server(address.serverId) ?: return@withLock
-            if (server.currentServerAddressId != address.id) {
-                // #988: only the address column, so a sign-out since the read is kept.
-                storedServers.setCurrentAddress(server.id, address.id)
-            }
-            // The server on the holder decides, in the same write: never another server's address
-            // under this one's token, also while a switch has not reached the preference yet.
-            active.onSameServer {
-                if (it.serverId == server.id) it.copy(baseUrl = address.address) else it
+            withContext(NonCancellable) {
+                if (from != null && active.value != from) return@withContext false
+                val address = serverAddresses.address(addressId)
+                val server = storedServers.server(address.serverId) ?: return@withContext false
+                // An automatic move, not when the switch was turned off while it looked.
+                if (from != null && !server.autoSwitchAddress) return@withContext false
+                if (server.currentServerAddressId != address.id) {
+                    // #988: only the address column, so a sign-out since the read is kept.
+                    storedServers.setCurrentAddress(server.id, address.id)
+                }
+                // The server on the holder decides, in the same write: never another server's
+                // address under this one's token, also while a switch has not reached the
+                // preference yet.
+                active.onSameServer {
+                    if (it.serverId == server.id) it.copy(baseUrl = address.address) else it
+                }
+                true
             }
         }
 
@@ -426,25 +447,57 @@ class SetupRepositoryImpl(
             connector.findAddress(address, serverId)
                 ?: throw AddressRejected(AddressRejected.Reason.NOT_FOUND)
 
-        val existing = storedServers.serverWithAddresses(serverId).addresses
-        if (existing.any { it.address == match }) {
-            throw AddressRejected(AddressRejected.Reason.ALREADY_SAVED)
-        }
+        // CE (#1167): under the lock of the order, so a move never writes an order read before
+        // this address was added.
+        return addressSelection.withLock {
+            val existing = storedServers.serverWithAddresses(serverId).addresses
+            if (existing.any { it.address == match }) {
+                throw AddressRejected(AddressRejected.Reason.ALREADY_SAVED)
+            }
 
-        val serverAddress = ServerAddress(ServerAddressId.random(), serverId, match)
-        serverAddresses.insertAddress(serverAddress)
-        return serverAddress
+            val serverAddress = ServerAddress(ServerAddressId.random(), serverId, match)
+            serverAddresses.insertAddress(serverAddress)
+            serverAddress
+        }
     }
 
     override suspend fun getAddresses(serverId: ServerId): List<ServerAddress> {
         return storedServers.serverWithAddresses(serverId).addresses
     }
 
+    override suspend fun moveAddress(serverId: ServerId, addressId: ServerAddressId, up: Boolean) =
+        // The order is read and written whole under the lock an added address takes too.
+        addressSelection.withLock {
+            val ids =
+                storedServers.serverWithAddresses(serverId).addresses.map { it.id }.toMutableList()
+            val from = ids.indexOf(addressId)
+            val to = if (up) from - 1 else from + 1
+            if (from < 0 || to !in ids.indices) return@withLock
+            ids.add(to, ids.removeAt(from))
+            // The whole order is written, so addresses that shared a place get one each.
+            serverAddresses.setAddressOrder(serverId, ids)
+        }
+
+    override suspend fun getAutoSwitchAddress(serverId: ServerId): Boolean =
+        storedServers.server(serverId)?.autoSwitchAddress ?: true
+
+    override suspend fun setAutoSwitchAddress(serverId: ServerId, on: Boolean) =
+        // Under the selection lock: an automatic move that waits for it reads the switch after.
+        addressSelection.withLock { storedServers.setAutoSwitchAddress(serverId, on) }
+
     override suspend fun getCurrentAddress(serverId: ServerId): ServerAddress? {
         return serverAddresses.currentAddress(serverId)
     }
 
-    override suspend fun deleteAddress(addressId: ServerAddressId) {
-        serverAddresses.deleteAddress(addressId)
-    }
+    override suspend fun deleteAddress(addressId: ServerAddressId): Boolean =
+        // CE (#1167): checked and removed under the selection lock, so an automatic move cannot
+        // make the address current between the check and the removal.
+        addressSelection.withLock {
+            val serverId = serverAddresses.address(addressId).serverId
+            if (storedServers.server(serverId)?.currentServerAddressId == addressId) {
+                return@withLock false
+            }
+            serverAddresses.deleteAddress(addressId)
+            true
+        }
 }

@@ -21,6 +21,8 @@ data class ServerEntity(
      * existed is a Jellyfin server, so the migration gives them `jellyfin`.
      */
     @ColumnInfo(defaultValue = "jellyfin") val type: String = ServerType.JELLYFIN.value,
+    /** CE (#1167): see [Server.autoSwitchAddress]; on for the servers saved before it existed. */
+    @ColumnInfo(defaultValue = "1") val autoSwitchAddress: Boolean = true,
 )
 
 fun ServerEntity.toServer(): Server =
@@ -30,6 +32,7 @@ fun ServerEntity.toServer(): Server =
         currentServerAddressId = currentServerAddressId,
         currentUserId = currentUserId,
         type = type,
+        autoSwitchAddress = autoSwitchAddress,
     )
 
 fun Server.toServerEntity(): ServerEntity =
@@ -39,4 +42,5 @@ fun Server.toServerEntity(): ServerEntity =
         currentServerAddressId = currentServerAddressId,
         currentUserId = currentUserId,
         type = type,
+        autoSwitchAddress = autoSwitchAddress,
     )

@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Godkjent. Den andre eininga er logga inn no.</string>
     <string name="ce_quick_connect_approve_unknown">Inga eining ventar med denne koden. Sjekk koden, eller hent ein ny på den andre eininga.</string>
     <string name="ce_quick_connect_approve_refused">Tenaren avviste koden. Quick Connect kan vere slått av, eller denne brukaren kan ikkje godkjenne kodar.</string>
+    <string name="ce_address_auto_switch">Byt adresse automatisk</string>
+    <string name="ce_address_auto_switch_summary">Når adressa i bruk sluttar å svare, prøver appen dei andre frå toppen. Etter eit nettverksbyte går han tilbake til ei høgare adresse som svarer.</string>
+    <string name="ce_address_move_up">Flytt opp</string>
+    <string name="ce_address_move_down">Flytt ned</string>
 </resources>

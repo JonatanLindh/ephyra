@@ -47,6 +47,9 @@ interface StoredServers {
     /** #988: makes [addressId] the current address of [serverId]; nothing when it is not saved. */
     suspend fun setCurrentAddress(serverId: ServerId, addressId: ServerAddressId)
 
+    /** CE (#1167): turns the automatic switch of addresses of [id] on or off. Only that column. */
+    suspend fun setAutoSwitchAddress(id: ServerId, on: Boolean)
+
     /** Deletes the server, and with it its addresses and users. */
     suspend fun deleteServer(id: ServerId)
 

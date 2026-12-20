@@ -116,4 +116,8 @@
     <string name="ce_quick_connect_approve_done">Approved. The other device is signed in now.</string>
     <string name="ce_quick_connect_approve_unknown">No device is waiting with this code. Check the code, or get a new one on the other device.</string>
     <string name="ce_quick_connect_approve_refused">The server refused the code. Quick Connect may be turned off, or this user may not approve codes.</string>
+    <string name="ce_address_auto_switch">Switch addresses automatically</string>
+    <string name="ce_address_auto_switch_summary">When the address in use stops answering, the app tries the others from the top. After a network change it goes back to a higher one that answers.</string>
+    <string name="ce_address_move_up">Move up</string>
+    <string name="ce_address_move_down">Move down</string>
 </resources>

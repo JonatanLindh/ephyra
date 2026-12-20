@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Kinnitatud. Teine seade on nüüd sisse logitud.</string>
     <string name="ce_quick_connect_approve_unknown">Selle koodiga ei oota ükski seade. Kontrollige koodi või hankige teises seadmes uus.</string>
     <string name="ce_quick_connect_approve_refused">Server lükkas koodi tagasi. Quick Connect võib olla välja lülitatud või see kasutaja ei tohi koode kinnitada.</string>
+    <string name="ce_address_auto_switch">Vaheta aadresse automaatselt</string>
+    <string name="ce_address_auto_switch_summary">Kui kasutatav aadress enam ei vasta, proovib rakendus teisi ülevalt alates. Pärast võrgu vahetust läheb see tagasi kõrgemale aadressile, mis vastab.</string>
+    <string name="ce_address_move_up">Liiguta üles</string>
+    <string name="ce_address_move_down">Liiguta alla</string>
 </resources>

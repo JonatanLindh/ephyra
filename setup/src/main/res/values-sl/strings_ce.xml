@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Odobreno. Druga naprava je zdaj prijavljena.</string>
     <string name="ce_quick_connect_approve_unknown">Nobena naprava ne čaka s to kodo. Preverite kodo ali pridobite novo na drugi napravi.</string>
     <string name="ce_quick_connect_approve_refused">Strežnik je zavrnil kodo. Hitra povezava je morda izklopljena ali pa ta uporabnik ne sme odobravati kod.</string>
+    <string name="ce_address_auto_switch">Samodejno preklapljaj naslove</string>
+    <string name="ce_address_auto_switch_summary">Ko naslov v uporabi preneha odgovarjati, aplikacija poskusi druge od zgoraj navzdol. Po menjavi omrežja se vrne na višji naslov, ki odgovarja.</string>
+    <string name="ce_address_move_up">Premakni gor</string>
+    <string name="ce_address_move_down">Premakni dol</string>
 </resources>

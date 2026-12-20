@@ -168,7 +168,8 @@ class ServerDatabaseMigrationTest {
                         SERVER_TYPE_COLUMN -
                         MOVIE_KIND_COLUMN -
                         PENDING_SAVED_AT_COLUMN -
-                        ORIGINAL_LANGUAGE_COLUMNS,
+                        ORIGINAL_LANGUAGE_COLUMNS -
+                        ADDRESS_ORDER_COLUMNS,
                     message = "the migration changed more than the servers table's new column",
                 )
                 assertTrue(SERVER_TYPE_COLUMN in after, message = "no type column: $after")
@@ -196,7 +197,11 @@ class ServerDatabaseMigrationTest {
                 val after = describeSchema()
                 assertEquals(
                     before,
-                    after - MOVIE_KIND_COLUMN - PENDING_SAVED_AT_COLUMN - ORIGINAL_LANGUAGE_COLUMNS,
+                    after -
+                        MOVIE_KIND_COLUMN -
+                        PENDING_SAVED_AT_COLUMN -
+                        ORIGINAL_LANGUAGE_COLUMNS -
+                        ADDRESS_ORDER_COLUMNS,
                     message = "the migration changed more than the movies table's new column",
                 )
                 assertTrue(MOVIE_KIND_COLUMN in after, message = "no kind column: $after")
@@ -503,6 +508,34 @@ class ServerDatabaseMigrationTest {
      * (dashed lowercase) reads back as the same ids, queries by id find the row, and ids the DAO
      * writes, random ones too, are stored as the same text.
      */
+    /**
+     * CE (#1167): schema 25 orders a server's addresses. The address each server uses comes first,
+     * the others after it, so an upgrade moves nobody; every server gets the automatic switch.
+     */
+    @Test
+    fun `schema 24 addresses get the current one first and the switch on`() = runBlocking {
+        helper.createDatabase(24).apply {
+            execSQL(
+                "INSERT INTO servers (id, name, currentServerAddressId, currentUserId, type) VALUES ('a', 'A', 'a2', NULL, 'jellyfin'), ('b', 'B', NULL, NULL, 'jellyfin')",
+            )
+            execSQL(
+                "INSERT INTO serverAddresses (id, serverId, address) VALUES ('a1', 'a', 'http://one'), ('a2', 'a', 'http://two'), ('a3', 'a', 'http://three'), ('b1', 'b', 'http://b')",
+            )
+            close()
+        }
+        helper.runMigrationsAndValidate(25, MIGRATIONS).run {
+            assertEquals(
+                listOf("a1" to "1", "a2" to "0", "a3" to "1", "b1" to "1"),
+                rows("SELECT id, position FROM serverAddresses ORDER BY id"),
+            )
+            assertEquals(
+                listOf("a" to "1", "b" to "1"),
+                rows("SELECT id, autoSwitchAddress FROM servers ORDER BY id"),
+            )
+            close()
+        }
+    }
+
     @Test
     fun `address and media stream ids of a schema 21 database read and write as the text stored`() =
         runBlocking {
@@ -884,5 +917,11 @@ class ServerDatabaseMigrationTest {
             listOf("movies", "shows", "episodes").map {
                 "$it column originalLanguage TEXT 0 NULL 0"
             }
+        /** CE (#1167): the order of a server's addresses and its automatic switch. */
+        val ADDRESS_ORDER_COLUMNS =
+            listOf(
+                "serverAddresses column position INTEGER 1 0 0",
+                "servers column autoSwitchAddress INTEGER 1 1 0",
+            )
     }
 }

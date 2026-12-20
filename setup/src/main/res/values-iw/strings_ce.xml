@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">אושר. המכשיר השני מחובר עכשיו.</string>
     <string name="ce_quick_connect_approve_unknown">אף מכשיר לא ממתין עם הקוד הזה. בדקו את הקוד, או קבלו קוד חדש במכשיר השני.</string>
     <string name="ce_quick_connect_approve_refused">השרת דחה את הקוד. ייתכן שהחיבור המהיר כבוי, או שהמשתמש הזה לא רשאי לאשר קודים.</string>
+    <string name="ce_address_auto_switch">החלפת כתובות אוטומטית</string>
+    <string name="ce_address_auto_switch_summary">כשהכתובת שבשימוש מפסיקה לענות, האפליקציה מנסה את האחרות מלמעלה. אחרי החלפת רשת היא חוזרת לכתובת גבוהה יותר שעונה.</string>
+    <string name="ce_address_move_up">הזזה למעלה</string>
+    <string name="ce_address_move_down">הזזה למטה</string>
 </resources>

@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">승인되었습니다. 다른 기기가 이제 로그인되었습니다.</string>
     <string name="ce_quick_connect_approve_unknown">이 코드로 기다리는 기기가 없습니다. 코드를 확인하거나 다른 기기에서 새 코드를 받으세요.</string>
     <string name="ce_quick_connect_approve_refused">서버가 코드를 거부했습니다. Quick Connect가 꺼져 있거나 이 사용자는 코드를 승인할 수 없습니다.</string>
+    <string name="ce_address_auto_switch">주소 자동 전환</string>
+    <string name="ce_address_auto_switch_summary">사용 중인 주소가 응답하지 않으면 앱이 위에서부터 다른 주소를 시도합니다. 네트워크가 바뀌면 응답하는 더 위의 주소로 돌아갑니다.</string>
+    <string name="ce_address_move_up">위로 이동</string>
+    <string name="ce_address_move_down">아래로 이동</string>
 </resources>

@@ -52,6 +52,7 @@ constructor(
                 ServerAddressesState(
                     addresses = repository.getAddresses(serverId),
                     currentAddressId = repository.getCurrentAddress(serverId)?.id,
+                    autoSwitch = repository.getAutoSwitchAddress(serverId),
                 ),
             )
         } catch (e: Exception) {
@@ -78,18 +79,55 @@ constructor(
         }
     }
 
+    /** CE (#1167): the order the app tries the addresses in, the first one preferred. */
+    fun moveAddress(addressId: ServerAddressId, up: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) {
+            addressWork.withLock {
+                try {
+                    repository.moveAddress(currentServerId, addressId, up)
+                    reload(currentServerId)
+                } catch (e: Exception) {
+                    Timber.e(e)
+                    _state.emit(_state.value.copy(error = listOf(LoadErrorText.reason(e))))
+                }
+            }
+        }
+    }
+
+    fun setAutoSwitch(on: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) {
+            addressWork.withLock {
+                try {
+                    repository.setAutoSwitchAddress(currentServerId, on)
+                    reload(currentServerId)
+                } catch (e: Exception) {
+                    Timber.e(e)
+                    _state.emit(_state.value.copy(error = listOf(LoadErrorText.reason(e))))
+                }
+            }
+        }
+    }
+
     fun deleteAddress(addressId: ServerAddressId) {
         viewModelScope.launch(Dispatchers.IO) {
             addressWork.withLock {
                 _state.emit(_state.value.copy(error = null))
-                val currentAddress = repository.getCurrentAddress(currentServerId)
-                if (addressId == currentAddress?.id) {
-                    // CE (#390): say why instead of dropping the removal without a word.
-                    setError(SetupR.string.ce_server_address_in_use)
-                    return@withLock
+                try {
+                    if (!repository.deleteAddress(addressId)) {
+                        // CE (#390): say why instead of dropping the removal without a word. The
+                        // repository checks it under its own lock (#1167): the automatic switch
+                        // may have made this address current since the list was read.
+                        reload(currentServerId)
+                        setError(SetupR.string.ce_server_address_in_use)
+                        return@withLock
+                    }
+                    reload(currentServerId)
+                } catch (e: Exception) {
+                    // The repository reads the address first (#1167), which throws when it is
+                    // already gone: a second removal of the same row.
+                    Timber.e(e)
+                    _state.emit(_state.value.copy(error = listOf(LoadErrorText.reason(e))))
                 }
-                repository.deleteAddress(addressId)
-                reload(currentServerId)
             }
         }
     }
@@ -139,6 +177,8 @@ constructor(
             is ServerAddressesAction.DeleteAddress -> {
                 deleteAddress(action.addressId)
             }
+            is ServerAddressesAction.MoveAddress -> moveAddress(action.addressId, action.up)
+            is ServerAddressesAction.SetAutoSwitch -> setAutoSwitch(action.on)
             else -> Unit
         }
     }

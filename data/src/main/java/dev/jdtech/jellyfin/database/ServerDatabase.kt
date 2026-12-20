@@ -42,7 +42,7 @@ import dev.jdtech.jellyfin.models.UserEntity
             PendingDownloadDto::class,
             SeriesTrackPreferenceDto::class,
         ],
-    version = 24,
+    version = 25,
     autoMigrations =
         [
             AutoMigration(from = 2, to = 3),
@@ -69,6 +69,8 @@ import dev.jdtech.jellyfin.models.UserEntity
             // CE (#1215): originalLanguage of movies, shows and episodes, null for the rows there
             // are.
             AutoMigration(from = 23, to = 24),
+            // CE (#1167): the order of a server's addresses and its automatic switch.
+            AutoMigration(from = 24, to = 25, spec = ServerDatabase.AddressOrderMigration::class),
         ],
 )
 @ColumnTypeConverters(Converters::class)
@@ -78,6 +80,20 @@ abstract class ServerDatabase : RoomDatabase() {
     @DeleteTable(tableName = "trickPlayManifests") class TrickplayMigration : AutoMigrationSpec
 
     @DeleteTable(tableName = "intros") class IntrosMigration : AutoMigrationSpec
+
+    /**
+     * CE (#1167): the address each server uses comes first in its order, the others after it, so an
+     * upgrade does not move anyone off the address they chose. The others keep the order they are
+     * read in between them.
+     */
+    class AddressOrderMigration : AutoMigrationSpec {
+        override suspend fun onPostMigrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                "UPDATE serverAddresses SET position = 1 WHERE id NOT IN " +
+                    "(SELECT currentServerAddressId FROM servers WHERE currentServerAddressId IS NOT NULL)",
+            )
+        }
+    }
 
     /**
      * CE (#633): rows with playback waiting to be sent from before `lastPlayedDate` existed get the

@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Aprovat. L\'altre dispositiu ja ha iniciat la sessió.</string>
     <string name="ce_quick_connect_approve_unknown">Cap dispositiu no espera amb aquest codi. Comproveu el codi o obteniu-ne un de nou a l\'altre dispositiu.</string>
     <string name="ce_quick_connect_approve_refused">El servidor ha rebutjat el codi. Pot ser que Quick Connect estigui desactivat o que aquest usuari no pugui aprovar codis.</string>
+    <string name="ce_address_auto_switch">Canvia d\'adreça automàticament</string>
+    <string name="ce_address_auto_switch_summary">Quan l\'adreça en ús deixa de respondre, l\'app prova les altres des de dalt. Després d\'un canvi de xarxa torna a una de més amunt que respongui.</string>
+    <string name="ce_address_move_up">Mou amunt</string>
+    <string name="ce_address_move_down">Mou avall</string>
 </resources>

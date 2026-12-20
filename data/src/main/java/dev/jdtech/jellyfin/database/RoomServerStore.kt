@@ -63,13 +63,19 @@ class RoomServerStore(private val database: ServerDatabaseDao) :
     override suspend fun setCurrentAddress(serverId: ServerId, addressId: ServerAddressId) =
         database.updateServerCurrentAddress(serverId, addressId)
 
+    override suspend fun setAutoSwitchAddress(id: ServerId, on: Boolean) =
+        database.updateServerAutoSwitchAddress(id, on)
+
     override suspend fun deleteServer(id: ServerId) = database.deleteServer(id)
 
     override suspend fun hasStoredMoviesOrShows(serverId: ServerId): Boolean =
         database.countMoviesByServerId(serverId) > 0 || database.countShowsByServerId(serverId) > 0
 
     override suspend fun insertAddress(address: ServerAddress) =
-        database.insertServerAddress(address.toServerAddressEntity())
+        database.insertServerAddressInOrder(address.toServerAddressEntity())
+
+    override suspend fun setAddressOrder(serverId: ServerId, ids: List<ServerAddressId>) =
+        database.updateAddressOrder(serverId, ids)
 
     override suspend fun address(id: ServerAddressId): ServerAddress =
         database.getAddress(id = id).toServerAddress()

@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Schválené. Druhé zariadenie je teraz prihlásené.</string>
     <string name="ce_quick_connect_approve_unknown">S týmto kódom nečaká žiadne zariadenie. Skontrolujte kód alebo si na druhom zariadení vyžiadajte nový.</string>
     <string name="ce_quick_connect_approve_refused">Server kód odmietol. Rýchle pripojenie môže byť vypnuté alebo tento používateľ nesmie schvaľovať kódy.</string>
+    <string name="ce_address_auto_switch">Prepínať adresy automaticky</string>
+    <string name="ce_address_auto_switch_summary">Keď používaná adresa prestane odpovedať, aplikácia skúsi ostatné zhora. Po zmene siete sa vráti k vyššie uvedenej adrese, ktorá odpovedá.</string>
+    <string name="ce_address_move_up">Posunúť nahor</string>
+    <string name="ce_address_move_down">Posunúť nadol</string>
 </resources>

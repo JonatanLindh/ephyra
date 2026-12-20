@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Goedgekeurd. Het andere apparaat is nu ingelogd.</string>
     <string name="ce_quick_connect_approve_unknown">Geen apparaat wacht met deze code. Controleer de code, of vraag een nieuwe op het andere apparaat.</string>
     <string name="ce_quick_connect_approve_refused">De server weigerde de code. Snel verbinden staat misschien uit, of deze gebruiker mag geen codes goedkeuren.</string>
+    <string name="ce_address_auto_switch">Automatisch van adres wisselen</string>
+    <string name="ce_address_auto_switch_summary">Als het adres in gebruik niet meer antwoordt, probeert de app de andere van boven af. Na een netwerkwissel gaat hij terug naar een hoger adres dat antwoordt.</string>
+    <string name="ce_address_move_up">Omhoog</string>
+    <string name="ce_address_move_down">Omlaag</string>
 </resources>
