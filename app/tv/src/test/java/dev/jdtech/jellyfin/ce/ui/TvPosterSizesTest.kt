@@ -4,6 +4,7 @@ import androidx.compose.ui.unit.dp
 import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.ui.components.Direction
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -30,5 +31,24 @@ class TvPosterSizesTest {
             TvPosterSizes.gridColumns(PosterSize.SMALL) >
                 TvPosterSizes.gridColumns(PosterSize.MEDIUM),
         )
+    }
+
+    @Test
+    fun `Medium keeps the Home hero and row titles from before the setting`() {
+        assertEquals(200.dp, TvHomeSizes.heroHeight(PosterSize.MEDIUM))
+        assertEquals(16.dp, TvHomeSizes.heroBottomPadding(PosterSize.MEDIUM))
+        assertEquals(80.dp, TvHomeSizes.heroTitleMaxHeight(PosterSize.MEDIUM))
+        assertEquals(2, TvHomeSizes.heroTitleMaxLines(PosterSize.MEDIUM))
+        assertTrue(TvHomeSizes.heroShowsOverview(PosterSize.MEDIUM))
+        assertEquals(36.dp, TvHomeSizes.rowTitleHeight(PosterSize.MEDIUM))
+    }
+
+    @Test
+    fun `at Small the posters of the next row fit under the focused row on a 1080p TV`() {
+        val size = PosterSize.SMALL
+        val poster = TvPosterSizes.cardWidth(Direction.VERTICAL, size) * 1.5f
+        val used = TvHomeSizes.heroHeight(size) + TvHomeSizes.rowTitleHeight(size) * 2 + poster * 2
+        assertTrue(used <= TvHomeSizes.SMALL_HOME_FITS.dp, message = "$used")
+        assertFalse(TvHomeSizes.heroShowsOverview(size))
     }
 }
