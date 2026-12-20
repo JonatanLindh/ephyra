@@ -139,6 +139,9 @@ internal constructor(
     private var relatedFor: ItemId? = null
     private var relatedRequest: RelatedItemsRequest? = null
     private val pushes = PushesDuringLoad()
+    // CE (#660): the pushes that come while Next Up and the seasons are read again after an own
+    // mark.
+    private val pushesDuringReread = PushesDuringLoad()
 
     init {
         // CE (#660): another device's marks and stops, shown in place.
@@ -155,6 +158,7 @@ internal constructor(
      */
     private fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
         pushes.keep(items)
+        pushesDuringReread.keep(items)
         val state = _state.value
         val show = state.show?.let { it.withPushed(items[it.id]) }
         val seasons = state.seasons.withPushed(items)
@@ -524,19 +528,30 @@ internal constructor(
             }
             reloadPolicy.changedHere()
             _state.update { state -> state.copy(show = state.show?.copy(played = played)) }
+            val reread = pushesDuringReread.begin()
             try {
                 coroutineScope {
                     val nextUpAsync = async { if (downloadsOnly) null else getNextUp(showId) }
                     val seasonsAsync = async { catalog.getSeasons(showId, offline = downloadsOnly) }
-                    val nextUp = nextUpAsync.await()
-                    val seasons = seasonsAsync.await()
+                    val readNextUp = nextUpAsync.await()
+                    val readSeasons = seasonsAsync.await()
+                    // CE (#660): a push that came during the read is newer than it. The page is
+                    // fresh only when the read already holds every such push (the echo of the mark
+                    // does); otherwise Next Up may be out of date and the return loads it.
+                    val pushed = pushesDuringReread.since(reread)
+                    val nextUp = readNextUp?.let { it.withPushed(pushed[it.id]) }
+                    val seasons = readSeasons.withPushed(pushed)
                     _state.update { state -> state.copy(nextUp = nextUp, seasons = seasons) }
-                    reloadPolicy.refreshedHere()
+                    if (nextUp === readNextUp && seasons === readSeasons) {
+                        reloadPolicy.refreshedHere()
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Failed to refresh next up and seasons")
+            } finally {
+                pushesDuringReread.end(reread)
             }
         }
     }

@@ -5,6 +5,8 @@ import dev.jdtech.jellyfin.application.catalog.service.DataChangeEvents
 import dev.jdtech.jellyfin.application.downloads.port.DownloadDeleter
 import dev.jdtech.jellyfin.application.downloads.port.DownloadList
 import dev.jdtech.jellyfin.application.downloads.port.DownloadQueuePort
+import dev.jdtech.jellyfin.application.settings.port.DetailPageSettings
+import dev.jdtech.jellyfin.application.settings.port.DetailSections
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.server.model.ServerCapabilities
 import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
@@ -105,6 +107,28 @@ class LiveUserDataPagesTest {
 
             push(pushed(liveMovieId))
             assertSame(state, viewModel.state.value)
+        }
+
+    @Test
+    fun `with watch history off a pushed play count stays hidden`() =
+        runTest(dispatcher) {
+            val settings =
+                object : DetailPageSettings by PlainDetailSettings {
+                    override val sections = DetailSections(watchHistory = false)
+                }
+            val viewModel = movieViewModel(settings)
+            viewModel.loadMovie(liveMovieId)
+            advanceUntilIdle()
+            val state = viewModel.state.value
+
+            // Only the count differs from what the page shows: nothing changes.
+            push(pushed(liveMovieId, playCount = 3))
+            assertSame(state, viewModel.state.value)
+
+            push(pushed(liveMovieId, played = true, playCount = 3))
+            val movie = assertNotNull(viewModel.state.value.movie)
+            assertEquals(true, movie.played)
+            assertEquals(0, movie.playCount)
         }
 
     @Test
@@ -413,6 +437,51 @@ class LiveUserDataPagesTest {
         }
 
     @Test
+    fun `a push from another device during the season page's re-read is kept and leaves it stale`() =
+        runTest(dispatcher) {
+            val viewModel = seasonViewModel()
+            viewModel.loadSeason(liveSeasonId, seriesId = liveShowId)
+            advanceUntilIdle()
+            val gate = CompletableDeferred<Unit>()
+            catalog.gate = gate
+            catalog.episodes = catalog.episodes.map { it.copy(played = true) }
+
+            viewModel.onAction(SeasonAction.MarkAsPlayed)
+            runCurrent()
+            // While the episodes are read again, another device stops the second one halfway.
+            push(pushed(episodeIds[1], position = 3_000_000_000L, lastPlayed = liveToday))
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            val second = viewModel.state.value.episodes[1]
+            assertEquals(false, second.played)
+            assertEquals(3_000_000_000L, second.playbackPositionTicks)
+            assertTrue(viewModel.shouldReload(liveSeasonId))
+        }
+
+    @Test
+    fun `a push from another device during the show page's re-read is kept and leaves it stale`() =
+        runTest(dispatcher) {
+            catalog.nextUp = listOf(liveEpisode(episodeIds[1], index = 2))
+            val viewModel = showViewModel()
+            viewModel.loadShow(liveShowId)
+            advanceUntilIdle()
+            val gate = CompletableDeferred<Unit>()
+            catalog.gate = gate
+            markedOnServer()
+
+            viewModel.onAction(ShowAction.MarkAsPlayed)
+            runCurrent()
+            // While Next Up and the seasons are read again, another device unmarks an episode.
+            push(pushed(liveSeasonId, unplayed = 1))
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(1, viewModel.state.value.seasons.single().unplayedItemCount)
+            assertTrue(viewModel.shouldReload(liveShowId))
+        }
+
+    @Test
     fun `an own mark on the show page and its echo before the re-read lands load nothing`() =
         runTest(dispatcher) {
             catalog.nextUp = listOf(liveEpisode(episodeIds[1], index = 2))
@@ -525,13 +594,13 @@ class LiveUserDataPagesTest {
         advanceUntilIdle()
     }
 
-    private fun movieViewModel() =
+    private fun movieViewModel(detailSettings: DetailPageSettings = PlainDetailSettings) =
         MovieViewModel(
             catalog = catalog,
             userData = userData,
             extras = unusedExtras(),
             capabilities = { ServerCapabilities.ALL },
-            detailSettings = PlainDetailSettings,
+            detailSettings = detailSettings,
             videoMetadataParser = VideoMetadataParser,
             dataChanges = events,
             defaultDispatcher = dispatcher,

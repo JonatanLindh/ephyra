@@ -91,7 +91,7 @@ internal constructor(
         pushes.keep(items)
         _state.update { state ->
             val episode = state.episode ?: return@update state
-            val updated = episode.withPushed(items[episode.id])
+            val updated = episode.withPushed(items[episode.id].shownIn(detailSettings.sections))
             if (updated === episode) state else state.copy(episode = updated)
         }
     }
@@ -131,7 +131,11 @@ internal constructor(
                 val actors = if (displayCastAndCrew) getActors(episode) else emptyList()
                 _state.emit(
                     _state.value.copy(
-                        episode = episode.shownIn(detailSettings.sections),
+                        // CE (#660): again, for the pushes that came during the work above.
+                        episode =
+                            episode
+                                .withPushed(pushes.since(load)[episodeId])
+                                .shownIn(detailSettings.sections),
                         videoMetadata = videoMetadata,
                         actors = actors,
                         useEpisodeImages = useEpisodeImages,

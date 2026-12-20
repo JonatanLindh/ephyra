@@ -114,7 +114,7 @@ internal constructor(
         pushes.keep(items)
         _state.update { state ->
             val movie = state.movie ?: return@update state
-            val updated = movie.withPushed(items[movie.id])
+            val updated = movie.withPushed(items[movie.id].shownIn(detailSettings.sections))
             if (updated === movie) state else state.copy(movie = updated)
         }
     }
@@ -164,7 +164,8 @@ internal constructor(
                 val sections = detailSettings.sections
                 _state.emit(
                     _state.value.copy(
-                        movie = movie.shownIn(sections),
+                        // CE (#660): again, for the pushes that came during the work above.
+                        movie = movie.withPushed(pushes.since(load)[movieId]).shownIn(sections),
                         videoMetadata = videoMetadata,
                         actors = actors,
                         director = director,

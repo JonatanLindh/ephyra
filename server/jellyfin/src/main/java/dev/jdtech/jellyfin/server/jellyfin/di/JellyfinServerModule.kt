@@ -25,6 +25,7 @@ import dev.jdtech.jellyfin.server.jellyfin.JellyfinServerConnector
 import dev.jdtech.jellyfin.server.jellyfin.JellyfinServerSession
 import dev.jdtech.jellyfin.server.jellyfin.JellyfinUserDataSyncPorts
 import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
 
 /**
  * #758: what the Jellyfin adapter provides, all over the app's one client. The apps, the only
@@ -60,7 +61,8 @@ object JellyfinServerModule {
     @Singleton
     @Provides
     fun provideServerSession(jellyfinApi: JellyfinApi): ServerSession =
-        JellyfinServerSession(jellyfinApi)
+        // CE (#660): one serial dispatcher for the socket subscriptions (see the class).
+        JellyfinServerSession(jellyfinApi, Dispatchers.IO.limitedParallelism(1))
 
     /**
      * #761: finding a server and logging in, for the onboarding screens. #770: one of the app's

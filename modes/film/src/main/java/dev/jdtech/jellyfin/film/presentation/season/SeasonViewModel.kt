@@ -76,6 +76,8 @@ constructor(
     private val reloadPolicy = ReloadPolicy(dataChanges)
     private var loadJob: Job? = null
     private val pushes = PushesDuringLoad()
+    // CE (#660): the pushes that come while the episodes are read again after an own mark.
+    private val pushesDuringReread = PushesDuringLoad()
 
     /** Whether coming back to the page needs a load (#251), see [ReloadPolicy]. */
     fun shouldReload(
@@ -144,6 +146,7 @@ constructor(
      */
     private fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
         pushes.keep(items)
+        pushesDuringReread.keep(items)
         val state = _state.value
         val season = state.season?.let { it.withPushed(items[it.id]) }
         val episodes = state.episodes.withPushed(items)
@@ -302,14 +305,18 @@ constructor(
             _state.update { state -> state.copy(season = state.season?.copy(played = played)) }
             val seriesId =
                 _state.value.season?.takeIf { it.id == seasonId }?.seriesId ?: return@launch
+            val reread = pushesDuringReread.begin()
             try {
-                val episodes =
+                val read =
                     catalog.getEpisodes(
                         seriesId = seriesId,
                         seasonId = seasonId,
                         fields = seasonEpisodeFields,
                         offline = downloadsOnly,
                     )
+                // CE (#660): a push that came during the read is newer than it. The page is fresh
+                // only when the read already holds every such push (the echo of the mark does).
+                val episodes = read.withPushed(pushesDuringReread.since(reread))
                 _state.update { state ->
                     state.copy(
                         episodes = episodes,
@@ -317,11 +324,13 @@ constructor(
                             episodeDownloadProgressOf(episodes, downloadQueue.queueEntries.value),
                     )
                 }
-                reloadPolicy.refreshedHere()
+                if (episodes === read) reloadPolicy.refreshedHere()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Failed to refresh the season's episodes")
+            } finally {
+                pushesDuringReread.end(reread)
             }
         }
     }
