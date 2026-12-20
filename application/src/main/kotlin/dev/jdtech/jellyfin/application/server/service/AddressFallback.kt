@@ -60,22 +60,29 @@ class AddressFallback(
         val probed = active.value
         if (probed.serverId == null) return probeInUse()
         val lookBack = networkChanged.getAndSet(false)
-        if (lookBack && move(probed, earlierOnly = true)) return true
-        val inUse =
-            try {
-                withTimeoutOrNull(checkTimeoutMs) { Answer(probeInUse()) }?.reached ?: false
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                false
-            }
-        if (inUse != false) return inUse
-        // Right after a network change the new network often carries nothing yet (#1168): no
-        // address answers, the one in use neither. The look back waits for the next probe then,
-        // or the app would stay on a fallback address until the network changes again.
-        val moved = move(probed, earlierOnly = false)
-        if (lookBack && !moved) networkChanged.set(true)
-        return moved
+        try {
+            if (lookBack && move(probed, earlierOnly = true)) return true
+            val answer =
+                try {
+                    withTimeoutOrNull(checkTimeoutMs) { Answer(probeInUse()) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    null
+                }
+            // It answered, or no server is set any more (null, passed on as it is).
+            if (answer != null && answer.reached != false) return answer.reached
+            // Right after a network change the new network often carries nothing yet (#1168): no
+            // address answers, the one in use neither. The look back waits for the next probe
+            // then, or the app would stay on a fallback address until the network changes again.
+            val moved = move(probed, earlierOnly = false)
+            if (lookBack && !moved) networkChanged.set(true)
+            return moved
+        } catch (e: CancellationException) {
+            // Cut off before it was done (the monitor's own timeout): the next probe looks back.
+            if (lookBack) networkChanged.set(true)
+            throw e
+        }
     }
 
     /** Moves to the first other address that answers; with [earlierOnly] only to one before it. */

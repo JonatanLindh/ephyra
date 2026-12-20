@@ -194,6 +194,31 @@ class AddressFallbackTest {
         }
 
     @Test
+    fun `a probe cut off during the look back looks back again on the next one`() = runTest {
+        holder.onSameServer { it.copy(baseUrl = remote.address) }
+        hanging += home.address
+        fallback.onNetworkChanged()
+        val probing = async { fallback.probe { true } }
+        testScheduler.advanceTimeBy(1_000)
+        probing.cancel()
+        probing.join()
+        assertTrue(selected.isEmpty())
+
+        hanging.clear()
+        answering += home.address
+        assertEquals(true, fallback.probe { true })
+        assertEquals(listOf(home.id), selected)
+    }
+
+    @Test
+    fun `a server taken away while the address in use is probed is passed on as no server`() =
+        runTest {
+            answering += remote.address
+            assertNull(fallback.probe { null })
+            assertTrue(selected.isEmpty())
+        }
+
+    @Test
     fun `a network change whose address in use answers looks back only once`() = runTest {
         holder.onSameServer { it.copy(baseUrl = remote.address) }
         fallback.onNetworkChanged()
