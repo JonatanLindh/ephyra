@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Bestätigt. Das andere Gerät ist jetzt angemeldet.</string>
     <string name="ce_quick_connect_approve_unknown">Kein Gerät wartet mit diesem Code. Prüfen Sie den Code oder holen Sie sich auf dem anderen Gerät einen neuen.</string>
     <string name="ce_quick_connect_approve_refused">Der Server hat den Code abgelehnt. Die Schnellverbindung ist vielleicht deaktiviert, oder dieser Benutzer darf keine Codes bestätigen.</string>
+    <string name="ce_address_auto_switch">Adressen automatisch wechseln</string>
+    <string name="ce_address_auto_switch_summary">Antwortet die verwendete Adresse nicht mehr, probiert die App die anderen von oben nach unten. Nach einem Netzwerkwechsel kehrt sie zu einer weiter oben stehenden zurück, die antwortet.</string>
+    <string name="ce_address_move_up">Nach oben</string>
+    <string name="ce_address_move_down">Nach unten</string>
 </resources>

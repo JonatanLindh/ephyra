@@ -54,8 +54,9 @@ class RoomServerStoreTest {
 
     private val serverId = "server-1".toServerId()
     private val address = ServerAddress(ServerAddressId.random(), serverId, "http://10.0.0.2:8096")
+    // CE (#1167): saved second, so the store puts it second in the order.
     private val other =
-        ServerAddress(ServerAddressId.random(), serverId, "https://media.example.org")
+        ServerAddress(ServerAddressId.random(), serverId, "https://media.example.org", position = 1)
 
     /** Every field away from its default, so a mapper that drops one is seen. */
     private val user =
@@ -83,6 +84,7 @@ class RoomServerStoreTest {
             currentServerAddressId = address.id,
             currentUserId = user.id,
             type = ServerType.EMBY.value,
+            autoSwitchAddress = false,
         )
 
     private suspend fun save() {
@@ -232,5 +234,39 @@ class RoomServerStoreTest {
         val first = CompletableDeferred<Unit>()
         val all = async(Dispatchers.IO) { flow.onEach { first.complete(Unit) }.take(2).toList() }
         return TwoValues(first, all)
+    }
+
+    /**
+     * CE (#1167): a new address goes last, a saved one keeps its place, and the order is written.
+     */
+    @Test
+    fun `addresses keep the server's order`() = runBlocking {
+        store.insertServer(server)
+        store.insertAddress(address)
+        // The position a caller passes is not read: the store puts a new address last.
+        store.insertAddress(other.copy(position = 7))
+        val third = ServerAddress(ServerAddressId.random(), serverId, "https://third.example.org")
+        store.insertAddress(third)
+        assertEquals(
+            listOf(address.id to 0, other.id to 1, third.id to 2),
+            store.serverWithAddresses(serverId).addresses.map { it.id to it.position },
+        )
+
+        store.setAddressOrder(serverId, listOf(third.id, address.id, other.id))
+        // Saved again, as the add-server flow does: its place stays.
+        store.insertAddress(address)
+        assertEquals(
+            listOf(third.id, address.id, other.id),
+            store.serverWithAddresses(serverId).addresses.map { it.id },
+        )
+    }
+
+    @Test
+    fun `the automatic switch is written on its own`() = runBlocking {
+        store.insertServer(server.copy(autoSwitchAddress = true))
+        store.setAutoSwitchAddress(serverId, false)
+        assertEquals(server, store.server(serverId))
+        store.setAutoSwitchAddress(serverId, true)
+        assertEquals(server.copy(autoSwitchAddress = true), store.server(serverId))
     }
 }

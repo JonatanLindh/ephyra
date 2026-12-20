@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Godkänt. Den andra enheten är inloggad nu.</string>
     <string name="ce_quick_connect_approve_unknown">Ingen enhet väntar med den här koden. Kontrollera koden eller hämta en ny på den andra enheten.</string>
     <string name="ce_quick_connect_approve_refused">Servern avvisade koden. Snabbanslutning kan vara avstängd, eller så får den här användaren inte godkänna koder.</string>
+    <string name="ce_address_auto_switch">Byt adress automatiskt</string>
+    <string name="ce_address_auto_switch_summary">När adressen som används slutar svara provar appen de andra uppifrån. Efter ett nätverksbyte går den tillbaka till en högre adress som svarar.</string>
+    <string name="ce_address_move_up">Flytta upp</string>
+    <string name="ce_address_move_down">Flytta ned</string>
 </resources>

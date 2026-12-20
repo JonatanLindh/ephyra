@@ -440,6 +440,23 @@ class SetupRepositoryImpl(
         return storedServers.serverWithAddresses(serverId).addresses
     }
 
+    override suspend fun moveAddress(serverId: ServerId, addressId: ServerAddressId, up: Boolean) {
+        val ids =
+            storedServers.serverWithAddresses(serverId).addresses.map { it.id }.toMutableList()
+        val from = ids.indexOf(addressId)
+        val to = if (up) from - 1 else from + 1
+        if (from < 0 || to !in ids.indices) return
+        ids.add(to, ids.removeAt(from))
+        // The whole order is written, so addresses that shared a place get one each.
+        serverAddresses.setAddressOrder(serverId, ids)
+    }
+
+    override suspend fun getAutoSwitchAddress(serverId: ServerId): Boolean =
+        storedServers.server(serverId)?.autoSwitchAddress ?: true
+
+    override suspend fun setAutoSwitchAddress(serverId: ServerId, on: Boolean) =
+        storedServers.setAutoSwitchAddress(serverId, on)
+
     override suspend fun getCurrentAddress(serverId: ServerId): ServerAddress? {
         return serverAddresses.currentAddress(serverId)
     }

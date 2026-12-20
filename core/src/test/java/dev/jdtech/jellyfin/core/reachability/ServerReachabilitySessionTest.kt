@@ -3,7 +3,9 @@ package dev.jdtech.jellyfin.core.reachability
 import android.app.Application
 import android.content.Context
 import android.os.Looper
+import dev.jdtech.jellyfin.application.server.service.AddressFallback
 import dev.jdtech.jellyfin.core.session.FakeServerSession
+import dev.jdtech.jellyfin.domain.server.port.ActiveServerHolder
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.testing.FakeNetworkSignals
 import kotlin.test.assertEquals
@@ -32,7 +34,17 @@ class ServerReachabilitySessionTest {
     private val session = FakeServerSession(baseUrl = "http://127.0.0.1:8096")
     private val network = FakeNetworkSignals()
 
-    private fun reachability() = ServerReachability(network, session, preferences)
+    // CE (#1167): no server on the holder, so every probe goes to the session as before.
+    private val fallback =
+        AddressFallback(
+            active = ActiveServerHolder(),
+            serverWithAddresses = { error("not asked without a server") },
+            selection = {},
+            answersAs = { _, _ -> false },
+            checkTimeoutMs = 60_000,
+        )
+
+    private fun reachability() = ServerReachability(network, session, preferences, fallback)
 
     private fun waitFor(condition: () -> Boolean) {
         val until = System.currentTimeMillis() + 5_000

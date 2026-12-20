@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">已核准。另一部裝置現在已登入。</string>
     <string name="ce_quick_connect_approve_unknown">沒有裝置正在等待此代碼。請檢查代碼，或在另一部裝置上取得新代碼。</string>
     <string name="ce_quick_connect_approve_refused">伺服器拒絕了此代碼。可能已關閉快速連接，或此使用者無權核准代碼。</string>
+    <string name="ce_address_auto_switch">自動切換位址</string>
+    <string name="ce_address_auto_switch_summary">目前使用的位址不再回應時，應用程式會由上往下嘗試其他位址。網路變更後，會回到上方一個有回應的位址。</string>
+    <string name="ce_address_move_up">上移</string>
+    <string name="ce_address_move_down">下移</string>
 </resources>

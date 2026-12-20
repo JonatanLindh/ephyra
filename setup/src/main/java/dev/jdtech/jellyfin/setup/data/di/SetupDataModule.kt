@@ -4,6 +4,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dev.jdtech.jellyfin.application.server.port.AddressSelection
 import dev.jdtech.jellyfin.application.server.port.ServerAddresses
 import dev.jdtech.jellyfin.application.server.port.StoredServers
 import dev.jdtech.jellyfin.application.server.port.StoredUsers
@@ -36,4 +37,11 @@ object SetupDataModule {
             active = active,
         )
     }
+
+    /** CE (#1167): the automatic move to another address takes the path of a tap on the screen. */
+    @Provides
+    fun provideAddressSelection(setupRepository: SetupRepository): AddressSelection =
+        AddressSelection {
+            setupRepository.setCurrentAddress(it)
+        }
 }

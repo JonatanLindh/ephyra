@@ -17,7 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -45,6 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
@@ -161,7 +164,17 @@ fun ServerAddressesLayout(state: ServerAddressesState, onAction: (ServerAddresse
                 // The setup cap of the Servers screen it opens from (4-design.md §12).
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                items(items = state.addresses, key = { it.id }) { address ->
+                // CE (#1167): with more than one address, the switch and the order matter.
+                val ordered = state.addresses.size > 1
+                if (ordered) {
+                    item(key = "autoSwitch") {
+                        AutoSwitchRow(
+                            on = state.autoSwitch,
+                            onChange = { onAction(ServerAddressesAction.SetAutoSwitch(it)) },
+                        )
+                    }
+                }
+                itemsIndexed(items = state.addresses, key = { _, it -> it.id }) { index, address ->
                     val current = address.id == state.currentAddressId
                     Surface(
                         modifier =
@@ -193,7 +206,33 @@ fun ServerAddressesLayout(state: ServerAddressesState, onAction: (ServerAddresse
                                         ),
                             )
                             Spacer(modifier = Modifier.width(MaterialTheme.spacings.medium))
-                            Text(address.address)
+                            Text(address.address, modifier = Modifier.weight(1f))
+                            if (ordered) {
+                                MoveButton(
+                                    up = true,
+                                    enabled = index > 0,
+                                    onClick = {
+                                        onAction(
+                                            ServerAddressesAction.MoveAddress(
+                                                address.id,
+                                                up = true,
+                                            ),
+                                        )
+                                    },
+                                )
+                                MoveButton(
+                                    up = false,
+                                    enabled = index < state.addresses.lastIndex,
+                                    onClick = {
+                                        onAction(
+                                            ServerAddressesAction.MoveAddress(
+                                                address.id,
+                                                up = false,
+                                            ),
+                                        )
+                                    },
+                                )
+                            }
                         }
                     }
                 }
@@ -219,6 +258,51 @@ fun ServerAddressesLayout(state: ServerAddressesState, onAction: (ServerAddresse
                 openDeleteDialog = false
             },
             onDismiss = { openDeleteDialog = false },
+        )
+    }
+}
+
+/** CE (#1167): the server's switch for moving between its addresses by itself. */
+@Composable
+private fun AutoSwitchRow(on: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier =
+            Modifier.widthIn(max = Layout.formMaxWidth)
+                .fillMaxWidth()
+                .toggleable(value = on, role = Role.Switch, onValueChange = onChange)
+                .padding(MaterialTheme.spacings.small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                stringResource(SetupR.string.ce_address_auto_switch),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                stringResource(SetupR.string.ce_address_auto_switch_summary),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(modifier = Modifier.width(MaterialTheme.spacings.medium))
+        Switch(checked = on, onCheckedChange = null)
+    }
+}
+
+/** CE (#1167): one place earlier or later in the order the app tries the addresses in. */
+@Composable
+private fun MoveButton(up: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    IconButton(onClick = onClick, enabled = enabled) {
+        Icon(
+            painter =
+                painterResource(
+                    if (up) CoreR.drawable.ic_chevron_up else CoreR.drawable.ic_chevron_down,
+                ),
+            contentDescription =
+                stringResource(
+                    if (up) SetupR.string.ce_address_move_up
+                    else SetupR.string.ce_address_move_down,
+                ),
         )
     }
 }

@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">已批准。另一台设备现在已登录。</string>
     <string name="ce_quick_connect_approve_unknown">没有设备在等待此代码。请检查代码，或在另一台设备上获取新代码。</string>
     <string name="ce_quick_connect_approve_refused">服务器拒绝了此代码。可能已关闭快速连接，或此用户无权批准代码。</string>
+    <string name="ce_address_auto_switch">自动切换地址</string>
+    <string name="ce_address_auto_switch_summary">当前使用的地址不再响应时，应用会从上往下尝试其他地址。网络变化后，它会回到上方一个有响应的地址。</string>
+    <string name="ce_address_move_up">上移</string>
+    <string name="ce_address_move_down">下移</string>
 </resources>

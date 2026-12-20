@@ -72,7 +72,19 @@ interface SetupRepository {
      */
     suspend fun addAddress(serverId: ServerId, address: String): ServerAddress
 
+    /** CE (#1167): in the server's order, the preferred one first. */
     suspend fun getAddresses(serverId: ServerId): List<ServerAddress>
+
+    /**
+     * CE (#1167): moves [addressId] one place earlier ([up]) or later in its server's order.
+     * Nothing at either end.
+     */
+    suspend fun moveAddress(serverId: ServerId, addressId: ServerAddressId, up: Boolean)
+
+    /** CE (#1167): whether the app moves between the addresses of [serverId] by itself. */
+    suspend fun getAutoSwitchAddress(serverId: ServerId): Boolean
+
+    suspend fun setAutoSwitchAddress(serverId: ServerId, on: Boolean)
 
     /** The address the app uses for [serverId]. */
     suspend fun getCurrentAddress(serverId: ServerId): ServerAddress?

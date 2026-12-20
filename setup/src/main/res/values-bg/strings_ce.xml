@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Одобрено. Другото устройство вече е влязло.</string>
     <string name="ce_quick_connect_approve_unknown">Няма устройство, което чака с този код. Проверете кода или вземете нов на другото устройство.</string>
     <string name="ce_quick_connect_approve_refused">Сървърът отказа кода. Бързото свързване може да е изключено или този потребител да няма право да одобрява кодове.</string>
+    <string name="ce_address_auto_switch">Автоматично превключване на адресите</string>
+    <string name="ce_address_auto_switch_summary">Когато използваният адрес спре да отговаря, приложението пробва останалите отгоре надолу. След смяна на мрежата се връща към по-горен адрес, който отговаря.</string>
+    <string name="ce_address_move_up">Премести нагоре</string>
+    <string name="ce_address_move_down">Премести надолу</string>
 </resources>

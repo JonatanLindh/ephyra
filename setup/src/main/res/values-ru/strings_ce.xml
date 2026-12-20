@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Подтверждено. Другое устройство теперь вошло в систему.</string>
     <string name="ce_quick_connect_approve_unknown">Ни одно устройство не ждёт с этим кодом. Проверьте код или получите новый на другом устройстве.</string>
     <string name="ce_quick_connect_approve_refused">Сервер отклонил код. Возможно, быстрое подключение отключено или этот пользователь не может подтверждать коды.</string>
+    <string name="ce_address_auto_switch">Переключать адреса автоматически</string>
+    <string name="ce_address_auto_switch_summary">Когда используемый адрес перестаёт отвечать, приложение пробует остальные сверху вниз. После смены сети оно возвращается к более высокому адресу, который отвечает.</string>
+    <string name="ce_address_move_up">Переместить вверх</string>
+    <string name="ce_address_move_down">Переместить вниз</string>
 </resources>

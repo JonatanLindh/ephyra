@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Zatwierdzono. Drugie urządzenie jest teraz zalogowane.</string>
     <string name="ce_quick_connect_approve_unknown">Żadne urządzenie nie czeka z tym kodem. Sprawdź kod lub pobierz nowy na drugim urządzeniu.</string>
     <string name="ce_quick_connect_approve_refused">Serwer odrzucił kod. Szybkie połączenie może być wyłączone albo ten użytkownik nie może zatwierdzać kodów.</string>
+    <string name="ce_address_auto_switch">Przełączaj adresy automatycznie</string>
+    <string name="ce_address_auto_switch_summary">Gdy używany adres przestaje odpowiadać, aplikacja próbuje pozostałych od góry. Po zmianie sieci wraca do wyższego adresu, który odpowiada.</string>
+    <string name="ce_address_move_up">Przesuń w górę</string>
+    <string name="ce_address_move_down">Przesuń w dół</string>
 </resources>

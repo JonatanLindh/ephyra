@@ -7,6 +7,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import dev.jdtech.jellyfin.application.device.port.NetworkSignals
 import dev.jdtech.jellyfin.application.server.port.KnownServerState
 import dev.jdtech.jellyfin.application.server.port.ServerAvailability
+import dev.jdtech.jellyfin.application.server.service.AddressFallback
 import dev.jdtech.jellyfin.domain.server.port.ServerSession
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import javax.inject.Inject
@@ -39,6 +40,8 @@ constructor(
     private val network: NetworkSignals,
     private val serverSession: ServerSession,
     private val appPreferences: AppPreferences,
+    // CE (#1167): another saved address of the server when the one in use does not answer.
+    private val addressFallback: AddressFallback,
 ) : KnownServerState, ServerAvailability {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var started = false
@@ -46,10 +49,12 @@ constructor(
     private val monitor =
         ServerReachabilityMonitor(
             scope = scope,
-            probe = { serverSession.probe() },
+            probe = { addressFallback.probe { serverSession.probe() } },
             hasNetwork = network::hasNetwork,
             now = SystemClock::elapsedRealtime,
-            probeTimeoutMs = serverSession.probeTimeoutMs,
+            // The address in use, then the earlier and the other addresses (#1167), each with the
+            // session's own probe timeout.
+            probeTimeoutMs = serverSession.probeTimeoutMs * 3,
         )
 
     val state: StateFlow<ServerReachabilityState> = monitor.state
@@ -100,6 +105,11 @@ constructor(
 
         // The device's own sign (#998: the callback is in `device`). If the system refuses to
         // register it, the flow ends and the other signs remain.
-        scope.launch { network.defaultNetworkChanges().collect { monitor.onNetworkChanged() } }
+        scope.launch {
+            network.defaultNetworkChanges().collect {
+                addressFallback.onNetworkChanged()
+                monitor.onNetworkChanged()
+            }
+        }
     }
 }

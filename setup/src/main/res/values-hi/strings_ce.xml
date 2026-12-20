@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">मंज़ूर हो गया। दूसरा डिवाइस अब साइन इन है।</string>
     <string name="ce_quick_connect_approve_unknown">इस कोड के साथ कोई डिवाइस इंतज़ार नहीं कर रहा। कोड जाँचें, या दूसरे डिवाइस पर नया कोड लें।</string>
     <string name="ce_quick_connect_approve_refused">सर्वर ने कोड अस्वीकार कर दिया। हो सकता है Quick Connect बंद हो, या यह उपयोगकर्ता कोड मंज़ूर न कर सकता हो।</string>
+    <string name="ce_address_auto_switch">पते अपने-आप बदलें</string>
+    <string name="ce_address_auto_switch_summary">जब इस्तेमाल में चल रहा पता जवाब देना बंद कर दे, तो ऐप ऊपर से बाकी पते आज़माता है। नेटवर्क बदलने के बाद यह जवाब देने वाले ऊपर के पते पर लौट आता है।</string>
+    <string name="ce_address_move_up">ऊपर ले जाएँ</string>
+    <string name="ce_address_move_down">नीचे ले जाएँ</string>
 </resources>

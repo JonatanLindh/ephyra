@@ -25,10 +25,15 @@ data class ServerAddressEntity(
     @PrimaryKey val id: ServerAddressId,
     @ColumnInfo(index = true) val serverId: ServerId,
     val address: String,
+    /**
+     * CE (#1167): the place in the server's order, lowest first. The migration to schema 25 puts
+     * each server's current address first (0) and its other addresses after it (1).
+     */
+    @ColumnInfo(defaultValue = "0") val position: Int = 0,
 )
 
 fun ServerAddressEntity.toServerAddress(): ServerAddress =
-    ServerAddress(id = id, serverId = serverId, address = address)
+    ServerAddress(id = id, serverId = serverId, address = address, position = position)
 
 fun ServerAddress.toServerAddressEntity(): ServerAddressEntity =
-    ServerAddressEntity(id = id, serverId = serverId, address = address)
+    ServerAddressEntity(id = id, serverId = serverId, address = address, position = position)

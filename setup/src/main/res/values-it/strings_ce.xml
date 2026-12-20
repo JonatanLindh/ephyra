@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Approvato. L\'altro dispositivo ha ora effettuato l\'accesso.</string>
     <string name="ce_quick_connect_approve_unknown">Nessun dispositivo è in attesa con questo codice. Controlla il codice o ottienine uno nuovo sull\'altro dispositivo.</string>
     <string name="ce_quick_connect_approve_refused">Il server ha rifiutato il codice. La Connessione Rapida potrebbe essere disattivata, oppure questo utente non può approvare codici.</string>
+    <string name="ce_address_auto_switch">Cambia indirizzo automaticamente</string>
+    <string name="ce_address_auto_switch_summary">Quando l\'indirizzo in uso smette di rispondere, l\'app prova gli altri dall\'alto. Dopo un cambio di rete torna a uno più in alto che risponde.</string>
+    <string name="ce_address_move_up">Sposta su</string>
+    <string name="ce_address_move_down">Sposta giù</string>
 </resources>

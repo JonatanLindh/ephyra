@@ -88,6 +88,37 @@ interface ServerDatabaseDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertServerAddress(address: ServerAddressEntity)
 
+    @Query("SELECT MAX(position) FROM serverAddresses WHERE serverId = :serverId")
+    suspend fun maxAddressPosition(serverId: ServerId): Int?
+
+    @Query("SELECT position FROM serverAddresses WHERE id = :id")
+    suspend fun addressPosition(id: ServerAddressId): Int?
+
+    /**
+     * CE (#1167): saves [address] at the end of its server's order. An address saved before keeps
+     * its place.
+     */
+    @Transaction
+    suspend fun insertServerAddressInOrder(address: ServerAddressEntity) {
+        val position =
+            addressPosition(address.id) ?: maxAddressPosition(address.serverId)?.plus(1) ?: 0
+        insertServerAddress(address.copy(position = position))
+    }
+
+    @Query(
+        "UPDATE serverAddresses SET position = :position WHERE id = :id AND serverId = :serverId",
+    )
+    suspend fun updateAddressPosition(serverId: ServerId, id: ServerAddressId, position: Int)
+
+    /** CE (#1167): [ids] in that order: each gets its index as its position. */
+    @Transaction
+    suspend fun updateAddressOrder(serverId: ServerId, ids: List<ServerAddressId>) {
+        ids.forEachIndexed { index, id -> updateAddressPosition(serverId, id, index) }
+    }
+
+    @Query("UPDATE servers SET autoSwitchAddress = :on WHERE id = :id")
+    suspend fun updateServerAutoSwitchAddress(id: ServerId, on: Boolean)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertUser(user: UserEntity)
 
     @Query("SELECT * FROM servers WHERE id = :id")

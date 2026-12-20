@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Aprobat. Celălalt dispozitiv este acum conectat.</string>
     <string name="ce_quick_connect_approve_unknown">Niciun dispozitiv nu așteaptă cu acest cod. Verificați codul sau obțineți unul nou pe celălalt dispozitiv.</string>
     <string name="ce_quick_connect_approve_refused">Serverul a refuzat codul. Conectarea rapidă poate fi dezactivată sau acest utilizator nu poate aproba coduri.</string>
+    <string name="ce_address_auto_switch">Schimbă adresa automat</string>
+    <string name="ce_address_auto_switch_summary">Când adresa folosită nu mai răspunde, aplicația le încearcă pe celelalte de sus în jos. După o schimbare de rețea revine la o adresă mai de sus care răspunde.</string>
+    <string name="ce_address_move_up">Mută în sus</string>
+    <string name="ce_address_move_down">Mută în jos</string>
 </resources>

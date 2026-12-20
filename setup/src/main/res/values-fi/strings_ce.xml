@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Hyväksytty. Toinen laite on nyt kirjautunut sisään.</string>
     <string name="ce_quick_connect_approve_unknown">Mikään laite ei odota tällä koodilla. Tarkista koodi tai hae uusi toisella laitteella.</string>
     <string name="ce_quick_connect_approve_refused">Palvelin hylkäsi koodin. Quick Connect voi olla poistettu käytöstä, tai tämä käyttäjä ei saa hyväksyä koodeja.</string>
+    <string name="ce_address_auto_switch">Vaihda osoitetta automaattisesti</string>
+    <string name="ce_address_auto_switch_summary">Kun käytössä oleva osoite lakkaa vastaamasta, sovellus kokeilee muita ylhäältä alkaen. Verkon vaihduttua se palaa ylempään osoitteeseen, joka vastaa.</string>
+    <string name="ce_address_move_up">Siirrä ylös</string>
+    <string name="ce_address_move_down">Siirrä alas</string>
 </resources>

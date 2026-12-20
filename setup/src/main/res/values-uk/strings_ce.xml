@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Підтверджено. Інший пристрій тепер увійшов.</string>
     <string name="ce_quick_connect_approve_unknown">Жоден пристрій не чекає з цим кодом. Перевірте код або отримайте новий на іншому пристрої.</string>
     <string name="ce_quick_connect_approve_refused">Сервер відхилив код. Можливо, Quick Connect вимкнено або цей користувач не може підтверджувати коди.</string>
+    <string name="ce_address_auto_switch">Перемикати адреси автоматично</string>
+    <string name="ce_address_auto_switch_summary">Коли адреса, що використовується, перестає відповідати, застосунок пробує інші згори вниз. Після зміни мережі він повертається до вищої адреси, яка відповідає.</string>
+    <string name="ce_address_move_up">Перемістити вгору</string>
+    <string name="ce_address_move_down">Перемістити вниз</string>
 </resources>

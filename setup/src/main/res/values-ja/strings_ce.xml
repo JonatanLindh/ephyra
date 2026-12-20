@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">承認しました。もう一方のデバイスはサインインしています。</string>
     <string name="ce_quick_connect_approve_unknown">このコードで待機しているデバイスはありません。コードを確認するか、もう一方のデバイスで新しいコードを取得してください。</string>
     <string name="ce_quick_connect_approve_refused">サーバーがコードを拒否しました。Quick Connectが無効になっているか、このユーザーはコードを承認できない可能性があります。</string>
+    <string name="ce_address_auto_switch">アドレスを自動で切り替える</string>
+    <string name="ce_address_auto_switch_summary">使用中のアドレスが応答しなくなると、アプリは上から順に他のアドレスを試します。ネットワークが変わった後は、応答する上位のアドレスに戻ります。</string>
+    <string name="ce_address_move_up">上に移動</string>
+    <string name="ce_address_move_down">下に移動</string>
 </resources>

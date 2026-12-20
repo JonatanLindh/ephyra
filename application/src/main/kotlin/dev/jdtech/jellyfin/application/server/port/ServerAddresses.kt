@@ -12,8 +12,17 @@ import dev.jdtech.jellyfin.domain.server.model.ServerAddress
  * the server store was split into (#967); `RoomServerStore` in `data` implements them all.
  */
 interface ServerAddresses {
-    /** Saves [address], replacing a saved address with its id. */
+    /**
+     * Saves [address], replacing a saved address with its id. CE (#1167): a new address goes at the
+     * end of its server's order, a saved one keeps its place ([ServerAddress.position] is not
+     * read).
+     */
     suspend fun insertAddress(address: ServerAddress)
+
+    /**
+     * CE (#1167): puts the addresses [ids] of [serverId] in that order, the preferred one first.
+     */
+    suspend fun setAddressOrder(serverId: ServerId, ids: List<ServerAddressId>)
 
     /** The address [id]. Throws when it is not saved. */
     suspend fun address(id: ServerAddressId): ServerAddress

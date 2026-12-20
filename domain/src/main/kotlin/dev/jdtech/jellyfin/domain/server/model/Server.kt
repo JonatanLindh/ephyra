@@ -18,16 +18,37 @@ data class Server(
      * stored is a Jellyfin server. Read it through [serverType].
      */
     val type: String = ServerType.JELLYFIN.value,
+    /**
+     * CE (#1167): whether the app moves to another of the server's addresses by itself when the one
+     * in use stops answering, and back to an earlier one in [ServerAddress.position] order after a
+     * network change. On for every server, also those saved before it existed.
+     */
+    val autoSwitchAddress: Boolean = true,
 )
 
 /** CE (#770): the type of [Server], or null when this version does not know [Server.type]. */
 val Server.serverType: ServerType?
     get() = ServerType.fromValue(type)
 
-/** A saved address of a [Server]; the app gives each one a random id. */
-data class ServerAddress(val id: ServerAddressId, val serverId: ServerId, val address: String)
+/**
+ * A saved address of a [Server]; the app gives each one a random id. CE (#1167): [position] is its
+ * place in the server's order, lowest first: the first is the preferred one. Two addresses may
+ * share a position; then they keep the order they were read in.
+ */
+data class ServerAddress(
+    val id: ServerAddressId,
+    val serverId: ServerId,
+    val address: String,
+    val position: Int = 0,
+)
 
-/** A saved server with all its addresses and its current user. */
+/** CE (#1167): the addresses in the server's order, the preferred one first. */
+fun List<ServerAddress>.inOrder(): List<ServerAddress> = sortedBy { it.position }
+
+/**
+ * A saved server with all its addresses and its current user. CE (#1167): the addresses are in the
+ * server's order, the preferred one first.
+ */
 data class ServerWithAddresses(
     val server: Server,
     val addresses: List<ServerAddress>,

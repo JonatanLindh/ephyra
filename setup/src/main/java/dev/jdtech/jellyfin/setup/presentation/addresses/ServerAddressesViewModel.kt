@@ -52,6 +52,7 @@ constructor(
                 ServerAddressesState(
                     addresses = repository.getAddresses(serverId),
                     currentAddressId = repository.getCurrentAddress(serverId)?.id,
+                    autoSwitch = repository.getAutoSwitchAddress(serverId),
                 ),
             )
         } catch (e: Exception) {
@@ -69,6 +70,35 @@ constructor(
                 _state.emit(_state.value.copy(error = null))
                 try {
                     repository.setCurrentAddress(addressId)
+                    reload(currentServerId)
+                } catch (e: Exception) {
+                    Timber.e(e)
+                    _state.emit(_state.value.copy(error = listOf(LoadErrorText.reason(e))))
+                }
+            }
+        }
+    }
+
+    /** CE (#1167): the order the app tries the addresses in, the first one preferred. */
+    fun moveAddress(addressId: ServerAddressId, up: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) {
+            addressWork.withLock {
+                try {
+                    repository.moveAddress(currentServerId, addressId, up)
+                    reload(currentServerId)
+                } catch (e: Exception) {
+                    Timber.e(e)
+                    _state.emit(_state.value.copy(error = listOf(LoadErrorText.reason(e))))
+                }
+            }
+        }
+    }
+
+    fun setAutoSwitch(on: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) {
+            addressWork.withLock {
+                try {
+                    repository.setAutoSwitchAddress(currentServerId, on)
                     reload(currentServerId)
                 } catch (e: Exception) {
                     Timber.e(e)
@@ -139,6 +169,8 @@ constructor(
             is ServerAddressesAction.DeleteAddress -> {
                 deleteAddress(action.addressId)
             }
+            is ServerAddressesAction.MoveAddress -> moveAddress(action.addressId, action.up)
+            is ServerAddressesAction.SetAutoSwitch -> setAutoSwitch(action.on)
             else -> Unit
         }
     }

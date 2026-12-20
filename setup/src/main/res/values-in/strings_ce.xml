@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Disetujui. Perangkat lain sekarang sudah masuk.</string>
     <string name="ce_quick_connect_approve_unknown">Tidak ada perangkat yang menunggu dengan kode ini. Periksa kodenya, atau dapatkan kode baru di perangkat lain.</string>
     <string name="ce_quick_connect_approve_refused">Server menolak kode ini. Quick Connect mungkin dinonaktifkan, atau pengguna ini tidak boleh menyetujui kode.</string>
+    <string name="ce_address_auto_switch">Ganti alamat secara otomatis</string>
+    <string name="ce_address_auto_switch_summary">Saat alamat yang dipakai berhenti merespons, aplikasi mencoba alamat lain dari atas. Setelah jaringan berganti, aplikasi kembali ke alamat yang lebih atas yang merespons.</string>
+    <string name="ce_address_move_up">Pindahkan ke atas</string>
+    <string name="ce_address_move_down">Pindahkan ke bawah</string>
 </resources>

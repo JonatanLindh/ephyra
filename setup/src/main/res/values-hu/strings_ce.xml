@@ -68,4 +68,8 @@
     <string name="ce_quick_connect_approve_done">Jóváhagyva. A másik eszköz most már be van jelentkezve.</string>
     <string name="ce_quick_connect_approve_unknown">Egy eszköz sem vár ezzel a kóddal. Ellenőrizze a kódot, vagy kérjen újat a másik eszközön.</string>
     <string name="ce_quick_connect_approve_refused">A szerver elutasította a kódot. Lehet, hogy a Gyors csatlakozás ki van kapcsolva, vagy ez a felhasználó nem hagyhat jóvá kódokat.</string>
+    <string name="ce_address_auto_switch">Címek automatikus váltása</string>
+    <string name="ce_address_auto_switch_summary">Ha a használt cím nem válaszol, az alkalmazás felülről kezdve kipróbálja a többit. Hálózatváltás után visszatér egy feljebb lévő, válaszoló címre.</string>
+    <string name="ce_address_move_up">Mozgatás fel</string>
+    <string name="ce_address_move_down">Mozgatás le</string>
 </resources>
