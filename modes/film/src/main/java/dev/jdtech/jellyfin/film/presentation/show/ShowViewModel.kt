@@ -26,9 +26,11 @@ import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.catalog.model.mergeDuplicateRoles
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.server.port.CurrentServerCapabilities
+import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 import dev.jdtech.jellyfin.film.presentation.DownloadPrompt
 import dev.jdtech.jellyfin.film.presentation.EpisodeDownloadPrompts
 import dev.jdtech.jellyfin.film.presentation.ExternalRatingsLoader
+import dev.jdtech.jellyfin.film.presentation.PushesDuringLoad
 import dev.jdtech.jellyfin.film.presentation.RelatedItems
 import dev.jdtech.jellyfin.film.presentation.RelatedItemsRequest
 import dev.jdtech.jellyfin.film.presentation.inFlightIds
@@ -37,6 +39,7 @@ import dev.jdtech.jellyfin.film.presentation.launchRelatedItems
 import dev.jdtech.jellyfin.film.presentation.ratingsLookup
 import dev.jdtech.jellyfin.film.presentation.selectEpisodesToDownload
 import dev.jdtech.jellyfin.film.presentation.shownIn
+import dev.jdtech.jellyfin.film.presentation.withPushed
 import dev.jdtech.jellyfin.film.presentation.within
 import dev.jdtech.jellyfin.utils.TimberFallbackLog
 import javax.inject.Inject
@@ -135,6 +138,29 @@ internal constructor(
     private var relatedJob: Job? = null
     private var relatedFor: ItemId? = null
     private var relatedRequest: RelatedItemsRequest? = null
+    private val pushes = PushesDuringLoad()
+
+    init {
+        // CE (#660): another device's marks and stops, shown in place.
+        viewModelScope.launch { dataChanges.userDataPushed.collect(::onUserDataPushed) }
+    }
+
+    /**
+     * CE (#660): copies the pushed values into the show, its season cards and the Next Up episode,
+     * in place. When one of them changed, the page is marked stale: which episode is next cannot be
+     * told from the push, so the page loads again when it comes back into view. A push for other
+     * items, or with the values the page already shows, changes nothing.
+     */
+    private fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
+        pushes.keep(items)
+        val state = _state.value
+        val show = state.show?.let { it.withPushed(items[it.id]) }
+        val seasons = state.seasons.withPushed(items)
+        val nextUp = state.nextUp?.let { it.withPushed(items[it.id]) }
+        if (show === state.show && seasons === state.seasons && nextUp === state.nextUp) return
+        reloadPolicy.invalidate()
+        _state.value = state.copy(show = show, seasons = seasons, nextUp = nextUp)
+    }
 
     /** Whether coming back to the page needs a load (#251), see [ReloadPolicy]. */
     fun shouldReload(
@@ -163,6 +189,7 @@ internal constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             val token = reloadPolicy.begin()
+            val load = pushes.begin()
             // #769: read on every load, as the server may have changed since.
             _state.emit(
                 _state.value.copy(
@@ -224,11 +251,13 @@ internal constructor(
                     // downloaded is right in the first emit and the buttons don't flip later.
                     val localCounts = localCountsAsync.await()
                     val sections = detailSettings.sections
+                    // CE (#660): the pushes that came while it loaded are newer than these reads.
+                    val pushed = pushes.since(load)
                     _state.emit(
                         _state.value.copy(
-                            show = show.shownIn(sections),
-                            nextUp = nextUp,
-                            seasons = seasons,
+                            show = show.shownIn(sections).withPushed(pushed[showId]),
+                            nextUp = nextUp?.let { it.withPushed(pushed[it.id]) },
+                            seasons = seasons.withPushed(pushed),
                             actors = castAndCrew.actors,
                             director = castAndCrew.director.takeIf { displayCredits },
                             writers = castAndCrew.writers.takeIf { displayCredits }.orEmpty(),
@@ -279,6 +308,8 @@ internal constructor(
                 throw e
             } catch (e: Exception) {
                 _state.emit(_state.value.copy(error = e))
+            } finally {
+                pushes.end(load)
             }
         }
     }
