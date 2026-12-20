@@ -49,6 +49,37 @@ instructions or memory; this skill holds the project's rules only.
   and the session stands still until someone does.
 - A side session's report is not proof. Look at the PR, the diff, the checks or the device
   yourself before you report something as done.
+- Before sending a brief, read the issue's own words once more and ask whether the brief still
+  lets the session reach what the person asked for. A "do not touch" line is the usual culprit:
+  one that kept the TV hero as it was made a "show two rows" request impossible, and cost a round.
+- A side session that ends a turn with "waiting for the checks" or "the review is running" and no
+  final report has stopped. Message it at once to finish in the foreground; do not wait for it to
+  come back by itself.
+
+## The second reading
+
+A side session reviews its own work before it reports, and that review is too mild to merge on.
+Reviews ordered by the writing session said "no bugs" for changes in which a second reader then
+found pages that loaded twice and a subtitle track that stayed empty.
+
+Before the merge, the overseer orders a review of its own when the pull request:
+
+- changes more than about 300 lines of code, not counting tests, translations and docs, or
+- touches the player, a Room migration, the setup flow, the sync or the user data.
+
+How:
+
+- The reviewer did not write the change and was not started by the session that did. Use a
+  stronger model than the writer where there is one.
+- It reads the whole pull request, not the last commit.
+- Its checklist is the issue: each requirement, and each point the owner made in the issue's
+  comments, gets "met", "not met" or "could not verify", from the code and not from the PR text.
+- It also says whether each test exercises what its name claims.
+- Findings go back to the writing session, which checks them against the code first: a reviewer
+  that ran nothing can be wrong. The result goes on the pull request as a comment.
+
+A review bot's full review of the latest commit does not replace this for such a change, and this
+does not replace the bot: answer both.
 
 ## Merging
 
@@ -85,11 +116,18 @@ Merge with a merge commit (`pr-review`, step 6).
   allows that for the change. If a run must still be stopped, cancel it (`gh run cancel <run>`),
   check with `gh run view <run>` that it really stopped, and check what is left waiting.
 
+- A beta that carries more than one change gets a short list for whoever tests it: the "not
+  tested" lines of the pull requests in it, as things to look at on a device.
+
 ## Devices
 
 - Emulators by default (the `test-devices` skill), each session with its own test user on the
   test server (the `test-server` skill).
 - Physical devices only when the owner says so; leave them as you found them.
+- An emulator is enough to merge and to publish a beta. A physical device is often not at hand,
+  so do not hold a change back for one. What only a real device can show (a real Cast receiver,
+  a TV panel's refresh rate, mobile data) goes in the pull request under "not tested", with the
+  steps to check it, and the issue stays open or gets those steps when the check still matters.
 - Never two sessions on one device.
 
 ## Limits
@@ -107,3 +145,6 @@ send one report.
 - A full disk from `node_modules` and Gradle `build/` folders in agent worktrees: remove them when
   the agent is done.
 - A side session's "done" that was not done.
+- A side session that stopped while it waited, with no final report.
+- A brief that ruled out what the issue asked for.
+- A writer's own review that found nothing, before a second reader found the bugs.

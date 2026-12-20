@@ -80,7 +80,11 @@ Seen before: <the guide's pitfalls and matching issues, with numbers>
 ## The brief for a side session
 
 Write it so a session with no context can start. It names the issue, the area guide, the files
-to start from, what done looks like, and the checks. Use this template:
+to start from, what done looks like, and the checks.
+Before you send it, hold the brief against the issue: read what the person asked for in their own
+words, and check that every limit in the brief ("do not touch", "out of scope") still lets the
+session reach it. Say that the session waits in the foreground for what it starts and does not
+end a turn before its final report. Use this template:
 
 ```
 <Issue title> (midasvo/ephyra#<n>, or: no issue yet).
