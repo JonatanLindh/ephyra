@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.film.presentation.collection.CollectionAction
 import dev.jdtech.jellyfin.models.CollectionSection
@@ -25,10 +26,12 @@ fun CollectionGrid(
     innerPadding: PaddingValues,
     onAction: (CollectionAction) -> Unit,
 ) {
+    // CE (#1240)
+    val posterSize = LocalPosterSize.current
     LazyVerticalGrid(
         columns =
             GridCellsAdaptiveWithMinColumns(
-                minSize = Layout.gridMinCell(currentWidthClass()),
+                minSize = Layout.gridMinCell(currentWidthClass(), posterSize),
                 minColumns = 2,
             ),
         modifier = Modifier.padding(innerPadding).fillMaxSize(),
@@ -55,6 +58,7 @@ fun CollectionGrid(
                 ItemCard(
                     item = item,
                     direction = if (item is Episode) Direction.HORIZONTAL else Direction.VERTICAL,
+                    size = posterSize,
                     onClick = { onAction(CollectionAction.OnItemClick(item)) },
                     modifier = Modifier.animateItem(),
                 )

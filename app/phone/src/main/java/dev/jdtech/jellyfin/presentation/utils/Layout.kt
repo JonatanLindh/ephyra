@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 
 /**
  * Window width class, the only thing layout decisions key on. See docs/tablet/4-design.md §1: never
@@ -71,28 +72,61 @@ object Layout {
             WidthClass.Expanded -> 16.dp
         }
 
-    /** Width of a 16:9 card in a horizontal row. */
-    fun cardHorizontal(width: WidthClass): Dp =
-        when (width) {
-            WidthClass.Compact -> 260.dp
-            WidthClass.Medium -> 300.dp
-            WidthClass.Expanded -> 320.dp
+    /**
+     * Width of a 16:9 card in a horizontal row. CE (#1240): [size] is the user's poster size;
+     * Medium is the size the app always had.
+     */
+    fun cardHorizontal(width: WidthClass, size: PosterSize = PosterSize.MEDIUM): Dp =
+        when (size) {
+            PosterSize.SMALL ->
+                when (width) {
+                    WidthClass.Compact -> 200.dp
+                    WidthClass.Medium -> 230.dp
+                    WidthClass.Expanded -> 240.dp
+                }
+            PosterSize.MEDIUM ->
+                when (width) {
+                    WidthClass.Compact -> 260.dp
+                    WidthClass.Medium -> 300.dp
+                    WidthClass.Expanded -> 320.dp
+                }
         }
 
-    /** Width of a 2:3 poster card in a horizontal row. */
-    fun cardVertical(width: WidthClass): Dp =
-        when (width) {
-            WidthClass.Compact -> 150.dp
-            WidthClass.Medium -> 170.dp
-            WidthClass.Expanded -> 180.dp
+    /** Width of a 2:3 poster card in a horizontal row, at poster [size] (#1240). */
+    fun cardVertical(width: WidthClass, size: PosterSize = PosterSize.MEDIUM): Dp =
+        when (size) {
+            PosterSize.SMALL ->
+                when (width) {
+                    WidthClass.Compact -> 96.dp
+                    WidthClass.Medium -> 120.dp
+                    WidthClass.Expanded -> 128.dp
+                }
+            PosterSize.MEDIUM ->
+                when (width) {
+                    WidthClass.Compact -> 150.dp
+                    WidthClass.Medium -> 170.dp
+                    WidthClass.Expanded -> 180.dp
+                }
         }
 
-    /** Minimum cell size of a poster grid; the grid keeps at least two columns. */
-    fun gridMinCell(width: WidthClass): Dp =
-        when (width) {
-            WidthClass.Compact -> 160.dp
-            WidthClass.Medium -> 170.dp
-            WidthClass.Expanded -> 180.dp
+    /**
+     * Minimum cell size of a poster grid; the grid keeps at least two columns. At Small (#1240) a
+     * 360 dp phone fits three: 3 × 96 dp and two 16 dp gaps fill 320 of its 328 dp.
+     */
+    fun gridMinCell(width: WidthClass, size: PosterSize = PosterSize.MEDIUM): Dp =
+        when (size) {
+            PosterSize.SMALL ->
+                when (width) {
+                    WidthClass.Compact -> 96.dp
+                    WidthClass.Medium -> 120.dp
+                    WidthClass.Expanded -> 128.dp
+                }
+            PosterSize.MEDIUM ->
+                when (width) {
+                    WidthClass.Compact -> 160.dp
+                    WidthClass.Medium -> 170.dp
+                    WidthClass.Expanded -> 180.dp
+                }
         }
 
     /** Width of the poster beside the text in a detail page hero; 0 means no poster (Compact). */

@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Qualitat de baixada</string>
     <string name="ce_pref_download_quality_summary">La qualitat amb què comencen les baixades noves. Tria Pregunta cada vegada per escollir-la a cada baixada.</string>
     <string name="ce_pref_download_quality_ask">Pregunta cada vegada</string>
+    <string name="ce_pref_poster_size">Mida del cartell</string>
+    <string name="ce_poster_size_small">Petit</string>
+    <string name="ce_poster_size_medium">Mitjà</string>
 </resources>

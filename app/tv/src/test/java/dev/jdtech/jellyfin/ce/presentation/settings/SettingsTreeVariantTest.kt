@@ -3,15 +3,18 @@ package dev.jdtech.jellyfin.ce.presentation.settings
 import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.settings.R as SettingsR
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.settings.presentation.enums.AppVariant
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceCategory
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceFileEdit
+import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSelect
 import dev.jdtech.jellyfin.settings.presentation.settings.SettingsPage
 import dev.jdtech.jellyfin.settings.presentation.settings.SettingsTree
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -315,6 +318,36 @@ class SettingsTreeVariantTest {
                 message = "Theme music switch must be hidden on Phone",
             )
         }
+
+    @Test
+    fun `both variants show the poster size select, with Medium by default`() = runTest {
+        // CE (#1240)
+        val path = listOf(SettingsR.string.settings_category_interface)
+        for (variant in AppVariant.entries) {
+            val found =
+                page(variant, path)
+                    .state
+                    .value
+                    .preferenceGroups
+                    .flatMap { it.preferences }
+                    .filterIsInstance<PreferenceSelect>()
+                    .singleOrNull { it.nameStringResource == SettingsR.string.ce_pref_poster_size }
+            val select =
+                assertNotNull(found, message = "Poster size select must be present on $variant")
+            assertEquals(
+                PosterSize.entries.map { it.storedValue },
+                context.resources.getStringArray(select.optionValues).toList(),
+            )
+            assertEquals(
+                context.resources.getStringArray(select.optionValues).size,
+                context.resources.getStringArray(select.options).size,
+            )
+        }
+        assertEquals(
+            PosterSize.MEDIUM,
+            PosterSize.fromStored(appPreferences.getValue(appPreferences.posterSize)),
+        )
+    }
 
     @Test
     fun `mpv options show the Advanced file editors on Phone and no Advanced group on TV`() =

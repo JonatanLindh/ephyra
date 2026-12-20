@@ -21,6 +21,7 @@ import dev.jdtech.jellyfin.application.catalog.service.DataChangeEvents
 import dev.jdtech.jellyfin.application.playback.service.PlaybackEvents
 import dev.jdtech.jellyfin.core.presentation.database.DatabaseStartupError
 import dev.jdtech.jellyfin.core.presentation.downloader.DownloadPumpService
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.core.presentation.session.LocalServerSession
 import dev.jdtech.jellyfin.core.presentation.spoiler.LocalSpoilers
 import dev.jdtech.jellyfin.core.presentation.spoiler.Spoilers
@@ -100,6 +101,7 @@ class MainActivity : AppCompatActivity() {
                 if (!state.isLoading) {
                     CompositionLocalProvider(
                         LocalSpoilers provides Spoilers(state.hideSpoilers),
+                        LocalPosterSize provides state.posterSize,
                         LocalSideBackdrop provides state.sideBackdrop,
                         LocalServerStatus provides serverStatus,
                         LocalServerSession provides serverSession.get(),

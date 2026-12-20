@@ -274,4 +274,7 @@
     <string name="ce_pref_download_quality">Kvalita sťahovania</string>
     <string name="ce_pref_download_quality_summary">Kvalita, v ktorej začínajú nové sťahovania. Zvoľte Zakaždým sa opýtať, ak ju chcete vyberať pri každom sťahovaní.</string>
     <string name="ce_pref_download_quality_ask">Zakaždým sa opýtať</string>
+    <string name="ce_pref_poster_size">Veľkosť plagátov</string>
+    <string name="ce_poster_size_small">Malá</string>
+    <string name="ce_poster_size_medium">Stredná</string>
 </resources>

@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.core.presentation.rows.animateRowItem
 import dev.jdtech.jellyfin.core.presentation.rows.rememberLazyListStateAtStart
 import dev.jdtech.jellyfin.film.presentation.home.HomeAction
@@ -31,6 +32,8 @@ fun HomeSection(
     // CE (#608): the cards show the series' or movie's thumb instead of the episode's image.
     preferThumb: Boolean = false,
 ) {
+    // CE (#1240)
+    val posterSize = LocalPosterSize.current
     Column(modifier = modifier) {
         Box(modifier = Modifier.fillMaxWidth().height(42.dp).padding(itemsPadding)) {
             Text(
@@ -50,6 +53,7 @@ fun HomeSection(
                     item = item,
                     direction = Direction.HORIZONTAL,
                     preferThumb = preferThumb,
+                    size = posterSize,
                     onClick = { onAction(HomeAction.OnItemClick(item)) },
                     // CE (#640): a card that joins or moves fades and slides into place.
                     modifier = animateRowItem(),

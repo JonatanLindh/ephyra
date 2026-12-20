@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Qualità di download</string>
     <string name="ce_pref_download_quality_summary">La qualità con cui partono i nuovi download. Scegli Chiedi ogni volta per sceglierla a ogni download.</string>
     <string name="ce_pref_download_quality_ask">Chiedi ogni volta</string>
+    <string name="ce_pref_poster_size">Dimensione delle locandine</string>
+    <string name="ce_poster_size_small">Piccola</string>
+    <string name="ce_poster_size_medium">Media</string>
 </resources>
