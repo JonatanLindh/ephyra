@@ -100,6 +100,22 @@ internal class MpvSubtitleFiles {
     }
 
     /**
+     * CE (#853): adds [file] to the current item's files while it plays, after the others, as a
+     * reload would list it. Nothing for a file the item has already. Returns its index.
+     */
+    fun add(file: SubtitleFile): Int {
+        files
+            .indexOfFirst { it.url == file.url }
+            .takeIf { it != -1 }
+            ?.let {
+                return it
+            }
+        files = files + file
+        if (!file.remote) paths[file.url] = file.url
+        return files.lastIndex
+    }
+
+    /**
      * Forgets the downloads that are not files of the current item, and returns their paths to
      * delete: one item's files do not pile up over a whole queue. An item loaded again (a quality
      * switch, a reload after an error) keeps its own.

@@ -99,6 +99,7 @@ import dev.jdtech.jellyfin.player.local.engine.PlayerEngineConfig
 import dev.jdtech.jellyfin.player.local.mapping.NETWORK_ERROR_CODES
 import dev.jdtech.jellyfin.player.local.mapping.TrackChoices
 import dev.jdtech.jellyfin.player.local.mapping.asExternalSubtitles
+import dev.jdtech.jellyfin.player.local.mapping.deviceSubtitleConfiguration
 import dev.jdtech.jellyfin.player.local.mapping.getTrackNames
 import dev.jdtech.jellyfin.player.local.mapping.isNewEndOfItemReport
 import dev.jdtech.jellyfin.player.local.mapping.mediaMetadata
@@ -696,7 +697,12 @@ constructor(
                 player,
                 viewModelScope,
                 currentItemId = { currentPlayerItem()?.itemId },
-                reload = { swapInQueue(items, subtitlesChanged = true) },
+                // mpv adds it to the file that plays; ExoPlayer loads the item again.
+                addToPlaying = {
+                    if (!enginePlayer.addSubtitleFile(deviceSubtitleConfiguration(it))) {
+                        swapInQueue(items, subtitlesChanged = true)
+                    }
+                },
             ) {
                 eventsChannel.trySend(PlayerEvents.DeviceSubtitleFailed(it))
             }
@@ -1929,7 +1935,7 @@ constructor(
                     .build()
         }
         // CE (#853): a file from the device is no choice the next episode can match.
-        if (!deviceSubtitles.isDeviceTrack(trackType, index)) rememberTrackChoice(trackType, index)
+        if (!deviceSubtitles.onPicked(trackType, index)) rememberTrackChoice(trackType, index)
     }
 
     /** CE (#853): adds the subtitle file at [uri], picked on the device, to the playing item. */
@@ -1978,7 +1984,6 @@ constructor(
         val currentIndex = player.currentMediaItemIndex
         val position = player.currentPosition
         val playWhenReady = player.playWhenReady
-        deviceSubtitles.keepSelected()
         trackPreferences.tracksReplaced()
         // CE (#853): ExoPlayer reports the transition from inside setMediaItems.
         reloadingSameStreams = sameStreams

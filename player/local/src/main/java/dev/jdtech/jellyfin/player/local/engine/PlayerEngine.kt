@@ -1,5 +1,6 @@
 package dev.jdtech.jellyfin.player.local.engine
 
+import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import dev.jdtech.jellyfin.domain.playback.model.PlayerEngineId
@@ -58,6 +59,13 @@ interface EnginePlayer {
      * engine does not retry itself. False for everything else.
      */
     fun onPlayerError(error: PlaybackException): Boolean = false
+
+    /**
+     * CE (#853): adds [subtitle], a local file, to the item that plays, without loading the item
+     * again. False when the engine cannot: the caller then loads the item again with the file in
+     * its media item (ExoPlayer, whose subtitle files are sources merged with the stream's).
+     */
+    fun addSubtitleFile(subtitle: MediaItem.SubtitleConfiguration): Boolean = false
 }
 
 /** Builds an engine. Hilt binds one per [PlayerEngineId] (`engine.di.EngineModule`). */

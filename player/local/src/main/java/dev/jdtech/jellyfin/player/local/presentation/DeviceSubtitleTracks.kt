@@ -15,11 +15,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * CE (#853): the subtitle files the user loads from the device in the phone player, for the playing
- * item only. A new file is copied to the cache, the item is loaded again with it at the same
- * position ([reload]), and its track is selected once the player lists it (which changes the
- * tracks, so the sheets read them again). A device file is never remembered as the series' track
- * choice: the next episode has no such file.
+ * CE (#853): the subtitle files the user loads from the device in the phone player. A new file is
+ * copied to the cache and added to the playing item ([addToPlaying]: mpv adds it to the file that
+ * plays, ExoPlayer loads the item again at the same position). Its track is then the item's
+ * subtitle until the user picks another track: the item's track choice is applied again whenever
+ * its tracks change (mpv lists them in steps, a quality switch reloads them), and the device file
+ * is selected again after it. A device file is never remembered as the series' track choice: the
+ * next episode has no such file.
  *
  * Not thread-safe: the view model uses it on the main thread.
  */
@@ -29,15 +31,15 @@ internal class DeviceSubtitleTracks(
     private val scope: CoroutineScope,
     /** The item the player is on. */
     private val currentItemId: () -> ItemId?,
-    /** Loads the current item again at the same position, with its device files. */
-    private val reload: () -> Unit,
+    /** Adds a new file to the item that plays. */
+    private val addToPlaying: (DeviceSubtitle) -> Unit,
     /** The file did not become a track. */
     private val failed: (DeviceSubtitleFailure) -> Unit,
 ) {
     private val list = DeviceSubtitleList()
 
-    /** The file to select once the player lists it, and the item it belongs to. */
-    private var pending: Pair<ItemId, DeviceSubtitle>? = null
+    /** The device file that is the subtitle of each item, until the user picks another track. */
+    private val chosen = HashMap<ItemId, DeviceSubtitle>()
 
     init {
         // Copies a player left behind when the process died.
@@ -63,21 +65,22 @@ internal class DeviceSubtitleTracks(
         if (currentItemId() != itemId) return files.delete(listOf(subtitle))
         when (val added = list.add(itemId, subtitle)) {
             DeviceSubtitleList.Added.New -> {
-                pending = itemId to subtitle
-                reload()
+                chosen[itemId] = subtitle
+                addToPlaying(subtitle)
+                onTracks()
             }
             // The same content again: its track is there, so it is only selected.
             is DeviceSubtitleList.Added.Duplicate -> {
                 if (added.existing.path != subtitle.path) files.delete(listOf(subtitle))
-                pending = itemId to added.existing
+                chosen[itemId] = added.existing
                 onTracks()
             }
         }
     }
 
-    /** The player has another item: the files of any other are dropped and deleted. */
+    /** A new playback starts with [itemId]: the files of the others are dropped and deleted. */
     fun keepOnly(itemId: ItemId?) {
-        if (pending?.first != itemId) pending = null
+        chosen.keys.retainAll { it == itemId }
         files.delete(list.keepOnly(itemId))
     }
 
@@ -85,32 +88,17 @@ internal class DeviceSubtitleTracks(
     fun close() = keepOnly(null)
 
     /**
-     * Before the playlist is loaded again (a quality switch): a device file that plays is selected
-     * again once it is back, as the track choice of the item only covers its own tracks.
-     */
-    fun keepSelected() {
-        if (pending != null) return
-        val itemId = currentItemId() ?: return
-        val selected = textGroups().indexOfFirst { it.isSelected }
-        val position = positionOfTrack(itemId, selected) ?: return
-        pending = itemId to list.of(itemId)[position]
-    }
-
-    /**
-     * The tracks changed and the item's track choice is applied: selects the file waiting for its
-     * track, once the player lists it.
+     * The tracks changed, and the item's track choice is applied: selects the item's device file
+     * when the player lists it and plays another track.
      */
     fun onTracks() {
-        val (itemId, subtitle) = pending ?: return
-        if (currentItemId() != itemId) {
-            pending = null
-            return
-        }
+        val itemId = currentItemId() ?: return
+        val subtitle = chosen[itemId] ?: return
         val groups = textGroups()
         val names = list.of(itemId).map { it.name }
         val index = deviceSubtitleTrack(labels(groups), names, list.of(itemId).indexOf(subtitle))
         val group = index?.let { groups[it] } ?: return
-        pending = null
+        if (group.isSelected) return
         player.trackSelectionParameters =
             player.trackSelectionParameters
                 .buildUpon()
@@ -119,11 +107,16 @@ internal class DeviceSubtitleTracks(
                 .build()
     }
 
-    /** Whether the track at [index] of [trackType] in the track list is a device file. */
-    fun isDeviceTrack(trackType: @C.TrackType Int, index: Int): Boolean {
-        if (trackType != C.TRACK_TYPE_TEXT || index < 0) return false
+    /**
+     * The user picked the track at [index] of [trackType] (-1 for none). Returns whether it is a
+     * device file, which is not remembered as the series' choice; it stays the item's subtitle.
+     */
+    fun onPicked(trackType: @C.TrackType Int, index: Int): Boolean {
+        if (trackType != C.TRACK_TYPE_TEXT) return false
         val itemId = currentItemId() ?: return false
-        return positionOfTrack(itemId, index) != null
+        val position = positionOfTrack(itemId, index)
+        if (position == null) chosen.remove(itemId) else chosen[itemId] = list.of(itemId)[position]
+        return position != null
     }
 
     /** Which device file of [itemId] the text track at [index] is, or null for none. */

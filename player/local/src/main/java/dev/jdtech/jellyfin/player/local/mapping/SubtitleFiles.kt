@@ -136,29 +136,36 @@ fun subtitleConfigurations(
     item: PlayerItem,
     deviceFiles: List<DeviceSubtitle>,
     externalLabel: String,
-): List<MediaItem.SubtitleConfiguration> {
-    return (item.externalSubtitles + deviceFiles.asExternalSubtitles()).map { subtitle ->
-        MediaItem.SubtitleConfiguration.Builder(subtitle.uri)
-            .setId(subtitle.uri.toString())
-            .setLabel(
-                // CE (#597): a track of the file itself that the server delivers apart (during a
-                // transcode) is named as it is when the stream carries it.
-                if (subtitle.embedded) subtitle.title.ifBlank { null }
-                else subtitle.title.ifBlank { externalLabel },
-            )
-            .setMimeType(subtitle.mimeType)
-            .setLanguage(subtitle.language)
-            .setSelectionFlags(
-                if (subtitle.embedded) {
-                    (if (subtitle.default) C.SELECTION_FLAG_DEFAULT else 0) or
-                        (if (subtitle.forced) C.SELECTION_FLAG_FORCED else 0)
-                } else {
-                    0
-                },
-            )
-            .build()
+): List<MediaItem.SubtitleConfiguration> =
+    (item.externalSubtitles + deviceFiles.asExternalSubtitles()).map {
+        it.subtitleConfiguration(externalLabel)
     }
-}
+
+/** CE (#853): a device file as [subtitleConfigurations] lists it, for an engine to add as it is. */
+fun deviceSubtitleConfiguration(file: DeviceSubtitle): MediaItem.SubtitleConfiguration =
+    listOf(file).asExternalSubtitles().single().subtitleConfiguration(externalLabel = "")
+
+private fun ExternalSubtitle.subtitleConfiguration(
+    externalLabel: String,
+): MediaItem.SubtitleConfiguration =
+    MediaItem.SubtitleConfiguration.Builder(uri)
+        .setId(uri.toString())
+        .setLabel(
+            // CE (#597): a track of the file itself that the server delivers apart (during a
+            // transcode) is named as it is when the stream carries it.
+            if (embedded) title.ifBlank { null } else title.ifBlank { externalLabel },
+        )
+        .setMimeType(mimeType)
+        .setLanguage(language)
+        .setSelectionFlags(
+            if (embedded) {
+                (if (default) C.SELECTION_FLAG_DEFAULT else 0) or
+                    (if (forced) C.SELECTION_FLAG_FORCED else 0)
+            } else {
+                0
+            },
+        )
+        .build()
 
 private fun mimeTypeOfSubtitleFormat(format: String): String? =
     when (format) {

@@ -1242,6 +1242,55 @@ class MPVPlayer(
         if (stale.isNotEmpty()) Thread { stale.forEach { File(it).delete() } }.start()
     }
 
+    /**
+     * CE (#853): the files added to items while they played ([addSubtitleFile]), by media id. They
+     * stay for the player's life, so the item loaded again (after an error, or back to it with
+     * Previous) still has them, also when its media item does not.
+     */
+    private val addedSubtitleFiles = HashMap<String, MutableList<MpvSubtitleFiles.SubtitleFile>>()
+
+    /**
+     * CE (#853): adds [subtitle], a local file, to the item that plays, without loading it again. A
+     * reload of the same file and position (setMediaItems with the same item, then prepare) reached
+     * READY with the duration and seekability unknown: the controls showed 00:00 and no seek
+     * buttons, and the new file's track was not selected.
+     */
+    fun addSubtitleFile(subtitle: MediaItem.SubtitleConfiguration) {
+        val mediaId = currentMediaItem?.mediaId ?: return
+        val file = subtitle.toSubtitleFile()
+        val added = addedSubtitleFiles.getOrPut(mediaId) { mutableListOf() }
+        if (added.none { it.url == file.url }) added += file
+        subtitles.add(file)
+        // Before the file starts, START_FILE adds it with the others.
+        addSubtitleFiles()
+        val trackList = lastTrackList ?: return
+        currentTracks = getTracks(trackList, subtitles)
+        listeners.sendEvent(EVENT_TRACKS_CHANGED) { listener ->
+            listener.onTracksChanged(currentTracks)
+        }
+    }
+
+    /** [files] of the item [mediaId], then those added to it while it played that it lacks. */
+    private fun withAddedSubtitleFiles(
+        mediaId: String,
+        files: List<MpvSubtitleFiles.SubtitleFile>,
+    ): List<MpvSubtitleFiles.SubtitleFile> =
+        files +
+            addedSubtitleFiles[mediaId].orEmpty().filter { added ->
+                files.none { it.url == added.url }
+            }
+
+    private fun MediaItem.SubtitleConfiguration.toSubtitleFile() =
+        MpvSubtitleFiles.SubtitleFile(
+            url = "$uri",
+            // CE (#597): a subtitle without a title has none, not the title "null".
+            title = label.orEmpty(),
+            language = language.orEmpty(),
+            mimeType = mimeType,
+            forced = selectionFlags and C.SELECTION_FLAG_FORCED != 0,
+            default = selectionFlags and C.SELECTION_FLAG_DEFAULT != 0,
+        )
+
     /** CE (#711): gives mpv the subtitle files that are there and that it does not have. */
     private fun addSubtitleFiles() {
         if (!fileStarted) return
@@ -2057,17 +2106,12 @@ class MPVPlayer(
             )
             // CE (#711): the files are fetched when wanted, see MpvSubtitleFiles.
             subtitles.reset(
-                mediaItem.localConfiguration?.subtitleConfigurations.orEmpty().map { subtitle ->
-                    MpvSubtitleFiles.SubtitleFile(
-                        url = "${subtitle.uri}",
-                        // CE (#597): a subtitle without a title has none, not the title "null".
-                        title = subtitle.label.orEmpty(),
-                        language = subtitle.language.orEmpty(),
-                        mimeType = subtitle.mimeType,
-                        forced = subtitle.selectionFlags and C.SELECTION_FLAG_FORCED != 0,
-                        default = subtitle.selectionFlags and C.SELECTION_FLAG_DEFAULT != 0,
-                    )
-                },
+                withAddedSubtitleFiles(
+                    mediaItem.mediaId,
+                    mediaItem.localConfiguration?.subtitleConfigurations.orEmpty().map {
+                        it.toSubtitleFile()
+                    },
+                ),
                 preferredLanguage = trackSelectionParameters.preferredTextLanguages.firstOrNull(),
                 // Subtitles off stay off: mpv had sid=no, so it showed none of the files.
                 textOff = C.TRACK_TYPE_TEXT in trackSelectionParameters.disabledTrackTypes,

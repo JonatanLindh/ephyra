@@ -2,6 +2,7 @@ package dev.jdtech.jellyfin.player.local.engine.mpv
 
 import android.app.Application
 import android.os.Build
+import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import dev.jdtech.jellyfin.domain.playback.model.PlayerEngineId
 import dev.jdtech.jellyfin.player.local.engine.EngineDefaults
@@ -101,6 +102,13 @@ private class MpvEnginePlayer(private val mpvPlayer: MPVPlayer) : EnginePlayer {
 
     override fun setZoomMode(enabled: Boolean): Boolean {
         mpvPlayer.updateZoomMode(enabled)
+        return true
+    }
+
+    // CE (#853): added to the file that plays, with no reload: the same file loaded again lost its
+    // duration and seekability in MPVPlayer (see MPVPlayer.addSubtitleFile).
+    override fun addSubtitleFile(subtitle: MediaItem.SubtitleConfiguration): Boolean {
+        mpvPlayer.addSubtitleFile(subtitle)
         return true
     }
 }
