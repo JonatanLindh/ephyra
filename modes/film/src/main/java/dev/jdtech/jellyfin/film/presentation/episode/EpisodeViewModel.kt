@@ -15,8 +15,11 @@ import dev.jdtech.jellyfin.domain.catalog.model.PersonKind
 import dev.jdtech.jellyfin.domain.catalog.model.mergeDuplicateRoles
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.server.port.CurrentServerCapabilities
+import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 import dev.jdtech.jellyfin.film.domain.VideoMetadataParser
+import dev.jdtech.jellyfin.film.presentation.PushesDuringLoad
 import dev.jdtech.jellyfin.film.presentation.shownIn
+import dev.jdtech.jellyfin.film.presentation.withPushed
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -73,6 +76,25 @@ internal constructor(
 
     private val reloadPolicy = ReloadPolicy(dataChanges)
     private var loadJob: Job? = null
+    private val pushes = PushesDuringLoad()
+
+    init {
+        // CE (#660): another device's marks and stops, shown in place.
+        viewModelScope.launch { dataChanges.userDataPushed.collect(::onUserDataPushed) }
+    }
+
+    /**
+     * CE (#660): copies the pushed values into the episode on screen. A push for other items, or
+     * with the values the page already shows, changes nothing.
+     */
+    private fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
+        pushes.keep(items)
+        _state.update { state ->
+            val episode = state.episode ?: return@update state
+            val updated = episode.withPushed(items[episode.id].shownIn(detailSettings.sections))
+            if (updated === episode) state else state.copy(episode = updated)
+        }
+    }
 
     /** Whether coming back to the screen needs a load (#251), see [ReloadPolicy]. */
     fun shouldReload(episodeId: ItemId, stopEventFollows: Boolean = false): Boolean =
@@ -85,6 +107,7 @@ internal constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             val token = reloadPolicy.begin()
+            val load = pushes.begin()
             // #769: read on every load, as the server may have changed since.
             _state.emit(
                 _state.value.copy(
@@ -94,19 +117,25 @@ internal constructor(
             )
             try {
                 // The preference doesn't depend on the episode, so it is read while it loads.
-                val (episode, displayCastAndCrew, useEpisodeImages) =
+                val (loaded, displayCastAndCrew, useEpisodeImages) =
                     coroutineScope {
                         val episodeAsync = async { catalog.getEpisode(episodeId) }
                         val castAsync = async { detailSettings.castAndCrew }
                         val imagesAsync = async { homeSettings.episodeImages }
                         Triple(episodeAsync.await(), castAsync.await(), imagesAsync.await())
                     }
+                // CE (#660): the pushes that came while it loaded are newer than the episode read.
+                val episode = loaded.withPushed(pushes.since(load)[episodeId])
                 val videoMetadata =
                     episode.sources.firstOrNull()?.let { videoMetadataParser.parse(it) }
                 val actors = if (displayCastAndCrew) getActors(episode) else emptyList()
                 _state.emit(
                     _state.value.copy(
-                        episode = episode.shownIn(detailSettings.sections),
+                        // CE (#660): again, for the pushes that came during the work above.
+                        episode =
+                            episode
+                                .withPushed(pushes.since(load)[episodeId])
+                                .shownIn(detailSettings.sections),
                         videoMetadata = videoMetadata,
                         actors = actors,
                         useEpisodeImages = useEpisodeImages,
@@ -117,6 +146,8 @@ internal constructor(
                 throw e
             } catch (e: Exception) {
                 _state.emit(_state.value.copy(error = e))
+            } finally {
+                pushes.end(load)
             }
         }
     }

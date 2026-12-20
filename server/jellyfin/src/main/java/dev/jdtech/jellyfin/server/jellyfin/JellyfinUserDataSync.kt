@@ -15,6 +15,7 @@ import org.jellyfin.sdk.api.client.extensions.userDataApi
 import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.PlaybackStopInfo
 import org.jellyfin.sdk.model.api.UpdateUserItemDataDto
+import org.jellyfin.sdk.model.api.UserItemDataDto
 
 /** #762: [UserDataSyncPort]s over the Jellyfin client, for any saved user. */
 class JellyfinUserDataSyncPorts(private val jellyfinApi: JellyfinApi) : UserDataSyncPorts {
@@ -143,16 +144,24 @@ internal inline fun <T> serverCall(block: () -> T): T =
 internal fun serverUserDataOf(items: List<BaseItemDto>): Map<ItemId, ServerUserData> =
     items
         .mapNotNull { item ->
-            val userData = item.userData ?: return@mapNotNull null
-            ServerUserData(
-                itemId = item.id.toItemId(),
-                played = userData.played,
-                favorite = userData.isFavorite,
-                playbackPositionTicks = userData.playbackPositionTicks,
-                lastPlayedDate = userData.lastPlayedDate,
-            )
+            item.userData?.toServerUserData(item.id.toItemId())
         }
         .associateBy { it.itemId }
+
+/**
+ * CE (#633, #660): the server's user data of [itemId], as an item carries it and as the session
+ * socket pushes it. The id is the item's own where there is one.
+ */
+internal fun UserItemDataDto.toServerUserData(
+    itemId: ItemId = this.itemId.toItemId(),
+): ServerUserData =
+    ServerUserData(
+        itemId = itemId,
+        played = played,
+        favorite = isFavorite,
+        playbackPositionTicks = playbackPositionTicks,
+        lastPlayedDate = lastPlayedDate,
+    )
 
 /** CE (#633): items per request when reading the server's user data, to keep the URL short. */
 private const val USER_DATA_BATCH_SIZE = 100

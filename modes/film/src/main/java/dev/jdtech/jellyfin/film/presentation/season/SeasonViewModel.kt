@@ -19,11 +19,14 @@ import dev.jdtech.jellyfin.domain.catalog.model.isDownloaded
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStageView
 import dev.jdtech.jellyfin.domain.server.port.CurrentServerCapabilities
+import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 import dev.jdtech.jellyfin.film.presentation.DownloadPrompt
 import dev.jdtech.jellyfin.film.presentation.EpisodeDownloadPrompts
+import dev.jdtech.jellyfin.film.presentation.PushesDuringLoad
 import dev.jdtech.jellyfin.film.presentation.downloads.downloadDeletionScope
 import dev.jdtech.jellyfin.film.presentation.inFlightIds
 import dev.jdtech.jellyfin.film.presentation.selectEpisodesToDownload
+import dev.jdtech.jellyfin.film.presentation.withPushed
 import dev.jdtech.jellyfin.utils.TimberFallbackLog
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
@@ -72,6 +75,9 @@ constructor(
     private var wasBusy = false
     private val reloadPolicy = ReloadPolicy(dataChanges)
     private var loadJob: Job? = null
+    private val pushes = PushesDuringLoad()
+    // CE (#660): the pushes that come while the episodes are read again after an own mark.
+    private val pushesDuringReread = PushesDuringLoad()
 
     /** Whether coming back to the page needs a load (#251), see [ReloadPolicy]. */
     fun shouldReload(
@@ -127,6 +133,34 @@ constructor(
                     }
                 }
         }
+        // CE (#660): another device's marks and stops, shown in place.
+        viewModelScope.launch { dataChanges.userDataPushed.collect(::onUserDataPushed) }
+    }
+
+    /**
+     * CE (#660): copies the pushed values into the season, its episode cards and the series'
+     * seasons, in place: same ids, same order. The server sends the season along with an episode
+     * that changed. A changed card marks the page stale, as what the server counts for the season
+     * may have changed with it; a push for other items, or with the values the page already shows,
+     * changes nothing.
+     */
+    private fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
+        pushes.keep(items)
+        pushesDuringReread.keep(items)
+        val state = _state.value
+        val season = state.season?.let { it.withPushed(items[it.id]) }
+        val episodes = state.episodes.withPushed(items)
+        val seriesSeasons = state.seriesSeasons.withPushed(items)
+        if (
+            season === state.season &&
+                episodes === state.episodes &&
+                seriesSeasons === state.seriesSeasons
+        ) {
+            return
+        }
+        if (episodes !== state.episodes && !pushes.awaitingResult) reloadPolicy.invalidate()
+        _state.value =
+            state.copy(season = season, episodes = episodes, seriesSeasons = seriesSeasons)
     }
 
     /**
@@ -149,6 +183,7 @@ constructor(
         loadJob?.cancel()
         val job = viewModelScope.launch {
             val token = reloadPolicy.begin()
+            val load = pushes.begin()
             val previous = _state.value
             // #769: read on every load, as the server may have changed since.
             _state.emit(
@@ -173,7 +208,10 @@ constructor(
                 coroutineScope {
                     val seasonAsync = async {
                         catalog.getSeason(seasonId).also { season ->
-                            if (showSeasonEarly) _state.update { it.copy(season = season) }
+                            if (showSeasonEarly) {
+                                val pushed = season.withPushed(pushes.since(load)[seasonId])
+                                _state.update { it.copy(season = pushed) }
+                            }
                         }
                     }
                     val resolvedSeriesId = knownSeriesId ?: seasonAsync.await().seriesId
@@ -214,12 +252,20 @@ constructor(
                     val season = seasonAsync.await()
                     val (episodes, storedOnly) = episodesAsync.await()
                     val seriesSeasons = seriesSeasonsAsync.await()
+                    // CE (#660): the pushes that came while it loaded are newer than these reads.
+                    val pushed = pushes.since(load)
+                    val shownEpisodes = episodes.withPushed(pushed)
+                    pushes.shown(load)
+                    // When they changed what this load read, the season's own values may be out
+                    // of date: the page stays stale after this load. The echo of an own change
+                    // matches the read and leaves it fresh.
+                    if (shownEpisodes !== episodes) reloadPolicy.invalidate()
                     _state.emit(
                         _state.value.copy(
-                            season = season,
-                            episodes = episodes,
+                            season = season.withPushed(pushed[seasonId]),
+                            episodes = shownEpisodes,
                             storedOnly = storedOnly,
-                            seriesSeasons = seriesSeasons,
+                            seriesSeasons = seriesSeasons.withPushed(pushed),
                             episodeDownloadProgress =
                                 episodeDownloadProgressOf(
                                     episodes,
@@ -234,6 +280,8 @@ constructor(
                 throw e
             } catch (e: Exception) {
                 _state.emit(_state.value.copy(error = e, isLoading = false))
+            } finally {
+                pushes.end(load)
             }
         }
         loadJob = job
@@ -243,7 +291,8 @@ constructor(
     /**
      * Marks the season played or unplayed and updates the season in place (#252) instead of loading
      * the page again. Only the episodes are fetched again: the server marks them too, so their
-     * state has to come from the repository.
+     * state has to come from the repository. CE (#660): that read is newer than the server's echo
+     * of the mark, so the page is fresh after it and the echo costs no load on return.
      */
     private fun setPlayed(played: Boolean) {
         viewModelScope.launch {
@@ -262,14 +311,18 @@ constructor(
             _state.update { state -> state.copy(season = state.season?.copy(played = played)) }
             val seriesId =
                 _state.value.season?.takeIf { it.id == seasonId }?.seriesId ?: return@launch
+            val reread = pushesDuringReread.begin()
             try {
-                val episodes =
+                val read =
                     catalog.getEpisodes(
                         seriesId = seriesId,
                         seasonId = seasonId,
                         fields = seasonEpisodeFields,
                         offline = downloadsOnly,
                     )
+                // CE (#660): a push that came during the read is newer than it. The page is fresh
+                // only when the read already holds every such push (the echo of the mark does).
+                val episodes = read.withPushed(pushesDuringReread.since(reread))
                 _state.update { state ->
                     state.copy(
                         episodes = episodes,
@@ -277,10 +330,13 @@ constructor(
                             episodeDownloadProgressOf(episodes, downloadQueue.queueEntries.value),
                     )
                 }
+                if (episodes === read) reloadPolicy.refreshedHere()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Failed to refresh the season's episodes")
+            } finally {
+                pushesDuringReread.end(reread)
             }
         }
     }

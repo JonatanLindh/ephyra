@@ -33,6 +33,7 @@ import dev.jdtech.jellyfin.domain.server.port.ServerSession
 import dev.jdtech.jellyfin.domain.server.port.UserImage
 import dev.jdtech.jellyfin.domain.userdata.model.ResumeThresholds
 import dev.jdtech.jellyfin.domain.userdata.port.UserDataPort
+import dev.jdtech.jellyfin.domain.userdata.port.UserDataPush
 import java.time.LocalDateTime
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
@@ -76,6 +77,8 @@ internal class UnansweredServer(
             override suspend fun isTokenValid(): Boolean = fail()
 
             override fun keepAlive(): Flow<Nothing> = emptyFlow()
+
+            override fun userDataChanges(): Flow<UserDataPush> = emptyFlow()
 
             override fun userImageUrl(userId: UserId, tag: String): String? = null
 

@@ -4,6 +4,7 @@ import dev.jdtech.jellyfin.application.settings.port.DetailSections
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Movie
 import dev.jdtech.jellyfin.domain.catalog.model.Show
+import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 
 // CE (#332): an item as the detail pages show it, with the parts the settings turn off cleared.
 // The switches themselves are DetailSections, read through DetailPageSettings (#969).
@@ -26,6 +27,13 @@ fun Show.shownIn(sections: DetailSections) =
         airTime = airTime.takeIf { sections.airSchedule },
         externalLinks = if (sections.externalLinks) externalLinks else emptyList(),
     )
+
+/**
+ * CE (#660): a push as the detail pages show it. With watch history off the page keeps its play
+ * count of 0, so the pushed count is left out.
+ */
+fun PushedUserData?.shownIn(sections: DetailSections): PushedUserData? =
+    if (this == null || sections.watchHistory) this else copy(playCount = null)
 
 fun Episode.shownIn(sections: DetailSections) =
     copy(

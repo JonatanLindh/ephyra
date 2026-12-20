@@ -20,6 +20,7 @@ import dagger.hilt.android.HiltAndroidApp
 import dev.jdtech.jellyfin.application.log.service.PlaybackLog
 import dev.jdtech.jellyfin.ce.watchnext.WatchNextSync
 import dev.jdtech.jellyfin.core.session.ServerSessionKeeper
+import dev.jdtech.jellyfin.core.session.UserDataPushListener
 import dev.jdtech.jellyfin.database.ServerDatabaseStartup
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.utils.JellyfinImageCacheStrategy
@@ -45,6 +46,7 @@ class BaseApplication : Application(), Configuration.Provider, SingletonImageLoa
     @Inject lateinit var workerFactory: HiltWorkerFactory
 
     @Inject lateinit var serverSessionKeeper: Lazy<ServerSessionKeeper>
+    @Inject lateinit var userDataPushListener: Lazy<UserDataPushListener>
 
     @Inject lateinit var watchNextSync: WatchNextSync
 
@@ -79,6 +81,7 @@ class BaseApplication : Application(), Configuration.Provider, SingletonImageLoa
                 if (ready) {
                     watchNextSync.start()
                     serverSessionKeeper.get().start()
+                    userDataPushListener.get().start()
                 } else {
                     scope.launch(Dispatchers.IO) { watchNextSync.requestRecoveryCleanup() }
                 }

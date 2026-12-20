@@ -16,14 +16,17 @@ import dev.jdtech.jellyfin.domain.catalog.model.PersonKind
 import dev.jdtech.jellyfin.domain.catalog.model.mergeDuplicateRoles
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.server.port.CurrentServerCapabilities
+import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 import dev.jdtech.jellyfin.film.domain.VideoMetadataParser
 import dev.jdtech.jellyfin.film.presentation.ExternalRatingsLoader
+import dev.jdtech.jellyfin.film.presentation.PushesDuringLoad
 import dev.jdtech.jellyfin.film.presentation.RelatedItems
 import dev.jdtech.jellyfin.film.presentation.RelatedItemsRequest
 import dev.jdtech.jellyfin.film.presentation.keeping
 import dev.jdtech.jellyfin.film.presentation.launchRelatedItems
 import dev.jdtech.jellyfin.film.presentation.ratingsLookup
 import dev.jdtech.jellyfin.film.presentation.shownIn
+import dev.jdtech.jellyfin.film.presentation.withPushed
 import dev.jdtech.jellyfin.film.presentation.within
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -96,6 +99,25 @@ internal constructor(
     private var relatedJob: Job? = null
     private var relatedFor: ItemId? = null
     private var relatedRequest: RelatedItemsRequest? = null
+    private val pushes = PushesDuringLoad()
+
+    init {
+        // CE (#660): another device's marks and stops, shown in place.
+        viewModelScope.launch { dataChanges.userDataPushed.collect(::onUserDataPushed) }
+    }
+
+    /**
+     * CE (#660): copies the pushed values into the movie on screen. A push for other items, or with
+     * the values the page already shows, changes nothing.
+     */
+    private fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
+        pushes.keep(items)
+        _state.update { state ->
+            val movie = state.movie ?: return@update state
+            val updated = movie.withPushed(items[movie.id].shownIn(detailSettings.sections))
+            if (updated === movie) state else state.copy(movie = updated)
+        }
+    }
 
     /** Whether coming back to the screen needs a load (#251), see [ReloadPolicy]. */
     fun shouldReload(movieId: ItemId, stopEventFollows: Boolean = false): Boolean =
@@ -113,6 +135,7 @@ internal constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             val token = reloadPolicy.begin()
+            val load = pushes.begin()
             // #769: read on every load, as the server may have changed since.
             _state.emit(
                 _state.value.copy(
@@ -122,12 +145,14 @@ internal constructor(
             )
             try {
                 // The preference doesn't depend on the movie, so it is read while it loads.
-                val (movie, displayCastAndCrew) =
+                val (loaded, displayCastAndCrew) =
                     coroutineScope {
                         val movieAsync = async { catalog.getMovie(movieId) }
                         val castAsync = async { detailSettings.castAndCrew }
                         movieAsync.await() to castAsync.await()
                     }
+                // CE (#660): the pushes that came while it loaded are newer than the movie read.
+                val movie = loaded.withPushed(pushes.since(load)[movieId])
                 val videoMetadata =
                     movie.sources.firstOrNull()?.let { videoMetadataParser.parse(it) }
                 val actors = if (displayCastAndCrew) getActors(movie) else emptyList()
@@ -139,7 +164,8 @@ internal constructor(
                 val sections = detailSettings.sections
                 _state.emit(
                     _state.value.copy(
-                        movie = movie.shownIn(sections),
+                        // CE (#660): again, for the pushes that came during the work above.
+                        movie = movie.withPushed(pushes.since(load)[movieId]).shownIn(sections),
                         videoMetadata = videoMetadata,
                         actors = actors,
                         director = director,
@@ -161,6 +187,8 @@ internal constructor(
                 throw e
             } catch (e: Exception) {
                 _state.emit(_state.value.copy(error = e))
+            } finally {
+                pushes.end(load)
             }
         }
     }

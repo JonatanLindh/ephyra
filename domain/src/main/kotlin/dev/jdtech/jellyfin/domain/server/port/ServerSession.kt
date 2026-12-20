@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.domain.server.port
 
 import dev.jdtech.jellyfin.domain.common.model.UserId
+import dev.jdtech.jellyfin.domain.userdata.port.UserDataPush
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -53,6 +54,14 @@ interface ServerSession {
      * server has none.
      */
     fun keepAlive(): Flow<Nothing>
+
+    /**
+     * CE (#660): the server's messages that the current user's watch data changed, while collected.
+     * A subscription of its own on the same socket as [keepAlive], so a failure here cannot close
+     * the socket that keeps the session. A message that cannot be read is skipped. Completes at
+     * once when the server has no session socket.
+     */
+    fun userDataChanges(): Flow<UserDataPush>
 
     /** The URL of a user's profile picture, or null when no server is set. */
     fun userImageUrl(userId: UserId, tag: String): String?

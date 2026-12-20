@@ -27,6 +27,7 @@ import dev.jdtech.jellyfin.application.log.service.PlaybackLog
 import dev.jdtech.jellyfin.core.presentation.downloader.SmartDownloads
 import dev.jdtech.jellyfin.core.reachability.ServerReachability
 import dev.jdtech.jellyfin.core.session.ServerSessionKeeper
+import dev.jdtech.jellyfin.core.session.UserDataPushListener
 import dev.jdtech.jellyfin.database.ServerDatabaseStartup
 import dev.jdtech.jellyfin.settings.domain.AppPreferences
 import dev.jdtech.jellyfin.utils.JellyfinImageCacheStrategy
@@ -57,6 +58,7 @@ class BaseApplication : Application(), Configuration.Provider, SingletonImageLoa
 
     // Session restoration may open Room during injection when no preference snapshot exists.
     @Inject lateinit var serverSessionKeeper: Lazy<ServerSessionKeeper>
+    @Inject lateinit var userDataPushListener: Lazy<UserDataPushListener>
 
     @Inject lateinit var downloadQueue: Lazy<DownloadQueue>
 
@@ -119,6 +121,8 @@ class BaseApplication : Application(), Configuration.Provider, SingletonImageLoa
 
         // CE (#334): keep the session list on the server in step with the app.
         serverSessionKeeper.get().start()
+        // CE (#660): open pages follow what the server pushes about the user's watch data.
+        userDataPushListener.get().start()
 
         // CE (#281): know while the app runs whether the server answers, for the banner that
         // points at Downloads. Takes over the network callback the sync below had.

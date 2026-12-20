@@ -26,9 +26,11 @@ import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.catalog.model.mergeDuplicateRoles
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.server.port.CurrentServerCapabilities
+import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 import dev.jdtech.jellyfin.film.presentation.DownloadPrompt
 import dev.jdtech.jellyfin.film.presentation.EpisodeDownloadPrompts
 import dev.jdtech.jellyfin.film.presentation.ExternalRatingsLoader
+import dev.jdtech.jellyfin.film.presentation.PushesDuringLoad
 import dev.jdtech.jellyfin.film.presentation.RelatedItems
 import dev.jdtech.jellyfin.film.presentation.RelatedItemsRequest
 import dev.jdtech.jellyfin.film.presentation.inFlightIds
@@ -37,6 +39,7 @@ import dev.jdtech.jellyfin.film.presentation.launchRelatedItems
 import dev.jdtech.jellyfin.film.presentation.ratingsLookup
 import dev.jdtech.jellyfin.film.presentation.selectEpisodesToDownload
 import dev.jdtech.jellyfin.film.presentation.shownIn
+import dev.jdtech.jellyfin.film.presentation.withPushed
 import dev.jdtech.jellyfin.film.presentation.within
 import dev.jdtech.jellyfin.utils.TimberFallbackLog
 import javax.inject.Inject
@@ -135,6 +138,37 @@ internal constructor(
     private var relatedJob: Job? = null
     private var relatedFor: ItemId? = null
     private var relatedRequest: RelatedItemsRequest? = null
+    private val pushes = PushesDuringLoad()
+    // CE (#660): the pushes that come while Next Up and the seasons are read again after an own
+    // mark.
+    private val pushesDuringReread = PushesDuringLoad()
+
+    init {
+        // CE (#660): another device's marks and stops, shown in place.
+        viewModelScope.launch { dataChanges.userDataPushed.collect(::onUserDataPushed) }
+    }
+
+    /**
+     * CE (#660): copies the pushed values into the show, its season cards and the Next Up episode,
+     * in place. When a season card or Next Up changed, the page is marked stale: which episode is
+     * next cannot be told from the push, so the page loads again when it comes back into view. The
+     * show alone does not: Next Up depends on the episodes, and the season cards and Next Up stand
+     * for them. The echo of Ephyra's own mark names the show too. A push for other items, or with
+     * the values the page already shows, changes nothing.
+     */
+    private fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
+        pushes.keep(items)
+        pushesDuringReread.keep(items)
+        val state = _state.value
+        val show = state.show?.let { it.withPushed(items[it.id]) }
+        val seasons = state.seasons.withPushed(items)
+        val nextUp = state.nextUp?.let { it.withPushed(items[it.id]) }
+        if (show === state.show && seasons === state.seasons && nextUp === state.nextUp) return
+        if ((seasons !== state.seasons || nextUp !== state.nextUp) && !pushes.awaitingResult) {
+            reloadPolicy.invalidate()
+        }
+        _state.value = state.copy(show = show, seasons = seasons, nextUp = nextUp)
+    }
 
     /** Whether coming back to the page needs a load (#251), see [ReloadPolicy]. */
     fun shouldReload(
@@ -163,6 +197,7 @@ internal constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             val token = reloadPolicy.begin()
+            val load = pushes.begin()
             // #769: read on every load, as the server may have changed since.
             _state.emit(
                 _state.value.copy(
@@ -224,11 +259,21 @@ internal constructor(
                     // downloaded is right in the first emit and the buttons don't flip later.
                     val localCounts = localCountsAsync.await()
                     val sections = detailSettings.sections
+                    // CE (#660): the pushes that came while it loaded are newer than these reads.
+                    val pushed = pushes.since(load)
+                    val shownNextUp = nextUp?.let { it.withPushed(pushed[it.id]) }
+                    val shownSeasons = seasons.withPushed(pushed)
+                    pushes.shown(load)
+                    // When they changed what this load read, Next Up may be out of date: the page
+                    // stays stale after this load.
+                    if (shownNextUp !== nextUp || shownSeasons !== seasons) {
+                        reloadPolicy.invalidate()
+                    }
                     _state.emit(
                         _state.value.copy(
-                            show = show.shownIn(sections),
-                            nextUp = nextUp,
-                            seasons = seasons,
+                            show = show.shownIn(sections).withPushed(pushed[showId]),
+                            nextUp = shownNextUp,
+                            seasons = shownSeasons,
                             actors = castAndCrew.actors,
                             director = castAndCrew.director.takeIf { displayCredits },
                             writers = castAndCrew.writers.takeIf { displayCredits }.orEmpty(),
@@ -279,6 +324,8 @@ internal constructor(
                 throw e
             } catch (e: Exception) {
                 _state.emit(_state.value.copy(error = e))
+            } finally {
+                pushes.end(load)
             }
         }
     }
@@ -466,7 +513,8 @@ internal constructor(
     /**
      * Marks the show played or unplayed and updates the page in place (#252) instead of loading it
      * again. Next up and the seasons (their played marks and unplayed counts) change with it, so
-     * only those two are fetched again, together.
+     * only those two are fetched again, together. CE (#660): that read is newer than the server's
+     * echo of the mark, so the page is fresh after it and the echo costs no load on return.
      */
     private fun setPlayed(played: Boolean) {
         viewModelScope.launch {
@@ -483,18 +531,30 @@ internal constructor(
             }
             reloadPolicy.changedHere()
             _state.update { state -> state.copy(show = state.show?.copy(played = played)) }
+            val reread = pushesDuringReread.begin()
             try {
                 coroutineScope {
                     val nextUpAsync = async { if (downloadsOnly) null else getNextUp(showId) }
                     val seasonsAsync = async { catalog.getSeasons(showId, offline = downloadsOnly) }
-                    val nextUp = nextUpAsync.await()
-                    val seasons = seasonsAsync.await()
+                    val readNextUp = nextUpAsync.await()
+                    val readSeasons = seasonsAsync.await()
+                    // CE (#660): a push that came during the read is newer than it. The page is
+                    // fresh only when the read already holds every such push (the echo of the mark
+                    // does); otherwise Next Up may be out of date and the return loads it.
+                    val pushed = pushesDuringReread.since(reread)
+                    val nextUp = readNextUp?.let { it.withPushed(pushed[it.id]) }
+                    val seasons = readSeasons.withPushed(pushed)
                     _state.update { state -> state.copy(nextUp = nextUp, seasons = seasons) }
+                    if (nextUp === readNextUp && seasons === readSeasons) {
+                        reloadPolicy.refreshedHere()
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Failed to refresh next up and seasons")
+            } finally {
+                pushesDuringReread.end(reread)
             }
         }
     }
