@@ -48,7 +48,7 @@ class CastAudioChoiceTest {
         val chosen = source(item(original = "fra"))
 
         assertEquals(listOf<Int?>(null), requests)
-        assertNull(chosen?.audioStreamIndex)
+        assertEquals(ENGLISH, chosen?.audioStreamIndex)
     }
 
     @Test
@@ -56,7 +56,30 @@ class CastAudioChoiceTest {
         val chosen = source(item(original = "en"))
 
         assertEquals(listOf<Int?>(null), requests)
-        assertNull(chosen?.audioStreamIndex)
+        assertEquals(ENGLISH, chosen?.audioStreamIndex)
+    }
+
+    @Test
+    fun `a direct play is compared with the file's default track, not the server's`() = runTest {
+        // The server's default index follows the user's language on the server (Japanese), but a
+        // receiver playing the file directly plays the file's own default track (English).
+        val first =
+            source(
+                    audio = null,
+                    streams = listOf(audio(ENGLISH, "eng", default = true), audio(JAPANESE, "jpn")),
+                )
+                .copy(defaultAudioStreamIndex = JAPANESE)
+        answer = { if (it == null) first else source(audio = it) }
+
+        val chosen = source(item(original = "jpn"))
+
+        assertEquals(listOf(null, JAPANESE), requests)
+        assertEquals(JAPANESE, chosen?.audioStreamIndex)
+
+        // Without a language the track that plays is the file's default.
+        requests.clear()
+        assertEquals(ENGLISH, source(item(original = null))?.audioStreamIndex)
+        assertEquals(listOf<Int?>(null), requests)
     }
 
     @Test
@@ -72,7 +95,7 @@ class CastAudioChoiceTest {
         val chosen = source(item(original = null))
 
         assertEquals(listOf<Int?>(null), requests)
-        assertNull(chosen?.audioStreamIndex)
+        assertEquals(ENGLISH, chosen?.audioStreamIndex)
     }
 
     @Test
@@ -105,7 +128,7 @@ class CastAudioChoiceTest {
 
         val chosen = source(item(original = "jpn"))
         assertEquals(listOf<Int?>(null), requests)
-        assertNull(chosen?.audioStreamIndex)
+        assertEquals(5, chosen?.audioStreamIndex)
 
         // Not even when that one track is in another language than the server's default says.
         requests.clear()
@@ -149,12 +172,12 @@ class CastAudioChoiceTest {
 
         val chosen = source(item(original = "jpn"))
         assertSame(first, chosen?.source)
-        assertNull(chosen?.audioStreamIndex)
+        assertEquals(ENGLISH, chosen?.audioStreamIndex)
 
         answer = { if (it == null) first else null }
         val empty = source(item(original = "jpn"))
         assertSame(first, empty?.source)
-        assertNull(empty?.audioStreamIndex)
+        assertEquals(ENGLISH, empty?.audioStreamIndex)
     }
 
     @Test
@@ -195,8 +218,12 @@ class CastAudioChoiceTest {
             defaultAudioStreamIndex = audio ?: ENGLISH,
         )
 
-    private fun audio(index: Int, language: String, external: Boolean = false) =
-        stream(index, language, MediaStreamType.AUDIO, external)
+    private fun audio(
+        index: Int,
+        language: String,
+        external: Boolean = false,
+        default: Boolean = false,
+    ) = stream(index, language, MediaStreamType.AUDIO, external).copy(isDefault = default)
 
     private fun stream(
         index: Int,

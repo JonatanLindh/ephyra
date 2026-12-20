@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.player.cast
 
 import dev.jdtech.jellyfin.application.playback.service.preferredAudioStreamIndex
+import dev.jdtech.jellyfin.application.playback.service.transcodeAudioStreams
 import dev.jdtech.jellyfin.application.settings.port.PlayerSettings
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.common.model.ItemId
@@ -11,7 +12,10 @@ import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import timber.log.Timber
 
-/** The receiver's source and the index of the audio track it was asked for (null: none). */
+/**
+ * The receiver's source and the index of the audio track that plays: the one it was asked for, or
+ * without one the track the receiver plays (null: the source's default).
+ */
 data class CastReceiverSource(val source: ItemSource, val audioStreamIndex: Int?)
 
 /**
@@ -50,8 +54,10 @@ class CastAudioChoice internal constructor(private val preferredLanguage: () -> 
         if (pick != null) return request(pick)?.let { CastReceiverSource(it, pick) }
         val first = request(null) ?: return null
         val language = item.originalAudioLanguage ?: preferredLanguage()
+        val playing = playingAudio(first)
         val index =
-            preferredAudioStreamIndex(first, language) ?: return CastReceiverSource(first, null)
+            preferredAudioStreamIndex(first.copy(defaultAudioStreamIndex = playing), language)
+                ?: return CastReceiverSource(first, playing)
         Timber.d("Cast audio of %s: %s, stream %d", item.itemId.asString(), language, index)
         val second =
             try {
@@ -62,6 +68,18 @@ class CastAudioChoice internal constructor(private val preferredLanguage: () -> 
                 Timber.e(e, "Failed to request audio stream %d for the receiver", index)
                 null
             }
-        return second?.let { CastReceiverSource(it, index) } ?: CastReceiverSource(first, null)
+        return second?.let { CastReceiverSource(it, index) } ?: CastReceiverSource(first, playing)
+    }
+
+    /**
+     * The audio track the receiver plays of [source] asked for without a track. A transcode carries
+     * the server's default track. A source played directly plays the file's own default, which the
+     * server's default index need not name: the server picks that one by the user's language.
+     */
+    private fun playingAudio(source: ItemSource): Int? {
+        if (source.transcoded) return source.defaultAudioStreamIndex
+        val audio = transcodeAudioStreams(source.mediaStreams)
+        return (audio.firstOrNull { it.isDefault } ?: audio.firstOrNull())?.index
+            ?: source.defaultAudioStreamIndex
     }
 }
