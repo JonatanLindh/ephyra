@@ -199,4 +199,13 @@
         <item>30</item>
         <item>60</item>
     </string-array>
+    <!-- CE (#1240): the values are PosterSize's stored values. -->
+    <string-array name="ce_poster_size">
+        <item>@string/ce_poster_size_small</item>
+        <item>@string/ce_poster_size_medium</item>
+    </string-array>
+    <string-array name="ce_poster_size_values" translatable="false">
+        <item>small</item>
+        <item>medium</item>
+    </string-array>
 </resources>

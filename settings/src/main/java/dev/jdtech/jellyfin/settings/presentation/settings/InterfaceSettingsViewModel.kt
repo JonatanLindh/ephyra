@@ -46,6 +46,13 @@ constructor(@ApplicationContext context: Context, tree: SettingsTree) :
                             options = R.array.theme,
                             optionValues = R.array.theme_values,
                         ),
+                        // CE (#1240)
+                        PreferenceSelect(
+                            nameStringResource = R.string.ce_pref_poster_size,
+                            backendPreference = appPreferences.posterSize,
+                            options = R.array.ce_poster_size,
+                            optionValues = R.array.ce_poster_size_values,
+                        ),
                         PreferenceSwitch(
                             nameStringResource = R.string.dynamic_colors,
                             descriptionStringRes = R.string.dynamic_colors_summary,
