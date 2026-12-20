@@ -88,6 +88,7 @@ class CastPlayerControllerSeekTest {
                         error("No receiver playlist in this controller test")
                     },
                 appPreferences = appPreferences,
+                castAudio = CastAudioChoice { null },
             )
         controller.seekSender = { options, onResult ->
             sentSeeks += options.position

@@ -104,6 +104,7 @@ class CastReportSendingTest {
                 playlistManagers = Provider<PlaylistManager> { error("unused") },
                 appPreferences =
                     AppPreferences(application.getSharedPreferences("cast-reports", 0)),
+                castAudio = CastAudioChoice { null },
             )
     }
 

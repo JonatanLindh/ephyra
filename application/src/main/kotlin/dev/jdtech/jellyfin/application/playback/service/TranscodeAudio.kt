@@ -38,6 +38,21 @@ fun audioStreamIndex(choice: StoredChoice, streams: List<MediaStream>): Int? {
 }
 
 /**
+ * CE (#834): the server's index of the first audio track of [source] in [preferred], matched as a
+ * saved choice of only a language is. Null without a preference, without such a track, when the
+ * server's default track has that language already, or (#1225) when the source has fewer than two
+ * audio tracks: there is nothing to choose, and for Cast an index costs direct play.
+ */
+fun preferredAudioStreamIndex(source: ItemSource, preferred: String?): Int? {
+    val language = normalizeLanguage(preferred) ?: return null
+    val audio = transcodeAudioStreams(source.mediaStreams)
+    if (audio.size < 2) return null
+    val defaultTrack = audio.firstOrNull { it.index == source.defaultAudioStreamIndex }
+    if (defaultTrack != null && normalizeLanguage(defaultTrack.language) == language) return null
+    return audioStreamIndex(StoredChoice(language, null, null), source.mediaStreams)
+}
+
+/**
  * The stream that plays, and the server's index of the audio stream it carries when the server
  * transcodes it (null when it plays directly: the player then selects among its tracks itself).
  */
@@ -92,7 +107,7 @@ class TranscodeAudio(
                 ?: playing?.let { audioStreamIndex(it, source.mediaStreams) }
                 ?: savedAudioChoice(item)?.let { audioStreamIndex(it, source.mediaStreams) }
                 ?: requested[item.id]
-                ?: preferredAudio(source, preferredLanguage)
+                ?: preferredAudioStreamIndex(source, preferredLanguage)
                 ?: return default
         requested[item.id] = index
         if (index == source.defaultAudioStreamIndex) return default
@@ -108,23 +123,6 @@ class TranscodeAudio(
             log.error(e, "Failed to request audio stream $index")
             default
         }
-    }
-
-    /**
-     * CE (#834): the server's index of the first audio track of [source] in [preferred], matched as
-     * a saved choice of only a language is. Null without a preference, without such a track, or
-     * when the server's default track has that language already.
-     */
-    private fun preferredAudio(source: ItemSource, preferred: String?): Int? {
-        val language = normalizeLanguage(preferred) ?: return null
-        val defaultTrack =
-            transcodeAudioStreams(source.mediaStreams).firstOrNull {
-                it.index == source.defaultAudioStreamIndex
-            }
-        if (defaultTrack != null && normalizeLanguage(defaultTrack.language) == language) {
-            return null
-        }
-        return audioStreamIndex(StoredChoice(language, null, null), source.mediaStreams)
     }
 
     /** The audio track saved for [item]'s series, or null: a movie has none. */

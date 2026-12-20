@@ -73,12 +73,21 @@ internal data class CastCustomData(
 
         private val json = Json { ignoreUnknownKeys = true }
 
+        /**
+         * The URL of a direct play names no audio stream, and the receiver plays the file's own
+         * default track, which the server's default index need not name (#1225): for one, the track
+         * that plays is kept as the default.
+         */
         fun of(source: ItemSource, tracks: CastTracks) =
             CastCustomData(
                 mediaSourceId = source.id,
                 playSessionId = source.playSessionId,
                 transcoded = source.transcoded,
-                defaultAudioStreamIndex = source.defaultAudioStreamIndex,
+                defaultAudioStreamIndex =
+                    if (source.transcoded) source.defaultAudioStreamIndex
+                    else
+                        tracks.audio.firstOrNull { it.selected }?.id
+                            ?: source.defaultAudioStreamIndex,
                 subtitles = tracks.subtitles.map { it.toData() },
                 audio = tracks.audio.map { it.toData() },
             )
