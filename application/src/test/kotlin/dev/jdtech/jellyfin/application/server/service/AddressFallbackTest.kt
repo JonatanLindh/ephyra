@@ -219,6 +219,35 @@ class AddressFallbackTest {
         assertEquals(remote.address, holder.value.baseUrl)
     }
 
+    @Test
+    fun `an address picked by hand while the address in use is probed is kept`() = runTest {
+        answering += third.address
+        assertEquals(
+            false,
+            fallback.probe {
+                // The user picks remote while the probe of home is still out.
+                holder.onSameServer { it.copy(baseUrl = remote.address) }
+                false
+            },
+        )
+        assertTrue(selected.isEmpty())
+        assertEquals(remote.address, holder.value.baseUrl)
+    }
+
+    @Test
+    fun `a move to a later address after a network change uses the look back up`() = runTest {
+        holder.onSameServer { it.copy(baseUrl = remote.address) }
+        fallback.onNetworkChanged()
+        answering += third.address
+        assertEquals(true, fallback.probe { false })
+        assertEquals(listOf(third.id), selected)
+
+        // Home answers again, but without a new network change the app stays.
+        answering += home.address
+        assertEquals(true, fallback.probe { true })
+        assertEquals(listOf(third.id), selected)
+    }
+
     private fun saved(id: ServerId) =
         ServerWithAddresses(
             Server(id, "Server", addresses.first().id, null, autoSwitchAddress = autoSwitch),

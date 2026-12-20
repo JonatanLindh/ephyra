@@ -419,6 +419,8 @@ class SetupRepositoryImpl(
                 if (from != null && active.value != from) return@withContext false
                 val address = serverAddresses.address(addressId)
                 val server = storedServers.server(address.serverId) ?: return@withContext false
+                // An automatic move, not when the switch was turned off while it looked.
+                if (from != null && !server.autoSwitchAddress) return@withContext false
                 if (server.currentServerAddressId != address.id) {
                     // #988: only the address column, so a sign-out since the read is kept.
                     storedServers.setCurrentAddress(server.id, address.id)
@@ -445,36 +447,43 @@ class SetupRepositoryImpl(
             connector.findAddress(address, serverId)
                 ?: throw AddressRejected(AddressRejected.Reason.NOT_FOUND)
 
-        val existing = storedServers.serverWithAddresses(serverId).addresses
-        if (existing.any { it.address == match }) {
-            throw AddressRejected(AddressRejected.Reason.ALREADY_SAVED)
-        }
+        // CE (#1167): under the lock of the order, so a move never writes an order read before
+        // this address was added.
+        return addressSelection.withLock {
+            val existing = storedServers.serverWithAddresses(serverId).addresses
+            if (existing.any { it.address == match }) {
+                throw AddressRejected(AddressRejected.Reason.ALREADY_SAVED)
+            }
 
-        val serverAddress = ServerAddress(ServerAddressId.random(), serverId, match)
-        serverAddresses.insertAddress(serverAddress)
-        return serverAddress
+            val serverAddress = ServerAddress(ServerAddressId.random(), serverId, match)
+            serverAddresses.insertAddress(serverAddress)
+            serverAddress
+        }
     }
 
     override suspend fun getAddresses(serverId: ServerId): List<ServerAddress> {
         return storedServers.serverWithAddresses(serverId).addresses
     }
 
-    override suspend fun moveAddress(serverId: ServerId, addressId: ServerAddressId, up: Boolean) {
-        val ids =
-            storedServers.serverWithAddresses(serverId).addresses.map { it.id }.toMutableList()
-        val from = ids.indexOf(addressId)
-        val to = if (up) from - 1 else from + 1
-        if (from < 0 || to !in ids.indices) return
-        ids.add(to, ids.removeAt(from))
-        // The whole order is written, so addresses that shared a place get one each.
-        serverAddresses.setAddressOrder(serverId, ids)
-    }
+    override suspend fun moveAddress(serverId: ServerId, addressId: ServerAddressId, up: Boolean) =
+        // The order is read and written whole under the lock an added address takes too.
+        addressSelection.withLock {
+            val ids =
+                storedServers.serverWithAddresses(serverId).addresses.map { it.id }.toMutableList()
+            val from = ids.indexOf(addressId)
+            val to = if (up) from - 1 else from + 1
+            if (from < 0 || to !in ids.indices) return@withLock
+            ids.add(to, ids.removeAt(from))
+            // The whole order is written, so addresses that shared a place get one each.
+            serverAddresses.setAddressOrder(serverId, ids)
+        }
 
     override suspend fun getAutoSwitchAddress(serverId: ServerId): Boolean =
         storedServers.server(serverId)?.autoSwitchAddress ?: true
 
     override suspend fun setAutoSwitchAddress(serverId: ServerId, on: Boolean) =
-        storedServers.setAutoSwitchAddress(serverId, on)
+        // Under the selection lock: an automatic move that waits for it reads the switch after.
+        addressSelection.withLock { storedServers.setAutoSwitchAddress(serverId, on) }
 
     override suspend fun getCurrentAddress(serverId: ServerId): ServerAddress? {
         return serverAddresses.currentAddress(serverId)

@@ -6,6 +6,7 @@ import dev.jdtech.jellyfin.domain.common.model.ServerId
 import dev.jdtech.jellyfin.domain.server.model.Server
 import dev.jdtech.jellyfin.domain.server.model.ServerAddress
 import dev.jdtech.jellyfin.domain.server.model.ServerWithAddresses
+import dev.jdtech.jellyfin.domain.server.port.ActiveServer
 import dev.jdtech.jellyfin.domain.server.port.ActiveServerHolder
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
@@ -54,9 +55,12 @@ class AddressFallback(
      * address did, null when no server is set (as [probeInUse] says).
      */
     suspend fun probe(probeInUse: suspend () -> Boolean?): Boolean? {
-        val serverId = active.value.serverId ?: return probeInUse()
+        // The server and address this probe is about: a move is made from here or not at all, so
+        // an address picked by hand while the probe ran is kept.
+        val probed = active.value
+        if (probed.serverId == null) return probeInUse()
         val lookBack = networkChanged.getAndSet(false)
-        if (lookBack && move(serverId, earlierOnly = true)) return true
+        if (lookBack && move(probed, earlierOnly = true)) return true
         val inUse =
             try {
                 withTimeoutOrNull(checkTimeoutMs) { Answer(probeInUse()) }?.reached ?: false
@@ -69,12 +73,14 @@ class AddressFallback(
         // Right after a network change the new network often carries nothing yet (#1168): no
         // address answers, the one in use neither. The look back waits for the next probe then,
         // or the app would stay on a fallback address until the network changes again.
-        if (lookBack) networkChanged.set(true)
-        return move(serverId, earlierOnly = false)
+        val moved = move(probed, earlierOnly = false)
+        if (lookBack && !moved) networkChanged.set(true)
+        return moved
     }
 
     /** Moves to the first other address that answers; with [earlierOnly] only to one before it. */
-    private suspend fun move(serverId: ServerId, earlierOnly: Boolean): Boolean {
+    private suspend fun move(inUse: ActiveServer, earlierOnly: Boolean): Boolean {
+        val serverId = inUse.serverId ?: return false
         val saved =
             try {
                 serverWithAddresses(serverId)
@@ -84,8 +90,7 @@ class AddressFallback(
                 return false
             }
         if (!saved.server.autoSwitchAddress || saved.addresses.size < 2) return false
-        val inUse = active.value
-        if (inUse.serverId != serverId) return false
+        if (active.value != inUse) return false
         val addresses = saved.addresses
         val at = addresses.indexOfFirst { sameAddress(it.address, inUse.baseUrl) }
         val candidates =
