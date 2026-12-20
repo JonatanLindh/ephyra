@@ -265,4 +265,7 @@
     <string name="ce_playback_log_empty">應用程式啟動後尚未播放任何內容</string>
     <string name="ce_playback_log_saved">播放紀錄已儲存到 %1$s。</string>
     <string name="ce_playback_log_save_failed">無法儲存播放紀錄</string>
+    <string name="ce_pref_download_quality">下載畫質</string>
+    <string name="ce_pref_download_quality_summary">新下載開始時使用的畫質。選擇「每次詢問」可為每次下載個別選擇。</string>
+    <string name="ce_pref_download_quality_ask">每次詢問</string>
 </resources>

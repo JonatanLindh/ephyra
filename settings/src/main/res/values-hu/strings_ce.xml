@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Az alkalmazás indítása óta semmi sem lett lejátszva</string>
     <string name="ce_playback_log_saved">Lejátszási napló mentve ide: %1$s</string>
     <string name="ce_playback_log_save_failed">Nem sikerült menteni a lejátszási naplót</string>
+    <string name="ce_pref_download_quality">Letöltési minőség</string>
+    <string name="ce_pref_download_quality_summary">Az új letöltések ezzel a minőséggel indulnak. Válaszd a Kérdezzen minden alkalommal lehetőséget, ha minden letöltésnél választani szeretnél.</string>
+    <string name="ce_pref_download_quality_ask">Kérdezzen minden alkalommal</string>
 </resources>

@@ -269,4 +269,7 @@
     <string name="ce_playback_log_empty">Nu s-a redat nimic de la pornirea aplicației</string>
     <string name="ce_playback_log_saved">Jurnalul de redare a fost salvat în %1$s</string>
     <string name="ce_playback_log_save_failed">Jurnalul de redare nu a putut fi salvat</string>
+    <string name="ce_pref_download_quality">Calitatea descărcării</string>
+    <string name="ce_pref_download_quality_summary">Calitatea cu care încep descărcările noi. Alege Întreabă de fiecare dată pentru a o alege la fiecare descărcare.</string>
+    <string name="ce_pref_download_quality_ask">Întreabă de fiecare dată</string>
 </resources>

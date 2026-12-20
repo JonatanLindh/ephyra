@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Tətbiq başlayandan bəri heç nə oxudulmayıb</string>
     <string name="ce_playback_log_saved">Oxutma jurnalı %1$s yerində saxlanıldı</string>
     <string name="ce_playback_log_save_failed">Oxutma jurnalı saxlanıla bilmədi</string>
+    <string name="ce_pref_download_quality">Yükləmə keyfiyyəti</string>
+    <string name="ce_pref_download_quality_summary">Yeni yükləmələrin başladığı keyfiyyət. Hər yükləmə üçün seçmək istəyirsinizsə, Hər dəfə soruş seçin.</string>
+    <string name="ce_pref_download_quality_ask">Hər dəfə soruş</string>
 </resources>

@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">ऐप शुरू होने के बाद से कुछ भी नहीं चला</string>
     <string name="ce_playback_log_saved">प्लेबैक लॉग %1$s में सहेजा गया</string>
     <string name="ce_playback_log_save_failed">प्लेबैक लॉग सहेजा नहीं जा सका</string>
+    <string name="ce_pref_download_quality">डाउनलोड की गुणवत्ता</string>
+    <string name="ce_pref_download_quality_summary">नए डाउनलोड इसी गुणवत्ता में शुरू होते हैं। हर डाउनलोड के लिए चुनने के लिए हर बार पूछें चुनें।</string>
+    <string name="ce_pref_download_quality_ask">हर बार पूछें</string>
 </resources>

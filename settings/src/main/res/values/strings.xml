@@ -353,6 +353,9 @@
     <string name="ce_pref_player_quality_mobile">On mobile data</string>
     <string name="ce_pref_player_quality_mobile_summary">Mobile data and other metered networks, such as a phone\'s hotspot or a network marked as metered. Files below the limit play unchanged when your device supports them</string>
     <string name="ce_pref_player_quality_original">Original quality</string>
+    <string name="ce_pref_download_quality">Download quality</string>
+    <string name="ce_pref_download_quality_summary">The quality new downloads start at. Choose Ask each time to pick one for each download.</string>
+    <string name="ce_pref_download_quality_ask">Ask each time</string>
     <string name="ce_pref_cast_hevc">The TV plays HEVC</string>
     <string name="ce_pref_cast_hevc_summary">Send HEVC (H.265) video as it is instead of converting it to H.264. A 4K Chromecast gets this by itself; turn it on for another TV or box that plays HEVC</string>
     <string name="ce_pref_side_backdrop">Backdrop beside the text</string>

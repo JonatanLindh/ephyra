@@ -5,11 +5,14 @@ import android.os.StatFs
 import android.text.format.Formatter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.jdtech.jellyfin.models.UiText
 import dev.jdtech.jellyfin.settings.R
+import dev.jdtech.jellyfin.settings.domain.VideoQualities
 import dev.jdtech.jellyfin.settings.presentation.enums.DeviceType
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceDynamicSelect
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceGroup
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceIntInput
+import dev.jdtech.jellyfin.settings.presentation.models.PreferenceIntSelect
 import dev.jdtech.jellyfin.settings.presentation.models.PreferenceSwitch
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
@@ -59,6 +62,14 @@ class DownloadSettingsViewModel(
                             dynamicOptions =
                                 emptyList(), // filled in on each load, see dynamicOptions()
                         ),
+                        // CE (#1241): a quality for every download, so the dialog stops asking.
+                        PreferenceIntSelect(
+                            nameStringResource = R.string.ce_pref_download_quality,
+                            descriptionStringRes = R.string.ce_pref_download_quality_summary,
+                            supportedDeviceTypes = listOf(DeviceType.PHONE),
+                            backendPreference = appPreferences.downloadQuality,
+                            options = downloadQualityOptions,
+                        ),
                         PreferenceIntInput(
                             nameStringResource = R.string.pref_download_max_concurrent,
                             supportedDeviceTypes = listOf(DeviceType.PHONE),
@@ -88,6 +99,19 @@ class DownloadSettingsViewModel(
                     ),
             ),
         )
+
+    /** CE (#1241): ask each time, then the ladder, labelled as the download dialog has it. */
+    private val downloadQualityOptions: List<Pair<Int, UiText>>
+        get() =
+            listOf(
+                VideoQualities.ASK_FOR_DOWNLOAD to
+                    UiText.StringResource(R.string.ce_pref_download_quality_ask),
+            ) +
+                VideoQualities.bitrates.map { bitrate ->
+                    bitrate to
+                        (VideoQualities.label(bitrate)?.let { UiText.DynamicString(it) }
+                            ?: UiText.StringResource(R.string.ce_pref_player_quality_original))
+                }
 
     /** The storage to download to, with the free space of each. Disk calls: off the main thread. */
     override suspend fun dynamicOptions(): List<Pair<String?, String>> =

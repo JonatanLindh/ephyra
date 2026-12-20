@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Нищо не е възпроизвеждано, откакто приложението е стартирано</string>
     <string name="ce_playback_log_saved">Дневникът на възпроизвеждането е запазен в %1$s</string>
     <string name="ce_playback_log_save_failed">Дневникът на възпроизвеждането не можа да бъде запазен</string>
+    <string name="ce_pref_download_quality">Качество на изтеглянето</string>
+    <string name="ce_pref_download_quality_summary">Качеството, с което започват новите изтегляния. Изберете „Питай всеки път“, за да го избирате за всяко изтегляне.</string>
+    <string name="ce_pref_download_quality_ask">Питай всеки път</string>
 </resources>

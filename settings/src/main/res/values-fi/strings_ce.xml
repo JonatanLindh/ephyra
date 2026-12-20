@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Mitään ei ole toistettu sovelluksen käynnistyksen jälkeen</string>
     <string name="ce_playback_log_saved">Toistoloki tallennettu kohteeseen %1$s</string>
     <string name="ce_playback_log_save_failed">Toistolokia ei voitu tallentaa</string>
+    <string name="ce_pref_download_quality">Latauksen laatu</string>
+    <string name="ce_pref_download_quality_summary">Laatu, jolla uudet lataukset alkavat. Valitse Kysy joka kerta, jos haluat valita sen jokaiselle lataukselle.</string>
+    <string name="ce_pref_download_quality_ask">Kysy joka kerta</string>
 </resources>

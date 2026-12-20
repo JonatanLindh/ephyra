@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">No se ha reproducido nada desde que se abrió la aplicación</string>
     <string name="ce_playback_log_saved">Registro de reproducción guardado en %1$s</string>
     <string name="ce_playback_log_save_failed">No se ha podido guardar el registro de reproducción</string>
+    <string name="ce_pref_download_quality">Calidad de descarga</string>
+    <string name="ce_pref_download_quality_summary">La calidad con la que empiezan las descargas nuevas. Elige Preguntar cada vez para escogerla en cada descarga.</string>
+    <string name="ce_pref_download_quality_ask">Preguntar cada vez</string>
 </resources>

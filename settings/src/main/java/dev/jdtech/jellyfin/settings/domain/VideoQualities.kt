@@ -47,4 +47,19 @@ object VideoQualities {
      * download down to one ([capped]), else the original only.
      */
     fun downloadChoices(capped: Boolean): List<Int> = if (capped) bitrates else listOf(0)
+
+    /** #1241: the download quality setting's value for "ask each time", its default. */
+    const val ASK_FOR_DOWNLOAD = -1
+
+    /**
+     * #1241: the rung a download starts at without the dialog, from the download quality [setting];
+     * null when the dialog asks. A cap the server cannot apply ([capped] false) gives the original,
+     * the only choice the dialog would offer then.
+     */
+    fun presetDownload(setting: Int, capped: Boolean): Int? =
+        when {
+            setting !in bitrates -> null
+            !capped -> 0
+            else -> setting
+        }
 }
