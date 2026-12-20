@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.C
 import com.google.android.material.R as MaterialR
 import dev.jdtech.jellyfin.BasePlayerActivity
+import dev.jdtech.jellyfin.PlayerActivity
 
 class SubtitleSyncDialogFragment : DialogFragment() {
     private val playerActivity by lazy { requireActivity() as BasePlayerActivity }
@@ -85,6 +86,9 @@ class SubtitleSyncDialogFragment : DialogFragment() {
                             },
                             onDelayChanged = { newDelay -> viewModel.setSubtitleDelay(newDelay) },
                             onDismiss = { dismiss() },
+                            // CE (#853): the sheet stays open; the new track shows up in it.
+                            onLoadFromDevice =
+                                (playerActivity as? PlayerActivity)?.let { it::pickDeviceSubtitle },
                         )
                     }
                 }

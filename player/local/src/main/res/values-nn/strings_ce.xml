@@ -47,4 +47,7 @@
     <string name="ce_now_playing_up_to">opptil %1$s</string>
     <string name="ce_tv_track_audio">Lyd: %1$s</string>
     <string name="ce_tv_track_subtitles">Teksting: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Last inn frå eininga</string>
+    <string name="ce_subtitle_file_unreadable">Klarte ikkje å lese denne fila</string>
+    <string name="ce_subtitle_file_not_subtitle">Dette er ikkje ei undertekstfil (SRT, ASS, SSA eller VTT)</string>
 </resources>

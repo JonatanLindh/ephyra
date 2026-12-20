@@ -1,6 +1,6 @@
 # Subtitles and tracks
 
-Status: works on both engines, phone and TV. Open: a subtitle file from the device ([#853](https://github.com/midasvo/ephyra/issues/853)), libass in Media3 ([#668](https://github.com/midasvo/ephyra/issues/668)).
+Status: works on both engines, phone and TV. A subtitle file from the device is phone only ([#853](https://github.com/midasvo/ephyra/issues/853)). Open: libass in Media3 ([#668](https://github.com/midasvo/ephyra/issues/668)).
 
 ## Start here
 
@@ -21,6 +21,7 @@ Status: works on both engines, phone and TV. Open: a subtitle file from the devi
 - Loads subtitles that do not come with the stream as files of their own: external files, the tracks the server extracts during a transcode, image subtitles (PGS, VobSub, DVB).
 - Switches audio during a transcode by asking the server for a new stream.
 - Shifts subtitles in time (subtitle delay and sync sheet, ±180 s, for the playing item only).
+- Loads a subtitle file from the device (phone, #853): "Load from device" under the track list of the subtitle sheet opens the system's file picker. An SRT, ASS, SSA or VTT file becomes a track of the playing item until the player moves to another item.
 - Styles text subtitles (colour, edge, background, font, size) and optionally overrides the styles of ASS/SSA tracks.
 
 Both engines are a media3 `Player` to the rest of the app: `MPVPlayer` extends `BasePlayer` and builds media3 `Tracks`. So the shared code reads `Tracks` and `Format`, not `player/core`'s `Track`, which is the Cast model.
@@ -41,6 +42,9 @@ Both engines are a media3 `Player` to the rest of the app: `MPVPlayer` extends `
 | [application/.../StreamSwitches.kt](../../application/src/main/kotlin/dev/jdtech/jellyfin/application/playback/service/StreamSwitches.kt) | Quality and transcode audio switches; the latest one wins (a service in `application` since step 18 of #970) |
 | [domain/PlaylistManager.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/domain/PlaylistManager.kt) | Builds each `PlayerItem` with the stream `TranscodeAudio` chose |
 | [mapping/Extensions.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/mapping/Extensions.kt) | `trackName`, `serverTrackName`: the names in the dialogs. The word for a forced track comes from `PlayerTexts.forcedTrack`, so `trackChoices` takes no `Context` (#969) |
+| [domain/DeviceSubtitles.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/domain/DeviceSubtitles.kt) | #853, plain Kotlin: `DeviceSubtitleImport` (the format from the name or the content, the check that the text has cues, the 5 MB limit, the copy as `<hash>~.<ext>`), `DeviceSubtitleList` (the files per item; the same content twice is one track), `deviceSubtitleTrack` (where a device file is in the track list) |
+| [DeviceSubtitleFiles.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/DeviceSubtitleFiles.kt) | #853: the port the view model takes in place of a `Context`; `AndroidDeviceSubtitleFiles` reads the picked document through the content resolver into `cacheDir/device-subtitles` |
+| [presentation/DeviceSubtitleTracks.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/presentation/DeviceSubtitleTracks.kt) | #853: what the view model does with a device file: copy, reload the item at the same position (`swapInQueue` with `subtitlesChanged`), select its track once listed, never remember it as the series' choice, drop and delete it when the item changes |
 | [domain/AutoSyncSubtitleCueParser.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/domain/AutoSyncSubtitleCueParser.kt) | Reads SRT, WebVTT, ASS/SSA, TTML cues for the sync sheet |
 | [engine/EngineDefaults.kt](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/engine/EngineDefaults.kt) | The track selector with the preferred languages; mpv takes its parameters |
 | [engine/exo/](../../player/local/src/main/java/dev/jdtech/jellyfin/player/local/engine/exo/) | `SubtitleFileMediaSource` (files load beside the stream), `ImageSubtitleFiles` (whole `.sup`/`.mks` files), `SubtitleDelayMediaSource`/`SubtitleDelayMediaPeriod`, `SubtitleOffsetRenderer`, `SubtitleReplaySampleStream` (delay) |
@@ -52,7 +56,7 @@ Both engines are a media3 `Player` to the rest of the app: `MPVPlayer` extends `
 | [AppPreferences.kt](../../settings/src/main/java/dev/jdtech/jellyfin/settings/domain/AppPreferences.kt) | `preferredAudioLanguage`, `preferredSubtitleLanguage`, `subtitle*`, `subtitleOverrideEmbeddedStyles` |
 | [SubtitleStyle.kt](../../core/src/main/java/dev/jdtech/jellyfin/utils/SubtitleStyle.kt) | Settings to ExoPlayer's `CaptionStyleCompat` |
 | [settings/.../subtitle/](../../settings/src/main/java/dev/jdtech/jellyfin/settings/presentation/subtitle/) | `SubtitleStyleViewModel` and its State/Action/Event |
-| Phone [presentation/player/](../../app/phone/src/main/java/dev/jdtech/jellyfin/presentation/player/) | `TrackSelectionDialogFragment`, `SubtitleSyncDialog(Fragment)`; [SubtitleStyleScreen.kt](../../app/phone/src/main/java/dev/jdtech/jellyfin/presentation/settings/SubtitleStyleScreen.kt) |
+| Phone [presentation/player/](../../app/phone/src/main/java/dev/jdtech/jellyfin/presentation/player/) | `TrackSelectionDialogFragment`, `SubtitleSyncDialog(Fragment)` (with "Load from device", whose file picker `PlayerActivity` registers, #853); [SubtitleStyleScreen.kt](../../app/phone/src/main/java/dev/jdtech/jellyfin/presentation/settings/SubtitleStyleScreen.kt) |
 | TV [ce/presentation/player/](../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/player/) | `TvSelectionDialog`, `TvSubtitleDialog`, the CC and audio keys in `TvPlayerKeyHandler`. TV has no style screen: the settings list shows the subtitle style group |
 
 ## Rules
@@ -80,7 +84,7 @@ Unit tests, no device (`player/local`, `data` and `server/jellyfin` have no flav
 ./gradlew :core:testLibreDebugUnitTest --tests '*SubtitleStyleTest'
 ```
 
-They cover: series matching (`SeriesTrackPreferenceTest` in `domain`, `ServerAudioTracksTest`, `MediaRepositoryImplTest`, `RoomStoredReadsTest`, `PlaylistManagerAudioChoiceTest`), the order of reset, read and apply and what a pick is remembered as (`TrackPreferencesTest`, `SessionTrackPicksTest`, `TranscodeAudioTest` in `application`; `TrackKindTest`), names (`TrackNamesTest`), files (`SubtitleFilesTest`, `ImageSubtitleFilesTest` with `src/test/resources/subtitles/`, `SubtitleFileMediaPeriodTest`, `MpvSubtitleFilesTest`), delay (`SubtitleDelayMediaPeriodTest`, `SubtitleReplaySampleStreamTest`), sync cues (`AutoSyncSubtitleCueParserTest`), mpv style (`MpvSubtitleOptionsTest`).
+They cover: series matching (`SeriesTrackPreferenceTest` in `domain`, `ServerAudioTracksTest`, `MediaRepositoryImplTest`, `RoomStoredReadsTest`, `PlaylistManagerAudioChoiceTest`), the order of reset, read and apply and what a pick is remembered as (`TrackPreferencesTest`, `SessionTrackPicksTest`, `TranscodeAudioTest` in `application`; `TrackKindTest`), names (`TrackNamesTest`), files (`SubtitleFilesTest`, `DeviceSubtitlesTest`, `DeviceSubtitleConfigurationsTest`, `ImageSubtitleFilesTest` with `src/test/resources/subtitles/`, `SubtitleFileMediaPeriodTest`, `MpvSubtitleFilesTest`), delay (`SubtitleDelayMediaPeriodTest`, `SubtitleReplaySampleStreamTest`), sync cues (`AutoSyncSubtitleCueParserTest`), mpv style (`MpvSubtitleOptionsTest`).
 
 On the test server ([docs/dev-environment.md](../dev-environment.md), `tools/test-server/setup.sh`, the `test-server` skill):
 
@@ -124,6 +128,7 @@ Add `:app:phone:compileProprietaryDebugKotlin` when Cast's `Track` or `TrackForm
 - [#619](https://github.com/midasvo/ephyra/issues/619), [#650](https://github.com/midasvo/ephyra/issues/650): subtitle delay and sync sheet; cues after a seek with a delay.
 - [#1223](https://github.com/midasvo/ephyra/issues/1223): the phone's subtitle sheet opens on the track list, or on the tab used last while the player screen lives (`BasePlayerActivity.subtitleSheetTab`; a player screen opened again from the notification starts on the list; the sync tab only while a subtitle plays). Picking a track stays on the list; it used to jump to the sync tab and open there next time.
 - [#833](https://github.com/midasvo/ephyra/issues/833): toggling the ASS override during mpv playback.
+- [#853](https://github.com/midasvo/ephyra/issues/853): a subtitle file from the device, phone only, for the playing item only (not kept for the next time it plays). Any MIME type in the picker, since providers give subtitle files all kinds; the player checks the file itself.
 - [#750](https://github.com/midasvo/ephyra/issues/750): the series choice through the repository, not the DAO. [ADR 0001](../architecture/adr/0001-ports-and-adapters.md), [ADR 0002](../architecture/adr/0002-hexagonal-ddd.md).
 - [TV ADR 0004](../tv-research/adr/0004-tv-player-ui.md): TV track dialogs call the shared `switchToTrack()`.
 
@@ -141,4 +146,6 @@ Add `:app:phone:compileProprietaryDebugKotlin` when Cast's `Track` or `TrackForm
 - **A track with neither language nor title cannot be found again**: it is not remembered (`TrackPreferences.remember`).
 - **mpv lists subtitle files after the stream's tracks**, so the item's track count changes and the choice is applied again (`trackPreferenceKey`).
 - **The saved rows hold media3's numbers.** `SeriesTrackPreference.trackType` is `C.TRACK_TYPE_AUDIO` (1) or `C.TRACK_TYPE_TEXT` (3), as Room stores them; `TrackKind.storedType` keeps those numbers, and `TrackKindTest` fails if the two part. Changing them is a Room migration.
+- **mpv drops a subtitle file's title when its path ends in it** (`createTracksGroupfromMpvJson`), and a device file's track is found by its title. So the copy is named after its content (`<hash>~.srt`), never after the file on the device (#853).
+- **A device file reloads the same stream.** `swapInQueue(items, subtitlesChanged = true)` sets the playlist again; ExoPlayer reports a transition to the same item from inside `setMediaItems`, and `reloadingSameStreams` keeps that from owing a second playback start. A transcode is asked for again at the same position, as after a seek. The previous item's copies are deleted when the player moves on: going back to it with Previous lists a file that no longer loads.
 - **Emulators** cannot run mpv with host GPU rendering (`docs/dev-environment.md`); on Android 17 images ExoPlayer cannot decode H.264.

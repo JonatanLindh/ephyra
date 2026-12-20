@@ -47,4 +47,7 @@
     <string name="ce_now_playing_up_to">अधिकतम %1$s</string>
     <string name="ce_tv_track_audio">ऑडियो: %1$s</string>
     <string name="ce_tv_track_subtitles">सबटाइटल: %1$s</string>
+    <string name="ce_subtitle_load_from_device">डिवाइस से लोड करें</string>
+    <string name="ce_subtitle_file_unreadable">यह फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="ce_subtitle_file_not_subtitle">यह सबटाइटल फ़ाइल नहीं है (SRT, ASS, SSA या VTT)</string>
 </resources>

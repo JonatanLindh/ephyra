@@ -47,4 +47,7 @@
     <string name="ce_now_playing_up_to">enintään %1$s</string>
     <string name="ce_tv_track_audio">Ääni: %1$s</string>
     <string name="ce_tv_track_subtitles">Tekstitykset: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Lataa laitteelta</string>
+    <string name="ce_subtitle_file_unreadable">Tiedostoa ei voitu lukea</string>
+    <string name="ce_subtitle_file_not_subtitle">Tämä ei ole tekstitystiedosto (SRT, ASS, SSA tai VTT)</string>
 </resources>

@@ -45,4 +45,7 @@
     <string name="ce_now_playing_up_to">tối đa %1$s</string>
     <string name="ce_tv_track_audio">Âm thanh: %1$s</string>
     <string name="ce_tv_track_subtitles">Phụ đề: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Tải từ thiết bị</string>
+    <string name="ce_subtitle_file_unreadable">Không thể đọc tệp này</string>
+    <string name="ce_subtitle_file_not_subtitle">Đây không phải tệp phụ đề (SRT, ASS, SSA hoặc VTT)</string>
 </resources>

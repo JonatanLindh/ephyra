@@ -190,6 +190,8 @@ fun TvPlayerScreen(
                 // #462: fired while the app was away: the return must not undo its pause.
                 resumeOnReturn.cancel()
             }
+            // Phone only (#853): the TV player has no way to pick a file.
+            is PlayerEvents.DeviceSubtitleFailed -> Unit
         }
     }
 

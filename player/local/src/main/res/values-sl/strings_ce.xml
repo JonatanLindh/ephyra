@@ -51,4 +51,7 @@
     <string name="ce_now_playing_up_to">do %1$s</string>
     <string name="ce_tv_track_audio">Zvok: %1$s</string>
     <string name="ce_tv_track_subtitles">Podnapisi: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Naloži iz naprave</string>
+    <string name="ce_subtitle_file_unreadable">Te datoteke ni bilo mogoče prebrati</string>
+    <string name="ce_subtitle_file_not_subtitle">To ni datoteka s podnapisi (SRT, ASS, SSA ali VTT)</string>
 </resources>

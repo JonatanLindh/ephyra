@@ -45,4 +45,7 @@
     <string name="ce_now_playing_up_to">hingga %1$s</string>
     <string name="ce_tv_track_audio">Audio: %1$s</string>
     <string name="ce_tv_track_subtitles">Subtitel: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Muat dari perangkat</string>
+    <string name="ce_subtitle_file_unreadable">File ini tidak dapat dibaca</string>
+    <string name="ce_subtitle_file_not_subtitle">Ini bukan file subtitle (SRT, ASS, SSA, atau VTT)</string>
 </resources>

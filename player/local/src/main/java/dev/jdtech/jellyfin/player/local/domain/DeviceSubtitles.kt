@@ -1,0 +1,217 @@
+package dev.jdtech.jellyfin.player.local.domain
+
+import dev.jdtech.jellyfin.domain.common.model.ItemId
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+import java.security.MessageDigest
+
+/** CE (#853): the largest subtitle file the player loads from the device, as for the sync cues. */
+const val MAX_DEVICE_SUBTITLE_BYTES = 5L * 1024 * 1024
+
+/** CE (#853): the subtitle formats the player loads from the device. */
+enum class DeviceSubtitleFormat(val extension: String) {
+    SRT("srt"),
+    ASS("ass"),
+    SSA("ssa"),
+    VTT("vtt");
+
+    companion object {
+        private val timingLine = Regex("""\d+:\d{2}[,.]\d+\s*-->\s*\d""")
+        private val assHeader =
+            Regex("""^[ \t]*\[(Script Info|Events)\][ \t]*$""", RegexOption.MULTILINE)
+
+        /**
+         * The format of a file called [fileName] with the content [text]: its extension, else what
+         * the text looks like (a WEBVTT header, an ASS section, SRT timing lines). Null when it is
+         * none of these.
+         */
+        fun detect(fileName: String, text: String): DeviceSubtitleFormat? {
+            val extension = fileName.substringAfterLast('.', "").lowercase()
+            entries
+                .firstOrNull { it.extension == extension }
+                ?.let {
+                    return it
+                }
+            val content = text.removePrefix("\uFEFF")
+            return when {
+                content.trimStart().startsWith("WEBVTT") -> VTT
+                assHeader.containsMatchIn(content) -> ASS
+                timingLine.containsMatchIn(content) -> SRT
+                else -> null
+            }
+        }
+    }
+}
+
+/** CE (#853): a subtitle file from the device, copied to the app's cache. */
+data class DeviceSubtitle(
+    /** The file's name on the device: the track's name in the list. */
+    val name: String,
+    /** The absolute path of the copy. */
+    val path: String,
+    /** A short hash of the content: the same file loaded twice is one track. */
+    val hash: String,
+    val format: DeviceSubtitleFormat,
+)
+
+/** CE (#853): why a file from the device did not become a subtitle track. */
+enum class DeviceSubtitleFailure {
+    /** It could not be read: no access, a read error, or larger than the limit. */
+    UNREADABLE,
+
+    /** It is not a subtitle file the player reads (SRT, ASS, SSA or VTT). */
+    NOT_SUBTITLE,
+}
+
+/** CE (#853): the result of copying a file from the device. */
+sealed interface DeviceSubtitleCopy {
+    data class Copied(val subtitle: DeviceSubtitle) : DeviceSubtitleCopy
+
+    data class Failed(val reason: DeviceSubtitleFailure) : DeviceSubtitleCopy
+}
+
+/**
+ * CE (#853): reads a subtitle file from the device, checks it and copies it under [root], named
+ * after its content ([cacheFileName]). Plain Kotlin: the Android side only opens the document and
+ * names it.
+ */
+class DeviceSubtitleImport(
+    private val root: File,
+    private val maxBytes: Long = MAX_DEVICE_SUBTITLE_BYTES,
+) {
+    /** Reads the file [displayName] from [open], and copies it when it is a subtitle file. */
+    fun import(displayName: String, open: () -> InputStream): DeviceSubtitleCopy {
+        val bytes =
+            try {
+                open().use { readAtMost(it) }
+            } catch (_: IOException) {
+                null
+            } catch (_: RuntimeException) {
+                // No access (SecurityException), or a URI the provider does not take.
+                null
+            } ?: return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.UNREADABLE)
+        // A file in another encoding (an old SRT in Windows-1252) still has ASCII timings, which
+        // is all the check needs: the engines decode the text themselves.
+        val text = bytes.decodeToString().removePrefix("\uFEFF")
+        val format =
+            DeviceSubtitleFormat.detect(displayName, text)
+                ?: return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.NOT_SUBTITLE)
+        if (AutoSyncSubtitleCueParser.parse(text, "subtitle.${format.extension}").isEmpty()) {
+            return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.NOT_SUBTITLE)
+        }
+        val hash = shortHash(bytes)
+        val file = File(root, cacheFileName(hash, format))
+        try {
+            root.mkdirs()
+            file.writeBytes(bytes)
+        } catch (_: IOException) {
+            return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.UNREADABLE)
+        }
+        return DeviceSubtitleCopy.Copied(
+            DeviceSubtitle(displayName, file.absolutePath, hash, format),
+        )
+    }
+
+    /** Deletes the copy at [path]. */
+    fun delete(path: String) {
+        val file = File(path)
+        // Only copies under root: a path from elsewhere is never deleted.
+        if (file.parentFile?.canonicalPath != root.canonicalPath) return
+        file.delete()
+    }
+
+    /** Deletes every copy, also those a closed player left behind. */
+    fun deleteAll() {
+        root.deleteRecursively()
+    }
+
+    /** The whole stream, or null when it is longer than [maxBytes]. */
+    private fun readAtMost(input: InputStream): ByteArray? {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(READ_BUFFER_BYTES)
+        while (true) {
+            val read = input.read(buffer)
+            if (read < 0) break
+            out.write(buffer, 0, read)
+            if (out.size() > maxBytes) return null
+        }
+        return out.toByteArray()
+    }
+
+    companion object {
+        private const val READ_BUFFER_BYTES = 64 * 1024
+
+        /** The first 16 hex digits of the SHA-256 of [bytes]. */
+        fun shortHash(bytes: ByteArray): String =
+            MessageDigest.getInstance("SHA-256").digest(bytes).take(8).joinToString("") {
+                "%02x".format(it)
+            }
+
+        /**
+         * The copy's file name: the hash of its content and the format's extension, so a file
+         * without one is still read as what it is, and the same content is one file. Never the name
+         * on the device: mpv drops the title of a subtitle file whose path ends in it, and a device
+         * file's track is found by its title. The "~" keeps a short title such as "1.srt" from
+         * being the end of the hash.
+         */
+        fun cacheFileName(hash: String, format: DeviceSubtitleFormat): String =
+            "$hash~.${format.extension}"
+    }
+}
+
+/**
+ * CE (#853): the subtitle files loaded from the device, per item. They belong to the playing item
+ * only: moving on to another drops them, and the caller deletes their copies.
+ *
+ * Not thread-safe: the player uses it on the main thread.
+ */
+class DeviceSubtitleList {
+    private val files = LinkedHashMap<ItemId, List<DeviceSubtitle>>()
+
+    sealed interface Added {
+        /** A new track: the item is loaded again with it. */
+        data object New : Added
+
+        /** The same content is a track already: [existing] is selected, nothing loads. */
+        data class Duplicate(val existing: DeviceSubtitle) : Added
+    }
+
+    fun add(itemId: ItemId, subtitle: DeviceSubtitle): Added {
+        val current = files[itemId].orEmpty()
+        current
+            .firstOrNull { it.hash == subtitle.hash }
+            ?.let {
+                return Added.Duplicate(it)
+            }
+        files[itemId] = current + subtitle
+        return Added.New
+    }
+
+    /** The files of [itemId], in the order they were added. */
+    fun of(itemId: ItemId): List<DeviceSubtitle> = files[itemId].orEmpty()
+
+    /** Keeps only the files of [itemId] (none for null) and returns the others, to delete. */
+    fun keepOnly(itemId: ItemId?): List<DeviceSubtitle> {
+        val dropped = files.filterKeys { it != itemId }
+        dropped.keys.forEach { files.remove(it) }
+        return dropped.values.flatten()
+    }
+}
+
+/**
+ * CE (#853): the index among [labels] (the item's supported text tracks, in the player's order) of
+ * device file [position] of [deviceNames] (the item's device files, in the order they were added),
+ * or null while it is not listed. Device files come last on both engines: ExoPlayer merges the
+ * subtitle files after the stream in the item's order, and mpv lists the item's files after the
+ * stream's tracks. So the file is at its place from the end, if the name there matches; else (a
+ * track the engine left out) the last track of the last [deviceNames] with its name.
+ */
+fun deviceSubtitleTrack(labels: List<String?>, deviceNames: List<String>, position: Int): Int? {
+    val name = deviceNames.getOrNull(position) ?: return null
+    val expected = labels.size - deviceNames.size + position
+    if (labels.getOrNull(expected) == name) return expected
+    val first = (labels.size - deviceNames.size).coerceAtLeast(0)
+    return (labels.lastIndex downTo first).firstOrNull { labels[it] == name }
+}

@@ -47,4 +47,7 @@
     <string name="ce_now_playing_up_to">kuni %1$s</string>
     <string name="ce_tv_track_audio">Heli: %1$s</string>
     <string name="ce_tv_track_subtitles">Subtiitrid: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Laadi seadmest</string>
+    <string name="ce_subtitle_file_unreadable">Seda faili ei saanud lugeda</string>
+    <string name="ce_subtitle_file_not_subtitle">See pole subtiitrifail (SRT, ASS, SSA või VTT)</string>
 </resources>

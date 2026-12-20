@@ -5,6 +5,7 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.AppOpsManager
 import android.app.PictureInPictureParams
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -34,6 +35,7 @@ import android.widget.Space
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.MutableTransitionState
@@ -73,6 +75,7 @@ import dev.jdtech.jellyfin.film.presentation.season.SeasonState
 import dev.jdtech.jellyfin.film.presentation.season.SeasonViewModel
 import dev.jdtech.jellyfin.player.local.PlaybackSessionStore
 import dev.jdtech.jellyfin.player.local.R as PlayerR
+import dev.jdtech.jellyfin.player.local.domain.DeviceSubtitleFailure
 import dev.jdtech.jellyfin.player.local.presentation.PlayerEvents
 import dev.jdtech.jellyfin.player.local.presentation.PlayerViewModel
 import dev.jdtech.jellyfin.presentation.player.ChapterListDialogFragment
@@ -136,6 +139,35 @@ class PlayerActivity : BasePlayerActivity() {
         object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() = dismissQualityPicker()
         }
+
+    /**
+     * CE (#853): the system's file picker for a subtitle file. Any type: providers give .srt and
+     * .ass files all kinds of MIME types, and the view model checks the file itself. No storage
+     * permission: the picker grants access to the one file.
+     */
+    private val deviceSubtitlePicker =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            uri?.let { viewModel.loadDeviceSubtitle(it.toString()) }
+        }
+
+    /** CE (#853): opens the file picker for a subtitle file from the device. */
+    fun pickDeviceSubtitle() {
+        try {
+            deviceSubtitlePicker.launch(arrayOf("*/*"))
+        } catch (e: ActivityNotFoundException) {
+            Timber.w(e, "No app to pick a subtitle file with")
+            showDeviceSubtitleFailure(DeviceSubtitleFailure.UNREADABLE)
+        }
+    }
+
+    private fun showDeviceSubtitleFailure(reason: DeviceSubtitleFailure) {
+        val message =
+            when (reason) {
+                DeviceSubtitleFailure.UNREADABLE -> PlayerR.string.ce_subtitle_file_unreadable
+                DeviceSubtitleFailure.NOT_SUBTITLE -> PlayerR.string.ce_subtitle_file_not_subtitle
+            }
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+    }
 
     /** CE (R8): locks or unlocks the controls as their buttons do. Set in [onCreate]. */
     private var toggleLock: () -> Unit = {}
@@ -1034,6 +1066,8 @@ class PlayerActivity : BasePlayerActivity() {
                             }
                             // CE (#298): paused with the controls up, so a tap on play resumes.
                             is PlayerEvents.SleepTimerFired -> binding.playerView.showController()
+                            is PlayerEvents.DeviceSubtitleFailed ->
+                                showDeviceSubtitleFailure(event.reason)
                         }
                     }
                 }

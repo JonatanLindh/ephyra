@@ -124,6 +124,8 @@ fun PlayerSubtitleSyncSheet(
     onTrackSelected: (Int) -> Unit,
     onDelayChanged: (Int) -> Unit,
     onDismiss: () -> Unit,
+    /** CE (#853): opens the system's file picker for a subtitle file; null hides the entry. */
+    onLoadFromDevice: (() -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val sheetWidth = (maxWidth * 0.38f).coerceIn(340.dp, 440.dp)
@@ -155,6 +157,7 @@ fun PlayerSubtitleSyncSheet(
                 onTrackSelected = onTrackSelected,
                 onDelayChanged = onDelayChanged,
                 onDismiss = onDismiss,
+                onLoadFromDevice = onLoadFromDevice,
             )
         }
     }
@@ -173,6 +176,7 @@ private fun SubtitleSyncSheetContent(
     onTrackSelected: (Int) -> Unit,
     onDelayChanged: (Int) -> Unit,
     onDismiss: () -> Unit,
+    onLoadFromDevice: (() -> Unit)?,
 ) {
     // #1223: the sheet opens on the track list, or on the tab used last in this playback.
     var selectedTab by remember { mutableStateOf(openingTab(initialTab, selectedTrackIndex)) }
@@ -286,6 +290,7 @@ private fun SubtitleSyncSheetContent(
                 tracks = tracks,
                 selectedTrackIndex = selectedTrackIndex,
                 onTrackSelected = onTrackSelected,
+                onLoadFromDevice = onLoadFromDevice,
             )
         } else {
             SubtitleTimingPanel(
@@ -304,6 +309,7 @@ private fun SubtitleTrackPicker(
     tracks: List<SubtitleTrackItem>,
     selectedTrackIndex: Int,
     onTrackSelected: (Int) -> Unit,
+    onLoadFromDevice: (() -> Unit)?,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -333,6 +339,25 @@ private fun SubtitleTrackPicker(
                 isSelected = track.isSelected,
                 onClick = { onTrackSelected(track.index) },
             )
+        }
+
+        // CE (#853): a subtitle file from the device, for the playing item only.
+        if (onLoadFromDevice != null) {
+            item {
+                TrackRow(
+                    title = stringResource(PlayerR.string.ce_subtitle_load_from_device),
+                    isSelected = false,
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(CoreR.drawable.ic_plus),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    },
+                    onClick = onLoadFromDevice,
+                )
+            }
         }
     }
 }

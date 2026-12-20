@@ -47,4 +47,7 @@
     <string name="ce_now_playing_up_to">до %1$s</string>
     <string name="ce_tv_track_audio">Аудио: %1$s</string>
     <string name="ce_tv_track_subtitles">Субтитри: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Зареждане от устройството</string>
+    <string name="ce_subtitle_file_unreadable">Този файл не може да бъде прочетен</string>
+    <string name="ce_subtitle_file_not_subtitle">Това не е файл със субтитри (SRT, ASS, SSA или VTT)</string>
 </resources>

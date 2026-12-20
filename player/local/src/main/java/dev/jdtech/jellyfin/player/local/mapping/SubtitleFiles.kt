@@ -1,11 +1,18 @@
 package dev.jdtech.jellyfin.player.local.mapping
 
+import androidx.core.net.toUri
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
 import dev.jdtech.jellyfin.domain.catalog.model.SubtitleDeliveryMethod
+import dev.jdtech.jellyfin.player.core.domain.models.ExternalSubtitle
+import dev.jdtech.jellyfin.player.core.domain.models.PlayerItem
+import dev.jdtech.jellyfin.player.local.domain.DeviceSubtitle
+import dev.jdtech.jellyfin.player.local.domain.DeviceSubtitleFormat
 
 /** The image subtitle formats: pictures, not text (PGS, VobSub, DVB). */
 internal val IMAGE_SUBTITLE_TYPES =
@@ -101,6 +108,56 @@ fun subtitleMimeType(codec: String, url: String?): String {
     return format?.let(::mimeTypeOfSubtitleFormat)
         ?: mimeTypeOfSubtitleFormat(codec.lowercase())
         ?: MimeTypes.TEXT_UNKNOWN
+}
+
+/** CE (#853): the MIME type of a subtitle file from the device. */
+val DeviceSubtitleFormat.mimeType: String
+    get() = mimeTypeOfSubtitleFormat(extension) ?: MimeTypes.TEXT_UNKNOWN
+
+/** CE (#853): files from the device as the player's subtitle files: a title, no language. */
+fun List<DeviceSubtitle>.asExternalSubtitles(): List<ExternalSubtitle> = map {
+    ExternalSubtitle(
+        title = it.name,
+        language = "",
+        uri = it.path.toUri(),
+        mimeType = it.format.mimeType,
+    )
+}
+
+/**
+ * The subtitle files of [item]'s media item: its own, then CE (#853) the [deviceFiles] loaded from
+ * the device for it, last, so the track list keeps its order. Every stream of the item, also a
+ * reload (a quality or transcode audio switch), gets its media item from here, so a device file
+ * stays with the item. A device file is a copy in the app's cache, a path without a scheme, as a
+ * downloaded item's subtitle files: ExoPlayer and mpv both open it as a local file. [externalLabel]
+ * names an external file that has no title.
+ */
+fun subtitleConfigurations(
+    item: PlayerItem,
+    deviceFiles: List<DeviceSubtitle>,
+    externalLabel: String,
+): List<MediaItem.SubtitleConfiguration> {
+    return (item.externalSubtitles + deviceFiles.asExternalSubtitles()).map { subtitle ->
+        MediaItem.SubtitleConfiguration.Builder(subtitle.uri)
+            .setId(subtitle.uri.toString())
+            .setLabel(
+                // CE (#597): a track of the file itself that the server delivers apart (during a
+                // transcode) is named as it is when the stream carries it.
+                if (subtitle.embedded) subtitle.title.ifBlank { null }
+                else subtitle.title.ifBlank { externalLabel },
+            )
+            .setMimeType(subtitle.mimeType)
+            .setLanguage(subtitle.language)
+            .setSelectionFlags(
+                if (subtitle.embedded) {
+                    (if (subtitle.default) C.SELECTION_FLAG_DEFAULT else 0) or
+                        (if (subtitle.forced) C.SELECTION_FLAG_FORCED else 0)
+                } else {
+                    0
+                },
+            )
+            .build()
+    }
 }
 
 private fun mimeTypeOfSubtitleFormat(format: String): String? =

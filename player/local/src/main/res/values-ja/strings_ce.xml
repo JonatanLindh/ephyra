@@ -45,4 +45,7 @@
     <string name="ce_now_playing_up_to">最大 %1$s</string>
     <string name="ce_tv_track_audio">音声: %1$s</string>
     <string name="ce_tv_track_subtitles">字幕: %1$s</string>
+    <string name="ce_subtitle_load_from_device">デバイスから読み込む</string>
+    <string name="ce_subtitle_file_unreadable">このファイルを読み込めませんでした</string>
+    <string name="ce_subtitle_file_not_subtitle">字幕ファイル（SRT、ASS、SSA、VTT）ではありません</string>
 </resources>

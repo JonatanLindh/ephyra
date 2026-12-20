@@ -49,4 +49,7 @@
     <string name="ce_now_playing_up_to">até %1$s</string>
     <string name="ce_tv_track_audio">Áudio: %1$s</string>
     <string name="ce_tv_track_subtitles">Legendas: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Carregar do dispositivo</string>
+    <string name="ce_subtitle_file_unreadable">Não foi possível ler este arquivo</string>
+    <string name="ce_subtitle_file_not_subtitle">Este não é um arquivo de legendas (SRT, ASS, SSA ou VTT)</string>
 </resources>
