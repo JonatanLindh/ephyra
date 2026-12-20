@@ -47,4 +47,7 @@
     <string name="ce_now_playing_up_to">legfeljebb %1$s</string>
     <string name="ce_tv_track_audio">Hang: %1$s</string>
     <string name="ce_tv_track_subtitles">Felirat: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Betöltés az eszközről</string>
+    <string name="ce_subtitle_file_unreadable">A fájl nem olvasható</string>
+    <string name="ce_subtitle_file_not_subtitle">Ez nem feliratfájl (SRT, ASS, SSA vagy VTT)</string>
 </resources>

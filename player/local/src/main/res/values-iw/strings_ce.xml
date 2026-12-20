@@ -49,4 +49,7 @@
     <string name="ce_now_playing_up_to">עד %1$s</string>
     <string name="ce_tv_track_audio">שמע: %1$s</string>
     <string name="ce_tv_track_subtitles">כתוביות: %1$s</string>
+    <string name="ce_subtitle_load_from_device">טעינה מהמכשיר</string>
+    <string name="ce_subtitle_file_unreadable">לא ניתן לקרוא את הקובץ</string>
+    <string name="ce_subtitle_file_not_subtitle">זה לא קובץ כתוביות (SRT, ASS, SSA או VTT)</string>
 </resources>

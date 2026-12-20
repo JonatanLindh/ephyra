@@ -47,4 +47,7 @@
     <string name="ce_now_playing_up_to">fins a %1$s</string>
     <string name="ce_tv_track_audio">Àudio: %1$s</string>
     <string name="ce_tv_track_subtitles">Subtítols: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Carrega des del dispositiu</string>
+    <string name="ce_subtitle_file_unreadable">No s\'ha pogut llegir aquest fitxer</string>
+    <string name="ce_subtitle_file_not_subtitle">Aquest no és un fitxer de subtítols (SRT, ASS, SSA o VTT)</string>
 </resources>

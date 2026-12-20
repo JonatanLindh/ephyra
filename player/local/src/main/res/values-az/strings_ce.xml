@@ -45,4 +45,7 @@
     <string name="ce_now_playing_up_to">%1$s-a qədər</string>
     <string name="ce_tv_track_audio">Səs: %1$s</string>
     <string name="ce_tv_track_subtitles">Altyazılar: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Cihazdan yüklə</string>
+    <string name="ce_subtitle_file_unreadable">Bu fayl oxuna bilmədi</string>
+    <string name="ce_subtitle_file_not_subtitle">Bu, altyazı faylı deyil (SRT, ASS, SSA və ya VTT)</string>
 </resources>

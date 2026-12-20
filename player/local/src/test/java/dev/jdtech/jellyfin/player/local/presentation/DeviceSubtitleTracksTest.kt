@@ -1,0 +1,241 @@
+package dev.jdtech.jellyfin.player.local.presentation
+
+import androidx.media3.common.C
+import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.toItemId
+import dev.jdtech.jellyfin.player.local.DeviceSubtitleFiles
+import dev.jdtech.jellyfin.player.local.domain.DeviceSubtitle
+import dev.jdtech.jellyfin.player.local.domain.DeviceSubtitleCopy
+import dev.jdtech.jellyfin.player.local.domain.DeviceSubtitleFailure
+import dev.jdtech.jellyfin.player.local.domain.DeviceSubtitleFormat
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.jupiter.api.Test
+
+/**
+ * CE (#853): the device files of the phone player's items: which track is the item's subtitle, what
+ * is remembered for the series, what the user hears when a file is not added, and which copies a
+ * player deletes. The port and the player's text tracks are fakes.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class DeviceSubtitleTracksTest {
+    private val movie = "00000000-0000-0000-0000-000000000001".toItemId()
+    private val episode = "00000000-0000-0000-0000-000000000002".toItemId()
+
+    private fun subtitle(name: String, hash: String) =
+        DeviceSubtitle(name, "/cache/device-subtitles/$hash~.srt", hash, DeviceSubtitleFormat.SRT)
+
+    private val dutch = subtitle("Movie.nl.srt", "0000000000000001")
+    private val french = subtitle("Movie.fr.srt", "0000000000000002")
+
+    /** The port: a copy per URI, which [pending] holds back until the test completes it. */
+    private class FakeFiles : DeviceSubtitleFiles {
+        val copies = mutableMapOf<String, DeviceSubtitleCopy>()
+        val pending = mutableMapOf<String, CompletableDeferred<Unit>>()
+        val copied = mutableListOf<String>()
+        val deleted = mutableListOf<DeviceSubtitle>()
+        var deleteAllCalls = 0
+
+        override suspend fun copy(uri: String): DeviceSubtitleCopy {
+            copied += uri
+            pending[uri]?.await()
+            return copies.getValue(uri)
+        }
+
+        override fun delete(subtitles: List<DeviceSubtitle>) {
+            deleted += subtitles
+        }
+
+        override fun deleteAll() {
+            deleteAllCalls++
+        }
+    }
+
+    /** The player's text tracks: the item's own, then the device files added to it. */
+    private class FakeTracks(val labels: MutableList<String?>) : DeviceSubtitleTracks.TextTracks {
+        var selected: Int? = null
+        val selections = mutableListOf<Int>()
+
+        override fun labels(): List<String?> = labels
+
+        override fun isSelected(index: Int) = selected == index
+
+        override fun select(index: Int) {
+            selections += index
+            selected = index
+        }
+    }
+
+    private class Setup(scope: TestScope, files: FakeFiles = FakeFiles(), current: ItemId?) {
+        val files = files
+        val tracks = FakeTracks(mutableListOf("English", "External"))
+        var currentItemId: ItemId? = current
+        val added = mutableListOf<DeviceSubtitle>()
+        val failures = mutableListOf<DeviceSubtitleFailure>()
+        val deviceSubtitles =
+            DeviceSubtitleTracks(
+                files,
+                tracks,
+                scope,
+                currentItemId = { currentItemId },
+                // As the player does: the file is a new track at the end of the list.
+                addToPlaying = {
+                    added += it
+                    tracks.labels += it.name
+                },
+                failed = { failures += it },
+            )
+    }
+
+    private fun TestScope.setup(files: FakeFiles = FakeFiles(), current: ItemId? = movie) =
+        Setup(this, files, current)
+
+    private fun Setup.load(uri: String, subtitle: DeviceSubtitle, scope: TestScope) {
+        files.copies[uri] = DeviceSubtitleCopy.Copied(subtitle)
+        deviceSubtitles.load(uri)
+        scope.runCurrent()
+    }
+
+    @Test
+    fun `a new file becomes a track of the item and is selected`() = runTest {
+        val s = setup()
+
+        s.load("content://dutch", dutch, this)
+
+        assertEquals(listOf(dutch), s.added)
+        assertEquals(listOf(dutch), s.deviceSubtitles.of(movie))
+        assertEquals(listOf(2), s.tracks.selections)
+        assertEquals(dutch, s.deviceSubtitles.fileOfTrack(2))
+        assertNull(s.deviceSubtitles.fileOfTrack(1))
+        assertTrue(s.failures.isEmpty())
+    }
+
+    @Test
+    fun `the same file again is the same track, selected again`() = runTest {
+        val s = setup()
+        s.load("content://dutch", dutch, this)
+        s.tracks.selected = 0
+
+        s.load("content://dutch-again", dutch.copy(name = "Copy of Movie.nl.srt"), this)
+
+        assertEquals(listOf(dutch), s.added)
+        assertEquals(listOf(2, 2), s.tracks.selections)
+    }
+
+    @Test
+    fun `a pick of a device track is not remembered for the series`() = runTest {
+        val s = setup()
+        s.load("content://dutch", dutch, this)
+        s.load("content://french", french, this)
+
+        // A device track: not remembered, it is the item's subtitle now.
+        assertTrue(s.deviceSubtitles.onPicked(C.TRACK_TYPE_TEXT, 2))
+        // The item's own tracks, subtitles off, and other kinds of track are remembered.
+        assertFalse(s.deviceSubtitles.onPicked(C.TRACK_TYPE_TEXT, 0))
+        assertFalse(s.deviceSubtitles.onPicked(C.TRACK_TYPE_TEXT, -1))
+        assertFalse(s.deviceSubtitles.onPicked(C.TRACK_TYPE_AUDIO, 3))
+    }
+
+    @Test
+    fun `the device file is selected again after a reload or the series' choice`() = runTest {
+        val s = setup()
+        s.load("content://dutch", dutch, this)
+        s.load("content://french", french, this)
+        assertTrue(s.deviceSubtitles.onPicked(C.TRACK_TYPE_TEXT, 2))
+
+        // The tracks are listed again and the series' choice selected the item's own track.
+        s.tracks.selected = 0
+        s.deviceSubtitles.onTracks()
+        assertEquals(2, s.tracks.selected)
+
+        // Still selected: nothing to do.
+        val before = s.tracks.selections.size
+        s.deviceSubtitles.onTracks()
+        assertEquals(before, s.tracks.selections.size)
+    }
+
+    @Test
+    fun `a pick of the item's own track ends the device file's hold`() = runTest {
+        val s = setup()
+        s.load("content://dutch", dutch, this)
+        assertFalse(s.deviceSubtitles.onPicked(C.TRACK_TYPE_TEXT, 0))
+        s.tracks.selected = 0
+
+        s.deviceSubtitles.onTracks()
+
+        assertEquals(0, s.tracks.selected)
+    }
+
+    @Test
+    fun `a file read while the player moved on is not added, and the user hears so`() = runTest {
+        val s = setup()
+        s.files.pending["content://dutch"] = CompletableDeferred()
+        s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
+        s.deviceSubtitles.load("content://dutch")
+        runCurrent()
+
+        s.currentItemId = episode
+        s.files.pending.getValue("content://dutch").complete(Unit)
+        runCurrent()
+
+        assertEquals(listOf(DeviceSubtitleFailure.UNREADABLE), s.failures)
+        assertTrue(s.added.isEmpty())
+        assertTrue(s.deviceSubtitles.of(movie).isEmpty())
+        assertTrue(s.deviceSubtitles.of(episode).isEmpty())
+        // The copy stays until the player closes.
+        assertTrue(s.files.deleted.isEmpty())
+        s.deviceSubtitles.close()
+        assertEquals(listOf(dutch), s.files.deleted)
+    }
+
+    @Test
+    fun `without an item a file is refused as unreadable, and not read`() = runTest {
+        val s = setup(current = null)
+
+        s.deviceSubtitles.load("content://dutch")
+        runCurrent()
+
+        assertEquals(listOf(DeviceSubtitleFailure.UNREADABLE), s.failures)
+        assertTrue(s.files.copied.isEmpty())
+    }
+
+    @Test
+    fun `a file that fails is reported with its reason`() = runTest {
+        val s = setup()
+        s.files.copies["content://notes"] =
+            DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.NOT_SUBTITLE)
+
+        s.deviceSubtitles.load("content://notes")
+        runCurrent()
+
+        assertEquals(listOf(DeviceSubtitleFailure.NOT_SUBTITLE), s.failures)
+        assertTrue(s.added.isEmpty())
+    }
+
+    @Test
+    fun `close deletes this player's copies and no other's`() = runTest {
+        val files = FakeFiles()
+        val first = setup(files)
+        // A start deletes what a player left when the process died.
+        assertEquals(1, files.deleteAllCalls)
+        first.load("content://dutch", dutch, this)
+        first.currentItemId = episode
+        first.load("content://french", french, this)
+        val second = setup(files)
+        second.load("content://other", subtitle("Other.srt", "0000000000000003"), this)
+
+        first.deviceSubtitles.close()
+
+        assertEquals(listOf(dutch, french), files.deleted)
+        // Every item kept its file until then.
+        assertEquals(listOf(dutch), first.deviceSubtitles.of(movie))
+        assertEquals(listOf(french), first.deviceSubtitles.of(episode))
+    }
+}

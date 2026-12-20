@@ -51,4 +51,7 @@
     <string name="ce_now_playing_up_to">až %1$s</string>
     <string name="ce_tv_track_audio">Zvuk: %1$s</string>
     <string name="ce_tv_track_subtitles">Titulky: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Načíst ze zařízení</string>
+    <string name="ce_subtitle_file_unreadable">Tento soubor nelze přečíst</string>
+    <string name="ce_subtitle_file_not_subtitle">Toto není soubor s titulky (SRT, ASS, SSA nebo VTT)</string>
 </resources>

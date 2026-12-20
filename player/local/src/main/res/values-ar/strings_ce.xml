@@ -55,4 +55,7 @@
     <string name="ce_now_playing_up_to">حتى %1$s</string>
     <string name="ce_tv_track_audio">الصوت: %1$s</string>
     <string name="ce_tv_track_subtitles">الترجمة: %1$s</string>
+    <string name="ce_subtitle_load_from_device">تحميل من الجهاز</string>
+    <string name="ce_subtitle_file_unreadable">تعذّرت قراءة هذا الملف</string>
+    <string name="ce_subtitle_file_not_subtitle">هذا ليس ملف ترجمة (SRT أو ASS أو SSA أو VTT)</string>
 </resources>

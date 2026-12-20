@@ -5,6 +5,7 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.AppOpsManager
 import android.app.PictureInPictureParams
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -34,6 +35,7 @@ import android.widget.Space
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.MutableTransitionState
@@ -73,6 +75,7 @@ import dev.jdtech.jellyfin.film.presentation.season.SeasonState
 import dev.jdtech.jellyfin.film.presentation.season.SeasonViewModel
 import dev.jdtech.jellyfin.player.local.PlaybackSessionStore
 import dev.jdtech.jellyfin.player.local.R as PlayerR
+import dev.jdtech.jellyfin.player.local.domain.DeviceSubtitleFailure
 import dev.jdtech.jellyfin.player.local.presentation.PlayerEvents
 import dev.jdtech.jellyfin.player.local.presentation.PlayerViewModel
 import dev.jdtech.jellyfin.presentation.player.ChapterListDialogFragment
@@ -136,6 +139,47 @@ class PlayerActivity : BasePlayerActivity() {
         object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() = dismissQualityPicker()
         }
+
+    /**
+     * CE (#853): the system's file picker for a subtitle file. Any type: providers give .srt and
+     * .ass files all kinds of MIME types, and the view model checks the file itself. No storage
+     * permission: the picker grants access to the one file.
+     */
+    private val deviceSubtitlePicker =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            pickingDeviceSubtitle = false
+            updatePipParams()
+            uri?.let { viewModel.loadDeviceSubtitle(it.toString()) }
+        }
+
+    /**
+     * CE (#853): the file picker is open. Leaving for it is no reason to go to picture-in-picture:
+     * no PiP from [onUserLeaveHint], and auto-enter is off in the PiP params meanwhile.
+     */
+    private var pickingDeviceSubtitle = false
+
+    /** CE (#853): opens the file picker for a subtitle file from the device. */
+    fun pickDeviceSubtitle() {
+        pickingDeviceSubtitle = true
+        updatePipParams()
+        try {
+            deviceSubtitlePicker.launch(arrayOf("*/*"))
+        } catch (e: ActivityNotFoundException) {
+            pickingDeviceSubtitle = false
+            updatePipParams()
+            Timber.w(e, "No app to pick a subtitle file with")
+            showDeviceSubtitleFailure(DeviceSubtitleFailure.UNREADABLE)
+        }
+    }
+
+    private fun showDeviceSubtitleFailure(reason: DeviceSubtitleFailure) {
+        val message =
+            when (reason) {
+                DeviceSubtitleFailure.UNREADABLE -> PlayerR.string.ce_subtitle_file_unreadable
+                DeviceSubtitleFailure.NOT_SUBTITLE -> PlayerR.string.ce_subtitle_file_not_subtitle
+            }
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+    }
 
     /** CE (R8): locks or unlocks the controls as their buttons do. Set in [onCreate]. */
     private var toggleLock: () -> Unit = {}
@@ -1034,6 +1078,8 @@ class PlayerActivity : BasePlayerActivity() {
                             }
                             // CE (#298): paused with the controls up, so a tap on play resumes.
                             is PlayerEvents.SleepTimerFired -> binding.playerView.showController()
+                            is PlayerEvents.DeviceSubtitleFailed ->
+                                showDeviceSubtitleFailure(event.reason)
                         }
                     }
                 }
@@ -1626,7 +1672,8 @@ class PlayerActivity : BasePlayerActivity() {
             Build.VERSION.SDK_INT < Build.VERSION_CODES.S &&
                 appPreferences.getValue(appPreferences.playerPipGesture) &&
                 viewModel.player.isPlaying &&
-                !isControlsLocked
+                !isControlsLocked &&
+                !pickingDeviceSubtitle
         ) {
             pictureInPicture()
         }
@@ -1716,7 +1763,8 @@ class PlayerActivity : BasePlayerActivity() {
     ) {
         if (!isPipSupported) return
         val gestureEnabled = appPreferences.getValue(appPreferences.playerPipGesture)
-        val autoEnter = pipAutoEnterEnabled(gestureEnabled, isPlaying)
+        // CE (#853): not while the subtitle file picker is open.
+        val autoEnter = pipAutoEnterEnabled(gestureEnabled, isPlaying) && !pickingDeviceSubtitle
         if (!pipParamsNeedUpdate(pipAutoEnterSet, autoEnter, playStateChanged && gestureEnabled)) {
             return
         }

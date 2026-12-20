@@ -51,4 +51,7 @@
     <string name="ce_now_playing_up_to">do %1$s</string>
     <string name="ce_tv_track_audio">Dźwięk: %1$s</string>
     <string name="ce_tv_track_subtitles">Napisy: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Wczytaj z urządzenia</string>
+    <string name="ce_subtitle_file_unreadable">Nie udało się odczytać tego pliku</string>
+    <string name="ce_subtitle_file_not_subtitle">To nie jest plik napisów (SRT, ASS, SSA lub VTT)</string>
 </resources>

@@ -285,6 +285,25 @@ class MpvSubtitleFilesTest {
     }
 
     @Test
+    fun `a file from the device is added to the item that plays, after its files, once`() {
+        val files = files(pgs, srt)
+        files.takeToAdd()
+        val device =
+            srt.copy(url = "/cache/device-subtitles/0123456789abcdef~.srt", title = "Movie.srt")
+
+        assertEquals(2, files.add(device), "after the item's files")
+        assertEquals(2, files.add(device), "not twice")
+        assertEquals(listOf(pgs, srt, device), files.files)
+        assertEquals(listOf(2 to device.url), files.takeToAdd(), "to mpv as it is, at once")
+
+        // Picked before mpv lists it, shown once it does (#853).
+        assertEquals("no", files.select(files.id(2)))
+        val show =
+            files.onTrackList(mpvTracks(trackList(subtitle(5, device.url, "", "subrip", false))))
+        assertEquals("5", show)
+    }
+
+    @Test
     fun `the state keeps a URL's download across a reset to an item that has the same URL`() {
         // A quality switch or a reload after an error loads the same item again.
         val files = files(pgs, srt)

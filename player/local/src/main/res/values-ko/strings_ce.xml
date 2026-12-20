@@ -45,4 +45,7 @@
     <string name="ce_now_playing_up_to">최대 %1$s</string>
     <string name="ce_tv_track_audio">오디오: %1$s</string>
     <string name="ce_tv_track_subtitles">자막: %1$s</string>
+    <string name="ce_subtitle_load_from_device">기기에서 불러오기</string>
+    <string name="ce_subtitle_file_unreadable">이 파일을 읽을 수 없습니다</string>
+    <string name="ce_subtitle_file_not_subtitle">자막 파일(SRT, ASS, SSA, VTT)이 아닙니다</string>
 </resources>

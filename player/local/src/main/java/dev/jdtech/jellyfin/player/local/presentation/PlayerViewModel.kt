@@ -73,6 +73,7 @@ import dev.jdtech.jellyfin.player.core.domain.models.PlayerItem
 import dev.jdtech.jellyfin.player.core.domain.models.ServerAudioTrack
 import dev.jdtech.jellyfin.player.core.domain.models.SubtitleSyncCue
 import dev.jdtech.jellyfin.player.core.domain.models.Trickplay
+import dev.jdtech.jellyfin.player.local.DeviceSubtitleFiles
 import dev.jdtech.jellyfin.player.local.PlaybackSessionStore
 import dev.jdtech.jellyfin.player.local.PlayerDevice
 import dev.jdtech.jellyfin.player.local.PlayerTexts
@@ -97,9 +98,12 @@ import dev.jdtech.jellyfin.player.local.engine.PlayerEngine
 import dev.jdtech.jellyfin.player.local.engine.PlayerEngineConfig
 import dev.jdtech.jellyfin.player.local.mapping.NETWORK_ERROR_CODES
 import dev.jdtech.jellyfin.player.local.mapping.TrackChoices
+import dev.jdtech.jellyfin.player.local.mapping.asExternalSubtitles
+import dev.jdtech.jellyfin.player.local.mapping.deviceSubtitleConfiguration
 import dev.jdtech.jellyfin.player.local.mapping.getTrackNames
 import dev.jdtech.jellyfin.player.local.mapping.isNewEndOfItemReport
 import dev.jdtech.jellyfin.player.local.mapping.mediaMetadata
+import dev.jdtech.jellyfin.player.local.mapping.subtitleConfigurations
 import dev.jdtech.jellyfin.player.local.mapping.trackKindOf
 import dev.jdtech.jellyfin.player.local.mapping.trackType
 import dev.jdtech.jellyfin.settings.presentation.enums.AppVariant
@@ -162,11 +166,18 @@ constructor(
     private val networkSignals: NetworkSignals,
     private val connectivity: NetworkConnectivity,
     private val playbackLog: PlaybackLog, // CE (#961): for the log About exports.
+    deviceSubtitleFiles: DeviceSubtitleFiles,
 ) : ViewModel(), Player.Listener {
     val player: Player
 
     /** CE (#764): the engine behind [player], built once per player session. */
     private val enginePlayer: EnginePlayer
+
+    /** CE (#853): the subtitle files loaded from the device. */
+    private val deviceSubtitles: DeviceSubtitleTracks
+
+    /** CE (#853): a subtitle file reloads the same streams, see [swapInQueue]. */
+    private val playlistSwap = PlaylistSwap()
 
     /**
      * The only media session for [player], on phone and TV alike. Media3 does not allow two
@@ -531,13 +542,17 @@ constructor(
 
         // The player prefixes the id it was given with its source's index ("1:<uri>").
         val formatId = format.id
+        val files = item.externalSubtitles
+        // CE (#853): a file from the device is read from its copy, found by its place in the list.
         val extSub =
-            item.externalSubtitles.firstOrNull {
-                val uri = it.uri.toString()
-                formatId == uri || formatId?.substringAfter(':') == uri
-            }
-                ?: item.externalSubtitles.firstOrNull {
-                    it.language.equals(format.language, ignoreCase = true) &&
+            deviceSubtitles.fileOfTrack(trackIndex)?.let { listOf(it).asExternalSubtitles()[0] }
+                ?: files.firstOrNull {
+                    val uri = it.uri.toString()
+                    formatId == uri || formatId?.substringAfter(':') == uri
+                }
+                ?: files.firstOrNull {
+                    // mpv gives no language where the item has "".
+                    it.language.ifBlank { null }.equals(format.language?.ifBlank { null }, true) &&
                         it.title.equals(format.label, ignoreCase = true)
                 }
         // An embedded track has no file to read: its cues are the ones onCues sees.
@@ -552,7 +567,8 @@ constructor(
                 try {
                     withContext(Dispatchers.IO) {
                         val text =
-                            if (uri.scheme == "file") {
+                            // A local file: a download's or a device file's copy, a bare path.
+                            if (uri.scheme == "file" || uri.scheme == null) {
                                 val file = java.io.File(uri.path.orEmpty())
                                 if (file.exists() && file.length() <= MAX_SUBTITLE_BYTES) {
                                     file.readText()
@@ -677,6 +693,21 @@ constructor(
                 ),
             )
         player = enginePlayer.player
+        deviceSubtitles =
+            DeviceSubtitleTracks(
+                deviceSubtitleFiles,
+                PlayerTextTracks(player),
+                viewModelScope,
+                currentItemId = { currentPlayerItem()?.itemId },
+                // mpv adds it to the file that plays; ExoPlayer loads the item again.
+                addToPlaying = {
+                    if (!enginePlayer.addSubtitleFile(deviceSubtitleConfiguration(it))) {
+                        swapInQueue(items, subtitlesChanged = true)
+                    }
+                },
+            ) {
+                eventsChannel.trySend(PlayerEvents.DeviceSubtitleFailed(it))
+            }
 
         // Each player gets a session of its own ID (#187), see PlayerMediaSessions.create.
         val session = mediaSessions.create(player)
@@ -778,38 +809,19 @@ constructor(
     private fun PlayerItem.toMediaItem(): MediaItem {
         playbackReporter.onStreamQueued(toReportedStream())
         val streamUrl = mediaSourceUri
-        val mediaSubtitles = externalSubtitles.map { externalSubtitle ->
-            MediaItem.SubtitleConfiguration.Builder(externalSubtitle.uri)
-                .setId(externalSubtitle.uri.toString())
-                .setLabel(
-                    // CE (#597): a track of the file itself that the server delivers apart
-                    // (during a transcode) is named as it is when the stream carries it.
-                    if (externalSubtitle.embedded) {
-                        externalSubtitle.title.ifBlank { null }
-                    } else {
-                        externalSubtitle.title.ifBlank { texts.externalSubtitle }
-                    },
-                )
-                .setMimeType(externalSubtitle.mimeType)
-                .setLanguage(externalSubtitle.language)
-                .setSelectionFlags(
-                    if (externalSubtitle.embedded) {
-                        (if (externalSubtitle.default) C.SELECTION_FLAG_DEFAULT else 0) or
-                            (if (externalSubtitle.forced) C.SELECTION_FLAG_FORCED else 0)
-                    } else {
-                        0
-                    },
-                )
-                .build()
-        }
-
         Timber.d("Stream url: $streamUrl")
         val mediaItem =
             MediaItem.Builder()
                 .setMediaId(itemId.asString())
                 .setUri(streamUrl)
                 .setMediaMetadata(mediaMetadata(artworkUri?.let { resolveArtworkUri(it) }))
-                .setSubtitleConfigurations(mediaSubtitles)
+                .setSubtitleConfigurations(
+                    subtitleConfigurations(
+                        this,
+                        deviceSubtitles.of(itemId),
+                        texts.externalSubtitle,
+                    ),
+                )
                 // CE (#1024): for ExoPlayer's frame rate vote when it plays an mkv tunneled.
                 .setTag(videoFrameRate?.let(::ServerFrameRate))
                 .apply {
@@ -1091,7 +1103,9 @@ constructor(
         // Every item change goes through here, whatever caused it, so this is where the item being
         // left is reported as stopped (PlaybackReporter.onItemTransition).
         val newId = mediaItem?.mediaId?.takeIf { it.isNotEmpty() }?.toItemId()
-        val transition = playbackReporter.onItemTransition(newId)
+        // CE (#853): the same stream with another subtitle file is no new start.
+        val transition =
+            if (playlistSwap.reportsTransition()) playbackReporter.onItemTransition(newId) else null
         // Smart Downloads must not delete the file that is open, even once the server has marked
         // it played. Only releasePlayer clears this: a finished item stays open until the player
         // closes.
@@ -1137,16 +1151,18 @@ constructor(
                         // Keep the previous item's stop ahead of this item's start, as the old
                         // auto-advance code did. A stop that reaches the server after the start
                         // can clear the session's now-playing item.
-                        transition.stopJob?.join()
+                        transition?.stopJob?.join()
                         // CE (#601): the start waits for the item to load (the start gate).
                         // CE (#890): and owes nothing when a quality or audio switch replaced
                         // the stream taken above while this waited.
-                        playbackReporter.onTransitionHandled(
-                            item.toReportedStream(),
-                            ready = player.playbackState == ExoPlayer.STATE_READY,
-                            reportedPlayer,
-                            transition,
-                        )
+                        transition?.let {
+                            playbackReporter.onTransitionHandled(
+                                item.toReportedStream(),
+                                ready = player.playbackState == ExoPlayer.STATE_READY,
+                                reportedPlayer,
+                                it,
+                            )
+                        }
 
                         // CE (#681): the seek bar shows them even with every type ignored.
                         if (segmentsOnSeekBar || shouldPollSegments()) {
@@ -1718,6 +1734,7 @@ constructor(
         Timber.d("Clearing Player ViewModel")
         displayRefreshRateManager.detachWindow()
         releasePlayer()
+        deviceSubtitles.close()
         playbackLog.end()
     }
 
@@ -1766,7 +1783,7 @@ constructor(
         if (selectableTracks == 0 || itemId == null) return
         val choice =
             trackPreferences.onTracks(itemId, selectableTracks, currentPlayerItem()?.tracked())
-                ?: return
+                ?: return deviceSubtitles.onTracks()
 
         // Back to the global behaviour first, so a choice made in an earlier episode or series does
         // not carry over.
@@ -1778,7 +1795,7 @@ constructor(
         val reset = parameters.build()
         if (choice !is TracksChoice.Apply) {
             player.trackSelectionParameters = reset
-            return
+            return deviceSubtitles.onTracks()
         }
         // Normally read while the item buffered (#296): then the choice goes in with the reset, as
         // one track selection before the first frame, and nothing switches or rebuffers after it.
@@ -1807,6 +1824,7 @@ constructor(
                     }
             }
             player.trackSelectionParameters = applied.build()
+            deviceSubtitles.onTracks()
         }
     }
 
@@ -1917,8 +1935,12 @@ constructor(
                     .setTrackTypeDisabled(trackType, false)
                     .build()
         }
-        rememberTrackChoice(trackType, index)
+        // CE (#853): a file from the device is no choice the next episode can match.
+        if (!deviceSubtitles.onPicked(trackType, index)) rememberTrackChoice(trackType, index)
     }
+
+    /** CE (#853): adds the subtitle file at [uri], picked on the device, to the playing item. */
+    fun loadDeviceSubtitle(uri: String) = deviceSubtitles.load(uri)
 
     /**
      * CE (#596): plays the audio stream at [index] of [audioTracks] while the server transcodes.
@@ -1949,24 +1971,23 @@ constructor(
 
     /**
      * Swaps the whole queue for [rebuilt], the same items with new streams, keeping the item, the
-     * position and the pause state, unless every stream is the one that plays already. [rebuilt]
-     * comes from StreamSwitches' `rebuildQueue` with no suspension since, so it is in the order the
-     * player's current index counts (#721).
+     * position and the pause state, unless every stream is the one that plays already and no
+     * [subtitlesChanged] (CE #853: a file from the device). [rebuilt] comes from StreamSwitches'
+     * `rebuildQueue` with no suspension since, so it is in the order the player's current index
+     * counts (#721).
      */
-    private fun swapInQueue(rebuilt: List<PlayerItem>) {
+    private fun swapInQueue(rebuilt: List<PlayerItem>, subtitlesChanged: Boolean = false) {
         // Same URLs for the whole queue (local file, or every source already below the cap):
         // nothing to reload, keep playing untouched.
         val sameStreams = rebuilt.map { it.mediaSourceUri } == items.map { it.mediaSourceUri }
         items = rebuilt
-        if (sameStreams) return
-        val currentIndex = player.currentMediaItemIndex
-        val position = player.currentPosition
+        if (sameStreams && !subtitlesChanged) return
         val playWhenReady = player.playWhenReady
         trackPreferences.tracksReplaced()
-        player.setMediaItems(rebuilt.map { it.toMediaItem() }, currentIndex, position)
+        playlistSwap.replace(player, rebuilt.map { it.toMediaItem() }, sameStreams)
         // CE (#870): the playing item's new stream owes a start. ExoPlayer reports the new playlist
         // as a transition to the same item, and onMediaItemTransition sees to it; mpv reports none.
-        if (!enginePlayer.transitionsOnReplacedPlaylist) {
+        if (!sameStreams && !enginePlayer.transitionsOnReplacedPlaylist) {
             currentPlayerItem()?.toReportedStream()?.let(playbackReporter::onStreamReplaced)
         }
         player.prepare()
@@ -2364,45 +2385,6 @@ constructor(
             }
         }
     }
-}
-
-sealed interface PlayerEvents {
-    data object NavigateBack : PlayerEvents
-
-    data class IsPlayingChanged(val isPlaying: Boolean) : PlayerEvents
-
-    /**
-     * Playback failed. [nothingLoaded] is true when the player has no item at all, so nothing will
-     * ever play: the phone player closes then (#374). With an item loaded, Play retries.
-     * [waitingForNetwork]: the connection was lost and the player loads again by itself when it is
-     * back (#450); the phone player shows that from [PlayerViewModel.UiState.waitingForNetwork]
-     * instead of an error.
-     */
-    data class PlayerError(
-        val error: PlaybackException,
-        val nothingLoaded: Boolean,
-        val waitingForNetwork: Boolean = false,
-    ) : PlayerEvents {
-        companion object {
-            /** The item to start with could not be loaded ([failure] is null without an item). */
-            fun startFailed(failure: Exception?) =
-                PlayerError(
-                    PlaybackException(
-                        failure?.localizedMessage,
-                        failure,
-                        PlaybackException.ERROR_CODE_UNSPECIFIED,
-                    ),
-                    nothingLoaded = true,
-                )
-
-            /** The player reported [error] while on [currentMediaItem]. */
-            fun fromPlayer(error: PlaybackException, currentMediaItem: MediaItem?) =
-                PlayerError(error, nothingLoaded = currentMediaItem == null)
-        }
-    }
-
-    /** CE (#298): the sleep timer paused playback. */
-    data object SleepTimerFired : PlayerEvents
 }
 
 /** How often a running sleep timer updates [PlayerViewModel.sleepTimerState] and checks its end. */

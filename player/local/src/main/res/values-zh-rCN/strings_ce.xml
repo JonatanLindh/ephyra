@@ -45,4 +45,7 @@
     <string name="ce_now_playing_up_to">最高 %1$s</string>
     <string name="ce_tv_track_audio">音频：%1$s</string>
     <string name="ce_tv_track_subtitles">字幕：%1$s</string>
+    <string name="ce_subtitle_load_from_device">从设备加载</string>
+    <string name="ce_subtitle_file_unreadable">无法读取此文件</string>
+    <string name="ce_subtitle_file_not_subtitle">这不是字幕文件（SRT、ASS、SSA 或 VTT）</string>
 </resources>

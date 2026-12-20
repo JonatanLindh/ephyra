@@ -47,4 +47,7 @@
     <string name="ce_now_playing_up_to">hasta %1$s</string>
     <string name="ce_tv_track_audio">Audio: %1$s</string>
     <string name="ce_tv_track_subtitles">Subtítulos: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Cargar desde el dispositivo</string>
+    <string name="ce_subtitle_file_unreadable">No se ha podido leer este archivo</string>
+    <string name="ce_subtitle_file_not_subtitle">Este no es un archivo de subtítulos (SRT, ASS, SSA o VTT)</string>
 </resources>
