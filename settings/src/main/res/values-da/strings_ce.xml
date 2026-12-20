@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Downloadkvalitet</string>
     <string name="ce_pref_download_quality_summary">Den kvalitet nye downloads starter med. Vælg Spørg hver gang for at vælge den for hver download.</string>
     <string name="ce_pref_download_quality_ask">Spørg hver gang</string>
+    <string name="ce_pref_poster_size">Plakatstørrelse</string>
+    <string name="ce_poster_size_small">Lille</string>
+    <string name="ce_poster_size_medium">Mellem</string>
 </resources>

@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">डाउनलोड की गुणवत्ता</string>
     <string name="ce_pref_download_quality_summary">नए डाउनलोड इसी गुणवत्ता में शुरू होते हैं। हर डाउनलोड के लिए चुनने के लिए हर बार पूछें चुनें।</string>
     <string name="ce_pref_download_quality_ask">हर बार पूछें</string>
+    <string name="ce_pref_poster_size">पोस्टर का आकार</string>
+    <string name="ce_poster_size_small">छोटा</string>
+    <string name="ce_poster_size_medium">मध्यम</string>
 </resources>

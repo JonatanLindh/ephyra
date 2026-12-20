@@ -272,4 +272,7 @@
     <string name="ce_pref_download_quality">Calitatea descărcării</string>
     <string name="ce_pref_download_quality_summary">Calitatea cu care încep descărcările noi. Alege Întreabă de fiecare dată pentru a o alege la fiecare descărcare.</string>
     <string name="ce_pref_download_quality_ask">Întreabă de fiecare dată</string>
+    <string name="ce_pref_poster_size">Dimensiunea posterelor</string>
+    <string name="ce_poster_size_small">Mic</string>
+    <string name="ce_poster_size_medium">Mediu</string>
 </resources>

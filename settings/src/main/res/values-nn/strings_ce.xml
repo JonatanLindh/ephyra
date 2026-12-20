@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Nedlastingskvalitet</string>
     <string name="ce_pref_download_quality_summary">Kvaliteten nye nedlastingar startar med. Vel Spør kvar gong for å velje han for kvar nedlasting.</string>
     <string name="ce_pref_download_quality_ask">Spør kvar gong</string>
+    <string name="ce_pref_poster_size">Plakatstorleik</string>
+    <string name="ce_poster_size_small">Liten</string>
+    <string name="ce_poster_size_medium">Middels</string>
 </resources>

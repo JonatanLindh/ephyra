@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Qualidade do download</string>
     <string name="ce_pref_download_quality_summary">A qualidade com que os novos downloads começam. Escolha Perguntar sempre para escolher em cada download.</string>
     <string name="ce_pref_download_quality_ask">Perguntar sempre</string>
+    <string name="ce_pref_poster_size">Tamanho dos cartazes</string>
+    <string name="ce_poster_size_small">Pequeno</string>
+    <string name="ce_poster_size_medium">Médio</string>
 </resources>

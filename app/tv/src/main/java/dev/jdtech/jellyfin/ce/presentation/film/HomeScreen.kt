@@ -52,7 +52,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -63,6 +62,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import coil3.memory.MemoryCache
 import coil3.request.transitionFactory
+import dev.jdtech.jellyfin.ce.ui.TvHomeSizes
 import dev.jdtech.jellyfin.ce.ui.TvSafeArea
 import dev.jdtech.jellyfin.ce.ui.components.TvLoadError
 import dev.jdtech.jellyfin.ce.ui.focus.FocusPosition
@@ -75,6 +75,7 @@ import dev.jdtech.jellyfin.core.presentation.dummy.dummyHomeSuggestions
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyHomeView
 import dev.jdtech.jellyfin.core.presentation.ephyra.EphyraMotion
 import dev.jdtech.jellyfin.core.presentation.ephyra.backdropCrossfadeMillis
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.core.presentation.rows.animateRowItem
 import dev.jdtech.jellyfin.core.presentation.rows.rememberLazyListStateAtStart
 import dev.jdtech.jellyfin.core.presentation.session.LocalServerSession
@@ -83,6 +84,7 @@ import dev.jdtech.jellyfin.core.presentation.spoiler.spoilerFreeName
 import dev.jdtech.jellyfin.core.presentation.spoiler.spoilerFreeOverview
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.film.R as FilmR
@@ -247,8 +249,12 @@ internal fun HomeScreenLayout(
     // The row states, so a return can scroll the saved card into view before focusing it.
     val rowStates = remember { mutableMapOf<ItemId, LazyListState>() }
     val rowSpec = LocalBringIntoViewSpec.current
+    // CE (#1240): Small makes the hero, the row titles and the cards smaller.
+    val posterSize = LocalPosterSize.current
     val titleSpacePx =
-        with(LocalDensity.current) { (ROW_TITLE_HEIGHT + MaterialTheme.spacings.small).toPx() }
+        with(LocalDensity.current) {
+            (TvHomeSizes.rowTitleHeight(posterSize) + MaterialTheme.spacings.small).toPx()
+        }
     val rowAtTop = remember(titleSpacePx) { rowAtTopSpec(titleSpacePx) }
     val images = rememberHeroImages(seasonBackdropUrl)
 
@@ -285,10 +291,10 @@ internal fun HomeScreenLayout(
             return@Box
         }
 
-        HomeHero(hero = hero, images = images)
+        HomeHero(hero = hero, images = images, size = posterSize)
 
         Column(modifier = Modifier.fillMaxSize()) {
-            Spacer(modifier = Modifier.height(HERO_HEIGHT))
+            Spacer(modifier = Modifier.height(TvHomeSizes.heroHeight(posterSize)))
             // The focused row moves up to just below the hero. The rows inside keep the default.
             CompositionLocalProvider(LocalBringIntoViewSpec provides rowAtTop) {
                 // #423: the list ends at the safe area instead of padding its content, so the row
@@ -310,6 +316,7 @@ internal fun HomeScreenLayout(
                                     focusPosition = focusPosition,
                                     hero = hero,
                                     rowStates = rowStates,
+                                    posterSize = posterSize,
                                     onAction = onAction,
                                     modifier = animateRowItem(),
                                 )
@@ -352,6 +359,7 @@ private fun HomeRowContent(
     focusPosition: FocusPosition,
     hero: HeroFocus,
     rowStates: MutableMap<ItemId, LazyListState>,
+    posterSize: PosterSize,
     onAction: (HomeAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -400,11 +408,14 @@ private fun HomeRowContent(
     Column(modifier = modifier) {
         Text(
             text = row.title.asString(),
-            style = MaterialTheme.typography.titleLarge,
+            style =
+                if (posterSize == PosterSize.SMALL) MaterialTheme.typography.titleMedium
+                else MaterialTheme.typography.titleLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier =
-                Modifier.height(ROW_TITLE_HEIGHT).padding(horizontal = TvSafeArea.horizontal),
+                Modifier.height(TvHomeSizes.rowTitleHeight(posterSize))
+                    .padding(horizontal = TvSafeArea.horizontal),
         )
         Spacer(modifier = Modifier.height(MaterialTheme.spacings.small))
         LazyRow(
@@ -428,6 +439,7 @@ private fun HomeRowContent(
                     showSeriesName = row.direction == Direction.VERTICAL,
                     // #423: a row of posters with two title lines runs into the bottom safe area.
                     titleMaxLines = 1,
+                    size = posterSize,
                     onClick = { onAction(HomeAction.OnItemClick(it)) },
                     // #688: cards fade in where they land and slide over, like on the phone (#640).
                     modifier =
@@ -462,7 +474,7 @@ internal fun homeCardTag(id: ItemId) = "ce_home_card_${id.asString()}"
  * of the card it stops on.
  */
 @Composable
-private fun HomeHero(hero: HeroFocus, images: HeroImages) {
+private fun HomeHero(hero: HeroFocus, images: HeroImages, size: PosterSize) {
     val item by
         produceState<Item?>(initialValue = hero.item, hero, images) {
             snapshotFlow { hero.item }
@@ -482,15 +494,15 @@ private fun HomeHero(hero: HeroFocus, images: HeroImages) {
         verticalArrangement = Arrangement.Bottom,
         modifier =
             Modifier.fillMaxWidth(HERO_TEXT_WIDTH)
-                .height(HERO_HEIGHT)
+                .height(TvHomeSizes.heroHeight(size))
                 .padding(
                     start = TvSafeArea.horizontal,
                     top = TvSafeArea.vertical,
-                    bottom = MaterialTheme.spacings.medium,
+                    bottom = TvHomeSizes.heroBottomPadding(size),
                 )
                 .testTag("ce_home_hero"),
     ) {
-        HeroTitle(item = shown, images = images)
+        HeroTitle(item = shown, images = images, size = size)
         // CE (#618): a hidden episode is "Episode 5", without its overview.
         val hidden = LocalSpoilers.current.hides(shown)
         if (shown is Episode) {
@@ -509,7 +521,7 @@ private fun HomeHero(hero: HeroFocus, images: HeroImages) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        if (shown.overview.isNotBlank()) {
+        if (TvHomeSizes.heroShowsOverview(size) && shown.overview.isNotBlank()) {
             Spacer(modifier = Modifier.height(MaterialTheme.spacings.small))
             Text(
                 text = spoilerFreeOverview(shown.overview, hidden),
@@ -589,7 +601,7 @@ private class PreviousImage {
 
 /** The logo, at the size it's shown, or the title while there's no logo. */
 @Composable
-private fun HeroTitle(item: Item, images: HeroImages) {
+private fun HeroTitle(item: Item, images: HeroImages, size: PosterSize) {
     val title = if (item is Episode) item.seriesName else item.name
     val logo = remember(item, images) { images.logo(item) }
     var logoFailed by remember(logo) { mutableStateOf(logo == null) }
@@ -597,12 +609,15 @@ private fun HeroTitle(item: Item, images: HeroImages) {
         // A title that doesn't fit on one line at the hero size shrinks until it does, or until it
         // fits on two lines within the height a logo gets, whichever leaves it larger. Only then
         // is it cut off. The line height follows the size.
-        val style = MaterialTheme.typography.displayMedium
+        // CE (#1240): at Small, one line in a lower hero.
+        val style =
+            if (size == PosterSize.SMALL) MaterialTheme.typography.displaySmall
+            else MaterialTheme.typography.displayMedium
         BasicText(
             text = title,
             style =
                 style.copy(color = LocalContentColor.current, lineHeight = HERO_TITLE_LINE_HEIGHT),
-            maxLines = 2,
+            maxLines = TvHomeSizes.heroTitleMaxLines(size),
             overflow = TextOverflow.Ellipsis,
             autoSize =
                 TextAutoSize.StepBased(
@@ -610,7 +625,7 @@ private fun HeroTitle(item: Item, images: HeroImages) {
                     maxFontSize = style.fontSize,
                     stepSize = 2.sp,
                 ),
-            modifier = Modifier.heightIn(max = HERO_LOGO_MAX_HEIGHT),
+            modifier = Modifier.heightIn(max = TvHomeSizes.heroTitleMaxHeight(size)),
         )
     } else {
         AsyncImage(
@@ -620,7 +635,8 @@ private fun HeroTitle(item: Item, images: HeroImages) {
             alignment = Alignment.BottomStart,
             onError = { logoFailed = true },
             modifier =
-                Modifier.widthIn(max = HERO_LOGO_MAX_WIDTH).heightIn(max = HERO_LOGO_MAX_HEIGHT),
+                Modifier.widthIn(max = HERO_LOGO_MAX_WIDTH)
+                    .heightIn(max = TvHomeSizes.heroTitleMaxHeight(size)),
         )
     }
 }
@@ -692,8 +708,6 @@ private suspend fun LazyListState.scrollIntoView(index: Int) {
     if (layoutInfo.visibleItemsInfo.none { it.index == index }) scrollToItem(index)
 }
 
-private val HERO_HEIGHT = 200.dp
-private val ROW_TITLE_HEIGHT = 36.dp
 // The title and the info line may run on over the faded left part of the backdrop; the overview is
 // a block of text and stays clear of the picture.
 private const val HERO_TEXT_WIDTH = .75f

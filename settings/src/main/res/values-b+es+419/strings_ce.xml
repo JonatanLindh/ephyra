@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Calidad de descarga</string>
     <string name="ce_pref_download_quality_summary">La calidad con la que empiezan las descargas nuevas. Elige Preguntar cada vez para escogerla en cada descarga.</string>
     <string name="ce_pref_download_quality_ask">Preguntar cada vez</string>
+    <string name="ce_pref_poster_size">Tamaño del póster</string>
+    <string name="ce_poster_size_small">Pequeño</string>
+    <string name="ce_poster_size_medium">Mediano</string>
 </resources>

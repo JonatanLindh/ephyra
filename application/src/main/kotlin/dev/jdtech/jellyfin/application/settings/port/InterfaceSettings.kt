@@ -1,5 +1,6 @@
 package dev.jdtech.jellyfin.application.settings.port
 
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -23,4 +24,7 @@ interface InterfaceSettings {
 
     /** Whether the app opens on the user list when the server has more than one user (#245). */
     val askUserOnStart: Flow<Boolean>
+
+    /** How large the posters on Home and in the library grids are (#1240). */
+    val posterSize: Flow<PosterSize>
 }

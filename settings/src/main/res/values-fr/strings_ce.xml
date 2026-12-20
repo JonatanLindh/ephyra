@@ -270,4 +270,7 @@
     <string name="ce_pref_download_quality">Qualité de téléchargement</string>
     <string name="ce_pref_download_quality_summary">La qualité de départ des nouveaux téléchargements. Choisissez Demander à chaque fois pour la choisir à chaque téléchargement.</string>
     <string name="ce_pref_download_quality_ask">Demander à chaque fois</string>
+    <string name="ce_pref_poster_size">Taille des affiches</string>
+    <string name="ce_poster_size_small">Petite</string>
+    <string name="ce_poster_size_medium">Moyenne</string>
 </resources>

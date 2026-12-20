@@ -272,4 +272,7 @@
     <string name="ce_pref_download_quality">איכות ההורדה</string>
     <string name="ce_pref_download_quality_summary">האיכות שבה מתחילות הורדות חדשות. בחרו ״לשאול בכל פעם״ כדי לבחור אותה בכל הורדה.</string>
     <string name="ce_pref_download_quality_ask">לשאול בכל פעם</string>
+    <string name="ce_pref_poster_size">גודל הפוסטר</string>
+    <string name="ce_poster_size_small">קטן</string>
+    <string name="ce_poster_size_medium">בינוני</string>
 </resources>
