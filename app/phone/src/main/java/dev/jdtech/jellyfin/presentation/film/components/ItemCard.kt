@@ -26,6 +26,7 @@ import dev.jdtech.jellyfin.core.presentation.spoiler.LocalSpoilers
 import dev.jdtech.jellyfin.core.presentation.spoiler.revealOnLongClick
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.domain.catalog.model.Season
 import dev.jdtech.jellyfin.domain.catalog.model.isDownloaded
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
@@ -44,12 +45,14 @@ fun ItemCard(
     showSeriesName: Boolean = false,
     // CE (#608): see ItemPoster.
     preferThumb: Boolean = false,
+    // CE (#1240): Small makes the card and its text smaller.
+    size: PosterSize = PosterSize.MEDIUM,
 ) {
     val widthClass = currentWidthClass()
     val width =
         when (direction) {
-            Direction.HORIZONTAL -> Layout.cardHorizontal(widthClass)
-            Direction.VERTICAL -> Layout.cardVertical(widthClass)
+            Direction.HORIZONTAL -> Layout.cardHorizontal(widthClass, size)
+            Direction.VERTICAL -> Layout.cardVertical(widthClass, size)
         }
     // CE (#618): a hidden episode's press and hold reveals it, instead of copying its name.
     val spoilers = LocalSpoilers.current
@@ -120,14 +123,18 @@ fun ItemCard(
             }
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyMedium,
+            style =
+                if (size == PosterSize.SMALL) MaterialTheme.typography.bodySmall
+                else MaterialTheme.typography.bodyMedium,
             maxLines = if (subtitle == null) 2 else 1,
             overflow = TextOverflow.Ellipsis,
         )
         if (subtitle != null) {
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
+                style =
+                    if (size == PosterSize.SMALL) MaterialTheme.typography.labelSmall
+                    else MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

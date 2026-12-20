@@ -61,6 +61,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import dev.jdtech.jellyfin.ce.ui.TvPosterSizes
 import dev.jdtech.jellyfin.ce.ui.TvSafeArea
 import dev.jdtech.jellyfin.ce.ui.components.TvSortByDialog
 import dev.jdtech.jellyfin.ce.ui.focus.FocusPosition
@@ -69,9 +70,11 @@ import dev.jdtech.jellyfin.ce.ui.focus.focusPosition
 import dev.jdtech.jellyfin.ce.ui.focus.rememberFocusPosition
 import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovies
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.domain.catalog.model.CollectionType
 import dev.jdtech.jellyfin.domain.catalog.model.Folder
 import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.film.presentation.library.LetterIndex
@@ -155,11 +158,13 @@ internal fun LibraryScreenLayout(
     // doesn't recompose the grid.
     val focusedIndex = remember { mutableIntStateOf(NO_CARD) }
     val scope = rememberCoroutineScope()
+    // CE (#1240)
+    val posterSize = LocalPosterSize.current
 
     Box(modifier = Modifier.fillMaxSize()) {
         Row(modifier = Modifier.fillMaxSize()) {
             LazyVerticalGrid(
-                columns = GridCells.Fixed(5),
+                columns = GridCells.Fixed(TvPosterSizes.gridColumns(posterSize)),
                 state = gridState,
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.default),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.default),
@@ -247,6 +252,7 @@ internal fun LibraryScreenLayout(
                     if (item == null) {
                         // Not loaded yet, for example right after a jump.
                         ItemCardSkeleton(
+                            size = posterSize,
                             modifier =
                                 Modifier.focusPosition(focusPosition, ROW_ITEMS, i).focusable(),
                         )
@@ -256,6 +262,7 @@ internal fun LibraryScreenLayout(
                             direction = Direction.VERTICAL,
                             onClick = { onAction(LibraryAction.OnItemClick(item)) },
                             showYear = true,
+                            size = posterSize,
                             // No animateItem() (#257): the grid pages and jumps, and placement
                             // animations there only cost bookkeeping while a key is held.
                             modifier =
@@ -475,8 +482,8 @@ private fun LetterButton(
 
 /** The shape of a vertical [ItemCard] while its page loads, so rows don't jump when it's in. */
 @Composable
-private fun ItemCardSkeleton(modifier: Modifier = Modifier) {
-    Column(modifier = modifier.width(150.dp)) {
+private fun ItemCardSkeleton(size: PosterSize, modifier: Modifier = Modifier) {
+    Column(modifier = modifier.width(TvPosterSizes.cardWidth(Direction.VERTICAL, size))) {
         Box(
             modifier =
                 Modifier.fillMaxWidth()

@@ -11,6 +11,7 @@ import dev.jdtech.jellyfin.application.settings.port.InterfaceSettings
 import dev.jdtech.jellyfin.application.settings.port.SignedInUser
 import dev.jdtech.jellyfin.core.presentation.spoiler.SpoilerReveals
 import dev.jdtech.jellyfin.core.reachability.ServerReachability
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.domain.server.model.Server
 import dev.jdtech.jellyfin.domain.server.model.User
 import javax.inject.Inject
@@ -191,6 +192,7 @@ constructor(
                     profileLocked,
                     interfaceSettings.hideSpoilers,
                     interfaceSettings.sideBackdrop,
+                    interfaceSettings.posterSize,
                 ) { values ->
                     val flags = values[0] as SetupFlags
                     val dynamicColors = values[1] as Boolean
@@ -199,6 +201,7 @@ constructor(
                     val profileLocked = values[4] as Boolean
                     val hideSpoilers = values[5] as Boolean
                     val sideBackdrop = values[6] as Boolean
+                    val posterSize = values[7] as PosterSize
                     MainState(
                         isLoading = false,
                         isDynamicColors = dynamicColors,
@@ -210,6 +213,7 @@ constructor(
                         profileLocked = profileLocked,
                         hideSpoilers = hideSpoilers,
                         sideBackdrop = sideBackdrop,
+                        posterSize = posterSize,
                     )
                 }
                 .collect { mainState -> _state.emit(mainState) }
@@ -237,6 +241,8 @@ data class MainState(
     val hideSpoilers: Boolean = false,
     /** CE (#622): item pages show the backdrop at 16:9 beside the text in landscape. */
     val sideBackdrop: Boolean = false,
+    /** CE (#1240): how large the posters on Home and in the library grids are. */
+    val posterSize: PosterSize = PosterSize.MEDIUM,
 )
 
 /**

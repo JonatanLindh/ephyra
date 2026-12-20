@@ -75,6 +75,7 @@ import dev.jdtech.jellyfin.core.presentation.dummy.dummyHomeSuggestions
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyHomeView
 import dev.jdtech.jellyfin.core.presentation.ephyra.EphyraMotion
 import dev.jdtech.jellyfin.core.presentation.ephyra.backdropCrossfadeMillis
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.core.presentation.rows.animateRowItem
 import dev.jdtech.jellyfin.core.presentation.rows.rememberLazyListStateAtStart
 import dev.jdtech.jellyfin.core.presentation.session.LocalServerSession
@@ -83,6 +84,7 @@ import dev.jdtech.jellyfin.core.presentation.spoiler.spoilerFreeName
 import dev.jdtech.jellyfin.core.presentation.spoiler.spoilerFreeOverview
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.film.R as FilmR
@@ -251,6 +253,8 @@ internal fun HomeScreenLayout(
         with(LocalDensity.current) { (ROW_TITLE_HEIGHT + MaterialTheme.spacings.small).toPx() }
     val rowAtTop = remember(titleSpacePx) { rowAtTopSpec(titleSpacePx) }
     val images = rememberHeroImages(seasonBackdropUrl)
+    // CE (#1240)
+    val posterSize = LocalPosterSize.current
 
     // Loads the backdrops and logos around the focused card, once focus rests for a moment, so
     // moving one card along shows the hero straight from the memory cache (#155).
@@ -310,6 +314,7 @@ internal fun HomeScreenLayout(
                                     focusPosition = focusPosition,
                                     hero = hero,
                                     rowStates = rowStates,
+                                    posterSize = posterSize,
                                     onAction = onAction,
                                     modifier = animateRowItem(),
                                 )
@@ -352,6 +357,7 @@ private fun HomeRowContent(
     focusPosition: FocusPosition,
     hero: HeroFocus,
     rowStates: MutableMap<ItemId, LazyListState>,
+    posterSize: PosterSize,
     onAction: (HomeAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -428,6 +434,7 @@ private fun HomeRowContent(
                     showSeriesName = row.direction == Direction.VERTICAL,
                     // #423: a row of posters with two title lines runs into the bottom safe area.
                     titleMaxLines = 1,
+                    size = posterSize,
                     onClick = { onAction(HomeAction.OnItemClick(it)) },
                     // #688: cards fade in where they land and slide over, like on the phone (#640).
                     modifier =

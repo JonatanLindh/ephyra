@@ -23,6 +23,7 @@ import dev.jdtech.jellyfin.ce.watchnext.WatchNextSync
 import dev.jdtech.jellyfin.core.presentation.database.DatabaseStartupError
 import dev.jdtech.jellyfin.core.presentation.localnetwork.LocalLocalNetworkBlock
 import dev.jdtech.jellyfin.core.presentation.localnetwork.LocalNetworkBlock
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.core.presentation.session.LocalServerSession
 import dev.jdtech.jellyfin.core.presentation.spoiler.LocalSpoilers
 import dev.jdtech.jellyfin.core.presentation.spoiler.Spoilers
@@ -98,6 +99,7 @@ class MainActivity : ComponentActivity() {
                     CompositionLocalProvider(
                         LocalLocalNetworkBlock provides block,
                         LocalSpoilers provides Spoilers(state.hideSpoilers),
+                        LocalPosterSize provides state.posterSize,
                         LocalServerSession provides serverSession.get(),
                     ) {
                         NavigationRoot(

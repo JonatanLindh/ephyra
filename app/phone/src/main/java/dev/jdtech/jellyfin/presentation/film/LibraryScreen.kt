@@ -53,8 +53,10 @@ import androidx.paging.compose.itemKey
 import dev.jdtech.jellyfin.application.catalog.service.StoredLibraries
 import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovies
+import dev.jdtech.jellyfin.core.presentation.posters.LocalPosterSize
 import dev.jdtech.jellyfin.domain.catalog.model.CollectionType
 import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.film.presentation.library.LibraryAction
 import dev.jdtech.jellyfin.film.presentation.library.LibraryState
@@ -133,6 +135,8 @@ internal fun LibraryScreenLayout(
     var showSortByDialog by remember { mutableStateOf(false) }
 
     val gridState = rememberLazyGridState()
+    // CE (#1240)
+    val posterSize = LocalPosterSize.current
 
     // CE (#775): not over a failed first load, which has nothing to show.
     val showDownloadsOnly =
@@ -203,7 +207,7 @@ internal fun LibraryScreenLayout(
                 LazyVerticalGrid(
                     columns =
                         GridCellsAdaptiveWithMinColumns(
-                            minSize = Layout.gridMinCell(currentWidthClass()),
+                            minSize = Layout.gridMinCell(currentWidthClass(), posterSize),
                             minColumns = 2,
                         ),
                     modifier = Modifier.fillMaxSize(),
@@ -217,12 +221,13 @@ internal fun LibraryScreenLayout(
                         if (item == null) {
                             // CE (#672): not loaded yet, for example right after a jump. A cell
                             // with no height would make the grid compose and load far ahead.
-                            ItemCardSkeleton()
+                            ItemCardSkeleton(size = posterSize)
                         } else {
                             // No animateItem() (#257, #672): the grid pages and jumps.
                             ItemCard(
                                 item = item,
                                 direction = Direction.VERTICAL,
+                                size = posterSize,
                                 onClick = { onAction(LibraryAction.OnItemClick(item)) },
                             )
                         }
@@ -274,8 +279,8 @@ internal fun LibraryScreenLayout(
 
 /** CE (#672): the shape of a vertical [ItemCard] while its page loads. */
 @Composable
-private fun ItemCardSkeleton(modifier: Modifier = Modifier) {
-    Column(modifier = modifier.width(Layout.cardVertical(currentWidthClass()))) {
+private fun ItemCardSkeleton(size: PosterSize, modifier: Modifier = Modifier) {
+    Column(modifier = modifier.width(Layout.cardVertical(currentWidthClass(), size))) {
         Box(
             modifier =
                 Modifier.fillMaxWidth()

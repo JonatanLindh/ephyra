@@ -20,6 +20,7 @@ import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import dev.jdtech.jellyfin.ce.ui.TvPosterSizes
 import dev.jdtech.jellyfin.ce.ui.focus.EphyraFocusScale
 import dev.jdtech.jellyfin.ce.ui.focus.ephyraFocusedBorder
 import dev.jdtech.jellyfin.ce.ui.focus.ephyraFocusedGlow
@@ -30,6 +31,7 @@ import dev.jdtech.jellyfin.core.presentation.spoiler.LocalSpoilers
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.Movie
+import dev.jdtech.jellyfin.domain.catalog.model.PosterSize
 import dev.jdtech.jellyfin.domain.catalog.model.Season
 import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
@@ -48,16 +50,14 @@ fun ItemCard(
     titleMaxLines: Int = 2,
     // CE (#608): see posterSources.
     preferThumb: Boolean = false,
+    // CE (#1240): Small makes the card and its text smaller.
+    size: PosterSize = PosterSize.MEDIUM,
 ) {
-    val width =
-        when (direction) {
-            Direction.HORIZONTAL -> 260
-            Direction.VERTICAL -> 150
-        }
+    val width = TvPosterSizes.cardWidth(direction, size)
     // CE (#618): holding OK on a hidden episode reveals it.
     val spoilers = LocalSpoilers.current
     val hidden = spoilers.hides(item)
-    Column(modifier = modifier.width(width.dp).focusGroup()) {
+    Column(modifier = modifier.width(width).focusGroup()) {
         Surface(
             onClick = { onClick(item) },
             onLongClick = if (hidden) ({ spoilers.reveal(item) }) else null,
@@ -89,7 +89,7 @@ fun ItemCard(
                         Box(
                             modifier =
                                 Modifier.height(4.dp)
-                                    .width(progress.times(width - 16).dp)
+                                    .width((width - 16.dp) * progress)
                                     .clip(MaterialTheme.shapes.extraSmall)
                                     .background(MaterialTheme.colorScheme.primary),
                         )
@@ -129,14 +129,18 @@ fun ItemCard(
             }
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
+            style =
+                if (size == PosterSize.SMALL) MaterialTheme.typography.titleSmall
+                else MaterialTheme.typography.titleMedium,
             maxLines = if (direction == Direction.HORIZONTAL) 1 else titleMaxLines,
             overflow = TextOverflow.Ellipsis,
         )
         if (subtitle != null) {
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
+                style =
+                    if (size == PosterSize.SMALL) MaterialTheme.typography.bodySmall
+                    else MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
