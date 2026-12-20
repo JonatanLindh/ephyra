@@ -542,15 +542,17 @@ constructor(
 
         // The player prefixes the id it was given with its source's index ("1:<uri>").
         val formatId = format.id
-        // CE (#853): a file from the device is read from its copy.
-        val files = item.externalSubtitles + deviceSubtitles.of(item.itemId).asExternalSubtitles()
+        val files = item.externalSubtitles
+        // CE (#853): a file from the device is read from its copy, found by its place in the list.
         val extSub =
-            files.firstOrNull {
-                val uri = it.uri.toString()
-                formatId == uri || formatId?.substringAfter(':') == uri
-            }
+            deviceSubtitles.fileOfTrack(trackIndex)?.let { listOf(it).asExternalSubtitles()[0] }
                 ?: files.firstOrNull {
-                    it.language.equals(format.language, ignoreCase = true) &&
+                    val uri = it.uri.toString()
+                    formatId == uri || formatId?.substringAfter(':') == uri
+                }
+                ?: files.firstOrNull {
+                    // mpv gives no language where the item has "".
+                    it.language.ifBlank { null }.equals(format.language?.ifBlank { null }, true) &&
                         it.title.equals(format.label, ignoreCase = true)
                 }
         // An embedded track has no file to read: its cues are the ones onCues sees.
@@ -742,7 +744,6 @@ constructor(
     ) {
         playbackLog.startItem(listOf("Item: $itemKind ${itemId.asString()}"))
         player.addListener(this)
-        deviceSubtitles.keepOnly(itemId)
 
         viewModelScope.launch {
             var failure: Exception? = null
@@ -1987,8 +1988,11 @@ constructor(
         trackPreferences.tracksReplaced()
         // CE (#853): ExoPlayer reports the transition from inside setMediaItems.
         reloadingSameStreams = sameStreams
-        player.setMediaItems(rebuilt.map { it.toMediaItem() }, currentIndex, position)
-        reloadingSameStreams = false
+        try {
+            player.setMediaItems(rebuilt.map { it.toMediaItem() }, currentIndex, position)
+        } finally {
+            reloadingSameStreams = false
+        }
         // CE (#870): the playing item's new stream owes a start. ExoPlayer reports the new playlist
         // as a transition to the same item, and onMediaItemTransition sees to it; mpv reports none.
         if (!sameStreams && !enginePlayer.transitionsOnReplacedPlaylist) {

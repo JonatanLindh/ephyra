@@ -5,6 +5,10 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
+import java.nio.charset.Charset
+import java.nio.charset.CodingErrorAction
 import java.security.MessageDigest
 
 /** CE (#853): the largest subtitle file the player loads from the device, as for the sync cues. */
@@ -92,22 +96,29 @@ class DeviceSubtitleImport(
                 // No access (SecurityException), or a URI the provider does not take.
                 null
             } ?: return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.UNREADABLE)
-        // A file in another encoding (an old SRT in Windows-1252) still has ASCII timings, which
-        // is all the check needs: the engines decode the text themselves.
-        val text = bytes.decodeToString().removePrefix("\uFEFF")
+        val text = decodeSubtitleText(bytes)
         val format =
             DeviceSubtitleFormat.detect(displayName, text)
                 ?: return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.NOT_SUBTITLE)
         if (AutoSyncSubtitleCueParser.parse(text, "subtitle.${format.extension}").isEmpty()) {
             return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.NOT_SUBTITLE)
         }
+        // The hash of the file as it is: the same file is the same copy, whatever its encoding.
         val hash = shortHash(bytes)
         val file = File(root, cacheFileName(hash, format))
-        try {
-            root.mkdirs()
-            file.writeBytes(bytes)
-        } catch (_: IOException) {
-            return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.UNREADABLE)
+        // A copy that is there is this content already. A new one is written next to it first, so
+        // a copy that is there is always whole.
+        if (!file.exists()) {
+            val partial = File(root, "${file.name}.partial")
+            try {
+                root.mkdirs()
+                // As UTF-8 without a BOM: ExoPlayer's SubRip and SSA parsers read UTF-8.
+                partial.writeText(text, Charsets.UTF_8)
+                if (!partial.renameTo(file)) throw IOException("Could not rename $partial")
+            } catch (_: IOException) {
+                partial.delete()
+                return DeviceSubtitleCopy.Failed(DeviceSubtitleFailure.UNREADABLE)
+            }
         }
         return DeviceSubtitleCopy.Copied(
             DeviceSubtitle(displayName, file.absolutePath, hash, format),
@@ -162,9 +173,9 @@ class DeviceSubtitleImport(
 }
 
 /**
- * CE (#853): the subtitle files loaded from the device, per item. They stay with their item while
- * the player lives, so Previous back to it still finds its files; a new playback keeps only the
- * files of the item it starts with, and the caller deletes the copies of the rest.
+ * CE (#853): the subtitle files loaded from the device, per item. They are kept with their item
+ * until the player closes, also through a new playback in the same player, so Previous back to it
+ * still finds its files. The caller deletes the copies when the player closes.
  *
  * Not thread-safe: the player uses it on the main thread.
  */
@@ -192,12 +203,30 @@ class DeviceSubtitleList {
 
     /** The files of [itemId], in the order they were added. */
     fun of(itemId: ItemId): List<DeviceSubtitle> = files[itemId].orEmpty()
+}
 
-    /** Keeps only the files of [itemId] (none for null) and returns the others, to delete. */
-    fun keepOnly(itemId: ItemId?): List<DeviceSubtitle> {
-        val dropped = files.filterKeys { it != itemId }
-        dropped.keys.forEach { files.remove(it) }
-        return dropped.values.flatten()
+/**
+ * CE (#853): the text of a subtitle file: by its byte order mark (UTF-8, UTF-16 LE or BE), else
+ * UTF-8 when the bytes are valid UTF-8, else Windows-1252 (an old SRT from Western Europe). Without
+ * the mark.
+ */
+fun decodeSubtitleText(bytes: ByteArray): String {
+    fun startsWith(vararg mark: Int) =
+        bytes.size >= mark.size && mark.indices.all { bytes[it] == mark[it].toByte() }
+    return when {
+        startsWith(0xEF, 0xBB, 0xBF) -> String(bytes, 3, bytes.size - 3, Charsets.UTF_8)
+        startsWith(0xFF, 0xFE) -> String(bytes, 2, bytes.size - 2, Charsets.UTF_16LE)
+        startsWith(0xFE, 0xFF) -> String(bytes, 2, bytes.size - 2, Charsets.UTF_16BE)
+        else ->
+            try {
+                Charsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(bytes))
+                    .toString()
+            } catch (_: CharacterCodingException) {
+                String(bytes, Charset.forName("windows-1252"))
+            }
     }
 }
 

@@ -43,7 +43,11 @@ class AndroidDeviceSubtitleFiles(
     override suspend fun copy(uri: String): DeviceSubtitleCopy =
         withContext(io) {
             val documentUri = uri.toUri()
-            val name = displayName(uri) ?: documentUri.lastPathSegment ?: "subtitle"
+            // A document id names its folder too ("primary:Download/x.srt"): only "x.srt".
+            val name =
+                displayName(uri)
+                    ?: documentUri.lastPathSegment?.substringAfterLast('/')?.ifBlank { null }
+                    ?: "subtitle"
             import.import(name) {
                 application.contentResolver.openInputStream(documentUri)
                     ?: throw FileNotFoundException("No stream for $uri")

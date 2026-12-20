@@ -118,17 +118,47 @@ class DeviceSubtitlesTest {
     }
 
     @Test
-    fun `an SRT in another encoding than UTF-8 still passes`() {
-        val latin1 = "1\r\n00:00:01,000 --> 00:00:02,000\r\nCaf\u00e9 cr\u00e8me\r\n"
-        val result =
-            import.import("old.srt") {
-                ByteArrayInputStream(latin1.toByteArray(Charsets.ISO_8859_1))
-            }
-        val subtitle = assertIs<DeviceSubtitleCopy.Copied>(result).subtitle
-        // The bytes are kept as they are: the engines decode the text.
-        assertTrue(
-            File(subtitle.path).readBytes().contentEquals(latin1.toByteArray(Charsets.ISO_8859_1)),
-        )
+    fun `a Windows-1252 SRT is copied as UTF-8`() {
+        val text = "1\r\n00:00:01,000 --> 00:00:02,000\r\nCaf\u00e9 cr\u00e8me \u20ac5\r\n"
+        val bytes = text.toByteArray(charset("windows-1252"))
+        val subtitle =
+            assertIs<DeviceSubtitleCopy.Copied>(
+                    import.import("old.srt") { ByteArrayInputStream(bytes) },
+                )
+                .subtitle
+
+        assertEquals(text, File(subtitle.path).readText(Charsets.UTF_8))
+        // The hash is the original file's.
+        assertEquals(DeviceSubtitleImport.shortHash(bytes), subtitle.hash)
+    }
+
+    @Test
+    fun `a UTF-16 SRT with a byte order mark is copied as UTF-8 without it`() {
+        val text = "1\n00:00:01,000 --> 00:00:02,000\nCaf\u00e9\n"
+        val le = byteArrayOf(0xFF.toByte(), 0xFE.toByte()) + text.toByteArray(Charsets.UTF_16LE)
+        val subtitle =
+            assertIs<DeviceSubtitleCopy.Copied>(
+                    import.import("utf16.srt") { ByteArrayInputStream(le) },
+                )
+                .subtitle
+
+        val copy = File(subtitle.path).readBytes()
+        assertTrue(copy.contentEquals(text.toByteArray(Charsets.UTF_8)), "UTF-8, no mark")
+        val be = byteArrayOf(0xFE.toByte(), 0xFF.toByte()) + text.toByteArray(Charsets.UTF_16BE)
+        assertEquals(text, decodeSubtitleText(be))
+        val utf8Bom = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + text.toByteArray()
+        assertEquals(text, decodeSubtitleText(utf8Bom))
+    }
+
+    @Test
+    fun `a copy that is there is not written again`() {
+        val subtitle = copied("a.srt", SRT)
+        val file = File(subtitle.path)
+        file.setLastModified(1_000L)
+
+        assertEquals(subtitle.path, copied("a again.srt", SRT).path)
+        assertEquals(1_000L, file.lastModified())
+        assertTrue(root.listFiles()!!.none { it.name.endsWith(".partial") })
     }
 
     @Test
@@ -160,18 +190,14 @@ class DeviceSubtitlesTest {
     }
 
     @Test
-    fun `a new playback keeps only its item's files and returns the rest, to delete`() {
+    fun `an item keeps its files while another item plays`() {
         val list = DeviceSubtitleList()
         val subtitle = copied("a.srt", SRT)
         list.add(MOVIE, subtitle)
+        // The same content on another item is the same copy, and a track of that item too.
+        assertEquals(DeviceSubtitleList.Added.New, list.add(EPISODE, copied("b.srt", SRT)))
 
-        // The same item again (a reload) keeps them.
-        assertEquals(emptyList(), list.keepOnly(MOVIE))
         assertEquals(listOf(subtitle), list.of(MOVIE))
-
-        assertEquals(listOf(subtitle), list.keepOnly(EPISODE))
-        assertEquals(emptyList(), list.of(MOVIE))
-        assertEquals(emptyList(), list.keepOnly(null))
     }
 
     @Test

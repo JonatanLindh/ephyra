@@ -147,14 +147,26 @@ class PlayerActivity : BasePlayerActivity() {
      */
     private val deviceSubtitlePicker =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            pickingDeviceSubtitle = false
+            updatePipParams()
             uri?.let { viewModel.loadDeviceSubtitle(it.toString()) }
         }
 
+    /**
+     * CE (#853): the file picker is open. Leaving for it is no reason to go to picture-in-picture:
+     * no PiP from [onUserLeaveHint], and auto-enter is off in the PiP params meanwhile.
+     */
+    private var pickingDeviceSubtitle = false
+
     /** CE (#853): opens the file picker for a subtitle file from the device. */
     fun pickDeviceSubtitle() {
+        pickingDeviceSubtitle = true
+        updatePipParams()
         try {
             deviceSubtitlePicker.launch(arrayOf("*/*"))
         } catch (e: ActivityNotFoundException) {
+            pickingDeviceSubtitle = false
+            updatePipParams()
             Timber.w(e, "No app to pick a subtitle file with")
             showDeviceSubtitleFailure(DeviceSubtitleFailure.UNREADABLE)
         }
@@ -1660,7 +1672,8 @@ class PlayerActivity : BasePlayerActivity() {
             Build.VERSION.SDK_INT < Build.VERSION_CODES.S &&
                 appPreferences.getValue(appPreferences.playerPipGesture) &&
                 viewModel.player.isPlaying &&
-                !isControlsLocked
+                !isControlsLocked &&
+                !pickingDeviceSubtitle
         ) {
             pictureInPicture()
         }
@@ -1750,7 +1763,8 @@ class PlayerActivity : BasePlayerActivity() {
     ) {
         if (!isPipSupported) return
         val gestureEnabled = appPreferences.getValue(appPreferences.playerPipGesture)
-        val autoEnter = pipAutoEnterEnabled(gestureEnabled, isPlaying)
+        // CE (#853): not while the subtitle file picker is open.
+        val autoEnter = pipAutoEnterEnabled(gestureEnabled, isPlaying) && !pickingDeviceSubtitle
         if (!pipParamsNeedUpdate(pipAutoEnterSet, autoEnter, playStateChanged && gestureEnabled)) {
             return
         }

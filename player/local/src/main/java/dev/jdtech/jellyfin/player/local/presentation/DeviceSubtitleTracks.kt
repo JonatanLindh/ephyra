@@ -38,6 +38,9 @@ internal class DeviceSubtitleTracks(
 ) {
     private val list = DeviceSubtitleList()
 
+    /** Every copy this player made, deleted when it closes ([close]). */
+    private val copies = LinkedHashSet<DeviceSubtitle>()
+
     /** The device file that is the subtitle of each item, until the user picks another track. */
     private val chosen = HashMap<ItemId, DeviceSubtitle>()
 
@@ -55,14 +58,18 @@ internal class DeviceSubtitleTracks(
         scope.launch {
             when (val copy = files.copy(uri)) {
                 is DeviceSubtitleCopy.Failed -> failed(copy.reason)
-                is DeviceSubtitleCopy.Copied -> add(itemId, copy.subtitle)
+                is DeviceSubtitleCopy.Copied -> {
+                    copies += copy.subtitle
+                    add(itemId, copy.subtitle)
+                }
             }
         }
     }
 
     private fun add(itemId: ItemId, subtitle: DeviceSubtitle) {
-        // The player moved on while the file was read.
-        if (currentItemId() != itemId) return files.delete(listOf(subtitle))
+        // The player moved on while the file was read. The copy goes when the player closes: a
+        // copy is named after its content, so another item may use the same one.
+        if (currentItemId() != itemId) return
         when (val added = list.add(itemId, subtitle)) {
             DeviceSubtitleList.Added.New -> {
                 chosen[itemId] = subtitle
@@ -71,21 +78,29 @@ internal class DeviceSubtitleTracks(
             }
             // The same content again: its track is there, so it is only selected.
             is DeviceSubtitleList.Added.Duplicate -> {
-                if (added.existing.path != subtitle.path) files.delete(listOf(subtitle))
                 chosen[itemId] = added.existing
                 onTracks()
             }
         }
     }
 
-    /** A new playback starts with [itemId]: the files of the others are dropped and deleted. */
-    fun keepOnly(itemId: ItemId?) {
-        chosen.keys.retainAll { it == itemId }
-        files.delete(list.keepOnly(itemId))
+    /**
+     * The player closes: its copies are deleted. Until then every item keeps its files, also
+     * through a new playback in the same player.
+     */
+    fun close() {
+        files.delete(copies.toList())
+        copies.clear()
     }
 
-    /** The player closes. */
-    fun close() = keepOnly(null)
+    /**
+     * The device file that the text track at [index] of the track list is, as a subtitle file of
+     * the item, or null for a track of the item itself.
+     */
+    fun fileOfTrack(index: Int): DeviceSubtitle? {
+        val itemId = currentItemId() ?: return null
+        return positionOfTrack(itemId, index)?.let { list.of(itemId)[it] }
+    }
 
     /**
      * The tracks changed, and the item's track choice is applied: selects the item's device file
