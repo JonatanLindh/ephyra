@@ -103,7 +103,16 @@ class AddressFallback(
 
         val chosen = firstAnswering(candidates, saved.server) ?: return false
         // Not when another server, or another address picked by hand, came in the meantime.
-        if (!selection.selectAddress(chosen.id, from = inUse)) return false
+        val moved =
+            try {
+                selection.selectAddress(chosen.id, from = inUse)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // The address was removed while it was asked, for one.
+                false
+            }
+        if (!moved) return false
         log.debug("Address of ${serverId.value}: ${inUse.baseUrl} -> ${chosen.address}")
         return true
     }

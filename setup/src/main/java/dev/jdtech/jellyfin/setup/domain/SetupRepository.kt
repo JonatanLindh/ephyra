@@ -96,5 +96,6 @@ interface SetupRepository {
     /** The address the app uses for [serverId]. */
     suspend fun getCurrentAddress(serverId: ServerId): ServerAddress?
 
-    suspend fun deleteAddress(addressId: ServerAddressId)
+    /** False, and nothing removed, when [addressId] is the address its server uses. */
+    suspend fun deleteAddress(addressId: ServerAddressId): Boolean
 }

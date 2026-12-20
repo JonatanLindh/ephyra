@@ -489,7 +489,15 @@ class SetupRepositoryImpl(
         return serverAddresses.currentAddress(serverId)
     }
 
-    override suspend fun deleteAddress(addressId: ServerAddressId) {
-        serverAddresses.deleteAddress(addressId)
-    }
+    override suspend fun deleteAddress(addressId: ServerAddressId): Boolean =
+        // CE (#1167): checked and removed under the selection lock, so an automatic move cannot
+        // make the address current between the check and the removal.
+        addressSelection.withLock {
+            val serverId = serverAddresses.address(addressId).serverId
+            if (storedServers.server(serverId)?.currentServerAddressId == addressId) {
+                return@withLock false
+            }
+            serverAddresses.deleteAddress(addressId)
+            true
+        }
 }

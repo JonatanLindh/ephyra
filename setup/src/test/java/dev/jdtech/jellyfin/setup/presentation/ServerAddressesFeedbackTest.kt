@@ -75,6 +75,7 @@ class ServerAddressesFeedbackTest {
             args ->
             when (method.kotlinName) {
                 "currentAddress" -> inUse
+                "address" -> addresses.single { it.id == args[0].asServerAddressId() }
                 // CE (#770): for its type, which picks the connector.
                 "server" -> Server(serverId.toServerId(), "Ephyra Test", inUse.id, null)
                 "deleteAddress" -> {

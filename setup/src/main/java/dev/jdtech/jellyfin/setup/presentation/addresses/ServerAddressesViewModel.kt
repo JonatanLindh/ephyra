@@ -112,13 +112,14 @@ constructor(
         viewModelScope.launch(Dispatchers.IO) {
             addressWork.withLock {
                 _state.emit(_state.value.copy(error = null))
-                val currentAddress = repository.getCurrentAddress(currentServerId)
-                if (addressId == currentAddress?.id) {
-                    // CE (#390): say why instead of dropping the removal without a word.
+                if (!repository.deleteAddress(addressId)) {
+                    // CE (#390): say why instead of dropping the removal without a word. The
+                    // repository checks it under its own lock (#1167): the automatic switch may
+                    // have made this address current since the list was read.
+                    reload(currentServerId)
                     setError(SetupR.string.ce_server_address_in_use)
                     return@withLock
                 }
-                repository.deleteAddress(addressId)
                 reload(currentServerId)
             }
         }
