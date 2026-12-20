@@ -282,7 +282,8 @@ constructor(
     /**
      * Marks the season played or unplayed and updates the season in place (#252) instead of loading
      * the page again. Only the episodes are fetched again: the server marks them too, so their
-     * state has to come from the repository.
+     * state has to come from the repository. CE (#660): that read is newer than the server's echo
+     * of the mark, so the page is fresh after it and the echo costs no load on return.
      */
     private fun setPlayed(played: Boolean) {
         viewModelScope.launch {
@@ -316,6 +317,7 @@ constructor(
                             episodeDownloadProgressOf(episodes, downloadQueue.queueEntries.value),
                     )
                 }
+                reloadPolicy.refreshedHere()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

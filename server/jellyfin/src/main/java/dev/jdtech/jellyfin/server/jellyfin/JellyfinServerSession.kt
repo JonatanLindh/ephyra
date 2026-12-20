@@ -10,12 +10,14 @@ import dev.jdtech.jellyfin.domain.server.port.ServerSession
 import dev.jdtech.jellyfin.domain.server.port.UserImage
 import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 import dev.jdtech.jellyfin.domain.userdata.port.UserDataPush
+import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
@@ -91,16 +93,7 @@ class JellyfinServerSession(private val api: JellyfinApi) : ServerSession {
      */
     override fun keepAlive(): Flow<Nothing> = flow {
         coroutineScope {
-            // UNDISPATCHED: the value of now is taken before the socket connects, so every later
-            // change reconnects it. Only the address and the token make a socket; a change of user
-            // alone keeps it.
-            launch(start = CoroutineStart.UNDISPATCHED) {
-                api.activeServer.flow
-                    .map { it.baseUrl to it.accessToken }
-                    .distinctUntilChanged()
-                    .drop(1)
-                    .collect { api.socketMoved() }
-            }
+            watchSocketAddress()
             api.api.webSocket.subscribe<PlaystateMessage>().collect { message ->
                 Timber.d("Ignoring play state command %s", message)
             }
@@ -110,19 +103,54 @@ class JellyfinServerSession(private val api: JellyfinApi) : ServerSession {
     /**
      * CE (#660): a subscription of its own, next to [keepAlive]'s: it keeps the socket open while
      * collected, and its end or failure does not touch the other one. A message the SDK cannot read
-     * never gets here (#1011); one that cannot be mapped is logged and skipped.
+     * never gets here (#1011); one that cannot be mapped is logged and skipped. It watches the
+     * address and the token as [keepAlive] does, so a switch reconnects the socket also when it is
+     * the only subscription left.
      */
-    override fun userDataChanges(): Flow<UserDataPush> =
-        api.api.webSocket.subscribe<UserDataChangedMessage>().mapNotNull { message ->
-            try {
-                message.data?.toUserDataPush()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Timber.w(e, "Skipping a user data message that could not be read")
-                null
-            }
+    override fun userDataChanges(): Flow<UserDataPush> = flow {
+        coroutineScope {
+            watchSocketAddress()
+            emitAll(
+                api.api.webSocket.subscribe<UserDataChangedMessage>().mapNotNull { message ->
+                    try {
+                        message.data?.toUserDataPush()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Timber.w(e, "Skipping a user data message that could not be read")
+                        null
+                    }
+                },
+            )
         }
+    }
+
+    /**
+     * CE (#660): the address and the token the socket was last told about, shared by every
+     * subscription's watcher. Null until the first watcher has seen one.
+     */
+    private val socketTold = AtomicReference<Pair<String?, String?>?>(null)
+
+    /**
+     * Reconnects the socket when the address or the token on the holder changes. Every subscription
+     * runs this while it is collected, so the socket follows a switch as long as anything keeps it
+     * open. CE (#660): when two watch, only the one that swaps the old value out of [socketTold]
+     * tells the socket, so a change reconnects it once. The first value ever moves nothing.
+     *
+     * UNDISPATCHED: the value of now is taken before the socket connects, so every later change
+     * reconnects it. Only the address and the token make a socket; a change of user alone keeps it.
+     */
+    private fun CoroutineScope.watchSocketAddress() {
+        launch(start = CoroutineStart.UNDISPATCHED) {
+            api.activeServer.flow
+                .map { it.baseUrl to it.accessToken }
+                .distinctUntilChanged()
+                .collect { now ->
+                    val before = socketTold.getAndSet(now)
+                    if (before != null && before != now) api.socketMoved()
+                }
+        }
+    }
 
     /** The server hands the picture out without authentication. */
     override fun userImageUrl(userId: UserId, tag: String): String? {

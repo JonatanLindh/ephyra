@@ -2,8 +2,9 @@ package dev.jdtech.jellyfin.application.catalog.service
 
 /**
  * When a screen that comes back into view (ON_RESUME) loads again (#251): only when it never
- * loaded, something changed since ([DataChangeEvents.version]) or the data is older than
- * [maxAgeMs]. A plain back navigation therefore costs no request.
+ * loaded, something changed since ([DataChangeEvents.version]), the screen marked itself stale
+ * ([invalidate]) or the data is older than [maxAgeMs]. A plain back navigation therefore costs no
+ * request.
  *
  * With stopEventFollows, a resume while the player's stop is still to be reported is left alone:
  * the stop event reloads, and doing both would load twice.
@@ -16,10 +17,23 @@ class ReloadPolicy(
     private var loadedAt: Long? = null
     private var loadedVersion = -1L
 
-    /** Call when a load starts; hand the result to [complete] when it succeeds. */
-    fun begin(): Long = events.version.value
+    // CE (#660): counts the calls to invalidate. A load remembers the count at begin, so an
+    // invalidate that comes while it runs is not undone by its complete.
+    private var invalidations = 0L
+    private var invalidationsAtBegin = 0L
 
+    /** Call when a load starts; hand the result to [complete] when it succeeds. */
+    fun begin(): Long {
+        invalidationsAtBegin = invalidations
+        return events.version.value
+    }
+
+    /**
+     * The load that [begin] returned [token] for succeeded. When [invalidate] was called after that
+     * begin, the page stays stale: the load may have read the data before the change.
+     */
     fun complete(token: Long) {
+        if (invalidations != invalidationsAtBegin) return
         loadedAt = clock()
         loadedVersion = token
     }
@@ -30,7 +44,20 @@ class ReloadPolicy(
         if (loadedAt != null) loadedVersion = events.version.value
     }
 
+    /**
+     * CE (#660): the screen has just read again what a push could have made stale, after a change
+     * it made itself. The page is fresh at the current version and time, and an invalidate before
+     * this no longer counts.
+     */
+    fun refreshedHere() {
+        invalidationsAtBegin = invalidations
+        loadedAt = clock()
+        loadedVersion = events.version.value
+    }
+
+    /** The page is out of date: the next resume loads, also when a load is running now. */
     fun invalidate() {
+        invalidations++
         loadedAt = null
     }
 

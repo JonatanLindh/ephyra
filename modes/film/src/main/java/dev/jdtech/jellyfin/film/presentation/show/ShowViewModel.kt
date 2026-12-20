@@ -147,9 +147,11 @@ internal constructor(
 
     /**
      * CE (#660): copies the pushed values into the show, its season cards and the Next Up episode,
-     * in place. When one of them changed, the page is marked stale: which episode is next cannot be
-     * told from the push, so the page loads again when it comes back into view. A push for other
-     * items, or with the values the page already shows, changes nothing.
+     * in place. When a season card or Next Up changed, the page is marked stale: which episode is
+     * next cannot be told from the push, so the page loads again when it comes back into view. The
+     * show alone does not: Next Up depends on the episodes, and the season cards and Next Up stand
+     * for them. The echo of Ephyra's own mark names the show too. A push for other items, or with
+     * the values the page already shows, changes nothing.
      */
     private fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
         pushes.keep(items)
@@ -158,7 +160,7 @@ internal constructor(
         val seasons = state.seasons.withPushed(items)
         val nextUp = state.nextUp?.let { it.withPushed(items[it.id]) }
         if (show === state.show && seasons === state.seasons && nextUp === state.nextUp) return
-        reloadPolicy.invalidate()
+        if (seasons !== state.seasons || nextUp !== state.nextUp) reloadPolicy.invalidate()
         _state.value = state.copy(show = show, seasons = seasons, nextUp = nextUp)
     }
 
@@ -253,11 +255,18 @@ internal constructor(
                     val sections = detailSettings.sections
                     // CE (#660): the pushes that came while it loaded are newer than these reads.
                     val pushed = pushes.since(load)
+                    val shownNextUp = nextUp?.let { it.withPushed(pushed[it.id]) }
+                    val shownSeasons = seasons.withPushed(pushed)
+                    // When they changed what this load read, Next Up may be out of date: the page
+                    // stays stale after this load.
+                    if (shownNextUp !== nextUp || shownSeasons !== seasons) {
+                        reloadPolicy.invalidate()
+                    }
                     _state.emit(
                         _state.value.copy(
                             show = show.shownIn(sections).withPushed(pushed[showId]),
-                            nextUp = nextUp?.let { it.withPushed(pushed[it.id]) },
-                            seasons = seasons.withPushed(pushed),
+                            nextUp = shownNextUp,
+                            seasons = shownSeasons,
                             actors = castAndCrew.actors,
                             director = castAndCrew.director.takeIf { displayCredits },
                             writers = castAndCrew.writers.takeIf { displayCredits }.orEmpty(),
@@ -497,7 +506,8 @@ internal constructor(
     /**
      * Marks the show played or unplayed and updates the page in place (#252) instead of loading it
      * again. Next up and the seasons (their played marks and unplayed counts) change with it, so
-     * only those two are fetched again, together.
+     * only those two are fetched again, together. CE (#660): that read is newer than the server's
+     * echo of the mark, so the page is fresh after it and the echo costs no load on return.
      */
     private fun setPlayed(played: Boolean) {
         viewModelScope.launch {
@@ -521,6 +531,7 @@ internal constructor(
                     val nextUp = nextUpAsync.await()
                     val seasons = seasonsAsync.await()
                     _state.update { state -> state.copy(nextUp = nextUp, seasons = seasons) }
+                    reloadPolicy.refreshedHere()
                 }
             } catch (e: CancellationException) {
                 throw e

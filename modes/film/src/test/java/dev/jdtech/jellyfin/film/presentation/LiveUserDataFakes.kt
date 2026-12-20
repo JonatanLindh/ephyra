@@ -37,7 +37,7 @@ internal class LiveCatalog : ItemCatalog {
     var episodes: List<Episode> = emptyList()
     var nextUp: List<Episode> = emptyList()
 
-    /** While set, getMovie, getEpisode and the server's getEpisodes wait for it. */
+    /** While set, getMovie, getEpisode, getNextUp and the server's getEpisodes wait for it. */
     var gate: CompletableDeferred<Unit>? = null
 
     val calls = mutableListOf<String>()
@@ -90,7 +90,7 @@ internal class LiveCatalog : ItemCatalog {
     }
 
     override suspend fun getNextUp(seriesId: ItemId?): List<Episode> {
-        calls += "getNextUp"
+        read("getNextUp")
         return nextUp
     }
 

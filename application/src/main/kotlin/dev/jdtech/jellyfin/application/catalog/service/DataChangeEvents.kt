@@ -68,9 +68,11 @@ class DataChangeEvents {
     val userDataPushed: SharedFlow<Map<ItemId, PushedUserData>> = _userDataPushed.asSharedFlow()
 
     /**
-     * CE (#660): publishes a push without waiting: the socket that delivers it is never held up. A
-     * slow page loses the oldest pushes instead, and its reload on return catches up. With no page
-     * listening, the push is dropped.
+     * CE (#660): publishes a push without waiting: the socket that delivers it is never held up.
+     * When more than [PUSH_BUFFER] pushes come before a page collects them, the oldest are dropped.
+     * The page does not reload for them: it shows them at its next load, on return once its data is
+     * older than [ReloadPolicy]'s age limit, or sooner when something else made it stale. With no
+     * page listening, the push is dropped.
      */
     fun onUserDataPushed(items: Map<ItemId, PushedUserData>) {
         if (items.isNotEmpty()) _userDataPushed.tryEmit(items)

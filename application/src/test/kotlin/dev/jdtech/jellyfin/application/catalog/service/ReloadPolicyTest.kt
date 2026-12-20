@@ -69,6 +69,52 @@ class ReloadPolicyTest {
     }
 
     @Test
+    fun `an invalidate during a load is still due after the load completes`() {
+        val token = policy.begin()
+        policy.invalidate()
+        policy.complete(token)
+        assertTrue(policy.shouldReload())
+    }
+
+    @Test
+    fun `a load that begins after an invalidate makes the page fresh`() {
+        loaded()
+        policy.invalidate()
+        loaded()
+        assertFalse(policy.shouldReload())
+    }
+
+    @Test
+    fun `refreshedHere clears an invalidate and marks the page fresh`() {
+        loaded()
+        policy.invalidate()
+        now += 5_000
+        policy.refreshedHere()
+        assertFalse(policy.shouldReload())
+    }
+
+    @Test
+    fun `refreshedHere takes the current version and time`() {
+        loaded()
+        events.onChanged()
+        now += 50_000
+        policy.refreshedHere()
+        assertFalse(policy.shouldReload())
+        // The age counts from the refresh, not from the load.
+        now += 30_000
+        assertFalse(policy.shouldReload())
+    }
+
+    @Test
+    fun `refreshedHere during a load lets that load complete`() {
+        val token = policy.begin()
+        policy.invalidate()
+        policy.refreshedHere()
+        policy.complete(token)
+        assertFalse(policy.shouldReload())
+    }
+
+    @Test
     fun `playback stop reloads once, through the stop event`() {
         val playback = PlaybackEvents(events)
         loaded()

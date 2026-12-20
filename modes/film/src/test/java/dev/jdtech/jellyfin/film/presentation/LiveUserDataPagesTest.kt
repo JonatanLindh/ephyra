@@ -12,7 +12,9 @@ import dev.jdtech.jellyfin.film.domain.VideoMetadataParser
 import dev.jdtech.jellyfin.film.presentation.episode.EpisodeAction
 import dev.jdtech.jellyfin.film.presentation.episode.EpisodeViewModel
 import dev.jdtech.jellyfin.film.presentation.movie.MovieViewModel
+import dev.jdtech.jellyfin.film.presentation.season.SeasonAction
 import dev.jdtech.jellyfin.film.presentation.season.SeasonViewModel
+import dev.jdtech.jellyfin.film.presentation.show.ShowAction
 import dev.jdtech.jellyfin.film.presentation.show.ShowViewModel
 import dev.jdtech.jellyfin.testing.fakeRole
 import dev.jdtech.jellyfin.testing.kotlinName
@@ -367,6 +369,154 @@ class LiveUserDataPagesTest {
             assertSame(state, viewModel.state.value)
             assertFalse(viewModel.shouldReload(liveShowId))
         }
+
+    // Ephyra's own marks: the server's echo comes about 1.5 s later and costs no load on return.
+
+    @Test
+    fun `an own mark on the season page and its echo before the re-read lands load nothing`() =
+        runTest(dispatcher) {
+            val viewModel = seasonViewModel()
+            viewModel.loadSeason(liveSeasonId, seriesId = liveShowId)
+            advanceUntilIdle()
+            val loads = catalog.count("getSeason")
+            val gate = CompletableDeferred<Unit>()
+            catalog.gate = gate
+            catalog.episodes = catalog.episodes.map { it.copy(played = true) }
+
+            viewModel.onAction(SeasonAction.MarkAsPlayed)
+            runCurrent()
+            // The re-read of the episodes is in flight when the echo comes.
+            push(seasonEcho())
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertTrue(viewModel.state.value.episodes.all { it.played })
+            assertFalse(viewModel.shouldReload(liveSeasonId))
+            assertEquals(loads, catalog.count("getSeason"))
+        }
+
+    @Test
+    fun `an own mark on the season page and its echo after the re-read load nothing`() =
+        runTest(dispatcher) {
+            val viewModel = seasonViewModel()
+            viewModel.loadSeason(liveSeasonId, seriesId = liveShowId)
+            advanceUntilIdle()
+            val loads = catalog.count("getSeason")
+            catalog.episodes = catalog.episodes.map { it.copy(played = true) }
+
+            viewModel.onAction(SeasonAction.MarkAsPlayed)
+            advanceUntilIdle()
+            push(seasonEcho())
+
+            assertFalse(viewModel.shouldReload(liveSeasonId))
+            assertEquals(loads, catalog.count("getSeason"))
+        }
+
+    @Test
+    fun `an own mark on the show page and its echo before the re-read lands load nothing`() =
+        runTest(dispatcher) {
+            catalog.nextUp = listOf(liveEpisode(episodeIds[1], index = 2))
+            val viewModel = showViewModel()
+            viewModel.loadShow(liveShowId)
+            advanceUntilIdle()
+            val loads = catalog.count("getShow")
+            val gate = CompletableDeferred<Unit>()
+            catalog.gate = gate
+            markedOnServer()
+
+            viewModel.onAction(ShowAction.MarkAsPlayed)
+            runCurrent()
+            // The re-read of Next Up and the seasons is in flight when the echo comes.
+            push(showEcho())
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(null, viewModel.state.value.nextUp)
+            assertEquals(0, viewModel.state.value.seasons.single().unplayedItemCount)
+            assertFalse(viewModel.shouldReload(liveShowId))
+            assertEquals(loads, catalog.count("getShow"))
+        }
+
+    @Test
+    fun `an own mark on the show page and its echo after the re-read load nothing`() =
+        runTest(dispatcher) {
+            catalog.nextUp = listOf(liveEpisode(episodeIds[1], index = 2))
+            val viewModel = showViewModel()
+            viewModel.loadShow(liveShowId)
+            advanceUntilIdle()
+            val loads = catalog.count("getShow")
+            markedOnServer()
+
+            viewModel.onAction(ShowAction.MarkAsPlayed)
+            advanceUntilIdle()
+            push(showEcho())
+
+            // The echo's show values are shown in place.
+            assertEquals(0, viewModel.state.value.show?.unplayedItemCount)
+            assertFalse(viewModel.shouldReload(liveShowId))
+            assertEquals(loads, catalog.count("getShow"))
+        }
+
+    @Test
+    fun `a push while the show page loads again leaves it stale after the load`() =
+        runTest(dispatcher) {
+            catalog.nextUp = listOf(liveEpisode(episodeIds[1], index = 2))
+            val viewModel = showViewModel()
+            viewModel.loadShow(liveShowId)
+            advanceUntilIdle()
+            val gate = CompletableDeferred<Unit>()
+            catalog.gate = gate
+
+            // Back on the page after the age limit, say: it loads again.
+            viewModel.loadShow(liveShowId)
+            runCurrent()
+            // Another device finishes the Next Up episode; this load's Next Up is older.
+            push(pushed(episodeIds[1], played = true), pushed(liveSeasonId, unplayed = 2))
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(true, viewModel.state.value.nextUp?.played)
+            assertTrue(viewModel.shouldReload(liveShowId))
+        }
+
+    @Test
+    fun `a push during the show page's first load leaves it stale after the load`() =
+        runTest(dispatcher) {
+            catalog.nextUp = listOf(liveEpisode(episodeIds[1], index = 2))
+            val gate = CompletableDeferred<Unit>()
+            catalog.gate = gate
+            val viewModel = showViewModel()
+            viewModel.loadShow(liveShowId)
+            runCurrent()
+
+            push(pushed(episodeIds[1], played = true), pushed(liveSeasonId, unplayed = 2))
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(true, viewModel.state.value.nextUp?.played)
+            assertTrue(viewModel.shouldReload(liveShowId))
+        }
+
+    /** The server's state after the show was marked played: no Next Up, every season played. */
+    private fun markedOnServer() {
+        catalog.show = liveShow(played = true, unplayed = 0)
+        catalog.seasons = listOf(liveSeason(played = true, unplayed = 0))
+        catalog.nextUp = emptyList()
+        catalog.episodes = catalog.episodes.map { it.copy(played = true) }
+    }
+
+    /** The server's echo of marking the show played: the show, its season and its episodes. */
+    private fun showEcho(): Map<ItemId, PushedUserData> =
+        (listOf(pushed(liveShowId, played = true, unplayed = 0)) + seasonEcho().values)
+            .associateBy { it.itemId }
+
+    /** The server's echo of marking the season played: the season and its episodes. */
+    private fun seasonEcho(): Map<ItemId, PushedUserData> =
+        (listOf(pushed(liveSeasonId, played = true, unplayed = 0)) +
+                catalog.episodes.map {
+                    pushed(it.id, played = true, lastPlayed = it.lastPlayedDate)
+                })
+            .associateBy { it.itemId }
 
     private fun TestScope.push(vararg items: PushedUserData) = push(items.associateBy { it.itemId })
 

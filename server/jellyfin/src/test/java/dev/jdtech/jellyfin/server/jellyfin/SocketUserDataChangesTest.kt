@@ -36,7 +36,8 @@ import org.robolectric.junit.jupiter.RobolectricExtension
 /**
  * CE (#660): the server's `UserDataChanged` messages reach [JellyfinServerSession.userDataChanges]
  * in our types, an unreadable one is skipped without closing the socket, and the subscription comes
- * and goes without touching the socket [JellyfinServerSession.keepAlive] keeps.
+ * and goes without touching the socket [JellyfinServerSession.keepAlive] keeps. It follows a switch
+ * of token on its own, and with both subscriptions a switch reconnects the socket once.
  */
 @ExtendWith(RobolectricExtension::class)
 @Config(sdk = [34], application = Application::class)
@@ -151,6 +152,47 @@ class SocketUserDataChangesTest {
         }
     }
 
+    @Test
+    fun `with only the user data subscription a new token reconnects the socket`() = runBlocking {
+        val collector = launch(Dispatchers.IO) { session.userDataChanges().collect {} }
+        try {
+            sockets.awaitConnects(1)
+            active.onSameServer {
+                it.copy(accessToken = "token-b", userId = OTHER_USER.toUserId())
+            }
+            sockets.awaitConnects(2)
+
+            assertEquals(1, sockets.made.size, "Another socket was made")
+            assertEquals(listOf("token-a", "token-b"), sockets.tokens.toList())
+            assertEquals(1, sockets.made.single().disconnects, "The old token stayed connected")
+        } finally {
+            collector.cancel()
+        }
+    }
+
+    @Test
+    fun `with both subscriptions a new token reconnects the socket once`() = runBlocking {
+        val keeper = launch(Dispatchers.IO) { session.keepAlive().collect {} }
+        val collector = launch(Dispatchers.IO) { session.userDataChanges().collect {} }
+        try {
+            sockets.awaitConnects(1)
+            // Both watchers have seen the token of now.
+            delay(100)
+            active.onSameServer {
+                it.copy(accessToken = "token-b", userId = OTHER_USER.toUserId())
+            }
+            sockets.awaitConnects(2)
+            // Long enough for a second reconnect to show.
+            delay(SOCKET_LINGER_MS)
+
+            assertEquals(listOf("token-a", "token-b"), sockets.tokens.toList())
+            assertEquals(1, sockets.made.single().disconnects)
+        } finally {
+            collector.cancel()
+            keeper.cancel()
+        }
+    }
+
     private fun userDataChanged(itemId: String, messageId: String) =
         """{"MessageType":"UserDataChanged","MessageId":"$messageId","Data":{"UserId":"$USER_HEX",""" +
             """"UserDataList":[{"ItemId":"$itemId","Key":"key","PlayCount":2,"IsFavorite":true,""" +
@@ -160,6 +202,7 @@ class SocketUserDataChangesTest {
     private class FakeSockets : SocketConnectionFactory {
         val made: MutableList<Connection> = Collections.synchronizedList(mutableListOf())
         val connects: MutableList<String> = Collections.synchronizedList(mutableListOf())
+        val tokens: MutableList<String> = Collections.synchronizedList(mutableListOf())
 
         override fun create(
             clientOptions: HttpClientOptions,
@@ -187,6 +230,7 @@ class SocketUserDataChangesTest {
                 languages: List<String>,
             ): Boolean {
                 if (open) disconnect()
+                tokens += accessToken
                 connects += url
                 open = true
                 _state.value = SocketConnectionState.Connecting
@@ -210,6 +254,7 @@ class SocketUserDataChangesTest {
 
     private companion object {
         const val USER = "00000000-0000-0000-0000-000000000001"
+        const val OTHER_USER = "00000000-0000-0000-0000-000000000002"
         const val USER_HEX = "00000000000000000000000000000001"
         const val ITEM = "0f8fad5b-d9cb-469f-a165-70867728950e"
         const val ITEM_HEX = "0f8fad5bd9cb469fa16570867728950e"
