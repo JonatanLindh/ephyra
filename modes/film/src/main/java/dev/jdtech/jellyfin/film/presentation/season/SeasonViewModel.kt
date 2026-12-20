@@ -158,7 +158,7 @@ constructor(
         ) {
             return
         }
-        if (episodes !== state.episodes) reloadPolicy.invalidate()
+        if (episodes !== state.episodes && !pushes.awaitingResult) reloadPolicy.invalidate()
         _state.value =
             state.copy(season = season, episodes = episodes, seriesSeasons = seriesSeasons)
     }
@@ -254,10 +254,16 @@ constructor(
                     val seriesSeasons = seriesSeasonsAsync.await()
                     // CE (#660): the pushes that came while it loaded are newer than these reads.
                     val pushed = pushes.since(load)
+                    val shownEpisodes = episodes.withPushed(pushed)
+                    pushes.shown(load)
+                    // When they changed what this load read, the season's own values may be out
+                    // of date: the page stays stale after this load. The echo of an own change
+                    // matches the read and leaves it fresh.
+                    if (shownEpisodes !== episodes) reloadPolicy.invalidate()
                     _state.emit(
                         _state.value.copy(
                             season = season.withPushed(pushed[seasonId]),
-                            episodes = episodes.withPushed(pushed),
+                            episodes = shownEpisodes,
                             storedOnly = storedOnly,
                             seriesSeasons = seriesSeasons.withPushed(pushed),
                             episodeDownloadProgress =

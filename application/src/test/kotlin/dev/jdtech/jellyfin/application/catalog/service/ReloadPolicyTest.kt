@@ -115,6 +115,19 @@ class ReloadPolicyTest {
     }
 
     @Test
+    fun `an invalidated page leaves the load to the stop event that follows`() {
+        val playback = PlaybackEvents(events)
+        loaded()
+        playback.onPlaying(UUID.randomUUID().toString().toItemId())
+        // A push during playback changed what the page shows.
+        policy.invalidate()
+        assertFalse(policy.shouldReload(stopEventFollows = true))
+        assertTrue(policy.shouldReload(stopEventFollows = false))
+        playback.onStopped(UUID.randomUUID().toString().toItemId())
+        assertTrue(policy.shouldReload(stopEventFollows = true))
+    }
+
+    @Test
     fun `playback stop reloads once, through the stop event`() {
         val playback = PlaybackEvents(events)
         loaded()

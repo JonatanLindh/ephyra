@@ -164,7 +164,9 @@ internal constructor(
         val seasons = state.seasons.withPushed(items)
         val nextUp = state.nextUp?.let { it.withPushed(items[it.id]) }
         if (show === state.show && seasons === state.seasons && nextUp === state.nextUp) return
-        if (seasons !== state.seasons || nextUp !== state.nextUp) reloadPolicy.invalidate()
+        if ((seasons !== state.seasons || nextUp !== state.nextUp) && !pushes.awaitingResult) {
+            reloadPolicy.invalidate()
+        }
         _state.value = state.copy(show = show, seasons = seasons, nextUp = nextUp)
     }
 
@@ -261,6 +263,7 @@ internal constructor(
                     val pushed = pushes.since(load)
                     val shownNextUp = nextUp?.let { it.withPushed(pushed[it.id]) }
                     val shownSeasons = seasons.withPushed(pushed)
+                    pushes.shown(load)
                     // When they changed what this load read, Next Up may be out of date: the page
                     // stays stale after this load.
                     if (shownNextUp !== nextUp || shownSeasons !== seasons) {

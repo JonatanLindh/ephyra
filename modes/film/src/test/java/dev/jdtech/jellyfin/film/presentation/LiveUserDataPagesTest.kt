@@ -5,6 +5,7 @@ import dev.jdtech.jellyfin.application.catalog.service.DataChangeEvents
 import dev.jdtech.jellyfin.application.downloads.port.DownloadDeleter
 import dev.jdtech.jellyfin.application.downloads.port.DownloadList
 import dev.jdtech.jellyfin.application.downloads.port.DownloadQueuePort
+import dev.jdtech.jellyfin.application.playback.service.PlaybackEvents
 import dev.jdtech.jellyfin.application.settings.port.DetailPageSettings
 import dev.jdtech.jellyfin.application.settings.port.DetailSections
 import dev.jdtech.jellyfin.domain.common.model.ItemId
@@ -324,7 +325,7 @@ class LiveUserDataPagesTest {
         }
 
     @Test
-    fun `a push during the season's load is laid over its episodes`() =
+    fun `a push during the season's load is laid over its episodes and leaves it stale`() =
         runTest(dispatcher) {
             val gate = CompletableDeferred<Unit>()
             catalog.gate = gate
@@ -339,6 +340,32 @@ class LiveUserDataPagesTest {
             val episodes = viewModel.state.value.episodes
             assertEquals(episodeIds, episodes.map { it.id })
             assertTrue(episodes[2].played)
+            // The load read the episode before the change: the season's own values may be old.
+            assertTrue(viewModel.shouldReload(liveSeasonId))
+        }
+
+    @Test
+    fun `the echo of an own change during the season's load leaves it fresh`() =
+        runTest(dispatcher) {
+            val viewModel = seasonViewModel()
+            viewModel.loadSeason(liveSeasonId, seriesId = liveShowId)
+            advanceUntilIdle()
+            val gate = CompletableDeferred<Unit>()
+            catalog.gate = gate
+            // An own stop on the second episode: the server has it, and the page loads again.
+            catalog.episodes =
+                catalog.episodes.map {
+                    if (it.id == episodeIds[1]) it.copy(playbackPositionTicks = 3_000_000_000L)
+                    else it
+                }
+            viewModel.loadSeason(liveSeasonId)
+            runCurrent()
+            // The echo of the stop comes while that load runs.
+            push(pushed(episodeIds[1], position = 3_000_000_000L))
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(3_000_000_000L, viewModel.state.value.episodes[1].playbackPositionTicks)
             assertFalse(viewModel.shouldReload(liveSeasonId))
         }
 
@@ -546,6 +573,52 @@ class LiveUserDataPagesTest {
 
             assertEquals(true, viewModel.state.value.nextUp?.played)
             assertTrue(viewModel.shouldReload(liveShowId))
+        }
+
+    @Test
+    fun `the echo of an own stop during the show page's load leaves it fresh`() =
+        runTest(dispatcher) {
+            catalog.nextUp = listOf(liveEpisode(episodeIds[1], index = 2))
+            val viewModel = showViewModel()
+            viewModel.loadShow(liveShowId)
+            advanceUntilIdle()
+            val gate = CompletableDeferred<Unit>()
+            catalog.gate = gate
+            // An own stop halfway through Next Up: the stop event loads the page again.
+            val stopped =
+                liveEpisode(episodeIds[1], index = 2).copy(playbackPositionTicks = 3_000_000_000L)
+            catalog.nextUp = listOf(stopped)
+            viewModel.loadShow(liveShowId)
+            runCurrent()
+            // The echo of the stop comes while that load runs.
+            push(pushed(episodeIds[1], position = 3_000_000_000L))
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(3_000_000_000L, viewModel.state.value.nextUp?.playbackPositionTicks)
+            assertFalse(viewModel.shouldReload(liveShowId))
+        }
+
+    @Test
+    fun `a push during playback leaves the show page's load to the stop event`() =
+        runTest(dispatcher) {
+            catalog.nextUp = listOf(liveEpisode(episodeIds[1], index = 2))
+            val viewModel = showViewModel()
+            viewModel.loadShow(liveShowId)
+            advanceUntilIdle()
+            val loads = catalog.count("getShow")
+            // The player is open over the page and its stop is not reported yet.
+            val playback = PlaybackEvents(events)
+            playback.onPlaying(episodeIds[1])
+            push(pushed(episodeIds[1], played = true), pushed(liveSeasonId, unplayed = 2))
+
+            // Back on the page: the resume leaves it to the stop event, which loads once.
+            assertFalse(viewModel.shouldReload(liveShowId, stopEventFollows = true))
+            playback.onStopped(episodeIds[1])
+            viewModel.loadShow(liveShowId)
+            advanceUntilIdle()
+            assertEquals(loads + 1, catalog.count("getShow"))
+            assertFalse(viewModel.shouldReload(liveShowId, stopEventFollows = true))
         }
 
     @Test

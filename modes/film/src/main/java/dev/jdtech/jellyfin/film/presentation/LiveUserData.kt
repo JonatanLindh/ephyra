@@ -109,12 +109,23 @@ private fun Item.holds(push: PushedUserData, lastPlayedDate: LocalDateTime?): Bo
 internal class PushesDuringLoad {
     private var current = 0
     private var running = false
+    private var shown = false
+
+    /**
+     * A load is running and has not shown its result yet. A page that marks itself stale for a push
+     * leaves that to the load meanwhile: the push is laid over the load's result, and only the load
+     * can tell whether its own read already held the push (the echo of an own change).
+     */
+    val awaitingResult: Boolean
+        get() = running && !shown
+
     private val kept = HashMap<ItemId, PushedUserData>()
 
     /** Call when a load starts; hand the result to [since] and [end]. */
     fun begin(): Int {
         current++
         running = true
+        shown = false
         kept.clear()
         return current
     }
@@ -129,6 +140,11 @@ internal class PushesDuringLoad {
      */
     fun since(load: Int): Map<ItemId, PushedUserData> =
         if (load == current && kept.isNotEmpty()) HashMap(kept) else emptyMap()
+
+    /** Call when [load] lays [since] over the result it shows. */
+    fun shown(load: Int) {
+        if (load == current) shown = true
+    }
 
     /** Call when [load] ended, whether it succeeded or not. */
     fun end(load: Int) {

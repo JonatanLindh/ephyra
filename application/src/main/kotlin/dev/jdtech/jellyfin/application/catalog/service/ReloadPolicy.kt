@@ -17,6 +17,10 @@ class ReloadPolicy(
     private var loadedAt: Long? = null
     private var loadedVersion = -1L
 
+    // CE (#660): set by invalidate, apart from loadedAt, so that a resume while the player's stop
+    // is still to be reported waits for the stop event's load instead of loading twice.
+    private var stale = false
+
     // CE (#660): counts the calls to invalidate. A load remembers the count at begin, so an
     // invalidate that comes while it runs is not undone by its complete.
     private var invalidations = 0L
@@ -33,7 +37,7 @@ class ReloadPolicy(
      * begin, the page stays stale: the load may have read the data before the change.
      */
     fun complete(token: Long) {
-        if (invalidations != invalidationsAtBegin) return
+        stale = invalidations != invalidationsAtBegin
         loadedAt = clock()
         loadedVersion = token
     }
@@ -51,6 +55,7 @@ class ReloadPolicy(
      */
     fun refreshedHere() {
         invalidationsAtBegin = invalidations
+        stale = false
         loadedAt = clock()
         loadedVersion = events.version.value
     }
@@ -58,7 +63,7 @@ class ReloadPolicy(
     /** The page is out of date: the next resume loads, also when a load is running now. */
     fun invalidate() {
         invalidations++
-        loadedAt = null
+        stale = true
     }
 
     /**
@@ -68,7 +73,7 @@ class ReloadPolicy(
     fun shouldReload(stopEventFollows: Boolean = false): Boolean {
         val at = loadedAt ?: return true
         if (stopEventFollows && events.playbackPending) return false
-        return events.version.value != loadedVersion || clock() - at > maxAgeMs
+        return stale || events.version.value != loadedVersion || clock() - at > maxAgeMs
     }
 
     companion object {
