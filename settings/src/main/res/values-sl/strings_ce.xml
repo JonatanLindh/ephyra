@@ -271,4 +271,7 @@
     <string name="ce_playback_log_empty">Od zagona aplikacije se ni nič predvajalo</string>
     <string name="ce_playback_log_saved">Dnevnik predvajanja je shranjen v %1$s</string>
     <string name="ce_playback_log_save_failed">Dnevnika predvajanja ni bilo mogoče shraniti</string>
+    <string name="ce_pref_download_quality">Kakovost prenosa</string>
+    <string name="ce_pref_download_quality_summary">Kakovost, s katero se začnejo novi prenosi. Izberite Vprašaj vsakič, če jo želite izbrati za vsak prenos.</string>
+    <string name="ce_pref_download_quality_ask">Vprašaj vsakič</string>
 </resources>

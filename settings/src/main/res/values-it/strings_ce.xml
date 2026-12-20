@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Non è stato riprodotto nulla dall\'avvio dell\'app</string>
     <string name="ce_playback_log_saved">Registro di riproduzione salvato in %1$s</string>
     <string name="ce_playback_log_save_failed">Impossibile salvare il registro di riproduzione</string>
+    <string name="ce_pref_download_quality">Qualità di download</string>
+    <string name="ce_pref_download_quality_summary">La qualità con cui partono i nuovi download. Scegli Chiedi ogni volta per sceglierla a ogni download.</string>
+    <string name="ce_pref_download_quality_ask">Chiedi ogni volta</string>
 </resources>

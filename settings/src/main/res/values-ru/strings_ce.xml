@@ -271,4 +271,7 @@
     <string name="ce_playback_log_empty">С момента запуска приложения ничего не воспроизводилось</string>
     <string name="ce_playback_log_saved">Журнал воспроизведения сохранён в %1$s</string>
     <string name="ce_playback_log_save_failed">Не удалось сохранить журнал воспроизведения</string>
+    <string name="ce_pref_download_quality">Качество загрузки</string>
+    <string name="ce_pref_download_quality_summary">Качество, с которым начинаются новые загрузки. Выберите «Спрашивать каждый раз», чтобы выбирать его для каждой загрузки.</string>
+    <string name="ce_pref_download_quality_ask">Спрашивать каждый раз</string>
 </resources>

@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Nada foi reproduzido desde que a aplicação foi iniciada</string>
     <string name="ce_playback_log_saved">Registo de reprodução guardado em %1$s</string>
     <string name="ce_playback_log_save_failed">Não foi possível guardar o registo de reprodução</string>
+    <string name="ce_pref_download_quality">Qualidade da transferência</string>
+    <string name="ce_pref_download_quality_summary">A qualidade com que começam as novas transferências. Escolha Perguntar sempre para a escolher em cada transferência.</string>
+    <string name="ce_pref_download_quality_ask">Perguntar sempre</string>
 </resources>

@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Uygulama başladığından beri hiçbir şey oynatılmadı</string>
     <string name="ce_playback_log_saved">Oynatma günlüğü %1$s konumuna kaydedildi</string>
     <string name="ce_playback_log_save_failed">Oynatma günlüğü kaydedilemedi</string>
+    <string name="ce_pref_download_quality">İndirme kalitesi</string>
+    <string name="ce_pref_download_quality_summary">Yeni indirmelerin başladığı kalite. Her indirmede seçmek için Her seferinde sor\'u seçin.</string>
+    <string name="ce_pref_download_quality_ask">Her seferinde sor</string>
 </resources>

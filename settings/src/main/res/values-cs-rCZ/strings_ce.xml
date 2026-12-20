@@ -271,4 +271,7 @@
     <string name="ce_playback_log_empty">Od spuštění aplikace se nic nepřehrálo</string>
     <string name="ce_playback_log_saved">Protokol přehrávání uložen do %1$s</string>
     <string name="ce_playback_log_save_failed">Protokol přehrávání se nepodařilo uložit</string>
+    <string name="ce_pref_download_quality">Kvalita stahování</string>
+    <string name="ce_pref_download_quality_summary">Kvalita, ve které začínají nová stahování. Zvolte Pokaždé se zeptat, chcete-li ji vybírat u každého stahování.</string>
+    <string name="ce_pref_download_quality_ask">Pokaždé se zeptat</string>
 </resources>

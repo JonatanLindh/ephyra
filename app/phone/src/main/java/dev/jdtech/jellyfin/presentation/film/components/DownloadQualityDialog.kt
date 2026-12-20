@@ -12,6 +12,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,6 +21,7 @@ import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.presentation.components.BaseDialog
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.presentation.theme.spacings
+import dev.jdtech.jellyfin.presentation.utils.LocalDownloadQuality
 import dev.jdtech.jellyfin.presentation.utils.LocalNotificationPermissionRequest
 import dev.jdtech.jellyfin.settings.domain.VideoQualities
 
@@ -33,6 +36,9 @@ import dev.jdtech.jellyfin.settings.domain.VideoQualities
  *
  * #769: [capped] is whether the server can transcode a download down to a cap; without it the only
  * choice is the original.
+ *
+ * #1241: with a quality set in Settings (Downloads), the dialog does not show: the download starts
+ * at that quality as soon as it opens.
  */
 @Composable
 fun DownloadQualityDialog(
@@ -42,6 +48,16 @@ fun DownloadQualityDialog(
 ) {
     val lazyListState = rememberLazyListState()
     val requestNotificationPermission = LocalNotificationPermissionRequest.current
+    val readSetting = LocalDownloadQuality.current
+    val preset = remember { VideoQualities.presetDownload(readSetting(), capped) }
+
+    if (preset != null) {
+        LaunchedEffect(Unit) {
+            onSelect(preset.takeIf { it > 0 })
+            requestNotificationPermission()
+        }
+        return
+    }
 
     BaseDialog(title = stringResource(CoreR.string.download_quality), onDismiss = onDismiss) {
         if (lazyListState.canScrollBackward) {

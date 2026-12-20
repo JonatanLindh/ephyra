@@ -2,6 +2,7 @@ package dev.jdtech.jellyfin.presentation.utils
 
 import dev.jdtech.jellyfin.settings.domain.VideoQualities
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import org.junit.jupiter.api.Test
 
 /**
@@ -17,5 +18,23 @@ class DownloadQualityChoicesTest {
     @Test
     fun `a server that cannot gets the original only`() {
         assertEquals(listOf(0), VideoQualities.downloadChoices(capped = false))
+    }
+
+    @Test
+    fun `#1241 ask each time, the default, opens the dialog`() {
+        assertNull(VideoQualities.presetDownload(VideoQualities.ASK_FOR_DOWNLOAD, capped = true))
+        assertNull(VideoQualities.presetDownload(12_345, capped = true))
+    }
+
+    @Test
+    fun `#1241 a set quality starts the download without asking`() {
+        assertEquals(0, VideoQualities.presetDownload(0, capped = true))
+        assertEquals(20_000_000, VideoQualities.presetDownload(20_000_000, capped = true))
+    }
+
+    @Test
+    fun `#1241 a cap the server cannot apply downloads the original`() {
+        assertEquals(0, VideoQualities.presetDownload(20_000_000, capped = false))
+        assertEquals(0, VideoQualities.presetDownload(0, capped = false))
     }
 }

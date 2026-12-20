@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">Ingenting er spela av sidan appen starta</string>
     <string name="ce_playback_log_saved">Avspelingsloggen er lagra i %1$s</string>
     <string name="ce_playback_log_save_failed">Klarte ikkje å lagra avspelingsloggen</string>
+    <string name="ce_pref_download_quality">Nedlastingskvalitet</string>
+    <string name="ce_pref_download_quality_summary">Kvaliteten nye nedlastingar startar med. Vel Spør kvar gong for å velje han for kvar nedlasting.</string>
+    <string name="ce_pref_download_quality_ask">Spør kvar gong</string>
 </resources>

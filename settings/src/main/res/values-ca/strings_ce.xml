@@ -267,4 +267,7 @@
     <string name="ce_playback_log_empty">No s\'ha reproduït res des que s\'ha iniciat l\'aplicació</string>
     <string name="ce_playback_log_saved">Registre de reproducció desat a %1$s</string>
     <string name="ce_playback_log_save_failed">No s\'ha pogut desar el registre de reproducció</string>
+    <string name="ce_pref_download_quality">Qualitat de baixada</string>
+    <string name="ce_pref_download_quality_summary">La qualitat amb què comencen les baixades noves. Tria Pregunta cada vegada per escollir-la a cada baixada.</string>
+    <string name="ce_pref_download_quality_ask">Pregunta cada vegada</string>
 </resources>
