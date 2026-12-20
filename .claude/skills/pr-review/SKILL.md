@@ -120,6 +120,12 @@ merge on the green checks alone. What it takes depends on the change:
   device profile (`JellyfinDeviceProfiles.kt`). A Room migration is a new schema in `data/schemas/`
   or a migration in `data`. The setup flow is `setup/`.
 
+The independent review covers the whole pull request, not only the commit the bot skipped, unless
+an earlier review (the bot's or an independent one) covered the commits before it. Say in the PR
+comment which commits each review covered. A review ordered by the session that wrote the change
+does not settle a large change or one in the areas above: whoever merges orders a second one (the
+`overseer` skill, "The second reading").
+
 Run the script again with `--allow-unreviewed <sha>`, the commit that was read or reviewed (the
 independent reviewer reviews `<head-sha>` from its brief). It accepts only that commit: after a push, the new commit needs
 the bot's review or this step again.
@@ -143,8 +149,11 @@ What it is for: <one or two sentences, the issue number>.
 3. For every behaviour the change touches, say what it did before and what it does now, and look
    for what breaks: wrong results, lost data, a crash, a case the change forgot (no network, an
    empty list, a second server, TV versus phone, an upgrade from an older database).
-4. Don't change any code.
-5. Post one review with your findings as inline comments, on the lines they are about:
+4. For each requirement of the issue, and each point its owner made in the comments, say "met",
+   "not met" or "could not verify", from the code and not from the PR's description. Say for each
+   new test whether it exercises what its name claims.
+5. Don't change any code.
+6. Post one review with your findings as inline comments, on the lines they are about:
    write the JSON below to a file and run
    `gh api repos/midasvo/ephyra/pulls/<pr>/reviews --input <file>`:
    {"commit_id": "<head-sha>", "event": "COMMENT",
@@ -155,7 +164,7 @@ What it is for: <one or two sentences, the issue number>.
    unchanged caller the change breaks) can't be an inline comment: put it in the review body,
    with its file and line. With no findings, post the review with an empty "comments" list and
    say what you checked.
-6. Report back: the review's URL and one line per finding.
+7. Report back: the review's URL and one line per finding.
 ```
 
 Its comments are answered like the bot's (steps 2 and 3), and the findings in its review body in
