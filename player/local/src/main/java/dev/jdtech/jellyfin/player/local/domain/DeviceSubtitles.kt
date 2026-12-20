@@ -10,6 +10,8 @@ import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
 import java.nio.charset.CodingErrorAction
 import java.security.MessageDigest
+import kotlin.text.RegexOption.IGNORE_CASE
+import kotlin.text.RegexOption.MULTILINE
 
 /** CE (#853): the largest subtitle file the player loads from the device, as for the sync cues. */
 const val MAX_DEVICE_SUBTITLE_BYTES = 5L * 1024 * 1024
@@ -23,27 +25,28 @@ enum class DeviceSubtitleFormat(val extension: String) {
 
     companion object {
         private val timingLine = Regex("""\d+:\d{2}[,.]\d+\s*-->\s*\d""")
-        private val assHeader =
-            Regex("""^[ \t]*\[(Script Info|Events)\][ \t]*$""", RegexOption.MULTILINE)
+        private val assHeader = Regex("""^[ \t]*\[(Script Info|Events)\][ \t]*$""", MULTILINE)
+
+        /** An SSA script (v4.00) rather than ASS (v4.00+), which libass and media3 read alike. */
+        private val ssaScriptType =
+            Regex("""^[ \t]*ScriptType:[ \t]*v4\.00[ \t]*$""", setOf(MULTILINE, IGNORE_CASE))
 
         /**
-         * The format of a file called [fileName] with the content [text]: its extension, else what
-         * the text looks like (a WEBVTT header, an ASS section, SRT timing lines). Null when it is
-         * none of these.
+         * The format of a file called [fileName] with the content [text]. The content decides (a
+         * WEBVTT header, an ASS section, SRT timing lines): a name can be wrong, and the copy's
+         * extension and MIME type follow the format. The extension decides only when the content is
+         * none of these, and the cue parser then checks it. Null when neither says.
          */
         fun detect(fileName: String, text: String): DeviceSubtitleFormat? {
             val extension = fileName.substringAfterLast('.', "").lowercase()
-            entries
-                .firstOrNull { it.extension == extension }
-                ?.let {
-                    return it
-                }
+            val byExtension = entries.firstOrNull { it.extension == extension }
             val content = text.removePrefix("\uFEFF")
             return when {
                 content.trimStart().startsWith("WEBVTT") -> VTT
-                assHeader.containsMatchIn(content) -> ASS
+                assHeader.containsMatchIn(content) ->
+                    if (ssaScriptType.containsMatchIn(content)) SSA else ASS
                 timingLine.containsMatchIn(content) -> SRT
-                else -> null
+                else -> byExtension
             }
         }
     }

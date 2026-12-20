@@ -177,7 +177,7 @@ constructor(
     private val deviceSubtitles: DeviceSubtitleTracks
 
     /** CE (#853): a subtitle file reloads the same streams, see [swapInQueue]. */
-    private var reloadingSameStreams = false
+    private val playlistSwap = PlaylistSwap()
 
     /**
      * The only media session for [player], on phone and TV alike. Media3 does not allow two
@@ -696,7 +696,7 @@ constructor(
         deviceSubtitles =
             DeviceSubtitleTracks(
                 deviceSubtitleFiles,
-                player,
+                PlayerTextTracks(player),
                 viewModelScope,
                 currentItemId = { currentPlayerItem()?.itemId },
                 // mpv adds it to the file that plays; ExoPlayer loads the item again.
@@ -1105,7 +1105,7 @@ constructor(
         val newId = mediaItem?.mediaId?.takeIf { it.isNotEmpty() }?.toItemId()
         // CE (#853): the same stream with another subtitle file is no new start.
         val transition =
-            if (reloadingSameStreams) null else playbackReporter.onItemTransition(newId)
+            if (playlistSwap.reportsTransition()) playbackReporter.onItemTransition(newId) else null
         // Smart Downloads must not delete the file that is open, even once the server has marked
         // it played. Only releasePlayer clears this: a finished item stays open until the player
         // closes.
@@ -1982,17 +1982,9 @@ constructor(
         val sameStreams = rebuilt.map { it.mediaSourceUri } == items.map { it.mediaSourceUri }
         items = rebuilt
         if (sameStreams && !subtitlesChanged) return
-        val currentIndex = player.currentMediaItemIndex
-        val position = player.currentPosition
         val playWhenReady = player.playWhenReady
         trackPreferences.tracksReplaced()
-        // CE (#853): ExoPlayer reports the transition from inside setMediaItems.
-        reloadingSameStreams = sameStreams
-        try {
-            player.setMediaItems(rebuilt.map { it.toMediaItem() }, currentIndex, position)
-        } finally {
-            reloadingSameStreams = false
-        }
+        playlistSwap.replace(player, rebuilt.map { it.toMediaItem() }, sameStreams)
         // CE (#870): the playing item's new stream owes a start. ExoPlayer reports the new playlist
         // as a transition to the same item, and onMediaItemTransition sees to it; mpv reports none.
         if (!sameStreams && !enginePlayer.transitionsOnReplacedPlaylist) {

@@ -61,7 +61,7 @@ class DeviceSubtitleConfigurationsTest {
     }
 
     @Test
-    fun `the device file stays after a source reload`() {
+    fun `another stream of the item, such as a transcode, gets the device file too`() {
         val transcoded =
             item.copy(
                 mediaSourceUri = "https://server/videos/1/master.m3u8?PlaySessionId=2",

@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
  */
 internal class DeviceSubtitleTracks(
     private val files: DeviceSubtitleFiles,
-    private val player: Player,
+    private val tracks: TextTracks,
     private val scope: CoroutineScope,
     /** The item the player is on. */
     private val currentItemId: () -> ItemId?,
@@ -52,9 +52,17 @@ internal class DeviceSubtitleTracks(
     /** The device files of [itemId], which its media item loads after its own subtitles. */
     fun of(itemId: ItemId): List<DeviceSubtitle> = list.of(itemId)
 
-    /** Copies the document at [uri] and adds it to the playing item. */
+    /**
+     * Copies the document at [uri] and adds it to the playing item. Without an item there is
+     * nothing to add it to, which the user hears as a file that could not be read.
+     */
     fun load(uri: String) {
-        val itemId = currentItemId() ?: return
+        val itemId =
+            currentItemId()
+                ?: run {
+                    failed(DeviceSubtitleFailure.UNREADABLE)
+                    return
+                }
         scope.launch {
             when (val copy = files.copy(uri)) {
                 is DeviceSubtitleCopy.Failed -> failed(copy.reason)
@@ -67,9 +75,13 @@ internal class DeviceSubtitleTracks(
     }
 
     private fun add(itemId: ItemId, subtitle: DeviceSubtitle) {
-        // The player moved on while the file was read. The copy goes when the player closes: a
-        // copy is named after its content, so another item may use the same one.
-        if (currentItemId() != itemId) return
+        // The player moved on while the file was read: the file was for the item left, so the
+        // user hears it was not loaded. The copy goes when the player closes: a copy is named
+        // after its content, so another item may use the same one.
+        if (currentItemId() != itemId) {
+            failed(DeviceSubtitleFailure.UNREADABLE)
+            return
+        }
         when (val added = list.add(itemId, subtitle)) {
             DeviceSubtitleList.Added.New -> {
                 chosen[itemId] = subtitle
@@ -109,17 +121,10 @@ internal class DeviceSubtitleTracks(
     fun onTracks() {
         val itemId = currentItemId() ?: return
         val subtitle = chosen[itemId] ?: return
-        val groups = textGroups()
         val names = list.of(itemId).map { it.name }
-        val index = deviceSubtitleTrack(labels(groups), names, list.of(itemId).indexOf(subtitle))
-        val group = index?.let { groups[it] } ?: return
-        if (group.isSelected) return
-        player.trackSelectionParameters =
-            player.trackSelectionParameters
-                .buildUpon()
-                .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, 0))
-                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-                .build()
+        val index =
+            deviceSubtitleTrack(tracks.labels(), names, list.of(itemId).indexOf(subtitle)) ?: return
+        if (!tracks.isSelected(index)) tracks.select(index)
     }
 
     /**
@@ -138,16 +143,39 @@ internal class DeviceSubtitleTracks(
     private fun positionOfTrack(itemId: ItemId, index: Int): Int? {
         if (index < 0) return null
         val files = list.of(itemId)
-        val labels = labels(textGroups())
+        val labels = tracks.labels()
         val names = files.map { it.name }
         return files.indices.firstOrNull { deviceSubtitleTrack(labels, names, it) == index }
     }
 
-    /** The text tracks as the track list counts them. */
-    private fun textGroups(): List<Tracks.Group> =
+    /** The player's text tracks, as the track list counts them (the supported ones). */
+    interface TextTracks {
+        /** The label of each text track. */
+        fun labels(): List<String?>
+
+        fun isSelected(index: Int): Boolean
+
+        /** Selects the text track at [index], also when subtitles are off. */
+        fun select(index: Int)
+    }
+}
+
+/** CE (#853): [DeviceSubtitleTracks.TextTracks] of a media3 [Player]. */
+internal class PlayerTextTracks(private val player: Player) : DeviceSubtitleTracks.TextTracks {
+    private fun groups(): List<Tracks.Group> =
         player.currentTracks.groups.filter { it.type == C.TRACK_TYPE_TEXT && it.isSupported }
 
-    private fun labels(groups: List<Tracks.Group>) = groups.map {
-        it.mediaTrackGroup.getFormat(0).label
+    override fun labels(): List<String?> = groups().map { it.mediaTrackGroup.getFormat(0).label }
+
+    override fun isSelected(index: Int): Boolean = groups().getOrNull(index)?.isSelected == true
+
+    override fun select(index: Int) {
+        val group = groups().getOrNull(index) ?: return
+        player.trackSelectionParameters =
+            player.trackSelectionParameters
+                .buildUpon()
+                .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, 0))
+                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+                .build()
     }
 }

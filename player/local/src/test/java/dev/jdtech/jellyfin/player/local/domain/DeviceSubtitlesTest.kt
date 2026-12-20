@@ -30,12 +30,35 @@ class DeviceSubtitlesTest {
         assertIs<DeviceSubtitleCopy.Copied>(copy(name, text)).subtitle
 
     @Test
-    fun `the format comes from the extension, in any case`() {
+    fun `a file whose name and content agree keeps its format, in any case`() {
         assertEquals(DeviceSubtitleFormat.SRT, copied("Movie.en.srt", SRT).format)
         assertEquals(DeviceSubtitleFormat.SRT, copied("MOVIE.SRT", SRT).format)
         assertEquals(DeviceSubtitleFormat.ASS, copied("Movie.ASS", ASS).format)
-        assertEquals(DeviceSubtitleFormat.SSA, copied("Movie.ssa", ASS).format)
+        assertEquals(DeviceSubtitleFormat.SSA, copied("Movie.ssa", SSA).format)
         assertEquals(DeviceSubtitleFormat.VTT, copied("Movie.Vtt", VTT).format)
+    }
+
+    @Test
+    fun `the content decides the format over a wrong extension`() {
+        val vtt = copied("Movie.srt", VTT)
+        assertEquals(DeviceSubtitleFormat.VTT, vtt.format)
+        assertTrue(vtt.path.endsWith("~.vtt"))
+        assertEquals(DeviceSubtitleFormat.ASS, copied("Movie.srt", ASS).format)
+        assertEquals(DeviceSubtitleFormat.SRT, copied("Movie.vtt", SRT).format)
+        // An SSA script is SSA whatever it is called; an ASS one called .ssa is ASS.
+        assertEquals(DeviceSubtitleFormat.SSA, copied("Movie.ass", SSA).format)
+        assertEquals(DeviceSubtitleFormat.ASS, DeviceSubtitleFormat.detect("Movie.ssa", ASS))
+    }
+
+    @Test
+    fun `the extension decides only when the content says nothing`() {
+        assertEquals(DeviceSubtitleFormat.SRT, DeviceSubtitleFormat.detect("Movie.srt", "Hello"))
+        assertNull(DeviceSubtitleFormat.detect("Movie.txt", "Hello"))
+        // The cue parser then finds no cue in it.
+        assertEquals(
+            DeviceSubtitleFailure.NOT_SUBTITLE,
+            assertIs<DeviceSubtitleCopy.Failed>(copy("Movie.srt", "Hello")).reason,
+        )
     }
 
     @Test
@@ -228,5 +251,6 @@ class DeviceSubtitlesTest {
             "[Script Info]\nScriptType: v4.00+\n\n[Events]\n" +
                 "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" +
                 "Dialogue: 0,0:00:01.00,0:00:02.50,Default,,0,0,0,,Hello\n"
+        private val SSA = ASS.replace("ScriptType: v4.00+", "ScriptType: v4.00")
     }
 }

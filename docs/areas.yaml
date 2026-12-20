@@ -24,7 +24,7 @@ areas:
   - id: subtitles-and-tracks
     title: Subtitles and tracks
     summary: "Choosing, styling and timing audio and subtitle streams in the player, on both engines."
-    keywords: [subtitle, subtitles, captions, cc, track, tracks, audio track, audio language, subtitle language, subtitle delay, subtitle sync, subtitle style, ass override, pgs, vobsub, image subtitles, ass, srt, forced, sdh, external subtitle, subtitle file, load from device, series choice, jump, out of sync, audio switch, original language, OriginalAudioLanguage, TrackPicks, DeviceSubtitles, StreamSwitches, TrackPreferences, TranscodeAudio, SeriesTrackPreference, SubtitleFiles, MpvSubtitleOptions]
+    keywords: [subtitle, subtitles, captions, cc, track, tracks, audio track, audio language, subtitle language, subtitle delay, subtitle sync, subtitle style, ass override, pgs, vobsub, image subtitles, ass, srt, forced, sdh, external subtitle, subtitle file, load from device, series choice, jump, out of sync, audio switch, original language, OriginalAudioLanguage, TrackPicks, DeviceSubtitles, PlaylistSwap, StreamSwitches, TrackPreferences, TranscodeAudio, SeriesTrackPreference, SubtitleFiles, MpvSubtitleOptions]
     paths:
       - domain/src/main/kotlin/dev/jdtech/jellyfin/domain/playback/rule/SeriesTrackPreference.kt
       - application/src/main/kotlin/dev/jdtech/jellyfin/application/playback/service/TrackPreferences.kt
