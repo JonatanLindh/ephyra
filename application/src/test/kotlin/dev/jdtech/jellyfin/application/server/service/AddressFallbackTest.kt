@@ -11,6 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -36,10 +37,15 @@ class AddressFallbackTest {
         AddressFallback(
             active = holder,
             serverWithAddresses = ::saved,
-            selection = { id ->
-                selected += id
-                val moved = addresses.first { it.id == id }
-                holder.onSameServer { it.copy(baseUrl = moved.address) }
+            selection = { id, from ->
+                if (holder.value != from) {
+                    false
+                } else {
+                    selected += id
+                    val moved = addresses.first { it.id == id }
+                    holder.onSameServer { it.copy(baseUrl = moved.address) }
+                    true
+                }
             },
             answersAs = { address, server ->
                 assertEquals(serverId, server.id)
@@ -150,7 +156,8 @@ class AddressFallbackTest {
             AddressFallback(
                 active = holder,
                 serverWithAddresses = ::saved,
-                selection = { selected += it },
+                // As setup's: only while the server in use is still the one the move started from.
+                selection = { id, from -> (holder.value == from).also { if (it) selected += id } },
                 answersAs = { address, _ ->
                     holder.switchTo(other)
                     address in answering
@@ -171,6 +178,46 @@ class AddressFallbackTest {
 
     private fun address(id: String, url: String, position: Int) =
         ServerAddress(ServerAddressId(id), serverId, url, position)
+
+    @Test
+    fun `a network change whose first probe reaches nothing looks back again on the next one`() =
+        runTest {
+            holder.onSameServer { it.copy(baseUrl = remote.address) }
+            fallback.onNetworkChanged()
+            // The new network carries nothing yet.
+            assertEquals(false, fallback.probe { false })
+            assertTrue(selected.isEmpty())
+
+            answering += home.address
+            assertEquals(true, fallback.probe { true })
+            assertEquals(listOf(home.id), selected)
+        }
+
+    @Test
+    fun `a network change whose address in use answers looks back only once`() = runTest {
+        holder.onSameServer { it.copy(baseUrl = remote.address) }
+        fallback.onNetworkChanged()
+        assertEquals(true, fallback.probe { true })
+
+        answering += home.address
+        assertEquals(true, fallback.probe { true })
+        assertTrue(selected.isEmpty())
+    }
+
+    @Test
+    fun `an address picked by hand while the others are asked is kept`() = runTest {
+        holder.onSameServer { it.copy(baseUrl = third.address) }
+        hanging += home.address
+        answering += remote.address
+        val probing = async { fallback.probe { false } }
+        // The earlier home address keeps the answer waiting; meanwhile the user picks remote.
+        testScheduler.advanceTimeBy(1_000)
+        holder.onSameServer { it.copy(baseUrl = remote.address) }
+
+        assertEquals(false, probing.await())
+        assertTrue(selected.isEmpty())
+        assertEquals(remote.address, holder.value.baseUrl)
+    }
 
     private fun saved(id: ServerId) =
         ServerWithAddresses(

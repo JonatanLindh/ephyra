@@ -55,7 +55,8 @@ class AddressFallback(
      */
     suspend fun probe(probeInUse: suspend () -> Boolean?): Boolean? {
         val serverId = active.value.serverId ?: return probeInUse()
-        if (networkChanged.getAndSet(false) && move(serverId, earlierOnly = true)) return true
+        val lookBack = networkChanged.getAndSet(false)
+        if (lookBack && move(serverId, earlierOnly = true)) return true
         val inUse =
             try {
                 withTimeoutOrNull(checkTimeoutMs) { Answer(probeInUse()) }?.reached ?: false
@@ -65,6 +66,10 @@ class AddressFallback(
                 false
             }
         if (inUse != false) return inUse
+        // Right after a network change the new network often carries nothing yet (#1168): no
+        // address answers, the one in use neither. The look back waits for the next probe then,
+        // or the app would stay on a fallback address until the network changes again.
+        if (lookBack) networkChanged.set(true)
         return move(serverId, earlierOnly = false)
     }
 
@@ -92,10 +97,9 @@ class AddressFallback(
         if (candidates.isEmpty()) return false
 
         val chosen = firstAnswering(candidates, saved.server) ?: return false
-        // Another server, or another address picked by hand, while the addresses were asked.
-        if (active.value != inUse) return false
+        // Not when another server, or another address picked by hand, came in the meantime.
+        if (!selection.selectAddress(chosen.id, from = inUse)) return false
         log.debug("Address of ${serverId.value}: ${inUse.baseUrl} -> ${chosen.address}")
-        selection.selectAddress(chosen.id)
         return true
     }
 

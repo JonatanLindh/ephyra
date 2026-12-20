@@ -32,6 +32,7 @@ import dev.jdtech.jellyfin.setup.R as SetupR
 import dev.jdtech.jellyfin.setup.domain.AddressRejected
 import dev.jdtech.jellyfin.setup.domain.SetupRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -397,20 +398,38 @@ class SetupRepositoryImpl(
      * Addresses screen opens for each; the client moves there only when that server is the one in
      * use.
      */
-    override suspend fun setCurrentAddress(addressId: ServerAddressId) =
-        // Two selections at once (two quick taps) must not end with Room on one address and the
-        // client on the other: each writes both before the next starts.
+    override suspend fun setCurrentAddress(addressId: ServerAddressId) {
+        select(addressId, from = null)
+    }
+
+    override suspend fun setCurrentAddressIfStill(
+        addressId: ServerAddressId,
+        from: ActiveServer,
+    ): Boolean = select(addressId, from)
+
+    /**
+     * Two selections at once (two quick taps, or a tap and the automatic switch of #1167) must not
+     * end with Room on one address and the client on the other: each writes both before the next
+     * starts, and a selection once begun ends, also when its caller is cancelled (a reachability
+     * probe that ran out of time). With [from], only while the server in use is still that one.
+     */
+    private suspend fun select(addressId: ServerAddressId, from: ActiveServer?): Boolean =
         addressSelection.withLock {
-            val address = serverAddresses.address(addressId)
-            val server = storedServers.server(address.serverId) ?: return@withLock
-            if (server.currentServerAddressId != address.id) {
-                // #988: only the address column, so a sign-out since the read is kept.
-                storedServers.setCurrentAddress(server.id, address.id)
-            }
-            // The server on the holder decides, in the same write: never another server's address
-            // under this one's token, also while a switch has not reached the preference yet.
-            active.onSameServer {
-                if (it.serverId == server.id) it.copy(baseUrl = address.address) else it
+            withContext(NonCancellable) {
+                if (from != null && active.value != from) return@withContext false
+                val address = serverAddresses.address(addressId)
+                val server = storedServers.server(address.serverId) ?: return@withContext false
+                if (server.currentServerAddressId != address.id) {
+                    // #988: only the address column, so a sign-out since the read is kept.
+                    storedServers.setCurrentAddress(server.id, address.id)
+                }
+                // The server on the holder decides, in the same write: never another server's
+                // address under this one's token, also while a switch has not reached the
+                // preference yet.
+                active.onSameServer {
+                    if (it.serverId == server.id) it.copy(baseUrl = address.address) else it
+                }
+                true
             }
         }
 

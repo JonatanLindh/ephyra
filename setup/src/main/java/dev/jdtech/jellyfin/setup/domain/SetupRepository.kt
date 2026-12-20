@@ -10,6 +10,7 @@ import dev.jdtech.jellyfin.domain.server.model.ServerAddress
 import dev.jdtech.jellyfin.domain.server.model.ServerCapabilities
 import dev.jdtech.jellyfin.domain.server.model.ServerWithAddresses
 import dev.jdtech.jellyfin.domain.server.model.User
+import dev.jdtech.jellyfin.domain.server.port.ActiveServer
 import dev.jdtech.jellyfin.domain.server.port.QuickConnectApproval
 import kotlinx.coroutines.flow.Flow
 
@@ -63,6 +64,12 @@ interface SetupRepository {
     suspend fun clearCurrentUser()
 
     suspend fun setCurrentAddress(addressId: ServerAddressId)
+
+    /**
+     * CE (#1167): as [setCurrentAddress], but only while the server in use is still [from], checked
+     * under the same lock; false when it was not. For the automatic switch, so a pick by hand wins.
+     */
+    suspend fun setCurrentAddressIfStill(addressId: ServerAddressId, from: ActiveServer): Boolean
 
     /**
      * Adds [address] to the saved server [serverId] after checking that the server answering there

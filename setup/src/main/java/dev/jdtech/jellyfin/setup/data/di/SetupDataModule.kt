@@ -41,7 +41,7 @@ object SetupDataModule {
     /** CE (#1167): the automatic move to another address takes the path of a tap on the screen. */
     @Provides
     fun provideAddressSelection(setupRepository: SetupRepository): AddressSelection =
-        AddressSelection {
-            setupRepository.setCurrentAddress(it)
+        AddressSelection { addressId, from ->
+            setupRepository.setCurrentAddressIfStill(addressId, from)
         }
 }

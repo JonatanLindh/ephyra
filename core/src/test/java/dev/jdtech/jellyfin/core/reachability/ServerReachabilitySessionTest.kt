@@ -39,7 +39,7 @@ class ServerReachabilitySessionTest {
         AddressFallback(
             active = ActiveServerHolder(),
             serverWithAddresses = { error("not asked without a server") },
-            selection = {},
+            selection = { _, _ -> false },
             answersAs = { _, _ -> false },
             checkTimeoutMs = 60_000,
         )
