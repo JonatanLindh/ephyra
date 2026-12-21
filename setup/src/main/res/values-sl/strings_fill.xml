@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers">Strežniki</string>
+    <string name="servers_no_servers">Ni najdenih strežnikov</string>
+    <string name="servers_btn_add_server">Dodaj strežnik</string>
+    <string name="welcome">Dobrodošli v Findroid</string>
+    <string name="welcome_btn_continue">Nadaljuj</string>
+    <string name="welcome_btn_learn_more">Več o Jellyfin</string>
+    <string name="welcome_text">Findroid je neodvisen odjemalec za Jellyfin. Findroid sam ne vsebuje nobenih medijev.\n\nZa uporabo tega odjemalca potrebujete svoj strežnik Jellyfin.</string>
+    <string name="permission_btn_grant">Dovoli</string>
+    <string name="permission_btn_not_now">Ne zdaj</string>
+    <string name="permission_btn_open_settings">Odpri nastavitve</string>
+    <string name="permission_permanently_denied">Dovoljenje %1$s je bilo zavrnjeno. Če ga želite uporabljati, ga dovolite v sistemskih nastavitvah.</string>
+    <string name="confirm">Potrdi</string>
+    <string name="cancel">Prekliči</string>
+    <string name="or">ALI</string>
+    <string name="server_subtitle">Strežnik: %s</string>
+    <string name="users_no_users">Ni najdenih uporabnikov</string>
+</resources>

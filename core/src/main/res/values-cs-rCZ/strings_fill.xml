@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discard">Zahodit</string>
+    <string name="title_settings">Nastavení</string>
+    <string name="show_stacktrace">Zobrazit výpis zásobníku</string>
+    <string name="runtime_minutes_left">Zbývá %1$d min</string>
+    <string name="delete_download">Smazat stažení</string>
+    <string name="delete_download_message">Opravdu chcete toto stažení smazat ze zařízení?</string>
+    <string name="none">Žádné</string>
+    <string name="manage_servers">Spravovat servery</string>
+    <string name="download_pending">Čekání…</string>
+    <string name="download_paused">Pozastaveno</string>
+    <string name="download_downloading">Stahování…</string>
+    <string name="download_failed">Stahování selhalo</string>
+</resources>

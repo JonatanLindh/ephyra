@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">Zezwól</string>
+    <string name="permission_btn_not_now">Nie teraz</string>
+    <string name="permission_btn_open_settings">Otwórz ustawienia</string>
+    <string name="permission_permanently_denied">Odmówiono uprawnienia %1$s. Aby z niego korzystać, zezwól na nie w ustawieniach systemu.</string>
+</resources>

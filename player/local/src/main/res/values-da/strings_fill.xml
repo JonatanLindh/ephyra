@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_controls_skip_outro">Spring over outro</string>
+    <string name="player_controls_next_episode">Næste afsnit</string>
+    <string name="player_controls_skip_recap">Spring over resumé</string>
+    <string name="player_controls_skip_preview">Spring over forhåndsvisning</string>
+    <string name="player_controls_skip_commercial">Spring over reklame</string>
+    <string name="player_controls_skip_unknown">Spring over</string>
+</resources>

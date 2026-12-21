@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">ללא</string>
+    <string name="player_controls_skip_outro">דלג על הסיום</string>
+    <string name="player_controls_next_episode">הפרק הבא</string>
+    <string name="player_controls_skip_recap">דלג על התקציר</string>
+    <string name="player_controls_skip_preview">דלג על התצוגה המקדימה</string>
+    <string name="player_controls_skip_commercial">דלג על הפרסומת</string>
+    <string name="player_controls_skip_unknown">דלג</string>
+</resources>

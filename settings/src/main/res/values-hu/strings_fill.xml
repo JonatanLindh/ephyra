@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_interface">Felület</string>
+    <string name="settings_category_permissions">Engedélyek</string>
+    <string name="permission_local_network">Hozzáférés a helyi hálózathoz</string>
+    <string name="permission_local_network_summary">Szükséges a helyi hálózatodon lévő szerverek megtalálásához és a csatlakozáshoz</string>
+    <string name="permission_local_network_rationale">A Findroidnak hozzáférésre van szüksége a helyi hálózathoz, hogy megtalálja a Jellyfin-szerveredet és csatlakozzon hozzá. A távoli szervereket ez nem érinti.</string>
+    <string name="permission_status_granted">Engedélyezve</string>
+    <string name="permission_status_denied">Elutasítva</string>
+    <string name="users">Felhasználók</string>
+    <string name="home">Kezdőlap</string>
+    <string name="home_suggestions">Javaslatok megjelenítése</string>
+    <string name="home_continue_watching">„Megtekintés folytatása” megjelenítése</string>
+    <string name="home_next_up">„Következik” megjelenítése</string>
+    <string name="home_latest">Legújabb elemek megjelenítése</string>
+    <string name="offline_mode_summary">Filmek és sorozatok nézése szerverkapcsolat nélkül</string>
+    <string name="mb">MB</string>
+    <string name="ms">ms</string>
+    <string name="seconds">mp</string>
+    <string name="save">Mentés</string>
+    <string name="cancel">Mégsem</string>
+    <string name="media_segments">Médiaszakaszok</string>
+    <string name="pref_player_media_segments_skip_button">Átugrás gomb megjelenítése</string>
+    <string name="pref_player_media_segments_skip_button_summary">Egy gomb, amellyel könnyen átugorhatsz részeket</string>
+    <string name="pref_player_media_segments_skip_button_type">Szakasztípusok, amelyeknél megjelenik az átugrás gomb</string>
+    <string name="pref_player_media_segments_skip_button_duration">Átugrás gomb megjelenítésének ideje</string>
+    <string name="pref_player_media_segments_auto_skip">Automatikus átugrás</string>
+    <string name="pref_player_media_segments_auto_skip_summary">A kiválasztott szakasztípusok automatikus átugrása</string>
+    <string name="pref_player_media_segments_auto_skip_mode">Mikor legyen automatikus átugrás</string>
+    <string name="pref_player_media_segments_auto_skip_type">Automatikusan átugrandó szakasztípusok</string>
+    <string name="pref_player_media_segments_next_episode_threshold">Küszöb a következő epizódra ugráshoz</string>
+    <string name="media_segments_auto_skip_pip">csak kép a képben módban</string>
+    <string name="media_segments_auto_skip_always">mindig</string>
+    <string name="media_segments_type_unknown">Egyéb</string>
+    <string name="media_segments_type_commercial">Reklám</string>
+    <string name="media_segments_type_preview">Előzetes</string>
+    <string name="media_segments_type_recap">Összefoglaló</string>
+    <string name="media_segments_type_outro">Outro</string>
+    <string name="media_segments_type_intro">Intro</string>
+    <string name="none">Nincs</string>
+    <string name="edit_file_title">%1$s szerkesztése</string>
+    <string name="pref_player_backend">Lejátszómotor</string>
+    <string name="mpv_options">mpv-beállítások</string>
+    <string name="advanced">Speciális</string>
+    <string name="discard_changes_dialog_title">Elveted a módosításokat?</string>
+    <string name="discard_changes_dialog_text">Nem mentett módosításaid vannak.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_trickplay">Trickplay</string>
+    <string name="player_controls_skip_outro">Preskoči zaključek</string>
+    <string name="player_controls_next_episode">Naslednja epizoda</string>
+    <string name="player_controls_skip_recap">Preskoči obnovo</string>
+    <string name="player_controls_skip_preview">Preskoči napovednik</string>
+    <string name="player_controls_skip_commercial">Preskoči oglas</string>
+    <string name="player_controls_skip_unknown">Preskoči</string>
+</resources>

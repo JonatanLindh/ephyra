@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discard">Zavrzi</string>
+    <string name="runtime_minutes_left">Še %1$d min</string>
+    <string name="delete_download">Izbriši prenos</string>
+    <string name="delete_download_message">Ali ste prepričani, da želite ta prenos izbrisati z naprave?</string>
+    <string name="none">Brez</string>
+    <string name="manage_servers">Upravljanje strežnikov</string>
+    <string name="download_pending">Čakanje…</string>
+    <string name="download_paused">Začasno ustavljeno</string>
+    <string name="download_downloading">Prenašanje…</string>
+    <string name="download_failed">Prenos ni uspel</string>
+</resources>

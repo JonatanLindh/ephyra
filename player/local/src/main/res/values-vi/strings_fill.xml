@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_controls_skip_outro">Bỏ qua đoạn kết thúc</string>
+    <string name="player_controls_next_episode">Tập tiếp theo</string>
+    <string name="player_controls_skip_recap">Bỏ qua phần tóm tắt</string>
+    <string name="player_controls_skip_preview">Bỏ qua phần xem trước</string>
+    <string name="player_controls_skip_commercial">Bỏ qua quảng cáo</string>
+    <string name="player_controls_skip_unknown">Bỏ qua</string>
+</resources>

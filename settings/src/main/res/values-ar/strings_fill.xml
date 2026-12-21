@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_permissions">الأذونات</string>
+    <string name="permission_local_network">الوصول إلى الشبكة المحلية</string>
+    <string name="permission_local_network_summary">مطلوب للعثور على الخوادم الموجودة على شبكتك المحلية والاتصال بها</string>
+    <string name="permission_local_network_rationale">يحتاج Findroid إلى الوصول إلى شبكتك المحلية للعثور على خادم Jellyfin والاتصال به. لا تتأثر الخوادم البعيدة بذلك.</string>
+    <string name="permission_status_granted">ممنوح</string>
+    <string name="permission_status_denied">مرفوض</string>
+    <string name="edit_file_title">تعديل %1$s</string>
+    <string name="pref_player_backend">محرك المشغل</string>
+    <string name="mpv_options">خيارات mpv</string>
+    <string name="advanced">متقدم</string>
+    <string name="discard_changes_dialog_title">تجاهل التغييرات؟</string>
+    <string name="discard_changes_dialog_text">لديك تغييرات غير محفوظة.</string>
+</resources>

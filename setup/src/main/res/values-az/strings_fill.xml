@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">İcazə ver</string>
+    <string name="permission_btn_not_now">İndi yox</string>
+    <string name="permission_btn_open_settings">Parametrləri aç</string>
+    <string name="permission_permanently_denied">%1$s rədd edildi. Ondan istifadə etmək üçün sistem parametrlərində icazə verin.</string>
+</resources>

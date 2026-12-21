@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Lisa server</string>
+    <string name="add_server_btn_connect">Ühendu</string>
+    <string name="add_server_error_empty_address">Serveri aadress on tühi</string>
+    <string name="add_server_error_no_id">Serveril pole ID-d, serveriga näib midagi valesti olevat</string>
+    <string name="add_server_error_not_found">Serverit ei leitud</string>
+    <string name="add_server_error_not_jellyfin">Pole Jellyfini server: %1$s</string>
+    <string name="add_server_error_outdated">Serveri versioon on aegunud: %1$s. Uuenda oma serverit</string>
+    <string name="add_server_error_slow">Server vastab liiga aeglaselt: %1$s</string>
+    <string name="add_server_error_version">Toetamata serveri versioon: %1$s. Uuenda oma serverit</string>
+    <string name="edit_text_password_hint">Parool</string>
+    <string name="edit_text_server_address_hint">Serveri aadress</string>
+    <string name="edit_text_username_hint">Kasutajanimi</string>
+    <string name="login">Sisselogimine</string>
+    <string name="login_btn_login">Logi sisse</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Vale kasutajanimi või parool</string>
+    <string name="servers">Serverid</string>
+    <string name="servers_no_servers">Servereid ei leitud</string>
+    <string name="servers_btn_add_server">Lisa server</string>
+    <string name="remove_server_dialog">Eemalda server</string>
+    <string name="remove_server_dialog_text">Kas oled kindel, et soovid serveri %s eemaldada?</string>
+    <string name="welcome">Tere tulemast Findroidi</string>
+    <string name="welcome_btn_continue">Jätka</string>
+    <string name="welcome_btn_learn_more">Loe Jellyfini kohta lähemalt</string>
+    <string name="welcome_text">Findroid on Jellyfini kolmanda osapoole klient. Findroid ise ei sisalda mingit meediat.\n\nSelle kliendi kasutamiseks pead majutama oma Jellyfini serverit.</string>
+    <string name="permission_btn_grant">Luba</string>
+    <string name="permission_btn_not_now">Mitte praegu</string>
+    <string name="permission_btn_open_settings">Ava seaded</string>
+    <string name="permission_permanently_denied">%1$s keelati. Selle kasutamiseks luba see süsteemi seadetes.</string>
+    <string name="confirm">Kinnita</string>
+    <string name="cancel">Tühista</string>
+    <string name="or">VÕI</string>
+    <string name="server_subtitle">Server: %s</string>
+    <string name="users">Kasutajad</string>
+    <string name="users_no_users">Kasutajaid ei leitud</string>
+    <string name="users_btn_add_user">Lisa kasutaja</string>
+    <string name="remove_user_dialog">Eemalda kasutaja</string>
+    <string name="remove_user_dialog_text">Kas oled kindel, et soovid kasutaja %s eemaldada?</string>
+    <string name="addresses">Aadressid</string>
+    <string name="add_address">Lisa aadress</string>
+    <string name="add_server_address">Lisa serveri aadress</string>
+    <string name="remove_server_address">Eemalda serveri aadress</string>
+    <string name="remove_server_address_dialog_text">Kas oled kindel, et soovid serveri aadressi %1$s eemaldada?</string>
+</resources>

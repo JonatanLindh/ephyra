@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">Audio trekini seçin</string>
+    <string name="select_subtitle_track">Altyazı trekini seçin</string>
+    <string name="select_playback_speed">Oxutma sürətini seçin</string>
+    <string name="select_a_version">Versiya seçin</string>
+    <string name="external">Xarici</string>
+    <string name="none">Heç biri</string>
+    <string name="player_controls_picture_in_picture">Şəkil içində şəkil rejiminə keç</string>
+    <string name="player_controls_lock">Pleyeri kilidlə</string>
+    <string name="player_controls_skip_back">Geri keç</string>
+    <string name="player_controls_play_pause">Oxut/fasilə</string>
+    <string name="player_controls_rewind">Geri sar</string>
+    <string name="player_controls_exit">Pleyerdən çıx</string>
+    <string name="player_controls_fast_forward">İrəli sar</string>
+    <string name="player_controls_skip_forward">İrəli keç</string>
+    <string name="player_trickplay">Trickplay</string>
+    <string name="player_controls_progress">İrəliləmə zolağı</string>
+    <string name="player_controls_skip_intro">Girişi ötür</string>
+    <string name="player_controls_skip_outro">Sonluğu ötür</string>
+    <string name="player_controls_next_episode">Növbəti seriya</string>
+    <string name="player_controls_skip_recap">Xülasəni ötür</string>
+    <string name="player_controls_skip_preview">Anonsu ötür</string>
+    <string name="player_controls_skip_commercial">Reklamı ötür</string>
+    <string name="player_controls_skip_unknown">Ötür</string>
+</resources>

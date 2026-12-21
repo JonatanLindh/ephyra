@@ -157,6 +157,9 @@ that is a complete sync.
   of such a key, the two collide. Run
   `python3 .claude/skills/translate-strings/scripts/fill-translations.py prune` after the merge,
   before the commit: it removes every fill that `strings.xml` now has, and Weblate's text wins.
+  Then run `fill-translations.py status`: a string Findroid added shows as a new gap in every
+  language Weblate has not reached yet. Fill those in a pull request of its own after the sync
+  (the `translate-strings` skill says how); the sync does not wait for it.
 - **CE translations collision:** if upstream adds a string or plural with the same key as one
   in `strings_ce.xml`, the build fails on duplicate resources. Delete the key from
   `strings_ce.xml` in all languages so upstream's Weblate translation takes over.

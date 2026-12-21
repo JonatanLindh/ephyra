@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Legg til tenar</string>
+    <string name="add_server_btn_connect">Kople til</string>
+    <string name="add_server_error_empty_address">Tenaradressa er tom</string>
+    <string name="add_server_error_no_id">Tenaren har ingen ID, noko ser ut til å vere gale med tenaren</string>
+    <string name="add_server_error_not_found">Fann ikkje tenaren</string>
+    <string name="add_server_error_not_jellyfin">Ikkje ein Jellyfin-tenar: %1$s</string>
+    <string name="add_server_error_outdated">Tenarversjonen er utdatert: %1$s. Oppdater tenaren din</string>
+    <string name="add_server_error_slow">Tenaren brukar for lang tid på å svare: %1$s</string>
+    <string name="add_server_error_version">Tenarversjonen er ikkje støtta: %1$s. Oppdater tenaren din</string>
+    <string name="edit_text_password_hint">Passord</string>
+    <string name="edit_text_server_address_hint">Tenaradresse</string>
+    <string name="edit_text_username_hint">Brukarnamn</string>
+    <string name="login">Logg inn</string>
+    <string name="login_btn_login">Logg inn</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Feil brukarnamn eller passord</string>
+    <string name="servers">Tenarar</string>
+    <string name="servers_no_servers">Fann ingen tenarar</string>
+    <string name="servers_btn_add_server">Legg til tenar</string>
+    <string name="remove_server_dialog">Fjern tenar</string>
+    <string name="remove_server_dialog_text">Er du sikker på at du vil fjerne tenaren %s?</string>
+    <string name="welcome">Velkomen til Findroid</string>
+    <string name="welcome_btn_continue">Hald fram</string>
+    <string name="welcome_btn_learn_more">Les meir om Jellyfin</string>
+    <string name="welcome_text">Findroid er ein tredjepartsklient for Jellyfin. Findroid inneheld ikkje noko media i seg sjølv.\n\nFor å bruke denne klienten må du ha din eigen Jellyfin-tenar.</string>
+    <string name="permission_btn_grant">Gje løyve</string>
+    <string name="permission_btn_not_now">Ikkje no</string>
+    <string name="permission_btn_open_settings">Opne innstillingar</string>
+    <string name="permission_permanently_denied">%1$s vart avslått. For å bruke ho må du tillate ho i systeminnstillingane.</string>
+    <string name="confirm">Stadfest</string>
+    <string name="cancel">Avbryt</string>
+    <string name="or">ELLER</string>
+    <string name="server_subtitle">Tenar: %s</string>
+    <string name="users">Brukarar</string>
+    <string name="users_no_users">Fann ingen brukarar</string>
+    <string name="users_btn_add_user">Legg til brukar</string>
+    <string name="remove_user_dialog">Fjern brukar</string>
+    <string name="remove_user_dialog_text">Er du sikker på at du vil fjerne brukaren %s?</string>
+    <string name="addresses">Adresser</string>
+    <string name="add_address">Legg til adresse</string>
+    <string name="add_server_address">Legg til tenaradresse</string>
+    <string name="remove_server_address">Fjern tenaradresse</string>
+    <string name="remove_server_address_dialog_text">Er du sikker på at du vil fjerne tenaradressa %1$s?</string>
+</resources>

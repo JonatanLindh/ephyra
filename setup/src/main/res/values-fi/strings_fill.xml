@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Lisää palvelin</string>
+    <string name="add_server_btn_connect">Yhdistä</string>
+    <string name="add_server_error_empty_address">Palvelimen osoite puuttuu</string>
+    <string name="add_server_error_no_id">Palvelimella ei ole tunnistetta, palvelimessa näyttää olevan jotain vikaa</string>
+    <string name="add_server_error_not_found">Palvelinta ei löytynyt</string>
+    <string name="add_server_error_not_jellyfin">Ei Jellyfin-palvelin: %1$s</string>
+    <string name="add_server_error_outdated">Palvelimen versio on vanhentunut: %1$s. Päivitä palvelimesi</string>
+    <string name="add_server_error_slow">Palvelin vastaa liian hitaasti: %1$s</string>
+    <string name="add_server_error_version">Palvelimen versiota ei tueta: %1$s. Päivitä palvelimesi</string>
+    <string name="edit_text_password_hint">Salasana</string>
+    <string name="edit_text_server_address_hint">Palvelimen osoite</string>
+    <string name="edit_text_username_hint">Käyttäjänimi</string>
+    <string name="login">Kirjaudu sisään</string>
+    <string name="login_btn_login">Kirjaudu sisään</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Väärä käyttäjänimi tai salasana</string>
+    <string name="servers">Palvelimet</string>
+    <string name="servers_no_servers">Palvelimia ei löytynyt</string>
+    <string name="servers_btn_add_server">Lisää palvelin</string>
+    <string name="remove_server_dialog">Poista palvelin</string>
+    <string name="remove_server_dialog_text">Haluatko varmasti poistaa palvelimen %s?</string>
+    <string name="welcome">Tervetuloa Findroidiin</string>
+    <string name="welcome_btn_continue">Jatka</string>
+    <string name="welcome_btn_learn_more">Lue lisää Jellyfinistä</string>
+    <string name="welcome_text">Findroid on kolmannen osapuolen Jellyfin-asiakasohjelma. Findroid ei itsessään sisällä mitään mediaa.\n\nKäyttääksesi tätä sovellusta tarvitset oman Jellyfin-palvelimen.</string>
+    <string name="permission_btn_grant">Myönnä</string>
+    <string name="permission_btn_not_now">Ei nyt</string>
+    <string name="permission_btn_open_settings">Avaa asetukset</string>
+    <string name="permission_permanently_denied">%1$s evättiin. Jos haluat käyttää sitä, salli se järjestelmän asetuksissa.</string>
+    <string name="confirm">Vahvista</string>
+    <string name="cancel">Peruuta</string>
+    <string name="or">TAI</string>
+    <string name="server_subtitle">Palvelin: %s</string>
+    <string name="users">Käyttäjät</string>
+    <string name="users_no_users">Käyttäjiä ei löytynyt</string>
+    <string name="users_btn_add_user">Lisää käyttäjä</string>
+    <string name="remove_user_dialog">Poista käyttäjä</string>
+    <string name="remove_user_dialog_text">Haluatko varmasti poistaa käyttäjän %s?</string>
+    <string name="addresses">Osoitteet</string>
+    <string name="add_address">Lisää osoite</string>
+    <string name="add_server_address">Lisää palvelimen osoite</string>
+    <string name="remove_server_address">Poista palvelimen osoite</string>
+    <string name="remove_server_address_dialog_text">Haluatko varmasti poistaa palvelimen osoitteen %1$s?</string>
+</resources>

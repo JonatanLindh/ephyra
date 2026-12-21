@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server_error_empty_address">Adresa serverului este goală</string>
+    <string name="add_server_error_no_id">Serverul nu are ID, ceva pare să nu fie în regulă cu serverul</string>
+    <string name="add_server_error_not_found">Serverul nu a fost găsit</string>
+    <string name="add_server_error_not_jellyfin">Nu este un server Jellyfin: %1$s</string>
+    <string name="add_server_error_outdated">Versiunea serverului este învechită: %1$s. Actualizează serverul</string>
+    <string name="add_server_error_slow">Serverul răspunde prea lent: %1$s</string>
+    <string name="edit_text_password_hint">Parolă</string>
+    <string name="edit_text_server_address_hint">Adresa serverului</string>
+    <string name="edit_text_username_hint">Nume de utilizator</string>
+    <string name="login">Autentificare</string>
+    <string name="login_btn_login">Autentificare</string>
+    <string name="login_error_wrong_username_password">Nume de utilizator sau parolă greșită</string>
+    <string name="servers">Servere</string>
+    <string name="servers_no_servers">Nu s-au găsit servere</string>
+    <string name="servers_btn_add_server">Adaugă server</string>
+    <string name="welcome">Bun venit în Findroid</string>
+    <string name="welcome_btn_continue">Continuă</string>
+    <string name="welcome_btn_learn_more">Află mai multe despre Jellyfin</string>
+    <string name="welcome_text">Findroid este un client terț pentru Jellyfin. Findroid în sine nu conține niciun conținut media.\n\nPentru a folosi acest client, trebuie să găzduiești propriul server Jellyfin.</string>
+    <string name="permission_btn_grant">Acordă</string>
+    <string name="permission_btn_not_now">Nu acum</string>
+    <string name="permission_btn_open_settings">Deschide setările</string>
+    <string name="permission_permanently_denied">%1$s a fost refuzat. Pentru a-l folosi, permite-l în setările sistemului.</string>
+    <string name="confirm">Confirmă</string>
+    <string name="or">SAU</string>
+    <string name="server_subtitle">Server: %s</string>
+    <string name="users_no_users">Nu s-au găsit utilizatori</string>
+</resources>

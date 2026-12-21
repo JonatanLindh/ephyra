@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers">שרתים</string>
+    <string name="servers_no_servers">לא נמצאו שרתים</string>
+    <string name="servers_btn_add_server">הוספת שרת</string>
+    <string name="welcome">ברוכים הבאים ל-Findroid</string>
+    <string name="welcome_btn_continue">המשך</string>
+    <string name="welcome_btn_learn_more">מידע נוסף על Jellyfin</string>
+    <string name="welcome_text">Findroid הוא לקוח צד שלישי עבור Jellyfin. Findroid עצמו אינו מכיל מדיה כלשהי.\n\nכדי להשתמש בלקוח זה, עליך לארח שרת Jellyfin משלך.</string>
+    <string name="permission_btn_grant">מתן הרשאה</string>
+    <string name="permission_btn_not_now">לא עכשיו</string>
+    <string name="permission_btn_open_settings">פתיחת ההגדרות</string>
+    <string name="permission_permanently_denied">ההרשאה %1$s נדחתה. כדי להשתמש בה, יש לאשר אותה בהגדרות המערכת.</string>
+    <string name="confirm">אישור</string>
+    <string name="cancel">ביטול</string>
+    <string name="or">או</string>
+    <string name="server_subtitle">שרת: %s</string>
+    <string name="users_no_users">לא נמצאו משתמשים</string>
+</resources>

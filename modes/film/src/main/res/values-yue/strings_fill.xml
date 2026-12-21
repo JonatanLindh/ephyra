@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next_up">下一集</string>
+    <string name="continue_watching">繼續觀看</string>
+    <string name="latest_library">最新%1$s</string>
+    <string name="search_placeholder">搜尋電影同電視節目</string>
+</resources>

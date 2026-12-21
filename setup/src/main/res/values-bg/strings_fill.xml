@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">Разрешаване</string>
+    <string name="permission_btn_not_now">Не сега</string>
+    <string name="permission_btn_open_settings">Отваряне на настройките</string>
+    <string name="permission_permanently_denied">%1$s беше отказано. За да го използвате, разрешете го в системните настройки.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="continue_watching">Daŭrigi spektadon</string>
+    <string name="latest_library">Plej novaj en %1$s</string>
+    <string name="search_placeholder">Serĉu filmojn kaj seriojn</string>
+</resources>

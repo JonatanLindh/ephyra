@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">Consenti</string>
+    <string name="permission_btn_not_now">Non ora</string>
+    <string name="permission_btn_open_settings">Apri impostazioni</string>
+    <string name="permission_permanently_denied">%1$s è stato negato. Per usarlo, consentilo nelle impostazioni di sistema.</string>
+</resources>

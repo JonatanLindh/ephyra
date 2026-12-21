@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next_up">次に再生</string>
+    <string name="continue_watching">続きを見る</string>
+    <string name="latest_library">最新の%1$s</string>
+    <string name="search_placeholder">映画やテレビ番組を検索</string>
+</resources>
