@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">Tiada sumber yang boleh dimainkan untuk item ini</string>
+    <string name="ce_download_error_server">Pelayan menolak muat turun (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">Kegagalan muat turun</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="other">Memuat turun %d item</item>
+    </plurals>
+    <string name="downloads_channel_name">Muat turun</string>
+    <string name="downloads_channel_description">Aktiviti muat turun yang sedang berjalan</string>
+</resources>
