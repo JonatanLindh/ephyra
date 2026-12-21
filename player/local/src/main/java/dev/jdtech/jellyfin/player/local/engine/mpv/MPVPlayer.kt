@@ -503,6 +503,9 @@ class MPVPlayer(
     /** CE (#445): whether an end of file is a real end or a lost connection. */
     private val streamBreak = MpvStreamBreak()
 
+    /** CE (#1249): the file's duration and seekability, and the timeline change for them. */
+    private val fileTimeline = MpvFileTimeline(listeners) { timeline }
+
     // Internal state.
     private var internalMediaItems = mutableListOf<MediaItem>()
 
@@ -517,10 +520,14 @@ class MPVPlayer(
 
     // MPV Custom
     private var isPlayerReady: Boolean = false
-    private var isSeekable: Boolean = false
+    private val isSeekable: Boolean
+        get() = fileTimeline.seekable
+
     private var currentMediaItemIndex: Int = 0
     private var currentPositionMs: Long? = null
-    private var currentDurationMs: Long? = null
+    private val currentDurationMs: Long?
+        get() = fileTimeline.durationMs
+
     private var currentCacheDurationMs: Long? = null
 
     /** CE (#869): the position of the item being left until mpv names the next one. */
@@ -821,10 +828,9 @@ class MPVPlayer(
                     }
                 }
                 "seekable" -> {
-                    if (isSeekable != value) {
-                        isSeekable = value
-                        notifyAvailableCommandsIfChanged()
-                    }
+                    fileTimeline.seekableChanged(value)
+                    listeners.flushEvents()
+                    notifyAvailableCommandsIfChanged()
                 }
             }
         }
@@ -875,7 +881,10 @@ class MPVPlayer(
                         streamBreak.onPosition(currentPositionMs!!, currentDurationMs)
                     }
                 }
-                "duration" -> currentDurationMs = (value * C.MILLIS_PER_SECOND).toLong()
+                "duration" -> {
+                    fileTimeline.durationChanged((value * C.MILLIS_PER_SECOND).toLong())
+                    listeners.flushEvents()
+                }
                 "demuxer-cache-time" -> {
                     currentCacheDurationMs = (value * C.MILLIS_PER_SECOND).toLong()
                     streamBreak.onBufferedEnd(
@@ -922,9 +931,14 @@ class MPVPlayer(
                 MpvEvent.MPV_EVENT_FILE_LOADED -> {
                     loadState.fileLoaded()
                     errorRecovery.fileLoaded()
-                    isSeekable = mpv.getPropertyBoolean("seekable") == true
-                    currentDurationMs =
-                        (mpv.getPropertyDouble("duration")?.times(C.MILLIS_PER_SECOND))?.toLong()
+                    // CE (#1249): a timeline change, so the controls show the new file's duration
+                    // and seek bar also while paused, before the available commands.
+                    fileTimeline.fileLoaded(
+                        durationMs =
+                            mpv.getPropertyDouble("duration")?.times(C.MILLIS_PER_SECOND)?.toLong(),
+                        seekable = mpv.getPropertyBoolean("seekable") == true,
+                    )
+                    listeners.flushEvents()
                     notifyAvailableCommandsIfChanged()
                 }
                 // Position discontinuities are reported from seekTo() (and the end-of-file
@@ -1701,9 +1715,8 @@ class MPVPlayer(
     private fun resetInternalState() {
         isPlayerReady = false
         clearStall()
-        isSeekable = false
+        fileTimeline.reset()
         currentPositionMs = null
-        currentDurationMs = null
         currentCacheDurationMs = null
         currentTracks = Tracks.EMPTY
         playbackParameters = PlaybackParameters.DEFAULT
