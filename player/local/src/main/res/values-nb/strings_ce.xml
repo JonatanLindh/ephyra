@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chapter_number">Kapittel %1$d</string>
+    <string name="player_controls_chapters">Kapitler</string>
+    <string name="select_chapter">Kapitler</string>
+    <string name="select_video_quality">Velg videokvalitet</string>
+    <string name="still_watching_continue">Ja, fortsett avspillingen</string>
+    <string name="still_watching_message">Pauser om %1$ds hvis det ikke kommer noe svar.</string>
+    <string name="still_watching_pause">Stopp</string>
+    <string name="still_watching_title">Ser du fortsatt på?</string>
+    <string name="video_quality_original">Originalkvalitet</string>
+    <string name="player_controls_previous">Forrige episode</string>
+    <string name="player_ends_at">Slutter kl. %1$s</string>
+    <string name="player_error_title">Kan ikke spille av denne videoen</string>
+    <string name="player_up_next">Neste</string>
+    <string name="sleep_timer">Innsovningstimer</string>
+    <string name="sleep_timer_off">Av</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d minutt</item>
+        <item quantity="other">%d minutter</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Slutten av denne episoden</string>
+    <string name="sleep_timer_pauses_in">Pauser om %1$s</string>
+    <string name="player_up_next_play_now">Spill av nå</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">Starter om %d sekund</item>
+        <item quantity="other">Starter om %d sekunder</item>
+    </plurals>
+    <string name="ce_track_forced">Tvungne</string>
+    <string name="ce_player_connection_lost">Tilkoblingen ble brutt. Avspillingen fortsetter når nettverket er tilbake.</string>
+    <string name="ce_player_try_again">Prøv på nytt</string>
+    <!-- CE (#619): Subtitle delay & synchronization controls. -->
+    <string name="ce_subtitle_delay">Undertekstforsinkelse</string>
+    <string name="ce_subtitle_sync">Undertekstsynkronisering</string>
+    <string name="ce_capture_spoken_line">Fang opp talt replikk</string>
+    <string name="ce_capture_line_hint">Trykk når en replikk sies for å matche den med undertekstdialogen</string>
+    <string name="ce_no_cues_found">Fant ingen undertekstlinjer nær denne posisjonen</string>
+    <string name="ce_reset">Tilbakestill</string>
+    <string name="ce_recapture_spoken_line">Fang opp på nytt</string>
+    <string name="ce_dialogue_near_position">Dialog nær %1$s:</string>
+    <string name="ce_loading_dialogue">Laster inn dialog…</string>
+    <string name="ce_decrease_delay">Reduser forsinkelse</string>
+    <string name="ce_increase_delay">Øk forsinkelse</string>
+    <string name="ce_now_playing_original">Spiller av originalen</string>
+    <string name="ce_now_playing_converted">Konvertert av serveren</string>
+    <string name="ce_now_playing_download">Spiller av nedlastingen</string>
+    <string name="ce_now_playing_up_to">opptil %1$s</string>
+    <string name="ce_tv_track_audio">Lyd: %1$s</string>
+    <string name="ce_tv_track_subtitles">Undertekster: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Last inn fra enheten</string>
+    <string name="ce_subtitle_file_unreadable">Kunne ikke lese denne filen</string>
+    <string name="ce_subtitle_file_not_subtitle">Dette er ikke en undertekstfil (SRT, ASS, SSA eller VTT)</string>
+</resources>

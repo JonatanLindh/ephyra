@@ -333,7 +333,7 @@ areas:
 
   - id: translations
     title: Translations
-    summary: "CE strings in 36 languages, next to upstream's Weblate files."
+    summary: "CE strings in 37 languages, next to upstream's Weblate files."
     keywords: [translation, translations, translate, string, strings, strings_ce, strings_ce.xml, string_arrays, locales_config, ce_ key, ce_, app language, language picker, locale, weblate, plural, plurals, placeholder, placeholders, rtl, app_name, text, label, check-translations]
     paths:
       - .claude/skills/translate-strings/SKILL.md
