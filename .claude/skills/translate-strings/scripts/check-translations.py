@@ -14,6 +14,8 @@ Also verifies:
 2. Plurals contain the required quantity forms for each language.
 3. No apostrophe is left unescaped (`'` must be `\\'`): aapt refuses the whole build for one
    (it says "Invalid unicode escape sequence"), and the rest of this check would pass it (#1076).
+4. The fills of Findroid's own untranslated keys (strings_fill.xml), through
+   fill-translations.py check (#1260).
 """
 
 import os
@@ -272,5 +274,13 @@ def check_translations(report_only=False):
         print(f"\nSUCCESS: All {total_keys} CE-only keys are fully translated in all {len(LANGUAGES)} languages!")
         return 0
 
+def check_fills():
+    """The fills of Findroid's untranslated keys (strings_fill.xml, #1260): fill-translations.py."""
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fill-translations.py")
+    return subprocess.run([sys.executable, script, "check"]).returncode
+
 if __name__ == "__main__":
-    sys.exit(check_translations())
+    sys.stdout.flush()
+    ce_result = check_translations()
+    sys.stdout.flush()
+    sys.exit(ce_result or check_fills())
