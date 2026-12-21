@@ -145,9 +145,16 @@ internal fun AppPreferences.useTvImageCacheSize() {
 
 internal const val TV_IMAGE_CACHE_SIZE_MB = 100
 
-/** Logs warnings and errors only, so release builds don't fill logcat with debug output. */
+/**
+ * Logs warnings and errors only, so release builds don't fill logcat with debug output, and takes
+ * the query strings and tokens out of them: mpv's "Failed to open" line and the player error that
+ * quotes it name the whole stream URL, which carries the access token (#1277).
+ */
 private class WarningTree : Timber.DebugTree() {
     override fun isLoggable(tag: String?, priority: Int): Boolean = priority >= Log.WARN
+
+    override fun log(priority: Int, tag: String?, message: String, t: Throwable?) =
+        super.log(priority, tag, PlaybackLog.redact(message), t)
 }
 
 private const val MEMORY_CACHE_PERCENT = 30

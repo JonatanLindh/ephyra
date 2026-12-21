@@ -399,7 +399,10 @@ class JellyfinCatalog(private val api: JellyfinApi, private val pin: ActiveServe
                 .content
                 .items
                 .firstOrNull() ?: return@call null
-        api.api.audioApi.getAudioStreamUrl(song.id, static = true)
+        withAccessToken(
+            api.api.audioApi.getAudioStreamUrl(song.id, static = true),
+            api.api.accessToken,
+        )
     }
 
     private suspend fun List<BaseItemDto>.toItems(): List<Item> {
