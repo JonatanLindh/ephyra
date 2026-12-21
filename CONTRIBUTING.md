@@ -53,7 +53,7 @@ allowlists with a reason per entry, not a way past a rule.
   `feat` only for something a user gets.
 - **Strings.** Never edit `values-<lang>/strings.xml`: those are Findroid's and come from its
   Weblate. A string Ephyra adds goes in the module's `values/strings.xml`, with a translation in
-  every `values-<lang>/strings_ce.xml` (37 languages). CI checks this with
+  every `values-<lang>/strings_ce.xml` (38 languages). CI checks this with
   `.claude/skills/translate-strings/scripts/check-translations.py`. Machine-assisted
   translations are fine; a fix to one is a welcome pull request by itself.
 - **Player changes** go through [docs/mpv-checklist.md](docs/mpv-checklist.md), on ExoPlayer and

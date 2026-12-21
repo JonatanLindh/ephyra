@@ -140,7 +140,7 @@ Run everything you write for people through the humanizer skill (`.claude/skills
 
 ## Translations & Localization
 
-All user-visible strings and plurals that CE adds must be translated into all 37 supported languages. `.claude/skills/translate-strings/SKILL.md` has the rules and the language list (Claude Code: the `translate-strings` skill); follow it for every string change.
+All user-visible strings and plurals that CE adds must be translated into all 38 supported languages. `.claude/skills/translate-strings/SKILL.md` has the rules and the language list (Claude Code: the `translate-strings` skill); follow it for every string change.
 - Upstream's translations come from Weblate into `values-<lang>/strings.xml`. Never edit those files. To change the text of an upstream string, add a CE key (`ce_<name>`) and use that instead.
 - CE-only translations live in `<module>/src/main/res/values-<lang>/strings_ce.xml`, so upstream syncs don't conflict.
 - `python3 .claude/skills/translate-strings/scripts/check-translations.py` verifies keys, placeholders and plural quantities. CI fails a PR with an incomplete CE string.

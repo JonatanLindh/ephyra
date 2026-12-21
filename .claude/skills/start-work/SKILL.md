@@ -112,7 +112,7 @@ Design: <where the change lives, per module, with the types and ports it touches
   Rejected: <each alternative, with the reason in one line>.
 Risks: a table of risk | impact | mitigation. Always look at: a Room migration (and a downgrade
   over it), data written before the change, caches with an old format (HomeCache, saved
-  routes), the port size (R21) and the other rules, the TV app, strings in 37 languages, what
+  routes), the port size (R21) and the other rules, the TV app, strings in 38 languages, what
   the server returns for the other user types (tester, nodownload).
 Plan: <the steps in order, each with its test>.
 Done when: <behaviour on a device or emulator, and the checks>.
