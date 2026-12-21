@@ -11,7 +11,10 @@ import org.junit.jupiter.api.Test
 
 /** The app's own language list (#1275). */
 class AppLanguagesTest {
-    /** The tags of `locales_config.xml`, as `LocaleConfig` hands them to the app. */
+    /**
+     * The tags of `locales_config.xml`, parsed by the JVM's `Locale`. Android's `LocaleConfig` and
+     * `Locale` are not under test here: Hebrew and Indonesian were checked on an emulator.
+     */
     private val configured: List<Locale> =
         Regex("""android:name="([^"]+)"""")
             .findAll(localesConfig().readText())
@@ -51,11 +54,6 @@ class AppLanguagesTest {
     }
 
     @Test
-    fun `no app locale selects the system row`() {
-        assertNull(selectedAppLanguage(options, null))
-    }
-
-    @Test
     fun `the exact tag wins over the bare language`() {
         assertEquals("pt-BR", selected("pt-BR"))
         assertEquals("pt", selected("pt"))
@@ -69,7 +67,26 @@ class AppLanguagesTest {
         assertEquals("nb", selected("nb-NO"))
         assertEquals("ja", selected("ja-JP"))
         assertEquals("ar", selected("ar-EG"))
-        assertEquals("es", selected("es-AR"))
+        assertEquals("pt", selected("pt-PT"))
+        assertEquals("es", selected("es-ES"))
+    }
+
+    @Test
+    fun `Spanish of the Americas is the Latin American row`() {
+        assertEquals("es-419", selected("es-AR"))
+        assertEquals("es-419", selected("es-US"))
+        assertEquals("es-419", selected("es-419"))
+        assertEquals("es-MX", selected("es-MX"))
+    }
+
+    @Test
+    fun `Chinese follows the script, not the first row`() {
+        assertEquals("zh-TW", selected("zh-HK"))
+        assertEquals("zh-TW", selected("zh-Hant-HK"))
+        assertEquals("zh-TW", selected("zh-MO"))
+        assertEquals("zh-CN", selected("zh-Hans-CN"))
+        assertEquals("zh-CN", selected("zh-SG"))
+        assertEquals("yue", selected("yue-Hant-HK"))
     }
 
     @Test

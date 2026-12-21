@@ -25,19 +25,40 @@ fun appLanguageOptions(locales: List<Locale>): List<AppLanguageOption> {
 }
 
 /**
- * The option that stands for [current], the locale the app is set to: the same tag when the list
- * has it, otherwise the same language and region, otherwise the first option of that language. A
- * choice made on Android's own page carries a region the list may not have (`nb-NO` for `nb`). Null
- * when the app follows the system or the list has nothing of that language.
+ * The option that stands for [current], the locale the app is set to, or null when the list has
+ * nothing of that language. A choice made on Android's own page carries a region the list may not
+ * have (`nb-NO` for `nb`), so after the same tag this follows the resources Android would load:
+ * Traditional Chinese is `zh-TW`, Spanish of the Americas is `es-419`, then the same region, then
+ * the language without a region.
  */
-fun selectedAppLanguage(options: List<AppLanguageOption>, current: Locale?): AppLanguageOption? {
-    if (current == null) return null
-    val language = Locale.forLanguageTag(current.toLanguageTag()).language
+fun selectedAppLanguage(options: List<AppLanguageOption>, current: Locale): AppLanguageOption? {
+    val tag = current.toLanguageTag()
+    val language = Locale.forLanguageTag(tag).language
     val sameLanguage = options.filter {
         Locale.forLanguageTag(it.locale.toLanguageTag()).language == language
     }
-    return sameLanguage.firstOrNull { it.locale.toLanguageTag() == current.toLanguageTag() }
+    fun option(optionTag: String) = sameLanguage.firstOrNull {
+        it.locale.toLanguageTag() == optionTag
+    }
+    val relative =
+        when (language) {
+            "zh" -> option(if (isTraditionalChinese(current)) "zh-TW" else "zh-CN")
+            "es" -> if (isSpanishOfTheAmericas(current)) option("es-419") else null
+            else -> null
+        }
+    return option(tag)
+        ?: relative
         ?: sameLanguage.firstOrNull { it.locale.country == current.country }
         ?: sameLanguage.firstOrNull { it.locale.country.isEmpty() }
         ?: sameLanguage.firstOrNull()
 }
+
+private fun isTraditionalChinese(locale: Locale): Boolean =
+    locale.script == "Hant" ||
+        (locale.script.isEmpty() && locale.country in setOf("TW", "HK", "MO"))
+
+/** CLDR puts every Spanish region under `es-419` except these, which fall back to `es`. */
+private val spanishOutsideTheAmericas = setOf("", "ES", "EA", "IC", "GQ", "PH")
+
+private fun isSpanishOfTheAmericas(locale: Locale): Boolean =
+    locale.country !in spanishOutsideTheAmericas

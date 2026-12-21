@@ -27,12 +27,15 @@ import java.util.Locale
 
 /**
  * The app's own language list: "System default", then every language of `locales_config.xml` in its
- * own name. [onSelect] gets null for the system's language.
+ * own name. [onSelect] gets null for the system's language. [selected] is null both when the app
+ * follows the system and when it is set to a language the list lacks; only [followsSystem] marks
+ * the first row, so that row still works in the second case.
  */
 @Composable
 fun SettingsAppLanguageDialog(
     options: List<AppLanguageOption>,
     selected: AppLanguageOption?,
+    followsSystem: Boolean,
     onSelect: (Locale?) -> Unit,
     onDismissRequest: () -> Unit,
 ) {
@@ -54,7 +57,7 @@ fun SettingsAppLanguageDialog(
             item(key = "system") {
                 AppLanguageRow(
                     name = stringResource(SettingsR.string.subtitle_font_default),
-                    isSelected = selected == null,
+                    isSelected = followsSystem,
                     onSelect = { onSelect(null) },
                 )
             }
@@ -96,6 +99,7 @@ private fun SettingsAppLanguageDialogPreview() {
         SettingsAppLanguageDialog(
             options = options,
             selected = options.first { it.locale.language == "eo" },
+            followsSystem = false,
             onSelect = {},
             onDismissRequest = {},
         )

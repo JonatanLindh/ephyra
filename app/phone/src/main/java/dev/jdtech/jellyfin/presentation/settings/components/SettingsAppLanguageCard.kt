@@ -87,13 +87,12 @@ fun SettingsAppLanguageCard(preference: Preference, modifier: Modifier = Modifie
     if (showList && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         val localeManager = remember { context.getSystemService(LocaleManager::class.java) }
         val options = remember { appLanguageOptions(appLocales(context)) }
-        val selected =
-            remember(options) {
-                selectedAppLanguage(options, localeManager.applicationLocales.firstOrNull())
-            }
+        val current = remember { localeManager.applicationLocales.firstOrNull() }
+        val selected = remember(options) { current?.let { selectedAppLanguage(options, it) } }
         SettingsAppLanguageDialog(
             options = options,
             selected = selected,
+            followsSystem = current == null,
             onSelect = { locale ->
                 showList = false
                 // The system recreates the activity in the new language.
