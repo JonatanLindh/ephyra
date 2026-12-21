@@ -33,6 +33,24 @@ Translation commits are not listed: they are always taken.
 Newest sync first. The ledger starts with the sync of 2026-11-22; what earlier syncs brought is
 in the [changelog](../CHANGELOG.md) under **From Findroid**.
 
+### Sync to `e3ef26559` (2026-12-21)
+
+Dependency updates only, and Ephyra's own Renovate had brought every one of them already. The
+translations add two languages, Norwegian Bokmål (`nb`) and Esperanto (`eo`), and update Norwegian
+Nynorsk and Traditional Chinese. Ephyra's own strings have no `nb` or `eo` translation yet, so
+they show in English there.
+
+| Commit | Date | Kind | What it does | Verdict | Where |
+|---|---|---|---|---|---|
+| [`ce6afca2a`](https://github.com/jarnedemeulemeester/findroid/commit/ce6afca2a) | 2026-12-21 | dependency | Hilt 2.61 | covered | Ephyra's own Renovate had it already (`gradle/libs.versions.toml`) |
+| [`ed47d8dfd`](https://github.com/jarnedemeulemeester/findroid/commit/ed47d8dfd) | 2026-12-21 | dependency | `androidx.core` 1.20.0 | covered | Ephyra's own Renovate had it already |
+| [`da645cc84`](https://github.com/jarnedemeulemeester/findroid/commit/da645cc84) | 2026-12-21 | dependency | Coil 3.7.0 | covered | Ephyra's own Renovate had it already |
+| [`5c2c6243f`](https://github.com/jarnedemeulemeester/findroid/commit/5c2c6243f) | 2026-12-21 | dependency | `androidx.activity` 1.13.1 | covered | Ephyra's own Renovate had it already |
+| [`28470d20d`](https://github.com/jarnedemeulemeester/findroid/commit/28470d20d) | 2026-12-20 | dependency | Kotlin 2.5.0, KSP 2.3.16 | covered | Ephyra's own Renovate had both already |
+| [`c5cd139e9`](https://github.com/jarnedemeulemeester/findroid/commit/c5cd139e9) | 2026-12-20 | dependency | fastlane 2.243.0 | covered | Ephyra's own Renovate had it already (`Gemfile.lock`) |
+| [`ea2c9871b`](https://github.com/jarnedemeulemeester/findroid/commit/ea2c9871b) | 2026-12-20 | dependency | Compose 1.13.1 | covered | Ephyra's own Renovate had it already |
+| [`9897ad32d`](https://github.com/jarnedemeulemeester/findroid/commit/9897ad32d) | 2026-12-20 | dependency | Gradle 9.9.4 | covered | Ephyra's wrapper is on 9.9.4 through its own Renovate |
+
 ### Sync to `956574081` (2026-12-01)
 
 Findroid 1.2.1. Its mpv fixes build on Ephyra's own call queue (#460), which Findroid took over
