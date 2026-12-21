@@ -84,7 +84,7 @@ Unit tests in `settings/src/test/` and `app/tv/src/test/.../settings/`:
 
 **What unit tests do not cover:**
 - `SettingsScreen` on phone (`app/phone/.../presentation/settings/SettingsScreen.kt`), `SubtitleStyleScreen`, `SettingsFileEditScreen`, and phone dialogs (`SettingsNumberInputDialog`, `SettingsSelectDialog`): these are checked by hand on a phone or tablet emulator.
-- `getStorageOptions()` with multiple physical/emulated storage volumes (`StatFs` on external dirs), Android 13+ `Settings.ACTION_APP_LOCALE_SETTINGS`, runtime permission prompts (`SettingsPermissionCard`), and actual `BaseApplication` startup migrations on an upgraded APK.
+- `getStorageOptions()` with multiple physical/emulated storage volumes (`StatFs` on external dirs), the app language list on Android 13+ (`SettingsAppLanguageDialog` sets `LocaleManager.applicationLocales`; `AppLanguagesTest` covers only the list and the selected row), runtime permission prompts (`SettingsPermissionCard`), and actual `BaseApplication` startup migrations on an upgraded APK.
 - `TvSettingsLayout` visual alignment, overscan safe area, and D-pad traversal across every TV settings sub-screen on a TV emulator (`scripts/tv-dpad.sh`).
 
 ## Before a PR
