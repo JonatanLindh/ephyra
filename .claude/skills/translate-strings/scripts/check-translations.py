@@ -279,7 +279,7 @@ def check_translations(report_only=False):
 LOCALES_CONFIG = "core/src/main/res/xml/locales_config.xml"
 
 # The one folder whose picker name is not its folder name with "-r" as "-".
-PICKER_NAMES = {'b+es+419': 'es-r419', 'cs-rCZ': 'cs'}
+PICKER_NAMES = {'b+es+419': 'es-419', 'cs-rCZ': 'cs'}
 
 
 def picker_name(lang):
