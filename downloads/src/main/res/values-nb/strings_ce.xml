@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">Ingen avspillbare kilder er tilgjengelige for dette elementet</string>
+    <string name="ce_download_error_server">Serveren avviste nedlastingen (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">Mislykkede nedlastinger</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="one">Laster ned %d element</item>
+        <item quantity="other">Laster ned %d elementer</item>
+    </plurals>
+    <string name="downloads_channel_name">Nedlastinger</string>
+    <string name="downloads_channel_description">Pågående nedlastinger</string>
+</resources>

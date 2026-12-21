@@ -97,7 +97,7 @@ Strings: the English CE strings of the module are in `downloads/src/main/res/val
 - **R9, R4**: only the apps depend on `data`; only `data` imports `ServerDatabaseDao`. Room access goes through the roles of the download store.
 - **R10**: ids are value classes (`ItemId`, `MediaSourceId`, `MediaStreamId`, … in `domain/.../domain/common/model/Ids.kt`); no `java.util.UUID` and no `String` id outside the adapter. Don't add a line to `architecture/baseline/` to get past it.
 - **R1, R2**: no SDK and no `JellyfinApi` here; the engine gets its URLs through the repository's roles (`PlaybackMedia`, `ItemCatalog`, `CurrentAccount`, #967).
-- Project rules (`CLAUDE.md`): the `libre` flavour stays free of Google code; every CE string in 36 languages (`translate-strings` skill); a Room migration gets an independent review when no bot reviewed the PR.
+- Project rules (`CLAUDE.md`): the `libre` flavour stays free of Google code; every CE string in 37 languages (`translate-strings` skill); a Room migration gets an independent review when no bot reviewed the PR.
 
 ## How to test it
 

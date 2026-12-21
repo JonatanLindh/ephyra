@@ -70,7 +70,7 @@ Both engines are a media3 `Player` to the rest of the app: `MPVPlayer` extends `
 - **R27**: in `player/local` only `engine`, `mapping`, `presentation` and `di` name media3 (and `PlaybackService.kt`, the one allowlisted file). The view model reads `Tracks` and `Format`; a rule in `domain/` or `application` takes our own types, which the view model or `mapping` makes of them (see [player](player.md)).
 - Player PRs: run [docs/mpv-checklist.md](../mpv-checklist.md) on both backends. `PlayerInvariantsTest` pins that mpv adds external subtitles off the main thread (#617).
 - A change to the series choice table is a Room migration: when CodeRabbit did not review the latest push, it gets an independent review before the merge (AGENTS.md, "Reviews and merging").
-- New strings: all 36 languages through the `translate-strings` skill. Subtitle and track strings are in `player/local` and `core` (`ce_subtitle_delay`, `ce_track_sdh`, …).
+- New strings: all 37 languages through the `translate-strings` skill. Subtitle and track strings are in `player/local` and `core` (`ce_subtitle_delay`, `ce_track_sdh`, …).
 
 ## How to test it
 

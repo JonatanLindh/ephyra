@@ -45,7 +45,7 @@ Setup finds a server (discovery on the local network, or an address typed in), c
 - **R10**: `ServerId`, `UserId` and `ServerAddressId` ([#929](https://github.com/midasvo/ephyra/pull/929)), in `domain/.../domain/common/model/Ids.kt`; never a `String` or `java.util.UUID` id outside the adapter. Do not add a line to `architecture/baseline/` to get past the rule.
 - **R11**: no `Jellyfin*` type outside the adapter.
 - What a server can do is `ServerCapabilities` (Quick Connect, public users, the login disclaimer), never a version check.
-- Project rules (`CLAUDE.md`): a setup flow PR that no bot reviewed gets an independent review posted on the PR before it merges. CE strings in 36 languages; upstream's setup texts are not edited, a `ce_` key replaces them.
+- Project rules (`CLAUDE.md`): a setup flow PR that no bot reviewed gets an independent review posted on the PR before it merges. CE strings in 37 languages; upstream's setup texts are not edited, a `ce_` key replaces them.
 
 ## How to test it
 

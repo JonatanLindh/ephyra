@@ -193,7 +193,7 @@ the versions are in [gradle/libs.versions.toml](gradle/libs.versions.toml), and
 - [About 3,250 unit tests](docs/testing.md), run on every pull request that changes code, with
   contract suites that a server adapter has to pass.
 - Two player engines, ExoPlayer and mpv, behind one interface.
-- Translations in 36 languages, checked on every pull request
+- Translations in 37 languages, checked on every pull request
   ([how the translations work](https://midasvo.nl/ephyra/guide/findroid/#translations)).
 - Reproducible builds: every APK of a release (phone, TV and the Cast build) can be built
   again from its tag and matches the published file apart from the signature
