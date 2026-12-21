@@ -16,6 +16,8 @@ Also verifies:
    (it says "Invalid unicode escape sequence"), and the rest of this check would pass it (#1076).
 4. The fills of Findroid's own untranslated keys (strings_fill.xml), through
    fill-translations.py check (#1260).
+5. The app's language picker (core/src/main/res/xml/locales_config.xml) lists English and every
+   language above, and nothing else (#1261).
 """
 
 import os
@@ -275,6 +277,42 @@ def check_translations(report_only=False):
         print(f"\nSUCCESS: All {total_keys} CE-only keys are fully translated in all {len(LANGUAGES)} languages!")
         return 0
 
+LOCALES_CONFIG = "core/src/main/res/xml/locales_config.xml"
+
+# The one folder whose picker name is not its folder name with "-r" as "-".
+PICKER_NAMES = {'b+es+419': 'es-419', 'cs-rCZ': 'cs'}
+
+
+def picker_name(lang):
+    """The android:name a values-<lang> folder has in locales_config.xml."""
+    return PICKER_NAMES.get(lang, lang.replace('-r', '-'))
+
+
+def check_language_picker():
+    """Every translated language is in the app's language picker, and nothing else is (#1261)."""
+    path = os.path.join(REPO_ROOT, LOCALES_CONFIG)
+    name_attr = '{http://schemas.android.com/apk/res/android}name'
+    listed = [locale.get(name_attr) for locale in ET.parse(path).getroot().iter('locale')]
+    expected = {picker_name(lang): lang for lang in LANGUAGES}
+    expected['en'] = 'the default values/'
+    errors = []
+    for name in sorted(set(listed)):
+        if listed.count(name) > 1:
+            errors.append(f"'{name}' is listed {listed.count(name)} times")
+        if name not in expected:
+            errors.append(f"'{name}' is listed, but the app has no such language")
+    for name, lang in sorted(expected.items()):
+        if name not in listed:
+            errors.append(f"'{name}' ({lang}) is missing: the language cannot be picked in the app")
+    if errors:
+        print(f"\nFAILED: {LOCALES_CONFIG} does not match the supported languages:")
+        for error in errors:
+            print(f"  {error}")
+        return 1
+    print(f"SUCCESS: the language picker lists English and all {len(LANGUAGES)} translated languages.")
+    return 0
+
+
 def check_fills():
     """The fills of Findroid's untranslated keys (strings_fill.xml, #1260): fill-translations.py."""
     script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fill-translations.py")
@@ -283,5 +321,7 @@ def check_fills():
 if __name__ == "__main__":
     ce_result = check_translations()
     sys.stdout.flush()
+    picker_result = check_language_picker()
+    sys.stdout.flush()
     fill_result = check_fills()
-    sys.exit(1 if ce_result or fill_result else 0)
+    sys.exit(1 if ce_result or picker_result or fill_result else 0)
