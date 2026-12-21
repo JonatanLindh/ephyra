@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chapter_number">Ĉapitro %1$d</string>
+    <string name="player_controls_chapters">Ĉapitroj</string>
+    <string name="select_chapter">Ĉapitroj</string>
+    <string name="select_video_quality">Elektu videokvaliton</string>
+    <string name="still_watching_continue">Jes, plu ludi</string>
+    <string name="still_watching_message">Paŭzos post %1$d s, se ne estos respondo.</string>
+    <string name="still_watching_pause">Haltigi</string>
+    <string name="still_watching_title">Ĉu vi ankoraŭ spektas?</string>
+    <string name="video_quality_original">Originala kvalito</string>
+    <string name="player_controls_previous">Antaŭa epizodo</string>
+    <string name="player_ends_at">Finiĝas je %1$s</string>
+    <string name="player_error_title">Ne eblas ludi ĉi tiun videon</string>
+    <string name="player_up_next">Sekva</string>
+    <string name="sleep_timer">Dormotempigilo</string>
+    <string name="sleep_timer_off">Malŝaltita</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minutoj</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Fino de ĉi tiu epizodo</string>
+    <string name="sleep_timer_pauses_in">Paŭzos post %1$s</string>
+    <string name="player_up_next_play_now">Ludi nun</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">Komenciĝos post %d sekundo</item>
+        <item quantity="other">Komenciĝos post %d sekundoj</item>
+    </plurals>
+    <string name="ce_track_forced">Deviga</string>
+    <string name="ce_player_connection_lost">Konekto perdita. Ludado daŭros, kiam la reto revenos.</string>
+    <string name="ce_player_try_again">Reprovi</string>
+    <!-- CE (#619): Subtitle delay & synchronization controls. -->
+    <string name="ce_subtitle_delay">Prokrasto de subtekstoj</string>
+    <string name="ce_subtitle_sync">Sinkronigo de subtekstoj</string>
+    <string name="ce_capture_spoken_line">Kapti parolatan frazon</string>
+    <string name="ce_capture_line_hint">Tuŝetu, kiam frazo estas parolata, por kongruigi ĝin kun la dialogo de la subtekstoj</string>
+    <string name="ce_no_cues_found">Neniuj subtekstaj linioj trovitaj proksime de ĉi tiu pozicio</string>
+    <string name="ce_reset">Restarigi</string>
+    <string name="ce_recapture_spoken_line">Rekapti</string>
+    <string name="ce_dialogue_near_position">Dialogo ĉirkaŭ %1$s:</string>
+    <string name="ce_loading_dialogue">Ŝargante dialogon…</string>
+    <string name="ce_decrease_delay">Malpliigi la prokraston</string>
+    <string name="ce_increase_delay">Pliigi la prokraston</string>
+    <string name="ce_now_playing_original">Ludiĝas la originalo</string>
+    <string name="ce_now_playing_converted">Konvertita de la servilo</string>
+    <string name="ce_now_playing_download">Ludiĝas la elŝuto</string>
+    <string name="ce_now_playing_up_to">ĝis %1$s</string>
+    <string name="ce_tv_track_audio">Sono: %1$s</string>
+    <string name="ce_tv_track_subtitles">Subtekstoj: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Ŝargi el la aparato</string>
+    <string name="ce_subtitle_file_unreadable">Ne eblis legi ĉi tiun dosieron</string>
+    <string name="ce_subtitle_file_not_subtitle">Ĉi tio ne estas subteksta dosiero (SRT, ASS, SSA aŭ VTT)</string>
+</resources>

@@ -1,10 +1,10 @@
 # Translations
 
-Status: 527 CE-only keys (518 strings, 9 plurals) translated across 37 languages in six modules; verified by `check-translations.py` in CI.
+Status: 527 CE-only keys (518 strings, 9 plurals) translated across 38 languages in six modules; verified by `check-translations.py` in CI.
 
 ## Start here
 
-- Follow [`.claude/skills/translate-strings/SKILL.md`](../../.claude/skills/translate-strings/SKILL.md) whenever a PR adds, edits, or removes user-facing strings or plurals (the skill lists all 37 supported language codes).
+- Follow [`.claude/skills/translate-strings/SKILL.md`](../../.claude/skills/translate-strings/SKILL.md) whenever a PR adds, edits, or removes user-facing strings or plurals (the skill lists all 38 supported language codes).
 - Put new or edited English CE strings in `<module>/src/main/res/values/strings.xml` and their translations in `<module>/src/main/res/values-<lang>/strings_ce.xml`. Never edit upstream's `values-<lang>/strings.xml` files.
 - Six modules currently carry `strings.xml` and `strings_ce.xml`: `core`, `downloads`, `modes/film`, `player/local`, `settings`, and `setup`.
 - Before translating a new sentence or updating an existing one, read neighbouring entries in that language's `strings_ce.xml` (and `strings.xml`) so register (form of address) and recurring nouns match (#1021).
@@ -14,7 +14,7 @@ Status: 527 CE-only keys (518 strings, 9 plurals) translated across 37 languages
 
 Upstream Findroid's translations come from Weblate into `<module>/src/main/res/values-<lang>/strings.xml` during upstream syncs. Because CE adds features and settings that upstream does not have, Ephyra keeps all CE-only translations in separate `strings_ce.xml` files inside each `values-<lang>/` resource directory (#106, #110). Android merges all XML resource files in a `values-<lang>/` folder at build time, so isolating CE strings in `strings_ce.xml` prevents merge conflicts with Weblate commits while keeping code references (`R.string.*`, `R.plurals.*`) unchanged.
 
-All 37 `values-<lang>` translation folders are maintained even though [`locales_config.xml`](../../core/src/main/res/xml/locales_config.xml) (wired in [`app/phone/src/main/AndroidManifest.xml`](../../app/phone/src/main/AndroidManifest.xml)) lists 26 locales in the in-app language picker (`en` from `values/` plus 25 translated locales): Android still selects the other 12 `values-<lang>` folders (`ar`, `az`, `ca`, `da`, `et`, `fi`, `hi`, `in`, `ja`, `nb`, `nn`, `tr`) when the device system language matches (#106).
+All 38 `values-<lang>` translation folders are maintained even though [`locales_config.xml`](../../core/src/main/res/xml/locales_config.xml) (wired in [`app/phone/src/main/AndroidManifest.xml`](../../app/phone/src/main/AndroidManifest.xml)) lists 26 locales in the in-app language picker (`en` from `values/` plus 25 translated locales): Android still selects the other 13 `values-<lang>` folders (`ar`, `az`, `ca`, `da`, `eo`, `et`, `fi`, `hi`, `in`, `ja`, `nb`, `nn`, `tr`) when the device system language matches (#106).
 
 Branding and variant names stay separated from Weblate keys:
 - `app_name` is marked `translatable="false"` in [`core/src/main/res/values/strings.xml`](../../core/src/main/res/values/strings.xml) (`Ephyra`), [`core/src/debug/res/values/strings.xml`](../../core/src/debug/res/values/strings.xml) (`Ephyra Debug`), and [`core/src/staging/res/values/strings.xml`](../../core/src/staging/res/values/strings.xml) (`Ephyra Beta`).
@@ -25,31 +25,31 @@ Branding and variant names stay separated from Weblate keys:
 
 | Path | What |
 |---|---|
-| [`.claude/skills/translate-strings/SKILL.md`](../../.claude/skills/translate-strings/SKILL.md) | Translation procedure, rules, and the canonical list of 37 supported languages |
-| [`.claude/skills/translate-strings/scripts/check-translations.py`](../../.claude/skills/translate-strings/scripts/check-translations.py) | Verifies every CE-only `<string>` and `<plurals>` across all 37 languages, simple `<string>` placeholders in direct `child.text` such as `%s`, `%d`, and `%1$s` (not `<plurals>` placeholders, not flag, width, or precision formats such as `%1$02d`, `%.1f`, or `%05d`, and not placeholders inside or after inline markup such as `<b>%1$s</b>`), and CLDR plural quantities |
+| [`.claude/skills/translate-strings/SKILL.md`](../../.claude/skills/translate-strings/SKILL.md) | Translation procedure, rules, and the canonical list of 38 supported languages |
+| [`.claude/skills/translate-strings/scripts/check-translations.py`](../../.claude/skills/translate-strings/scripts/check-translations.py) | Verifies every CE-only `<string>` and `<plurals>` across all 38 languages, simple `<string>` placeholders in direct `child.text` such as `%s`, `%d`, and `%1$s` (not `<plurals>` placeholders, not flag, width, or precision formats such as `%1$02d`, `%.1f`, or `%05d`, and not placeholders inside or after inline markup such as `<b>%1$s</b>`), and CLDR plural quantities |
 | [`core/src/main/res/xml/locales_config.xml`](../../core/src/main/res/xml/locales_config.xml) | The 26 locales shown in the in-app language picker (`en` plus 25 translated locales; referenced by [`app/phone/src/main/AndroidManifest.xml`](../../app/phone/src/main/AndroidManifest.xml)) |
 | [`core/src/main/res/values/strings.xml`](../../core/src/main/res/values/strings.xml), [`core/src/debug/res/values/strings.xml`](../../core/src/debug/res/values/strings.xml), [`core/src/staging/res/values/strings.xml`](../../core/src/staging/res/values/strings.xml) | Core English strings and `app_name` per build type |
 | [`settings/src/main/res/values/strings.xml`](../../settings/src/main/res/values/strings.xml), [`settings/src/main/res/values/string_arrays.xml`](../../settings/src/main/res/values/string_arrays.xml), [`core/src/main/res/values/string_arrays.xml`](../../core/src/main/res/values/string_arrays.xml) | Settings strings (largest CE string set) and `@string/` option arrays / `translatable="false"` value arrays |
 | [`downloads/src/main/res/values/strings.xml`](../../downloads/src/main/res/values/strings.xml), [`modes/film/src/main/res/values/strings.xml`](../../modes/film/src/main/res/values/strings.xml), [`player/local/src/main/res/values/strings.xml`](../../player/local/src/main/res/values/strings.xml), [`setup/src/main/res/values/strings.xml`](../../setup/src/main/res/values/strings.xml) | English strings for the remaining modules with translations |
-| `<module>/src/main/res/values-<lang>/strings_ce.xml` (e.g. [`core/src/main/res/values-nl/strings_ce.xml`](../../core/src/main/res/values-nl/strings_ce.xml)) | CE-only translations across all 37 languages for the 6 modules above |
+| `<module>/src/main/res/values-<lang>/strings_ce.xml` (e.g. [`core/src/main/res/values-nl/strings_ce.xml`](../../core/src/main/res/values-nl/strings_ce.xml)) | CE-only translations across all 38 languages for the 6 modules above |
 | [`lint.xml`](../../lint.xml) | Disables `MissingTranslation` globally so gaps in upstream's Weblate files do not fail lint |
 | [`.github/workflows/build.yaml`](../../.github/workflows/build.yaml) | Runs the `Verify CE translations` job on PRs and pushes to `main` |
 | [`.claude/skills/upstream-sync/SKILL.md`](../../.claude/skills/upstream-sync/SKILL.md) | How `strings.xml` merges during upstream syncs and how duplicate keys in `strings_ce.xml` are resolved |
 
 ## Rules
 
-- Follow [`.claude/skills/translate-strings/SKILL.md`](../../.claude/skills/translate-strings/SKILL.md) for the 37 target language codes and the translation rules.
-- Never edit upstream's `values-<lang>/strings.xml` files. Add or edit English CE strings in `<module>/src/main/res/values/strings.xml` and translate them in `<module>/src/main/res/values-<lang>/strings_ce.xml` across all 37 languages. To change upstream wording, introduce a `ce_<name>` key in `strings_ce.xml` and point the code at it.
+- Follow [`.claude/skills/translate-strings/SKILL.md`](../../.claude/skills/translate-strings/SKILL.md) for the 38 target language codes and the translation rules.
+- Never edit upstream's `values-<lang>/strings.xml` files. Add or edit English CE strings in `<module>/src/main/res/values/strings.xml` and translate them in `<module>/src/main/res/values-<lang>/strings_ce.xml` across all 38 languages. To change upstream wording, introduce a `ce_<name>` key in `strings_ce.xml` and point the code at it.
 - Match the register and terms of the neighbouring strings (#1021): before translating a new sentence or revising an existing string, read the neighbouring strings in that language's `strings_ce.xml` and `strings.xml` so the form of address (for example informal vs formal: German `du`/`dein` rather than `Ihr`, Estonian `su`/`oled` rather than `teie`, Traditional Chinese omitting `您的`) and terms for recurring nouns ("device", "file", "limit") match the rest of the file.
 - Keep every format specifier (`%s`, `%d`, `%1$s`, `%2$d`, …) in translated strings; escape `'` as `\'`, `"` as `\"`, and write `&` as `&amp;`. An unescaped `'` fails the check since [#1076](https://github.com/midasvo/ephyra/issues/1076): aapt refuses it with a misleading "Invalid unicode escape sequence". A script that writes the files can lose the backslash on the way (a heredoc, a Python string), so look at the file it wrote.
 - A `<plurals>` entry has every CLDR quantity its language requires, as enforced by `PLURAL_REQUIRED_QUANTITIES` in [`check-translations.py`](../../.claude/skills/translate-strings/scripts/check-translations.py).
 - For string arrays, translate the `<string>` keys referenced by label arrays; keep value arrays `translatable="false"` with the exact same item count and order as their label array.
-- When an English CE string changes, update all 37 `strings_ce.xml` files. When an upstream sync adds a key that already exists in `strings_ce.xml`, delete that key from `strings_ce.xml` across all 37 languages so Weblate's translation takes over; when upstream removes or renames a key Ephyra still uses, preserve it as a `ce_` key in `strings_ce.xml`.
+- When an English CE string changes, update all 38 `strings_ce.xml` files. When an upstream sync adds a key that already exists in `strings_ce.xml`, delete that key from `strings_ce.xml` across all 38 languages so Weblate's translation takes over; when upstream removes or renames a key Ephyra still uses, preserve it as a `ce_` key in `strings_ce.xml`.
 - CI: [`.github/workflows/build.yaml`](../../.github/workflows/build.yaml) excludes `docs/**` and `.claude/**` from builds, then re-includes `.claude/skills/translate-strings/**` so changes to the checker or skill still run `Verify CE translations`. `check-guides-follow.py` ignores `/res/values-<lang>/`, while edits to the counted paths indexed under `translations` in [`docs/areas.yaml`](../areas.yaml) (`core/src/main/res/values/strings.xml`, `settings/src/main/res/values/strings.xml`, `settings/src/main/res/values/string_arrays.xml`, `player/local/src/main/res/values/strings.xml`, `core/src/main/res/xml/locales_config.xml`, `.claude/skills/translate-strings/SKILL.md`, and `.claude/skills/translate-strings/scripts/check-translations.py`; the `values/strings.xml` files of `downloads`, `modes/film` and `setup` are not indexed) require updating or explaining the guide.
 
 ## How to test it
 
-Fastest real command (compares every translatable `<string>` and `<plurals>` in `res/values/strings.xml` against `upstream/main` and verifies all 37 `strings_ce.xml` files):
+Fastest real command (compares every translatable `<string>` and `<plurals>` in `res/values/strings.xml` against `upstream/main` and verifies all 38 `strings_ce.xml` files):
 
 ```bash
 git remote add upstream https://github.com/jarnedemeulemeester/findroid.git   # once
@@ -93,7 +93,7 @@ python3 .claude/skills/start-work/scripts/check-guides-follow.py --body-text "Do
 python3 .claude/skills/start-work/scripts/check-guides-follow.py --pr NUMBER
 ```
 
-- Verify that every edited English string had all 37 `strings_ce.xml` files updated and that new sentences match neighbouring address forms and terminology.
+- Verify that every edited English string had all 38 `strings_ce.xml` files updated and that new sentences match neighbouring address forms and terminology.
 - For any added or edited `<plurals>` entry, or any `<string>` entry using flag, width, or precision formats (such as `%1$02d`, `%.1f`, or `%05d`) or inline markup (such as `<b>%1$s</b>`, including text after the markup), compare placeholders in each language's `strings_ce.xml` against the English source (`check-translations.py` validates only simple placeholders in `<string>` direct `child.text`).
 - When layout, wrapping, or directionality is affected, inspect the screen on an emulator in at least one LTR locale (such as `nl`) and one RTL locale (`ar` or `iw`).
 
@@ -110,7 +110,7 @@ python3 .claude/skills/start-work/scripts/check-guides-follow.py --pr NUMBER
 - **Register and terminology drift across languages (#1021).** Translating a string in isolation can introduce formal address (`Ihr`, `teie`, `您的`) or inconsistent nouns ("device", "file", "limit") compared with adjacent rows on the same screen. Always check neighbouring strings in each language's `strings_ce.xml` and `strings.xml`.
 - **Changing English without updating `strings_ce.xml`.** `check-translations.py` passes as long as the key exists (and, for `<string>` entries only, with matching simple placeholders in `child.text`; `<plurals>` placeholders, flag, width, or precision formats such as `%1$02d`, `%.1f`, or `%05d`, and placeholders inside or after inline markup such as `<b>%1$s</b>` are not checked), so stale translations and broken placeholders in those cases silently stay behind unless every language file is updated and checked too.
 - **Editing upstream's `values-<lang>/strings.xml` directly.** Weblate commits overwrite or conflict with direct edits during upstream syncs; use a `ce_` key in `strings_ce.xml` instead.
-- **Duplicate resource failure after an upstream sync.** When upstream adds a key that Ephyra already has in `strings_ce.xml`, AAPT fails on duplicate resources; remove the key from all 37 `strings_ce.xml` files.
-- **Translating only the 26 picker locales.** [`locales_config.xml`](../../core/src/main/res/xml/locales_config.xml) lists 26 locales (`en` in `values/` plus 25 translated locales); 12 of the 37 `values-<lang>` folders are absent from it (`ar`, `az`, `ca`, `da`, `et`, `fi`, `hi`, `in`, `ja`, `nb`, `nn`, `tr`), yet Android still loads them from the system locale.
+- **Duplicate resource failure after an upstream sync.** When upstream adds a key that Ephyra already has in `strings_ce.xml`, AAPT fails on duplicate resources; remove the key from all 38 `strings_ce.xml` files.
+- **Translating only the 26 picker locales.** [`locales_config.xml`](../../core/src/main/res/xml/locales_config.xml) lists 26 locales (`en` in `values/` plus 25 translated locales); 13 of the 38 `values-<lang>` folders are absent from it (`ar`, `az`, `ca`, `da`, `eo`, `et`, `fi`, `hi`, `in`, `ja`, `nb`, `nn`, `tr`), yet Android still loads them from the system locale.
 - **Running `check-translations.py` without `upstream/main`.** Without an up-to-date `upstream/main` ref (`git fetch upstream main --no-tags`), CE-only detection against Findroid cannot tell upstream keys from CE keys. `check-translations.py` also still lists `data` in `MODULES`, though `data` currently has no `res/values/strings.xml` and is skipped cleanly.
 - **Narrow layouts and RTL clipping (#113, #553).** Translated text in German, Finnish, Portuguese, or Slavic languages is often longer than English; short status fields and RTL screens need visual checks on an emulator.

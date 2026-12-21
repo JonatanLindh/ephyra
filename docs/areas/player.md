@@ -101,7 +101,7 @@ Paths are under `player/local/src/main/java/dev/jdtech/jellyfin/player/local/` u
 - **R12**: ticks only through `Ticks`. **R5**, **R19**: `domain` and `application` stay pure Kotlin, with no library but kotlinx; an OkHttp type goes through `http`, not a port.
 - Player PRs: [docs/mpv-checklist.md](../mpv-checklist.md) on both backends. Do not fix mpv by touching the ExoPlayer path.
 - `PlayerInvariantsTest` fails the build when ExoPlayer loses its default frame rate strategy, when mpv stops hinting the surface with the frame rate (#338), and for other mpv invariants (no calls on the main thread, a network timeout, replaced playlists reported). It also fails when `PlayerViewModel` decides the end of an item itself (reads `sleepTimer.stopsAtEndOfItem`, `upNextCountdown.isCancelled`, `stillWatchingTracker.onAutoAdvance`, …) instead of calling `EndOfItemSteps`: a change to that order goes in the rule and a row of `EndOfItemStepsTest`.
-- New strings: `translate-strings` skill, all 37 languages.
+- New strings: `translate-strings` skill, all 38 languages.
 
 ## How to test it
 

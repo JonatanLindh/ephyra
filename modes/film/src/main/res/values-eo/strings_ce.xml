@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_suggestions_title">Sugestoj</string>
+    <string name="home_rows_move_up">Movi supren</string>
+    <string name="home_rows_move_down">Movi malsupren</string>
+    <string name="ce_continue_watching">Daŭrigi spektadon</string>
+</resources>

@@ -88,7 +88,7 @@ sequenceDiagram
 - **R9**: only the apps depend on `data`; `setup`, `settings`, and `core` never depend on `data` (`DatabaseModule` in `data` provides `UserLocks` and the singleton `ProfileLock` to Hilt).
 - **R10**: `UserId` and `ServerId` are value classes (`Ids.kt`), never `String` or `java.util.UUID` in production signatures outside the adapter.
 - **R19**: `application/.../application/profiles/service/` stays pure Kotlin (`ProfilePinHasher` uses only JDK `javax.crypto`, `java.security`, and `java.util.Base64`).
-- **Translations**: all CE profile/lock strings (`ce_profile_*`, `ce_users_*`, `ce_settings_profile_*`) must be added to `strings_ce.xml` in all 37 languages and pass `check-translations.py`.
+- **Translations**: all CE profile/lock strings (`ce_profile_*`, `ce_users_*`, `ce_settings_profile_*`) must be added to `strings_ce.xml` in all 38 languages and pass `check-translations.py`.
 
 ## How to test it
 

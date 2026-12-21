@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">Neniuj ludeblaj fontoj disponeblas por ĉi tiu ero</string>
+    <string name="ce_download_error_server">La servilo rifuzis la elŝuton (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">Malsukcesaj elŝutoj</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="one">Elŝutante %d eron</item>
+        <item quantity="other">Elŝutante %d erojn</item>
+    </plurals>
+    <string name="downloads_channel_name">Elŝutoj</string>
+    <string name="downloads_channel_description">Daŭrantaj elŝutoj</string>
+</resources>
