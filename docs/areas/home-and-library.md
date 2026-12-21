@@ -132,6 +132,7 @@ If user-visible strings changed, run `python3 .claude/skills/translate-strings/s
 
 ## Pitfalls
 
+- **What phone Home draws at the top of its list has to start under the header.** The list and its `PullToRefreshBox` fill the screen, and `HomeHeader` is drawn over them. The rows start lower through `contentPaddingTop`, and the pull indicator gets the same padding. The default indicator sits at the top of the box, which put it at the header's height and behind its buttons ([#1253](https://github.com/midasvo/ephyra/issues/1253)).
 - **Bare `async` inside `viewModelScope.launch` crashes on network error.** Concurrent `async` blocks in `HomeViewModel`, `ShowViewModel`, `SeasonViewModel`, and `PersonViewModel` must stay wrapped in `coroutineScope { }` so a child failure is caught instead of cancelling `viewModelScope` and crashing the process.
 - **Including `ItemKind.PHOTO` breaks `IndexedItemsPagingSource`.** `LibraryViewModel` leaves photos out of `HomeVideos`, `Mixed`, and `Folders` because every returned item must map to a supported `Item` or the indexed pager's total count and offsets drift ([#671](https://github.com/midasvo/ephyra/issues/671)).
 - **Episodes omit `canDownload` unless `EpisodeField.CAN_DOWNLOAD` is requested.** `ShowViewModel` (`showEpisodeFields`) and `SeasonViewModel` (`seasonEpisodeFields`) explicitly request it; dropping that field silently disables episode/season downloads (`SeasonEpisodeFieldsTest`).

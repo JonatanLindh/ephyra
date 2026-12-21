@@ -15,6 +15,7 @@ import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runAndroidComposeUiTest
@@ -37,6 +38,7 @@ import dev.jdtech.jellyfin.models.UiText
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import java.util.UUID
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
@@ -70,6 +72,23 @@ class HomeScreenLayoutTest {
         )
 
         onAllNodes(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate)).assertCountEquals(1)
+    }
+
+    /**
+     * #1253: the pull indicator showed at the header's height, behind its buttons. It belongs under
+     * the header, where the rows start.
+     */
+    @Test
+    fun theRefreshIndicatorShowsUnderTheHeader() = composeTest {
+        setLayout(loaded.copy(isLoading = true))
+
+        val header = onNodeWithText("Stable Demo").getBoundsInRoot()
+        // The whole indicator, not the glyph inside it, which starts lower.
+        val indicator = onNodeWithTag(HOME_REFRESH_INDICATOR_TAG).getBoundsInRoot()
+        assertTrue(
+            indicator.top >= header.bottom,
+            "the indicator starts at ${indicator.top}, the header ends at ${header.bottom}",
+        )
     }
 
     /** #391: the first load after a cold start, with nothing on screen yet, still shows one. */

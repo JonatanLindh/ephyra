@@ -13,6 +13,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,10 +27,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -158,6 +162,9 @@ internal fun rememberSessionUser(): SessionUser {
     return remember(session) { SessionUser(session) }
 }
 
+/** CE (#1253): the pull-to-refresh indicator of Home, for its layout test. */
+internal const val HOME_REFRESH_INDICATOR_TAG = "home_refresh_indicator"
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HomeScreenLayout(
@@ -254,9 +261,24 @@ internal fun HomeScreenLayout(
         )
 
     Box(modifier = Modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
+        // CE (#1253): the indicator comes down under the header, where the rows start. The box
+        // fills the screen and the header is drawn over it, so the default indicator, at the top
+        // of the box, showed at the header's height and behind its buttons.
+        val refreshState = rememberPullToRefreshState()
         PullToRefreshBox(
             isRefreshing = state.isLoading,
             onRefresh = { onAction(HomeAction.OnRetryClick) },
+            state = refreshState,
+            indicator = {
+                PullToRefreshDefaults.Indicator(
+                    modifier =
+                        Modifier.align(Alignment.TopCenter)
+                            .padding(top = contentPaddingTop)
+                            .testTag(HOME_REFRESH_INDICATOR_TAG),
+                    isRefreshing = state.isLoading,
+                    state = refreshState,
+                )
+            },
         ) {
             // CE (#872): a list of its own per user. Rows that leave a list fade out
             // (animateItem), and after a switch the previous user's rows did so for a few frames
