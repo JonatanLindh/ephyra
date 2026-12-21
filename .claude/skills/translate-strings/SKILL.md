@@ -36,6 +36,29 @@ The 38 target languages are:
 6. **Changing upstream text:** Never edit upstream's `values-<lang>/strings.xml`, not even to put the app name in. Add a CE key (`ce_<upstream key>`, e.g. `ce_welcome`) with its translations in `strings_ce.xml`, and point the code at it. Upstream's key stays as Weblate ships it, so syncs don't conflict.
 7. **Upstream collisions:** If an upstream sync introduces a string with the same key, Android AAPT fails on duplicate resources. Simply delete the key from `strings_ce.xml` so upstream's Weblate translation takes over.
 
+## Findroid's untranslated strings (`strings_fill.xml`)
+
+Findroid's own strings are translated on its Weblate, and many languages are far from complete
+there. Where a language has no translation of a Findroid key, Ephyra's own goes into
+`<module>/src/main/res/values-<lang>/strings_fill.xml` (#1260). Upstream's `strings.xml` is still
+never edited.
+
+```bash
+python3 .claude/skills/translate-strings/scripts/fill-translations.py status         # the gap per language
+python3 .claude/skills/translate-strings/scripts/fill-translations.py missing <lang> # the work list, as JSON
+python3 .claude/skills/translate-strings/scripts/fill-translations.py prune          # after an upstream sync
+python3 .claude/skills/translate-strings/scripts/fill-translations.py check          # also run by check-translations.py
+```
+
+1. A fill is only for a key Findroid has and the language's `strings.xml` lacks. A CE key goes in
+   `strings_ce.xml`, as before.
+2. Weblate's translation wins. When a sync brings a translation of a filled key, the build fails on
+   a duplicate resource until `prune` has removed the fill. Never keep the fill by removing the key
+   from `strings.xml`.
+3. Translate with the language's own `strings.xml` and `strings_ce.xml` as the glossary, and have a
+   second model read every string against the English before it is committed (#1258, #1259).
+4. The same rules as for CE strings apply: placeholders, escaping, plural quantities.
+
 ## Verification
 
 To verify that all CE-only strings are present and have valid placeholders/quantities:
@@ -52,4 +75,6 @@ git fetch upstream main --no-tags
 ```
 
 This script exits with code 0 if all 38 languages are complete and valid, or non-zero with error details.
-CI runs this check on every PR to prevent untranslated strings from entering `main`.
+CI runs this check on every PR to prevent untranslated strings from entering `main`. It also runs
+`fill-translations.py check`, which fails on a fill that duplicates a key of `strings.xml` or of
+`strings_ce.xml`, is not a Findroid key, or has wrong placeholders or plural quantities.

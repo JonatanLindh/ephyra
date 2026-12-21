@@ -152,6 +152,11 @@ add the ledger rows and commit the merge; the message lists every non-translatio
 its verdict. With no translation changes the merge has an empty diff apart from the ledger, and
 that is a complete sync.
 
+- **Fills of Findroid's untranslated strings:** Ephyra translates the Findroid keys a language
+  lacks into `values-<lang>/strings_fill.xml` (#1260). When this sync brings Weblate's translation
+  of such a key, the two collide. Run
+  `python3 .claude/skills/translate-strings/scripts/fill-translations.py prune` after the merge,
+  before the commit: it removes every fill that `strings.xml` now has, and Weblate's text wins.
 - **CE translations collision:** if upstream adds a string or plural with the same key as one
   in `strings_ce.xml`, the build fails on duplicate resources. Delete the key from
   `strings_ce.xml` in all languages so upstream's Weblate translation takes over.
