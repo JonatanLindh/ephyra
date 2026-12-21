@@ -17,8 +17,9 @@ import androidx.media3.common.util.ListenerSet
  *
  * [reset] forgets the file without an event, as before: the state change to BUFFERING that follows
  * it has listeners read the player again. Until [fileLoaded], mpv's `duration` and `seekable`
- * observations are dropped: they can still be the previous file's, and a stale duration must not
- * reach the controls, the resume position or the server's reports for the next item.
+ * observations are dropped: they can still be the previous file's. A FILE_LOADED of the previous
+ * file that was already queued when the reset came is not told apart (mpv's events carry no load
+ * id), so that one can still bring its duration until the next file loads, as before #1249.
  */
 internal class MpvFileTimeline(
     private val listeners: ListenerSet<Player.Listener>,
