@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -161,6 +162,9 @@ internal fun rememberSessionUser(): SessionUser {
     return remember(session) { SessionUser(session) }
 }
 
+/** CE (#1253): the pull-to-refresh indicator of Home, for its layout test. */
+internal const val HOME_REFRESH_INDICATOR_TAG = "home_refresh_indicator"
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HomeScreenLayout(
@@ -267,7 +271,10 @@ internal fun HomeScreenLayout(
             state = refreshState,
             indicator = {
                 PullToRefreshDefaults.Indicator(
-                    modifier = Modifier.align(Alignment.TopCenter).padding(top = contentPaddingTop),
+                    modifier =
+                        Modifier.align(Alignment.TopCenter)
+                            .padding(top = contentPaddingTop)
+                            .testTag(HOME_REFRESH_INDICATOR_TAG),
                     isRefreshing = state.isLoading,
                     state = refreshState,
                 )

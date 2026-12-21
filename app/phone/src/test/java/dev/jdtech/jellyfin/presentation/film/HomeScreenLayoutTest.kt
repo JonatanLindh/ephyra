@@ -15,6 +15,7 @@ import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runAndroidComposeUiTest
@@ -82,8 +83,8 @@ class HomeScreenLayoutTest {
         setLayout(loaded.copy(isLoading = true))
 
         val header = onNodeWithText("Stable Demo").getBoundsInRoot()
-        val indicator =
-            onNode(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate)).getBoundsInRoot()
+        // The whole indicator, not the glyph inside it, which starts lower.
+        val indicator = onNodeWithTag(HOME_REFRESH_INDICATOR_TAG).getBoundsInRoot()
         assertTrue(
             indicator.top >= header.bottom,
             "the indicator starts at ${indicator.top}, the header ends at ${header.bottom}",
