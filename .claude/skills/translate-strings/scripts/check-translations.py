@@ -280,7 +280,7 @@ def check_fills():
     return subprocess.run([sys.executable, script, "check"]).returncode
 
 if __name__ == "__main__":
-    sys.stdout.flush()
     ce_result = check_translations()
     sys.stdout.flush()
-    sys.exit(ce_result or check_fills())
+    fill_result = check_fills()
+    sys.exit(1 if ce_result or fill_result else 0)
