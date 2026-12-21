@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers">Серверы</string>
+    <string name="servers_no_servers">Серверы не найдены</string>
+    <string name="servers_btn_add_server">Добавить сервер</string>
+    <string name="welcome">Добро пожаловать в Findroid</string>
+    <string name="welcome_btn_continue">Продолжить</string>
+    <string name="welcome_btn_learn_more">Подробнее о Jellyfin</string>
+    <string name="welcome_text">Findroid — сторонний клиент для Jellyfin. Сам Findroid не содержит никаких медиафайлов.\n\nЧтобы пользоваться этим клиентом, вам нужен собственный сервер Jellyfin.</string>
+    <string name="permission_btn_grant">Разрешить</string>
+    <string name="permission_btn_not_now">Не сейчас</string>
+    <string name="permission_btn_open_settings">Открыть настройки</string>
+    <string name="permission_permanently_denied">Разрешение «%1$s» отклонено. Чтобы пользоваться им, разрешите его в настройках системы.</string>
+    <string name="confirm">Подтвердить</string>
+    <string name="or">ИЛИ</string>
+    <string name="server_subtitle">Сервер: %s</string>
+    <string name="users_no_users">Пользователи не найдены</string>
+</resources>

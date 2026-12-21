@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_local_network_summary">Necesar pentru a găsi servere în rețeaua locală și a te conecta la ele</string>
+    <string name="permission_local_network_rationale">Findroid are nevoie de acces la rețeaua locală pentru a găsi serverul tău Jellyfin și a se conecta la el. Serverele la distanță nu sunt afectate.</string>
+    <string name="permission_status_granted">Acordat</string>
+    <string name="permission_status_denied">Refuzat</string>
+    <string name="home_continue_watching">Afișează Continuă vizionarea</string>
+    <string name="home_next_up">Afișează Urmează</string>
+    <string name="media_segments">Segmente media</string>
+    <string name="pref_player_media_segments_skip_button">Afișează butonul de omitere</string>
+    <string name="pref_player_media_segments_skip_button_summary">Oferă un buton pentru a omite ușor anumite părți</string>
+    <string name="pref_player_media_segments_skip_button_type">Tipul de segment pentru care apare butonul de omitere</string>
+    <string name="pref_player_media_segments_skip_button_duration">Afișează butonul de omitere timp de</string>
+    <string name="pref_player_media_segments_auto_skip">Omitere automată</string>
+    <string name="pref_player_media_segments_auto_skip_summary">Activează omiterea automată pentru tipurile de segment alese</string>
+    <string name="pref_player_media_segments_auto_skip_mode">Când se omite automat</string>
+    <string name="pref_player_media_segments_auto_skip_type">Tipul de segment omis automat</string>
+    <string name="pref_player_media_segments_next_episode_threshold">Prag pentru trecerea la episodul următor</string>
+    <string name="media_segments_auto_skip_pip">doar în modul PiP</string>
+    <string name="media_segments_auto_skip_always">întotdeauna</string>
+    <string name="media_segments_type_unknown">Altele</string>
+    <string name="media_segments_type_commercial">Reclamă</string>
+    <string name="media_segments_type_preview">Avanpremieră</string>
+    <string name="media_segments_type_recap">Recapitulare</string>
+    <string name="media_segments_type_outro">Generic de sfârșit</string>
+    <string name="media_segments_type_intro">Generic de început</string>
+    <string name="edit_file_title">Editează %1$s</string>
+    <string name="pref_player_backend">Motor de redare</string>
+    <string name="mpv_options">Opțiuni mpv</string>
+    <string name="advanced">Avansat</string>
+    <string name="discard_changes_dialog_title">Renunți la modificări?</string>
+    <string name="discard_changes_dialog_text">Ai modificări nesalvate.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_permissions">Autorizações</string>
+    <string name="permission_local_network">Acesso à rede local</string>
+    <string name="permission_local_network_summary">Necessário para encontrar e ligar-se a servidores na sua rede local</string>
+    <string name="permission_local_network_rationale">O Findroid precisa de acesso à sua rede local para encontrar e ligar-se ao seu servidor Jellyfin. Os servidores remotos não são afetados.</string>
+    <string name="permission_status_granted">Concedido</string>
+    <string name="permission_status_denied">Recusado</string>
+    <string name="pref_player_media_segments_skip_button_type">Tipo de segmento para mostrar o botão de salto</string>
+    <string name="pref_player_media_segments_skip_button_duration">Mostrar o botão de salto durante</string>
+    <string name="pref_player_media_segments_auto_skip">Avanço automático</string>
+    <string name="media_segments_type_preview">Pré-visualização</string>
+    <string name="media_segments_type_recap">Resumo</string>
+    <string name="media_segments_type_outro">Créditos finais</string>
+    <string name="pref_player_backend">Motor do reprodutor</string>
+    <string name="discard_changes_dialog_title">Descartar alterações?</string>
+    <string name="discard_changes_dialog_text">Tem alterações por guardar.</string>
+</resources>

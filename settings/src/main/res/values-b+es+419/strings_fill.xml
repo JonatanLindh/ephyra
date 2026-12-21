@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_interface">Interfaz</string>
+    <string name="settings_category_permissions">Permisos</string>
+    <string name="permission_local_network">Acceso a la red local</string>
+    <string name="permission_local_network_summary">Necesario para encontrar servidores en tu red local y conectarse a ellos</string>
+    <string name="permission_local_network_rationale">Findroid necesita acceso a tu red local para encontrar tu servidor de Jellyfin y conectarse a él. Los servidores remotos no se ven afectados.</string>
+    <string name="permission_status_granted">Concedido</string>
+    <string name="permission_status_denied">Denegado</string>
+    <string name="home">Inicio</string>
+    <string name="home_suggestions">Mostrar sugerencias</string>
+    <string name="home_continue_watching">Mostrar Continuar viendo</string>
+    <string name="home_next_up">Mostrar Siguiente</string>
+    <string name="home_latest">Mostrar elementos recientes</string>
+    <string name="offline_mode_summary">Ver películas y series sin conexión al servidor</string>
+    <string name="mb">MB</string>
+    <string name="ms">ms</string>
+    <string name="seconds">s</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="media_segments">Segmentos multimedia</string>
+    <string name="pref_player_media_segments_skip_button">Mostrar botón para omitir</string>
+    <string name="pref_player_media_segments_skip_button_summary">Mostrar un botón para omitir partes fácilmente</string>
+    <string name="pref_player_media_segments_skip_button_type">Tipo de segmento con botón para omitir</string>
+    <string name="pref_player_media_segments_skip_button_duration">Mostrar el botón para omitir durante</string>
+    <string name="pref_player_media_segments_auto_skip">Omitir automáticamente</string>
+    <string name="pref_player_media_segments_auto_skip_summary">Activar la omisión automática para los tipos de segmento elegidos</string>
+    <string name="pref_player_media_segments_auto_skip_mode">Cuándo omitir automáticamente</string>
+    <string name="pref_player_media_segments_auto_skip_type">Tipo de segmento para omitir automáticamente</string>
+    <string name="pref_player_media_segments_next_episode_threshold">Umbral para pasar al siguiente episodio</string>
+    <string name="media_segments_auto_skip_pip">solo en modo PiP</string>
+    <string name="media_segments_auto_skip_always">siempre</string>
+    <string name="media_segments_type_unknown">Otros</string>
+    <string name="media_segments_type_commercial">Comercial</string>
+    <string name="media_segments_type_preview">Avance</string>
+    <string name="media_segments_type_recap">Resumen</string>
+    <string name="media_segments_type_outro">Créditos finales</string>
+    <string name="media_segments_type_intro">Intro</string>
+    <string name="none">Ninguno</string>
+    <string name="edit_file_title">Editar %1$s</string>
+    <string name="pref_player_backend">Motor del reproductor</string>
+    <string name="mpv_options">Opciones de mpv</string>
+    <string name="advanced">Avanzado</string>
+    <string name="discard_changes_dialog_title">¿Descartar cambios?</string>
+    <string name="discard_changes_dialog_text">Tienes cambios sin guardar.</string>
+</resources>

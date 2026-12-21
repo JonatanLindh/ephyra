@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">İzin ver</string>
+    <string name="permission_btn_not_now">Şimdi değil</string>
+    <string name="permission_btn_open_settings">Ayarları aç</string>
+    <string name="permission_permanently_denied">%1$s reddedildi. Kullanmak için sistem ayarlarından izin verin.</string>
+</resources>

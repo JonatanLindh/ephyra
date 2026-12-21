@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discard">Kassér</string>
+    <string name="runtime_minutes_left">%1$d min tilbage</string>
+    <string name="delete_download">Slet download</string>
+    <string name="delete_download_message">Er du sikker på, at du vil slette denne download fra din enhed?</string>
+    <string name="download_pending">Afventer…</string>
+    <string name="download_paused">Sat på pause</string>
+    <string name="download_downloading">Downloader…</string>
+    <string name="download_failed">Download mislykkedes</string>
+</resources>

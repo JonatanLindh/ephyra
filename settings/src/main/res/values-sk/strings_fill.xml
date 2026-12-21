@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_interface">Rozhranie</string>
+    <string name="settings_category_permissions">Povolenia</string>
+    <string name="permission_local_network">Prístup k miestnej sieti</string>
+    <string name="permission_local_network_summary">Potrebný na nájdenie serverov v miestnej sieti a pripojenie k nim</string>
+    <string name="permission_local_network_rationale">Findroid potrebuje prístup k miestnej sieti, aby našiel váš server Jellyfin a pripojil sa k nemu. Vzdialených serverov sa to netýka.</string>
+    <string name="permission_status_granted">Povolené</string>
+    <string name="permission_status_denied">Zamietnuté</string>
+    <string name="users">Používatelia</string>
+    <string name="home">Domov</string>
+    <string name="home_suggestions">Zobraziť návrhy</string>
+    <string name="home_continue_watching">Zobraziť „Pokračovať v pozeraní“</string>
+    <string name="home_next_up">Zobraziť „Nasleduje“</string>
+    <string name="home_latest">Zobraziť najnovšie tituly</string>
+    <string name="offline_mode_summary">Pozerajte filmy a seriály bez pripojenia k serveru</string>
+    <string name="mb">MB</string>
+    <string name="ms">ms</string>
+    <string name="seconds">s</string>
+    <string name="save">Uložiť</string>
+    <string name="cancel">Zrušiť</string>
+    <string name="media_segments">Segmenty médií</string>
+    <string name="pref_player_media_segments_skip_button">Zobraziť tlačidlo preskočenia</string>
+    <string name="pref_player_media_segments_skip_button_summary">Tlačidlo na jednoduché preskočenie častí</string>
+    <string name="pref_player_media_segments_skip_button_type">Typy segmentov s tlačidlom preskočenia</string>
+    <string name="pref_player_media_segments_skip_button_duration">Zobraziť tlačidlo preskočenia na</string>
+    <string name="pref_player_media_segments_auto_skip">Automatické preskočenie</string>
+    <string name="pref_player_media_segments_auto_skip_summary">Zapnúť automatické preskakovanie vybraných typov segmentov</string>
+    <string name="pref_player_media_segments_auto_skip_mode">Kedy automaticky preskočiť</string>
+    <string name="pref_player_media_segments_auto_skip_type">Typy segmentov na automatické preskočenie</string>
+    <string name="pref_player_media_segments_next_episode_threshold">Prah preskočenia na ďalšiu epizódu</string>
+    <string name="media_segments_auto_skip_pip">iba v režime obraz v obraze</string>
+    <string name="media_segments_auto_skip_always">vždy</string>
+    <string name="media_segments_type_unknown">Ostatné</string>
+    <string name="media_segments_type_commercial">Reklama</string>
+    <string name="media_segments_type_preview">Ukážka</string>
+    <string name="media_segments_type_recap">Zhrnutie</string>
+    <string name="media_segments_type_outro">Záverečné titulky</string>
+    <string name="media_segments_type_intro">Znelka</string>
+    <string name="none">Žiadne</string>
+    <string name="edit_file_title">Upraviť %1$s</string>
+    <string name="pref_player_backend">Jadro prehrávača</string>
+    <string name="mpv_options">Možnosti mpv</string>
+    <string name="advanced">Pokročilé</string>
+    <string name="discard_changes_dialog_title">Zahodiť zmeny?</string>
+    <string name="discard_changes_dialog_text">Máte neuložené zmeny.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">Autoriser</string>
+    <string name="permission_btn_not_now">Pas maintenant</string>
+    <string name="permission_btn_open_settings">Ouvrir les paramètres</string>
+    <string name="permission_permanently_denied">%1$s a été refusé. Pour l\'utiliser, autorisez-le dans les paramètres système.</string>
+</resources>

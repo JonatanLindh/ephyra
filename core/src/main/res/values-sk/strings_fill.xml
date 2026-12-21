@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discard">Zahodiť</string>
+    <string name="runtime_minutes_left">Zostáva %1$d min</string>
+    <string name="delete_download">Odstrániť stiahnutie</string>
+    <string name="delete_download_message">Naozaj chcete odstrániť toto stiahnutie zo zariadenia?</string>
+    <string name="none">Žiadne</string>
+    <string name="manage_servers">Spravovať servery</string>
+    <string name="download_pending">Čaká sa…</string>
+    <string name="download_paused">Pozastavené</string>
+    <string name="download_downloading">Sťahuje sa…</string>
+    <string name="download_failed">Sťahovanie zlyhalo</string>
+</resources>

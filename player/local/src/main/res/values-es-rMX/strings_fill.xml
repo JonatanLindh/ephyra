@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_controls_skip_outro">Saltar créditos finales</string>
+    <string name="player_controls_next_episode">Siguiente episodio</string>
+    <string name="player_controls_skip_recap">Saltar resumen</string>
+    <string name="player_controls_skip_preview">Saltar avance</string>
+    <string name="player_controls_skip_commercial">Saltar comercial</string>
+    <string name="player_controls_skip_unknown">Saltar</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">Vel lydspor</string>
+    <string name="select_subtitle_track">Vel undertekstspor</string>
+    <string name="select_playback_speed">Vel avspelingsfart</string>
+    <string name="select_a_version">Vel ein versjon</string>
+    <string name="external">Ekstern</string>
+    <string name="none">Ingen</string>
+    <string name="player_controls_picture_in_picture">Gå til bilete-i-bilete</string>
+    <string name="player_controls_lock">Låser avspelaren</string>
+    <string name="player_controls_skip_back">Hopp bakover</string>
+    <string name="player_controls_play_pause">Spel av / pause</string>
+    <string name="player_controls_rewind">Spol tilbake</string>
+    <string name="player_controls_exit">Avslutt avspelaren</string>
+    <string name="player_controls_fast_forward">Spol fram</string>
+    <string name="player_controls_skip_forward">Hopp framover</string>
+    <string name="player_trickplay">Trickplay</string>
+    <string name="player_controls_progress">Framdriftslinje</string>
+    <string name="player_controls_skip_intro">Hopp over intro</string>
+    <string name="player_controls_skip_outro">Hopp over outro</string>
+    <string name="player_controls_next_episode">Neste episode</string>
+    <string name="player_controls_skip_recap">Hopp over samandrag</string>
+    <string name="player_controls_skip_preview">Hopp over førehandsvising</string>
+    <string name="player_controls_skip_commercial">Hopp over reklame</string>
+    <string name="player_controls_skip_unknown">Hopp over</string>
+</resources>

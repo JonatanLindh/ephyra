@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discard">Hylkää</string>
+    <string name="delete_download">Poista lataus</string>
+    <string name="delete_download_message">Haluatko varmasti poistaa tämän latauksen laitteeltasi?</string>
+    <string name="download_pending">Odottaa…</string>
+    <string name="download_paused">Keskeytetty</string>
+    <string name="download_downloading">Ladataan…</string>
+    <string name="download_failed">Lataus epäonnistui</string>
+</resources>

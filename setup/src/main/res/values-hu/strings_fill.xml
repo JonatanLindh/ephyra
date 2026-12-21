@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers">Szerverek</string>
+    <string name="servers_btn_add_server">Szerver hozzáadása</string>
+    <string name="welcome">Üdvözöl a Findroid</string>
+    <string name="welcome_btn_continue">Tovább</string>
+    <string name="welcome_btn_learn_more">Tudj meg többet a Jellyfinről</string>
+    <string name="welcome_text">A Findroid egy harmadik féltől származó Jellyfin-kliens. A Findroid önmagában nem tartalmaz médiát.\n\nA kliens használatához saját Jellyfin-szervert kell üzemeltetned.</string>
+    <string name="permission_btn_grant">Engedélyezés</string>
+    <string name="permission_btn_not_now">Most nem</string>
+    <string name="permission_btn_open_settings">Beállítások megnyitása</string>
+    <string name="permission_permanently_denied">A(z) %1$s engedély el lett utasítva. A használatához engedélyezd a rendszerbeállításokban.</string>
+    <string name="confirm">Megerősítés</string>
+    <string name="cancel">Mégsem</string>
+    <string name="or">VAGY</string>
+    <string name="server_subtitle">Szerver: %s</string>
+</resources>

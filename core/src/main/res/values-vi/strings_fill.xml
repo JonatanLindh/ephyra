@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discard">Loại bỏ</string>
+    <string name="delete_download">Xóa bản tải về</string>
+    <string name="delete_download_message">Bạn có chắc muốn xóa bản tải về này khỏi thiết bị không?</string>
+    <string name="download_pending">Đang chờ…</string>
+    <string name="download_paused">Đã tạm dừng</string>
+    <string name="download_downloading">Đang tải về…</string>
+    <string name="download_failed">Tải về thất bại</string>
+</resources>

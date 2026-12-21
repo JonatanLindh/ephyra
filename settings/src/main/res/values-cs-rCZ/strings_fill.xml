@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_interface">Rozhraní</string>
+    <string name="settings_socket_timeout">Časový limit soketu</string>
+    <string name="settings_category_permissions">Oprávnění</string>
+    <string name="permission_local_network">Přístup k místní síti</string>
+    <string name="permission_local_network_summary">Potřebný k vyhledání serverů v místní síti a připojení k nim</string>
+    <string name="permission_local_network_rationale">Findroid potřebuje přístup k místní síti, aby mohl najít váš server Jellyfin a připojit se k němu. Vzdálených serverů se to netýká.</string>
+    <string name="permission_status_granted">Povoleno</string>
+    <string name="permission_status_denied">Zamítnuto</string>
+    <string name="pref_player_trickplay_summary">Zobrazovat náhledy při posouvání</string>
+    <string name="pref_player_chapter_markers_summary">Zobrazovat značky kapitol na časové ose</string>
+    <string name="pref_player_gestures_seek_trickplay">Trickplay při gestu posunu</string>
+    <string name="pref_player_gestures_seek_trickplay_summary">Zobrazovat náhledy při gestu posunu</string>
+    <string name="player_gestures_seek">Gesto posunu</string>
+    <string name="trickplay">Trickplay</string>
+    <string name="home">Domů</string>
+    <string name="home_suggestions">Zobrazit návrhy</string>
+    <string name="home_continue_watching">Zobrazit „Pokračovat ve sledování“</string>
+    <string name="home_next_up">Zobrazit „Další na řadě“</string>
+    <string name="home_latest">Zobrazit nejnovější položky</string>
+    <string name="pref_player_media_segments_skip_button_type">Typy segmentů s tlačítkem přeskočit</string>
+    <string name="pref_player_media_segments_next_episode_threshold">Práh přeskočení na další epizodu</string>
+    <string name="media_segments_type_unknown">Ostatní</string>
+    <string name="media_segments_type_commercial">Reklama</string>
+    <string name="media_segments_type_preview">Ukázka</string>
+    <string name="media_segments_type_recap">Shrnutí</string>
+    <string name="media_segments_type_outro">Závěrečné titulky</string>
+    <string name="media_segments_type_intro">Znělka</string>
+    <string name="none">Žádné</string>
+    <string name="edit_file_title">Upravit %1$s</string>
+    <string name="pref_player_backend">Jádro přehrávače</string>
+    <string name="mpv_options">Možnosti mpv</string>
+    <string name="advanced">Pokročilé</string>
+    <string name="discard_changes_dialog_title">Zahodit změny?</string>
+    <string name="discard_changes_dialog_text">Máte neuložené změny.</string>
+</resources>

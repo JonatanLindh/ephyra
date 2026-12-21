@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_controls_skip_outro">Outro kihagyása</string>
+    <string name="player_controls_next_episode">Következő epizód</string>
+    <string name="player_controls_skip_recap">Összefoglaló kihagyása</string>
+    <string name="player_controls_skip_preview">Előzetes kihagyása</string>
+    <string name="player_controls_skip_commercial">Reklám kihagyása</string>
+    <string name="player_controls_skip_unknown">Kihagyás</string>
+</resources>
