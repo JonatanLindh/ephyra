@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_controls_picture_in_picture">Passa a imatge en imatge</string>
+    <string name="player_controls_lock">Bloqueja el reproductor</string>
+    <string name="player_controls_skip_back">Salta enrere</string>
+    <string name="player_controls_play_pause">Reprodueix o posa en pausa</string>
+    <string name="player_controls_rewind">Retrocedeix</string>
+    <string name="player_controls_exit">Surt del reproductor</string>
+    <string name="player_controls_fast_forward">Avança ràpidament</string>
+    <string name="player_controls_skip_forward">Salta endavant</string>
+    <string name="player_trickplay">Trickplay</string>
+    <string name="player_controls_progress">Barra de progrés</string>
+    <string name="player_controls_skip_intro">Salta la intro</string>
+    <string name="player_controls_skip_outro">Salta els crèdits finals</string>
+    <string name="player_controls_next_episode">Episodi següent</string>
+    <string name="player_controls_skip_recap">Salta el resum</string>
+    <string name="player_controls_skip_preview">Salta l\'avanç</string>
+    <string name="player_controls_skip_commercial">Salta l\'anunci</string>
+    <string name="player_controls_skip_unknown">Salta</string>
+</resources>

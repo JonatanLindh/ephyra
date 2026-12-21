@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next_up">Neste</string>
+    <string name="continue_watching">Hald fram å sjå</string>
+    <string name="latest_library">Siste i %1$s</string>
+    <string name="search_placeholder">Søk etter filmar og TV-seriar</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_unavailable">Stokejo ne disponeblas</string>
+    <string name="internal">Interna</string>
+    <string name="external">Ekstera</string>
+    <string name="storage_name">%1$s (%2$d MB liberaj)</string>
+    <string name="preparing_download">Preparante elŝuton</string>
+    <string name="cancel_download">Nuligi la elŝuton</string>
+    <string name="cancel_download_message">Ĉu vi certe volas nuligi la elŝuton?</string>
+    <string name="delete_download">Forigi la elŝuton</string>
+    <string name="delete_download_message">Ĉu vi certe volas forigi ĉi tiun elŝuton el via aparato?</string>
+    <string name="stop_download">Haltigi la elŝuton</string>
+    <string name="privacy_policy_notice">Uzante Findroid, vi konsentas kun la <a href="https://raw.githubusercontent.com/jarnedemeulemeester/findroid/main/PRIVACY">privateca politiko</a>, laŭ kiu ni kolektas neniujn datumojn</string>
+    <string name="live_tv">Rekta televido</string>
+    <string name="play">Ludi</string>
+    <string name="watch_trailer">Spekti la antaŭfilmon</string>
+    <string name="mark_as_played">Marki kiel spektita</string>
+    <string name="unmark_as_played">Marki kiel nespektita</string>
+    <string name="add_to_favorites">Aldoni al favoritoj</string>
+    <string name="remove_from_favorites">Forigi el favoritoj</string>
+    <string name="not_set">Ne agordita</string>
+    <string name="none">Neniu</string>
+    <string name="manage_servers">Administri servilojn</string>
+    <string name="download_pending">Atendante…</string>
+    <string name="download_paused">Paŭzigita</string>
+    <string name="download_downloading">Elŝutante…</string>
+    <string name="download_failed">Elŝuto malsukcesis</string>
+</resources>

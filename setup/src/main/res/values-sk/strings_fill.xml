@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers">Servery</string>
+    <string name="servers_btn_add_server">Pridať server</string>
+    <string name="welcome">Vitajte v aplikácii Findroid</string>
+    <string name="welcome_btn_continue">Pokračovať</string>
+    <string name="welcome_btn_learn_more">Zistiť viac o Jellyfin</string>
+    <string name="welcome_text">Findroid je klient tretej strany pre Jellyfin. Findroid sám osebe neobsahuje žiadne médiá.\n\nAby ste mohli tohto klienta používať, musíte prevádzkovať vlastný server Jellyfin.</string>
+    <string name="permission_btn_grant">Povoliť</string>
+    <string name="permission_btn_not_now">Teraz nie</string>
+    <string name="permission_btn_open_settings">Otvoriť nastavenia</string>
+    <string name="permission_permanently_denied">Povolenie %1$s bolo zamietnuté. Ak ho chcete používať, povoľte ho v nastaveniach systému.</string>
+    <string name="confirm">Potvrdiť</string>
+    <string name="cancel">Zrušiť</string>
+    <string name="or">ALEBO</string>
+    <string name="server_subtitle">Server: %s</string>
+</resources>

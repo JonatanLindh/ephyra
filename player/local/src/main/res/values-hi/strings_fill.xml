@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">ऑडियो ट्रैक चुनें</string>
+    <string name="select_subtitle_track">उपशीर्षक ट्रैक चुनें</string>
+    <string name="select_playback_speed">प्लेबैक गति चुनें</string>
+    <string name="select_a_version">"वर्ज़न चुनें"</string>
+    <string name="external">बाहरी</string>
+    <string name="none">कोई नहीं</string>
+    <string name="player_controls_picture_in_picture">पिक्चर-इन-पिक्चर में जाएं</string>
+    <string name="player_controls_lock">प्लेयर लॉक करें</string>
+    <string name="player_controls_skip_back">पिछला</string>
+    <string name="player_controls_play_pause">चलाएं/रोकें</string>
+    <string name="player_controls_rewind">रिवाइंड</string>
+    <string name="player_controls_exit">प्लेयर से बाहर निकलें</string>
+    <string name="player_controls_fast_forward">फ़ास्ट फ़ॉरवर्ड</string>
+    <string name="player_controls_skip_forward">अगला</string>
+    <string name="player_trickplay">Trickplay</string>
+    <string name="player_controls_progress">प्रोग्रेस बार</string>
+    <string name="player_controls_skip_intro">इंट्रो छोड़ें</string>
+    <string name="player_controls_skip_outro">आउट्रो छोड़ें</string>
+    <string name="player_controls_next_episode">अगला एपिसोड</string>
+    <string name="player_controls_skip_recap">रीकैप छोड़ें</string>
+    <string name="player_controls_skip_preview">पूर्वावलोकन छोड़ें</string>
+    <string name="player_controls_skip_commercial">विज्ञापन छोड़ें</string>
+    <string name="player_controls_skip_unknown">छोड़ें</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_permissions">İzinler</string>
+    <string name="permission_local_network">Yerel ağ erişimi</string>
+    <string name="permission_local_network_summary">Yerel ağınızdaki sunucuları bulmak ve onlara bağlanmak için gereklidir</string>
+    <string name="permission_local_network_rationale">Findroid\'in Jellyfin sunucunuzu bulup ona bağlanabilmesi için yerel ağınıza erişmesi gerekir. Uzak sunucular etkilenmez.</string>
+    <string name="permission_status_granted">İzin verildi</string>
+    <string name="permission_status_denied">Reddedildi</string>
+    <string name="edit_file_title">Düzenle: %1$s</string>
+    <string name="pref_player_backend">Oynatıcı altyapısı</string>
+    <string name="mpv_options">mpv seçenekleri</string>
+    <string name="advanced">Gelişmiş</string>
+    <string name="discard_changes_dialog_title">Değişiklikler silinsin mi?</string>
+    <string name="discard_changes_dialog_text">Kaydedilmemiş değişiklikleriniz var.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">Tillåt</string>
+    <string name="permission_btn_not_now">Inte nu</string>
+    <string name="permission_btn_open_settings">Öppna inställningar</string>
+    <string name="permission_permanently_denied">%1$s nekades. Tillåt den i systeminställningarna om du vill använda den.</string>
+</resources>

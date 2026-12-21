@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Aldoni servilon</string>
+    <string name="add_server_btn_connect">Konektiĝi</string>
+    <string name="add_server_error_empty_address">Malplena adreso de servilo</string>
+    <string name="add_server_error_no_id">La servilo ne havas identigilon; ŝajne io misas ĉe la servilo</string>
+    <string name="add_server_error_not_found">Servilo ne trovita</string>
+    <string name="add_server_error_not_jellyfin">Ne estas Jellyfin-servilo: %1$s</string>
+    <string name="add_server_error_outdated">Malnova versio de la servilo: %1$s. Bonvolu ĝisdatigi vian servilon</string>
+    <string name="add_server_error_slow">La servilo respondas tro malrapide: %1$s</string>
+    <string name="add_server_error_version">Nesubtenata versio de la servilo: %1$s. Bonvolu ĝisdatigi vian servilon</string>
+    <string name="edit_text_password_hint">Pasvorto</string>
+    <string name="edit_text_server_address_hint">Adreso de la servilo</string>
+    <string name="edit_text_username_hint">Uzantonomo</string>
+    <string name="login">Ensaluto</string>
+    <string name="login_btn_login">Ensaluti</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Malĝusta uzantonomo aŭ pasvorto</string>
+    <string name="servers">Serviloj</string>
+    <string name="servers_no_servers">Neniu servilo trovita</string>
+    <string name="servers_btn_add_server">Aldoni servilon</string>
+    <string name="remove_server_dialog">Forigi la servilon</string>
+    <string name="remove_server_dialog_text">Ĉu vi certe volas forigi la servilon %s?</string>
+    <string name="welcome">Bonvenon al Findroid</string>
+    <string name="welcome_btn_continue">Daŭrigi</string>
+    <string name="welcome_btn_learn_more">Lerni pli pri Jellyfin</string>
+    <string name="welcome_text">Findroid estas kliento de tria partio por Jellyfin. Findroid mem ne enhavas iun ajn medion.\n\nPor uzi ĉi tiun klienton, vi devas gastigi vian propran Jellyfin-servilon.</string>
+    <string name="permission_btn_grant">Permesi</string>
+    <string name="permission_btn_not_now">Ne nun</string>
+    <string name="permission_btn_open_settings">Malfermi la agordojn</string>
+    <string name="permission_permanently_denied">%1$s estis rifuzita. Por uzi ĝin, permesu ĝin en la sistemaj agordoj.</string>
+    <string name="confirm">Konfirmi</string>
+    <string name="or">AŬ</string>
+    <string name="server_subtitle">Servilo: %s</string>
+    <string name="users">Uzantoj</string>
+    <string name="users_no_users">Neniu uzanto trovita</string>
+    <string name="users_btn_add_user">Aldoni uzanton</string>
+    <string name="remove_user_dialog">Forigi la uzanton</string>
+    <string name="remove_user_dialog_text">Ĉu vi certe volas forigi la uzanton %s?</string>
+    <string name="addresses">Adresoj</string>
+    <string name="add_address">Aldoni adreson</string>
+    <string name="add_server_address">Aldoni adreson de servilo</string>
+    <string name="remove_server_address">Forigi la adreson de servilo</string>
+    <string name="remove_server_address_dialog_text">Ĉu vi certe volas forigi la adreson de servilo %1$s?</string>
+</resources>

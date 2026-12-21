@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Afegeix un servidor</string>
+    <string name="add_server_btn_connect">Connecta</string>
+    <string name="add_server_error_empty_address">L\'adreça del servidor és buida</string>
+    <string name="add_server_error_no_id">El servidor no té identificador; sembla que hi ha algun problema amb el servidor</string>
+    <string name="add_server_error_not_found">No s\'ha trobat el servidor</string>
+    <string name="add_server_error_not_jellyfin">No és un servidor Jellyfin: %1$s</string>
+    <string name="add_server_error_outdated">La versió del servidor està obsoleta: %1$s. Actualitza el servidor</string>
+    <string name="add_server_error_slow">El servidor triga massa a respondre: %1$s</string>
+    <string name="add_server_error_version">Versió del servidor no compatible: %1$s. Actualitza el servidor</string>
+    <string name="edit_text_password_hint">Contrasenya</string>
+    <string name="edit_text_server_address_hint">Adreça del servidor</string>
+    <string name="edit_text_username_hint">Nom d\'usuari</string>
+    <string name="login">Inicia la sessió</string>
+    <string name="login_btn_login">Inicia la sessió</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Nom d\'usuari o contrasenya incorrectes</string>
+    <string name="servers">Servidors</string>
+    <string name="servers_no_servers">No s\'ha trobat cap servidor</string>
+    <string name="servers_btn_add_server">Afegeix un servidor</string>
+    <string name="remove_server_dialog">Elimina el servidor</string>
+    <string name="remove_server_dialog_text">Segur que vols eliminar el servidor %s?</string>
+    <string name="welcome">Et donem la benvinguda a Findroid</string>
+    <string name="welcome_btn_continue">Continua</string>
+    <string name="welcome_btn_learn_more">Més informació sobre Jellyfin</string>
+    <string name="welcome_text">Findroid és un client de tercers per a Jellyfin. Findroid per si mateix no conté cap contingut multimèdia.\n\nPer utilitzar aquest client, cal que allotgis el teu propi servidor Jellyfin.</string>
+    <string name="permission_btn_grant">Concedeix</string>
+    <string name="permission_btn_not_now">Ara no</string>
+    <string name="permission_btn_open_settings">Obre la configuració</string>
+    <string name="permission_permanently_denied">S\'ha denegat %1$s. Per utilitzar-ho, permet-ho a la configuració del sistema.</string>
+    <string name="confirm">Confirma</string>
+    <string name="cancel">Cancel·la</string>
+    <string name="or">O</string>
+    <string name="server_subtitle">Servidor: %s</string>
+    <string name="users">Usuaris</string>
+    <string name="users_no_users">No s\'ha trobat cap usuari</string>
+    <string name="users_btn_add_user">Afegeix un usuari</string>
+    <string name="remove_user_dialog">Elimina l\'usuari</string>
+    <string name="remove_user_dialog_text">Segur que vols eliminar l\'usuari %s?</string>
+    <string name="addresses">Adreces</string>
+    <string name="add_address">Afegeix una adreça</string>
+    <string name="add_server_address">Afegeix una adreça del servidor</string>
+    <string name="remove_server_address">Elimina l\'adreça del servidor</string>
+    <string name="remove_server_address_dialog_text">Segur que vols eliminar l\'adreça del servidor %1$s?</string>
+</resources>

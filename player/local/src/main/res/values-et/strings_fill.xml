@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">Vali helirada</string>
+    <string name="select_subtitle_track">Vali subtiitrid</string>
+    <string name="select_playback_speed">Vali taasesituse kiirus</string>
+    <string name="select_a_version">Vali versioon</string>
+    <string name="external">Väline</string>
+    <string name="none">Puudub</string>
+    <string name="player_controls_picture_in_picture">Ava pilt pildis</string>
+    <string name="player_controls_lock">Lukustab mängija</string>
+    <string name="player_controls_skip_back">Hüppa tagasi</string>
+    <string name="player_controls_play_pause">Esita/peata</string>
+    <string name="player_controls_rewind">Keri tagasi</string>
+    <string name="player_controls_exit">Välju mängijast</string>
+    <string name="player_controls_fast_forward">Keri edasi</string>
+    <string name="player_controls_skip_forward">Hüppa edasi</string>
+    <string name="player_trickplay">Trickplay</string>
+    <string name="player_controls_progress">Edenemisriba</string>
+    <string name="player_controls_skip_intro">Jäta sissejuhatus vahele</string>
+    <string name="player_controls_skip_outro">Jäta lõpp vahele</string>
+    <string name="player_controls_next_episode">Järgmine episood</string>
+    <string name="player_controls_skip_recap">Jäta kokkuvõte vahele</string>
+    <string name="player_controls_skip_preview">Jäta eelvaade vahele</string>
+    <string name="player_controls_skip_commercial">Jäta reklaam vahele</string>
+    <string name="player_controls_skip_unknown">Jäta vahele</string>
+</resources>

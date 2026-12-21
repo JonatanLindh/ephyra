@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discard">לא לשמור</string>
+    <string name="title_settings">הגדרות</string>
+    <string name="title_download">הורדות</string>
+    <string name="show_stacktrace">הצגת מעקב מחסנית</string>
+    <string name="season_number">עונה %1$d</string>
+    <string name="episode_number">פרק %1$d</string>
+    <string name="collection_no_media">האוסף הזה לא מכיל מדיה</string>
+    <string name="sort_by_options_6">אקראי</string>
+    <string name="runtime_minutes_left">נותרו %1$d דקות</string>
+    <string name="offline_mode">מצב לא מקוון</string>
+    <string name="delete_download">מחיקת ההורדה</string>
+    <string name="delete_download_message">האם למחוק את ההורדה הזו מהמכשיר שלך?</string>
+    <string name="live_tv">טלוויזיה בשידור חי</string>
+    <string name="play">הפעלה</string>
+    <string name="watch_trailer">צפייה בקדימון</string>
+    <string name="mark_as_played">סימון כנצפה</string>
+    <string name="unmark_as_played">סימון כלא נצפה</string>
+    <string name="add_to_favorites">הוספה למועדפים</string>
+    <string name="remove_from_favorites">הסרה מהמועדפים</string>
+    <string name="not_set">לא הוגדר</string>
+    <string name="none">ללא</string>
+    <string name="manage_servers">ניהול שרתים</string>
+    <string name="download_pending">בהמתנה…</string>
+    <string name="download_paused">מושהה</string>
+    <string name="download_downloading">מוריד…</string>
+    <string name="download_failed">ההורדה נכשלה</string>
+</resources>

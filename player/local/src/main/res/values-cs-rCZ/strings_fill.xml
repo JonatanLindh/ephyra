@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_controls_skip_outro">Přeskočit závěr</string>
+    <string name="player_controls_next_episode">Další epizoda</string>
+    <string name="player_controls_skip_recap">Přeskočit shrnutí</string>
+    <string name="player_controls_skip_preview">Přeskočit ukázku</string>
+    <string name="player_controls_skip_commercial">Přeskočit reklamu</string>
+    <string name="player_controls_skip_unknown">Přeskočit</string>
+</resources>

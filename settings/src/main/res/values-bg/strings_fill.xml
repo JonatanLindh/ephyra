@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_permissions">Разрешения</string>
+    <string name="permission_local_network">Достъп до локалната мрежа</string>
+    <string name="permission_local_network_summary">Необходим за намиране на сървъри в локалната ви мрежа и свързване с тях</string>
+    <string name="permission_local_network_rationale">Findroid се нуждае от достъп до локалната ви мрежа, за да намери вашия Jellyfin сървър и да се свърже с него. Отдалечените сървъри не са засегнати.</string>
+    <string name="permission_status_granted">Разрешено</string>
+    <string name="permission_status_denied">Отказано</string>
+    <string name="edit_file_title">Редактиране на %1$s</string>
+    <string name="pref_player_backend">Механизъм на плейъра</string>
+    <string name="mpv_options">Опции на mpv</string>
+    <string name="advanced">Разширени</string>
+    <string name="discard_changes_dialog_title">Отхвърляне на промените?</string>
+    <string name="discard_changes_dialog_text">Имате незапазени промени.</string>
+</resources>

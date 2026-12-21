@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">揀音軌</string>
+    <string name="select_subtitle_track">揀字幕</string>
+    <string name="select_playback_speed">揀播放速度</string>
+    <string name="select_a_version">揀一個版本</string>
+    <string name="external">外部</string>
+    <string name="none">無</string>
+    <string name="player_controls_picture_in_picture">進入畫中畫</string>
+    <string name="player_controls_lock">鎖住播放器</string>
+    <string name="player_controls_skip_back">上一個</string>
+    <string name="player_controls_play_pause">播放／暫停</string>
+    <string name="player_controls_rewind">倒帶</string>
+    <string name="player_controls_exit">離開播放器</string>
+    <string name="player_controls_fast_forward">快轉</string>
+    <string name="player_controls_skip_forward">下一個</string>
+    <string name="player_trickplay">Trickplay</string>
+    <string name="player_controls_progress">進度列</string>
+    <string name="player_controls_skip_intro">跳過片頭</string>
+    <string name="player_controls_skip_outro">跳過片尾</string>
+    <string name="player_controls_next_episode">下一集</string>
+    <string name="player_controls_skip_recap">跳過前情提要</string>
+    <string name="player_controls_skip_preview">跳過預告片</string>
+    <string name="player_controls_skip_commercial">跳過廣告</string>
+    <string name="player_controls_skip_unknown">跳過</string>
+</resources>

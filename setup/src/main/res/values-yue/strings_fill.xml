@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="servers">伺服器</string>
+    <string name="servers_no_servers">搵唔到伺服器</string>
+    <string name="servers_btn_add_server">加入伺服器</string>
+    <string name="remove_server_dialog">移除伺服器</string>
+    <string name="remove_server_dialog_text">你確定要移除伺服器 %s？</string>
+    <string name="welcome">歡迎使用 Findroid</string>
+    <string name="welcome_btn_continue">繼續</string>
+    <string name="welcome_btn_learn_more">了解多啲 Jellyfin</string>
+    <string name="welcome_text">Findroid 係 Jellyfin 嘅第三方用戶端。Findroid 本身唔包含任何媒體。\n\n要使用呢個用戶端，你需要自己架設 Jellyfin 伺服器。</string>
+    <string name="permission_btn_grant">允許</string>
+    <string name="permission_btn_not_now">遲啲先</string>
+    <string name="permission_btn_open_settings">打開設定</string>
+    <string name="permission_permanently_denied">%1$s 已被拒絕。想用嘅話，請喺系統設定入面允許。</string>
+    <string name="confirm">確認</string>
+    <string name="cancel">取消</string>
+    <string name="or">或者</string>
+    <string name="server_subtitle">伺服器：%s</string>
+    <string name="users">用戶</string>
+    <string name="users_no_users">搵唔到用戶</string>
+    <string name="users_btn_add_user">加入用戶</string>
+    <string name="remove_user_dialog">移除用戶</string>
+    <string name="remove_user_dialog_text">你確定要移除用戶 %s？</string>
+    <string name="addresses">地址</string>
+    <string name="add_address">加入地址</string>
+    <string name="add_server_address">加入伺服器地址</string>
+    <string name="remove_server_address">移除伺服器地址</string>
+    <string name="remove_server_address_dialog_text">你確定要移除伺服器地址 %1$s？</string>
+</resources>

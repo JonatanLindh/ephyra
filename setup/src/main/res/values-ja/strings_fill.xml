@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">サーバーを追加</string>
+    <string name="add_server_btn_connect">接続</string>
+    <string name="add_server_error_empty_address">サーバーアドレスが空です</string>
+    <string name="add_server_error_no_id">サーバーに ID がありません。サーバーに問題がある可能性があります</string>
+    <string name="add_server_error_not_found">サーバーが見つかりません</string>
+    <string name="add_server_error_not_jellyfin">Jellyfin サーバーではありません: %1$s</string>
+    <string name="add_server_error_outdated">サーバーのバージョンが古すぎます: %1$s。サーバーを更新してください</string>
+    <string name="add_server_error_slow">サーバーの応答が遅すぎます: %1$s</string>
+    <string name="add_server_error_version">サポートされていないサーバーのバージョンです: %1$s。サーバーを更新してください</string>
+    <string name="edit_text_password_hint">パスワード</string>
+    <string name="edit_text_server_address_hint">サーバーアドレス</string>
+    <string name="edit_text_username_hint">ユーザー名</string>
+    <string name="login">ログイン</string>
+    <string name="login_btn_login">ログイン</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">ユーザー名またはパスワードが違います</string>
+    <string name="servers">サーバー</string>
+    <string name="servers_no_servers">サーバーが見つかりません</string>
+    <string name="servers_btn_add_server">サーバーを追加</string>
+    <string name="remove_server_dialog">サーバーを削除</string>
+    <string name="remove_server_dialog_text">サーバー %s を削除してもよろしいですか？</string>
+    <string name="welcome">Findroid へようこそ</string>
+    <string name="welcome_btn_continue">続ける</string>
+    <string name="welcome_btn_learn_more">Jellyfin について詳しく見る</string>
+    <string name="welcome_text">Findroid は Jellyfin のサードパーティ製クライアントです。Findroid 自体にはメディアは含まれていません。\n\nこのクライアントを使用するには、ご自身で Jellyfin サーバーをホストする必要があります。</string>
+    <string name="permission_btn_grant">許可</string>
+    <string name="permission_btn_not_now">後で</string>
+    <string name="permission_btn_open_settings">設定を開く</string>
+    <string name="permission_permanently_denied">%1$sは拒否されました。使用するには、システム設定で許可してください。</string>
+    <string name="confirm">確認</string>
+    <string name="cancel">キャンセル</string>
+    <string name="or">または</string>
+    <string name="server_subtitle">サーバー: %s</string>
+    <string name="users">ユーザー</string>
+    <string name="users_no_users">ユーザーが見つかりません</string>
+    <string name="users_btn_add_user">ユーザーを追加</string>
+    <string name="remove_user_dialog">ユーザーを削除</string>
+    <string name="remove_user_dialog_text">ユーザー %s を削除してもよろしいですか？</string>
+    <string name="addresses">アドレス</string>
+    <string name="add_address">アドレスを追加</string>
+    <string name="add_server_address">サーバーアドレスを追加</string>
+    <string name="remove_server_address">サーバーアドレスを削除</string>
+    <string name="remove_server_address_dialog_text">サーバーアドレス %1$s を削除してもよろしいですか？</string>
+</resources>

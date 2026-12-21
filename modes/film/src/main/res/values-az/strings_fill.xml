@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next_up">Növbəti</string>
+    <string name="continue_watching">Baxmağa davam et</string>
+    <string name="latest_library">Ən son: %1$s</string>
+    <string name="search_placeholder">Film və serial axtarın</string>
+</resources>

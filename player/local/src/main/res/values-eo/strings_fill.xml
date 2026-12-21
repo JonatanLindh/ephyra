@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">Elektu sontrakon</string>
+    <string name="select_subtitle_track">Elektu subtekstan trakon</string>
+    <string name="select_playback_speed">Elektu ludrapidon</string>
+    <string name="select_a_version">"Elektu version"</string>
+    <string name="external">Ekstera</string>
+    <string name="none">Neniu</string>
+    <string name="player_controls_picture_in_picture">Eniri bildo-en-bildon</string>
+    <string name="player_controls_lock">Ŝlosas la ludilon</string>
+    <string name="player_controls_skip_back">Salti malantaŭen</string>
+    <string name="player_controls_play_pause">Ludi aŭ paŭzigi</string>
+    <string name="player_controls_rewind">Rapide malantaŭen</string>
+    <string name="player_controls_exit">Forlasi la ludilon</string>
+    <string name="player_controls_fast_forward">Rapide antaŭen</string>
+    <string name="player_controls_skip_forward">Salti antaŭen</string>
+    <string name="player_trickplay">Trickplay</string>
+    <string name="player_controls_progress">Progresbreto</string>
+    <string name="player_controls_skip_intro">Preterlasi la enkondukon</string>
+    <string name="player_controls_skip_outro">Preterlasi la finaĵon</string>
+    <string name="player_controls_next_episode">Sekva epizodo</string>
+    <string name="player_controls_skip_recap">Preterlasi la retrorigardon</string>
+    <string name="player_controls_skip_preview">Preterlasi la antaŭrigardon</string>
+    <string name="player_controls_skip_commercial">Preterlasi la reklamon</string>
+    <string name="player_controls_skip_unknown">Preterlasi</string>
+</resources>

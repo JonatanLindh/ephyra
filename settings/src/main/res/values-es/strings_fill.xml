@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_permissions">Permisos</string>
+    <string name="permission_local_network">Acceso a la red local</string>
+    <string name="permission_local_network_summary">Necesario para encontrar servidores en tu red local y conectarse a ellos</string>
+    <string name="permission_local_network_rationale">Findroid necesita acceso a tu red local para encontrar tu servidor de Jellyfin y conectarse a él. Los servidores remotos no se ven afectados.</string>
+    <string name="permission_status_granted">Concedido</string>
+    <string name="permission_status_denied">Denegado</string>
+    <string name="pref_player_backend">Motor del reproductor</string>
+    <string name="mpv_options">Opciones de mpv</string>
+    <string name="advanced">Avanzado</string>
+    <string name="discard_changes_dialog_title">¿Descartar cambios?</string>
+    <string name="discard_changes_dialog_text">Tienes cambios sin guardar.</string>
+</resources>

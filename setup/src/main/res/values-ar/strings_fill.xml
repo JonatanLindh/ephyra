@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">منح</string>
+    <string name="permission_btn_not_now">ليس الآن</string>
+    <string name="permission_btn_open_settings">فتح الإعدادات</string>
+    <string name="permission_permanently_denied">تم رفض %1$s. لاستخدامه، اسمح به في إعدادات النظام.</string>
+</resources>

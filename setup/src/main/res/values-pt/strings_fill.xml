@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers">Servidores</string>
+    <string name="servers_btn_add_server">Adicionar servidor</string>
+    <string name="welcome">Bem-vindo ao Findroid</string>
+    <string name="welcome_btn_continue">Continuar</string>
+    <string name="welcome_btn_learn_more">Saiba mais sobre o Jellyfin</string>
+    <string name="welcome_text">O Findroid é um cliente de terceiros para o Jellyfin. O Findroid, por si só, não contém qualquer conteúdo multimédia.\n\nPara utilizar este cliente, precisa de alojar o seu próprio servidor Jellyfin.</string>
+    <string name="permission_btn_grant">Conceder</string>
+    <string name="permission_btn_not_now">Agora não</string>
+    <string name="permission_btn_open_settings">Abrir definições</string>
+    <string name="permission_permanently_denied">%1$s foi recusado. Para o utilizar, permita-o nas definições do sistema.</string>
+    <string name="confirm">Confirmar</string>
+    <string name="or">OU</string>
+    <string name="server_subtitle">Servidor: %s</string>
+</resources>

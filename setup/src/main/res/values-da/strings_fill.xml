@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="servers">Servere</string>
+    <string name="servers_btn_add_server">Tilføj server</string>
+    <string name="welcome">Velkommen til Findroid</string>
+    <string name="welcome_btn_continue">Fortsæt</string>
+    <string name="welcome_btn_learn_more">Læs mere om Jellyfin</string>
+    <string name="welcome_text">Findroid er en tredjepartsklient til Jellyfin. Findroid indeholder ikke selv noget medieindhold.\n\nFor at bruge denne klient skal du hoste din egen Jellyfin-server.</string>
+    <string name="permission_btn_grant">Tillad</string>
+    <string name="permission_btn_not_now">Ikke nu</string>
+    <string name="permission_btn_open_settings">Åbn indstillinger</string>
+    <string name="permission_permanently_denied">%1$s blev afvist. Hvis du vil bruge den, skal du tillade den i systemindstillingerne.</string>
+    <string name="confirm">Bekræft</string>
+    <string name="cancel">Annuller</string>
+    <string name="or">ELLER</string>
+    <string name="server_subtitle">Server: %s</string>
+</resources>

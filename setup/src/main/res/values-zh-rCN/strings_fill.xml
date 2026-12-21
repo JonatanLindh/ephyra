@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_btn_grant">授予</string>
+    <string name="permission_btn_not_now">暂不</string>
+    <string name="permission_btn_open_settings">打开设置</string>
+    <string name="permission_permanently_denied">%1$s已被拒绝。如需使用，请在系统设置中允许。</string>
+</resources>
