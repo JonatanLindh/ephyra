@@ -589,4 +589,117 @@ class ServerReachabilityMonitorTest {
         runCurrent()
         assertEquals(2, probes)
     }
+
+    @Test
+    fun `a gap hidden for the old server is not passed on after a switch (#1168)`() = runTest {
+        val monitor = monitor()
+        var confirmed = 0
+        backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, confirmed)
+
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(1_000)
+        runCurrent()
+
+        // The network is back, and the first probe on it hangs.
+        probe = { awaitCancellation() }
+        network = true
+        monitor.onNetworkChanged()
+        advanceTimeBy(251)
+        runCurrent()
+
+        // The user switches server; a late answer of the old one follows.
+        monitor.reset()
+        monitor.onStarted()
+        monitor.onAnswered()
+        runCurrent()
+        assertEquals(1, confirmed)
+    }
+
+    @Test
+    fun `back in the app inside a hidden gap it probes instead of confirming (#1168)`() = runTest {
+        val monitor = monitor()
+        var confirmed = 0
+        backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, confirmed)
+        monitor.onBackground()
+
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(1_000)
+        runCurrent()
+
+        // The server answered a second ago, but the network has gone since.
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, confirmed)
+        assertEquals(1, probes, message = "nothing is probed without a network")
+
+        advanceTimeBy(2_001)
+        runCurrent()
+        assertTrue(monitor.state.value.confirmedUnreachable)
+        assertEquals(1, confirmed)
+    }
+
+    @Test
+    fun `back in the app before a lost network has settled it confirms nothing (#1168)`() =
+        runTest {
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+            monitor.onBackground()
+
+            // The network goes, and the app is back before the settle delay of 250 ms ends.
+            network = false
+            monitor.onNetworkChanged()
+            advanceTimeBy(100)
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+
+            // The probe after the change finds no network and leaves it to the grace period.
+            advanceTimeBy(2_899)
+            runCurrent()
+            assertEquals(Reachability.Reachable, monitor.reachability)
+            advanceTimeBy(2)
+            runCurrent()
+            assertTrue(monitor.state.value.confirmedUnreachable)
+            assertEquals(1, probes, message = "nothing is probed without a network")
+            assertEquals(1, confirmed)
+        }
+
+    @Test
+    fun `back in the app before a lost network is reported it waits out the grace period (#1168)`() =
+        runTest {
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            monitor.onForeground()
+            runCurrent()
+            monitor.onBackground()
+
+            // The network is gone, but the app is back before the change is reported.
+            network = false
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+            assertEquals(Reachability.Reachable, monitor.reachability)
+
+            monitor.onNetworkChanged()
+            advanceTimeBy(2_999)
+            runCurrent()
+            assertEquals(Reachability.Reachable, monitor.reachability)
+            advanceTimeBy(2)
+            runCurrent()
+            assertTrue(monitor.state.value.confirmedUnreachable)
+            assertEquals(1, confirmed)
+        }
 }
