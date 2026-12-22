@@ -41,9 +41,15 @@ class RequestsAcrossASwitchTest {
     @Volatile private var statusOfA = 200
     private val letGo = CountDownLatch(1)
 
+    /** Counted down when A keeps its first request waiting: [hold] can change then. */
+    private val held = CountDownLatch(1)
+
     private val serverA =
         StandInServer(concurrent = true) {
-            if (hold) letGo.await(10, TimeUnit.SECONDS)
+            if (hold) {
+                held.countDown()
+                letGo.await(10, TimeUnit.SECONDS)
+            }
             StandInServer.Response(statusOfA, body = "[]".toByteArray())
         }
     private val serverB =
@@ -176,7 +182,7 @@ class RequestsAcrossASwitchTest {
         val returns = returnsDuring {
             use(serverA.baseUrl, "a")
             val late = requests(1)
-            waitFor { serverA.requests.size == 1 }
+            waitFor { held.count == 0L }
             hold = false
             statusOfA = 503
             request()
