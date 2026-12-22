@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.core.reachability
 
 import dev.jdtech.jellyfin.domain.server.port.RequestWatcher
+import dev.jdtech.jellyfin.domain.server.port.WatchedRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -58,7 +59,7 @@ class ServerReachabilityMonitor(
 
     private var probing = false
 
-    /** Counts the servers asked about: a probe's answer only counts for the one it asked. */
+    /** Counts the servers asked about: an answer only counts for the one that was asked. */
     private var server = 0
     private var retryJob: Job? = null
     private var slowRequestJob: Job? = null
@@ -81,40 +82,56 @@ class ServerReachabilityMonitor(
      */
     private var noNetworkHidden = false
 
-    override fun onStarted() {
+    override fun onStarted(): WatchedRequest =
         synchronized(lock) {
             tracker.onRequestStarted()
             if (slowRequestJob?.isActive != true) {
                 slowRequestJob = scope.launch { watchSlowRequest() }
             }
+            RequestTo(server)
         }
-    }
 
-    override fun onAnswered() {
-        val returned =
-            synchronized(lock) {
-                val wasUnreachable = tracker.state.unreachable || noNetworkHidden
-                noNetworkHidden = false
-                tracker.onRequestAnswered()
-                publish()
-                wasUnreachable
-            }
-        // CE (#912): a request of the app that finds the server back says so too, not only a probe.
-        if (returned) _serverConfirmed.tryEmit(Unit)
-    }
+    /**
+     * A request to the server that was number [askedServer] in [server]. After a switch its end is
+     * still counted, but says nothing about the server in use now (#1289).
+     */
+    private inner class RequestTo(private val askedServer: Int) : WatchedRequest {
+        override fun onAnswered() {
+            val returned =
+                synchronized(lock) {
+                    if (endedForOldServer()) return
+                    val wasUnreachable = tracker.state.unreachable || noNetworkHidden
+                    noNetworkHidden = false
+                    tracker.onRequestAnswered()
+                    publish()
+                    wasUnreachable
+                }
+            // CE (#912): a request of the app that finds the server back says so too, not only a
+            // probe.
+            if (returned) _serverConfirmed.tryEmit(Unit)
+        }
 
-    override fun onUnanswered() {
-        val wantsProbe =
-            synchronized(lock) {
-                val wanted = tracker.onRequestFailed()
-                publish()
-                wanted
-            }
-        if (wantsProbe) requestProbe()
-    }
+        override fun onUnanswered() {
+            val wantsProbe =
+                synchronized(lock) {
+                    if (endedForOldServer()) return
+                    val wanted = tracker.onRequestFailed()
+                    publish()
+                    wanted
+                }
+            if (wantsProbe) requestProbe()
+        }
 
-    override fun onCancelled() {
-        synchronized(lock) { tracker.onRequestCancelled() }
+        override fun onCancelled() {
+            synchronized(lock) { tracker.onRequestCancelled() }
+        }
+
+        /** Call with [lock] held. True, with the request ended, when the server has changed. */
+        private fun endedForOldServer(): Boolean {
+            if (askedServer == server) return false
+            tracker.onRequestCancelled()
+            return true
+        }
     }
 
     /**

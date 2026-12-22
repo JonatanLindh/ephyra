@@ -307,27 +307,26 @@ class JellyfinApi(
 
     private fun watchResponses(chain: Interceptor.Chain): Response {
         val request = chain.request()
-        val watcher = requestWatcher
-        watcher?.onStarted()
+        val watched = requestWatcher?.onStarted()
         val response =
             try {
                 chain.proceed(request)
             } catch (e: IOException) {
                 // CE (#281): a request the app gave up on itself says nothing about the server.
                 if (chain.call().isCanceled()) {
-                    watcher?.onCancelled()
+                    watched?.onCancelled()
                 } else {
                     serverReturnDetector.onFailure()
-                    watcher?.onUnanswered()
+                    watched?.onUnanswered()
                 }
                 throw e
             } catch (e: RuntimeException) {
                 // Not about the server, but every start gets its end.
-                watcher?.onCancelled()
+                watched?.onCancelled()
                 throw e
             }
         if (serverReturnDetector.onResponse(response.code)) _serverReturned.tryEmit(Unit)
-        if (response.code < HTTP_SERVER_ERROR) watcher?.onAnswered() else watcher?.onUnanswered()
+        if (response.code < HTTP_SERVER_ERROR) watched?.onAnswered() else watched?.onUnanswered()
         detectRevokedToken(request, response)
         return response
     }
