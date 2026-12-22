@@ -144,8 +144,14 @@ class ServerReachabilityMonitor(
                 // network.
                 tracker.wantsProbe() || noNetworkHidden
             }
-        // Without a probe (the server answered a moment ago) the sign itself is passed on.
-        if (wantsProbe) requestProbe() else _serverConfirmed.tryEmit(Unit)
+        // Without a probe (the server answered a moment ago) the sign itself is passed on. With the
+        // network just gone neither happens: a probe now could call the server unreachable at once,
+        // and onNetworkChanged starts one with a grace period.
+        if (wantsProbe) {
+            requestProbe()
+        } else if (hasNetwork()) {
+            _serverConfirmed.tryEmit(Unit)
+        }
     }
 
     fun onBackground() {

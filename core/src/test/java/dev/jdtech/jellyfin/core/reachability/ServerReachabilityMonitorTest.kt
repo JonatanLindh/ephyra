@@ -645,4 +645,61 @@ class ServerReachabilityMonitorTest {
         assertTrue(monitor.state.value.confirmedUnreachable)
         assertEquals(1, confirmed)
     }
+
+    @Test
+    fun `back in the app before a lost network has settled it confirms nothing (#1168)`() =
+        runTest {
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+            monitor.onBackground()
+
+            // The network goes, and the app is back before the settle delay of 250 ms ends.
+            network = false
+            monitor.onNetworkChanged()
+            advanceTimeBy(100)
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+
+            // The probe after the change finds no network and leaves it to the grace period.
+            advanceTimeBy(2_899)
+            runCurrent()
+            assertEquals(Reachability.Reachable, monitor.reachability)
+            advanceTimeBy(2)
+            runCurrent()
+            assertTrue(monitor.state.value.confirmedUnreachable)
+            assertEquals(1, probes, message = "nothing is probed without a network")
+            assertEquals(1, confirmed)
+        }
+
+    @Test
+    fun `back in the app before a lost network is reported it waits out the grace period (#1168)`() =
+        runTest {
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            monitor.onForeground()
+            runCurrent()
+            monitor.onBackground()
+
+            // The network is gone, but the app is back before the change is reported.
+            network = false
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+            assertEquals(Reachability.Reachable, monitor.reachability)
+
+            monitor.onNetworkChanged()
+            advanceTimeBy(2_999)
+            runCurrent()
+            assertEquals(Reachability.Reachable, monitor.reachability)
+            advanceTimeBy(2)
+            runCurrent()
+            assertTrue(monitor.state.value.confirmedUnreachable)
+            assertEquals(1, confirmed)
+        }
 }
