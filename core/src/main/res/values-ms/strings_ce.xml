@@ -6,7 +6,7 @@
     <string name="collections_label">Koleksi</string>
     <string name="resume">Sambung</string>
     <string name="restart">Mula semula</string>
-    <string name="shuffle">Rombak</string>
+    <string name="shuffle">Main secara rawak</string>
     <string name="season_episode_number">S%1$d E%2$d</string>
     <string name="ends_at">Tamat pada %1$s</string>
     <string name="year_range_continuing">%1$d – kini</string>
@@ -77,7 +77,7 @@
     <string name="ce_session_revoked">%1$s melog keluar anda. Log masuk semula untuk meneruskan.</string>
     <string name="item_critic_rating">Skor Rotten Tomatoes</string>
     <string name="item_studios">Studio</string>
-    <string name="item_networks">Rangkaian</string>
+    <string name="item_networks">Rangkaian TV</string>
     <string name="item_airs">Disiarkan %1$s</string>
     <string name="item_airs_daily">setiap hari</string>
     <string name="item_watch_count">Ditonton %1$d kali</string>

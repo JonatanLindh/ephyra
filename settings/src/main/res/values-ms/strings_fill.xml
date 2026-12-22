@@ -49,8 +49,8 @@
     <string name="player_start_maximized">Mulakan dalam paparan maksimum</string>
     <string name="player_start_maximized_summary">Buka video dalam paparan maksimum secara lalai</string>
     <string name="seeking">Kedudukan main balik</string>
-    <string name="seek_back_increment">Jarak undur</string>
-    <string name="seek_forward_increment">Jarak maju</string>
+    <string name="seek_back_increment">Selang masa undur</string>
+    <string name="seek_forward_increment">Selang masa maju</string>
     <string name="trickplay">Pratonton garis masa</string>
     <string name="users">Pengguna</string>
     <string name="title_download">Muat turun</string>

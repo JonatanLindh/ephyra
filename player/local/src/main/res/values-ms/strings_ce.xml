@@ -24,7 +24,7 @@
     <plurals name="player_up_next_starts_in">
         <item quantity="other">Bermula dalam %d saat</item>
     </plurals>
-    <string name="ce_track_forced">Paksa</string>
+    <string name="ce_track_forced">Paparan paksa</string>
     <string name="ce_player_connection_lost">Sambungan terputus. Main balik diteruskan apabila rangkaian pulih.</string>
     <string name="ce_player_try_again">Cuba lagi</string>
     <string name="ce_subtitle_delay">Lengah sari kata</string>
