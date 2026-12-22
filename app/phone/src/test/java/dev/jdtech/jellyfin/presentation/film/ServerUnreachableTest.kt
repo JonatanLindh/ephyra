@@ -713,6 +713,8 @@ class ServerUnreachableTest {
             searchState = SearchState(),
             searchExpanded = false,
             onSearchExpand = {},
+            searchQuery = "",
+            onSearchQueryChange = {},
             onAction = {},
             onSearchAction = {},
         )
