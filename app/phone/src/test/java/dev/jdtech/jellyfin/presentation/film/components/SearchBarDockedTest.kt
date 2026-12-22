@@ -58,6 +58,16 @@ class SearchBarDockedTest {
             assertTrue(sixth.left > field.right, message = "sixth result starts at ${sixth.left}")
         }
 
+    /** #1281: the results of a search that closed off screen are not shown under an empty field. */
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land")
+    fun `an empty field shows no results`() =
+        runAndroidComposeUiTest<ComponentActivity> {
+            show(docked = true, query = "")
+
+            onNodeWithText("Movie 1").assertDoesNotExist()
+        }
+
     @Test
     @Config(qualifiers = "w411dp-h914dp-port")
     fun `full screen, the open field spans the window`() =
@@ -100,7 +110,10 @@ class SearchBarDockedTest {
         runOnIdle { if (expected) assertTrue(docked == true) else assertFalse(docked == true) }
     }
 
-    private fun AndroidComposeUiTest<ComponentActivity>.show(docked: Boolean) {
+    private fun AndroidComposeUiTest<ComponentActivity>.show(
+        docked: Boolean,
+        query: String = "movie",
+    ) {
         setContent {
             FindroidTheme {
                 Box(modifier = Modifier.fillMaxSize()) {
@@ -108,7 +121,7 @@ class SearchBarDockedTest {
                         state = SearchState(items = movies),
                         expanded = true,
                         onExpand = {},
-                        query = "",
+                        query = query,
                         onQueryChange = {},
                         onAction = {},
                         paddingStart = 24.dp,

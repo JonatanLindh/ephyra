@@ -267,7 +267,11 @@ fun FilmSearchBar(
                         DownloadsOnlyLine()
                     }
                 }
-                items(items = state.items, key = { it.id }) { item ->
+                // #1281: an empty field has no results. The view model can still hold those of a
+                // search that closed while this bar was off screen, until it hears of the empty
+                // query.
+                val results = if (query.isBlank()) emptyList() else state.items
+                items(items = results, key = { it.id }) { item ->
                     ItemCard(
                         item = item,
                         direction = Direction.VERTICAL,
