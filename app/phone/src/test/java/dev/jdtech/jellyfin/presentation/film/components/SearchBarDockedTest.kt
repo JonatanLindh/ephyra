@@ -108,6 +108,8 @@ class SearchBarDockedTest {
                         state = SearchState(items = movies),
                         expanded = true,
                         onExpand = {},
+                        query = "",
+                        onQueryChange = {},
                         onAction = {},
                         paddingStart = 24.dp,
                         paddingEnd = 24.dp,

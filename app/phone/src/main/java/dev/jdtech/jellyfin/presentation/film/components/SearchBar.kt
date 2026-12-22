@@ -68,6 +68,8 @@ fun FilmSearchBar(
     state: SearchState,
     expanded: Boolean,
     onExpand: (Boolean) -> Unit,
+    query: String,
+    onQueryChange: (String) -> Unit,
     onAction: (SearchAction) -> Unit,
     modifier: Modifier = Modifier,
     paddingStart: Dp = 0.dp,
@@ -77,8 +79,6 @@ fun FilmSearchBar(
 ) {
     val focusRequester = remember { FocusRequester() }
     val safePadding = rememberSafePadding()
-
-    var query by rememberSaveable { mutableStateOf("") }
 
     val searchBarPaddingStart by
         animateDpAsState(
@@ -124,9 +124,6 @@ fun FilmSearchBar(
             focusRequester.requestFocus()
         }
         focusedForExpansion = expanded
-        // #1281: a closed search starts empty the next time. The query stays while the search is
-        // open, so coming back from a result still shows what was searched.
-        if (!expanded) query = ""
     }
 
     LaunchedEffect(query) { onAction(SearchAction.Search(query)) }
@@ -154,7 +151,7 @@ fun FilmSearchBar(
             SearchBarDefaults.InputField(
                 query = query,
                 onQueryChange = {
-                    query = it
+                    onQueryChange(it)
                     if (!expanded && it.isNotEmpty()) onExpand(true)
                 },
                 onSearch = { onExpand(true) },
@@ -227,7 +224,7 @@ fun FilmSearchBar(
                     if (state.loading) {
                         Box(modifier = Modifier.size(32.dp)) { CircularProgressIndicator() }
                     } else if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) {
+                        IconButton(onClick = { onQueryChange("") }) {
                             Icon(
                                 painter = painterResource(CoreR.drawable.ic_x),
                                 contentDescription = null,

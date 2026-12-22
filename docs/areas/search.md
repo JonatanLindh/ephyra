@@ -33,7 +33,7 @@ On phone, `FilmSearchBar` collapses to a pill in `MediaScreen`, expands full-scr
 | [`modes/film/.../ServerAwayReload.kt`](../../modes/film/src/main/java/dev/jdtech/jellyfin/film/presentation/ServerAwayReload.kt) | Tracks server-away reloads and single delayed retry after a store fallback (`STORE_RETRY_DELAY_MS`) |
 | [`app/phone/.../film/MediaScreen.kt`](../../app/phone/src/main/java/dev/jdtech/jellyfin/presentation/film/MediaScreen.kt) | Hosts `FilmSearchBar`, wires `ReloadWhenServerAwayChanges`, `Ctrl+F`, `Esc`, and `shownTo` |
 | [`app/phone/.../film/components/SearchBar.kt`](../../app/phone/src/main/java/dev/jdtech/jellyfin/presentation/film/components/SearchBar.kt) | `FilmSearchBar`: docked vs full-screen layout, keyboard/focus rules, grid results, `DownloadsOnlyLine`, `ErrorState`, `EmptyState` |
-| [`app/phone/.../NavigationRoot.kt`](../../app/phone/src/main/java/dev/jdtech/jellyfin/NavigationRoot.kt) | `rememberSearchExpanded`, `rememberSearchFromHome`, `MediaSearch` (Home search origin and rail/tab handling) |
+| [`app/phone/.../NavigationRoot.kt`](../../app/phone/src/main/java/dev/jdtech/jellyfin/NavigationRoot.kt) | `rememberSearchExpanded`, `rememberSearchFromHome`, `rememberSearchQuery`, `MediaSearch` (the open state, the query, Home search origin and rail/tab handling) |
 | [`app/phone/.../utils/Layout.kt`](../../app/phone/src/main/java/dev/jdtech/jellyfin/presentation/utils/Layout.kt) | `useDockedSearch()` and `Layout.textMaxWidth` / `Layout.gridMinCell` |
 | [`app/tv/.../ce/presentation/film/SearchScreen.kt`](../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/film/SearchScreen.kt) | TV search destination (`SearchGroup` rows, IME `readOnly` toggle, `TvLoadError`, `RestoreFocus`) |
 | [`app/tv/.../ce/presentation/main/MainScreen.kt`](../../app/tv/src/main/java/dev/jdtech/jellyfin/ce/presentation/main/MainScreen.kt) | Hosts `DESTINATION_SEARCH` in the drawer with `SaveableStateProvider` |
@@ -59,7 +59,7 @@ On phone, `FilmSearchBar` collapses to a pill in `MediaScreen`, expands full-scr
 
 Unit and Robolectric tests covering search:
 - `modes/film`: `SearchViewModelTest` (debounce, blank query cancellation), `SearchViewModelUserSwitchTest` (user switch clearing, `shownTo`, in-flight user mismatch), `ServerAwayReloadTest` (server-away reloads and `STORE_RETRY_DELAY_MS` retry).
-- `app/phone`: `MediaSearchTest` (Home search origin and tab/rail rules across recreation), `SearchExpandedTest` (expanded state survives activity recreation), `SearchBarDockedTest` (docked width cap vs full-screen across window size classes), `SearchBarKeyboardTest` (Tab focus, Enter/typing/tap/mouse expansion, Escape shortcut, the field emptied when the search closes).
+- `app/phone`: `MediaSearchTest` (Home search origin and tab/rail rules across recreation, the query forgotten when the search closes), `SearchExpandedTest` (expanded state survives activity recreation), `SearchBarDockedTest` (docked width cap vs full-screen across window size classes), `SearchBarKeyboardTest` (Tab focus, Enter/typing/tap/mouse expansion, Escape shortcut).
 - `app/tv`: `SearchErrorTest` (`TvLoadError` message, Retry focus flow, hiding stale results on error), `MainScreenTest` / `MainFocusReturnTest` / `DrawerSafeAreaTest` (drawer Search destination).
 - `data` & `testing`: `StoredListsFallbackTest` (Room search by name and `ItemKind`, LIKE escaping, `fromStore`); `ItemListContract` (live/recorded server search contract).
 
@@ -90,7 +90,7 @@ If strings changed, run `python3 .claude/skills/translate-strings/scripts/check-
 - [#439](https://github.com/midasvo/ephyra/issues/439) / [#536](https://github.com/midasvo/ephyra/pull/536): docked search beside the navigation rail on medium/expanded non-compact-height windows (`useDockedSearch()`), field capped at `Layout.textMaxWidth`.
 - [#775](https://github.com/midasvo/ephyra/issues/775) / [#778](https://github.com/midasvo/ephyra/pull/778), #779: search falls back to downloaded items in Room while the server is away (`RoomStoredLists.search`, `DownloadsOnlyLine`, `ServerAwayReload`).
 - [#866](https://github.com/midasvo/ephyra/issues/866) / [#873](https://github.com/midasvo/ephyra/pull/873): `SearchState.userId` + `shownTo` and ViewModel user checks so another user's results or errors never appear after a profile/user switch.
-- [#1281](https://github.com/midasvo/ephyra/issues/1281): closing the phone search empties `FilmSearchBar`'s query, so the next search starts with an empty field. The query stays while the search is open, which is why coming back from a result still shows it.
+- [#1281](https://github.com/midasvo/ephyra/issues/1281): a phone search that closes forgets its query, so the next one starts with an empty field. `MediaSearch` holds the query (`rememberSearchQuery`) next to the open state and clears it on close and when the tab changes, because the bar is not on screen when another tab closes the search. The query stays while the search is open, which is why coming back from a result still shows it.
 - [#967](https://github.com/midasvo/ephyra/issues/967) / [#1009](https://github.com/midasvo/ephyra/pull/1009): split repository/server catalog ports into `ItemLists` and `ItemListPort`.
 
 ## Pitfalls
