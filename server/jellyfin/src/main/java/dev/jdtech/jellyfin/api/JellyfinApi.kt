@@ -6,6 +6,7 @@ import dev.jdtech.jellyfin.application.server.port.NetworkTimeouts
 import dev.jdtech.jellyfin.domain.server.port.ActiveServer
 import dev.jdtech.jellyfin.domain.server.port.ActiveServerHolder
 import dev.jdtech.jellyfin.domain.server.port.RequestWatcher
+import dev.jdtech.jellyfin.domain.server.port.WatchedRequest
 import dev.jdtech.jellyfin.server.jellyfin.BuildConfig
 import dev.jdtech.jellyfin.server.jellyfin.toUserId
 import dev.jdtech.jellyfin.server.jellyfin.toUuid
@@ -29,6 +30,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.ConnectionPool
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -316,8 +319,7 @@ class JellyfinApi(
                 if (chain.call().isCanceled()) {
                     watched?.onCancelled()
                 } else {
-                    serverReturnDetector.onFailure()
-                    watched?.onUnanswered()
+                    requestEnded(request, watched, code = null)
                 }
                 throw e
             } catch (e: RuntimeException) {
@@ -325,10 +327,31 @@ class JellyfinApi(
                 watched?.onCancelled()
                 throw e
             }
-        if (serverReturnDetector.onResponse(response.code)) _serverReturned.tryEmit(Unit)
-        if (response.code < HTTP_SERVER_ERROR) watched?.onAnswered() else watched?.onUnanswered()
+        requestEnded(request, watched, response.code)
         detectRevokedToken(request, response)
         return response
+    }
+
+    /**
+     * Passes on what the end of [request] says about the server in use: [code] is its status, null
+     * for no answer. The SDK puts the address in a request before OkHttp starts it, and a switch
+     * can come before or after that start, so the address is compared with the one in use now
+     * (#1291). A request to another address says nothing: not that the server in use answers, and
+     * not that it is away, also when the same server has moved from that address.
+     */
+    private fun requestEnded(request: Request, watched: WatchedRequest?, code: Int?) {
+        // The holder's own value: a caller's thread may be pinned to an earlier one.
+        val inUse = activeServer.value
+        if (!request.url.isUnder(inUse.baseUrl)) {
+            watched?.onCancelled()
+            return
+        }
+        if (serverReturnDetector.onRequestEnded(inUse.serverId, code)) _serverReturned.tryEmit(Unit)
+        if (code != null && code < HTTP_SERVER_ERROR) {
+            watched?.onAnswered()
+        } else {
+            watched?.onUnanswered()
+        }
     }
 
     private fun detectRevokedToken(request: Request, response: Response) {
@@ -443,4 +466,14 @@ class JellyfinApi(
             }
         }
     }
+}
+
+/** Whether this URL is on the server at [baseUrl]: the same scheme, host and port, and its path. */
+private fun HttpUrl.isUnder(baseUrl: String?): Boolean {
+    val base = baseUrl?.toHttpUrlOrNull() ?: return false
+    val path = base.encodedPathSegments.dropLastWhile { it.isEmpty() }
+    return scheme == base.scheme &&
+        host == base.host &&
+        port == base.port &&
+        encodedPathSegments.take(path.size) == path
 }
