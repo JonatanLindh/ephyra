@@ -11,6 +11,7 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.AndroidComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
@@ -22,8 +23,10 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runAndroidComposeUiTest
+import dev.jdtech.jellyfin.film.presentation.search.SearchAction
 import dev.jdtech.jellyfin.film.presentation.search.SearchState
 import dev.jdtech.jellyfin.presentation.utils.KeyboardShortcuts
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
@@ -63,6 +66,11 @@ class SearchBarKeyboardTest {
     private val AndroidComposeUiTest<ComponentActivity>.field
         get() = onNode(hasSetTextAction())
 
+    private fun AndroidComposeUiTest<ComponentActivity>.fieldText(): String {
+        waitForIdle()
+        return field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text
+    }
+
     @Test
     fun keyboardFocusLeavesTheBarClosed() =
         runAndroidComposeUiTest<ComponentActivity> {
@@ -87,6 +95,32 @@ class SearchBarKeyboardTest {
             focusFromKeyboard()
             field.performTextInput("dra")
             runOnIdle { assertTrue(expanded) }
+        }
+
+    /** #1281: the search that was closed came back with its last query still in the field. */
+    @Test
+    fun closingTheSearchEmptiesTheField() =
+        runAndroidComposeUiTest<ComponentActivity> {
+            val searched = mutableListOf<String>()
+            setContent {
+                FilmSearchBar(
+                    state = SearchState(),
+                    expanded = expanded,
+                    onExpand = { expanded = it },
+                    onAction = { if (it is SearchAction.Search) searched += it.query },
+                )
+            }
+            field.performTouchInput { click() }
+            field.performTextInput("dra")
+            assertEquals("dra", fieldText())
+
+            runOnIdle { expanded = false }
+            assertEquals("", fieldText())
+            // The view model hears it too, so the old results go with the query.
+            runOnIdle { assertEquals("", searched.last()) }
+
+            runOnIdle { expanded = true }
+            assertEquals("", fieldText())
         }
 
     @Test

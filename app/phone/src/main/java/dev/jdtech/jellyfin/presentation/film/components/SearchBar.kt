@@ -124,6 +124,9 @@ fun FilmSearchBar(
             focusRequester.requestFocus()
         }
         focusedForExpansion = expanded
+        // #1281: a closed search starts empty the next time. The query stays while the search is
+        // open, so coming back from a result still shows what was searched.
+        if (!expanded) query = ""
     }
 
     LaunchedEffect(query) { onAction(SearchAction.Search(query)) }
