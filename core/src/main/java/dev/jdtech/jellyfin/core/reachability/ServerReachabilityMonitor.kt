@@ -97,18 +97,16 @@ class ServerReachabilityMonitor(
      */
     private inner class RequestTo(private val askedServer: Int) : WatchedRequest {
         override fun onAnswered() {
-            val returned =
-                synchronized(lock) {
-                    if (endedForOldServer()) return
-                    val wasUnreachable = tracker.state.unreachable || noNetworkHidden
-                    noNetworkHidden = false
-                    tracker.onRequestAnswered()
-                    publish()
-                    wasUnreachable
-                }
-            // CE (#912): a request of the app that finds the server back says so too, not only a
-            // probe.
-            if (returned) _serverConfirmed.tryEmit(Unit)
+            synchronized(lock) {
+                if (endedForOldServer()) return
+                val returned = tracker.state.unreachable || noNetworkHidden
+                noNetworkHidden = false
+                tracker.onRequestAnswered()
+                publish()
+                // CE (#912): a request of the app that finds the server back says so too, not only
+                // a probe. Under the lock, so a switch cannot come between (#1291).
+                if (returned) _serverConfirmed.tryEmit(Unit)
+            }
         }
 
         override fun onUnanswered() {
@@ -154,9 +152,11 @@ class ServerReachabilityMonitor(
     }
 
     fun onForeground() {
+        val askedServer: Int
         val wantsProbe =
             synchronized(lock) {
                 foreground = true
+                askedServer = server
                 // A recent answer says nothing while the grace period hides a moment without a
                 // network.
                 tracker.wantsProbe() || noNetworkHidden
@@ -167,7 +167,10 @@ class ServerReachabilityMonitor(
         if (wantsProbe) {
             requestProbe()
         } else if (hasNetwork()) {
-            _serverConfirmed.tryEmit(Unit)
+            synchronized(lock) {
+                // The recent answer was the old server's when a switch came meanwhile (#1291).
+                if (askedServer == server) _serverConfirmed.tryEmit(Unit)
+            }
         }
     }
 

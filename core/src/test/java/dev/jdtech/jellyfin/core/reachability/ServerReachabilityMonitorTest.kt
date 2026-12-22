@@ -23,6 +23,7 @@ class ServerReachabilityMonitorTest {
     private var probes = 0
     private var probe: suspend () -> Boolean? = { true }
     private var network = true
+    private var onNetworkAsked: () -> Unit = {}
 
     private fun TestScope.monitor() =
         ServerReachabilityMonitor(
@@ -31,7 +32,10 @@ class ServerReachabilityMonitorTest {
                 probes++
                 probe()
             },
-            hasNetwork = { network },
+            hasNetwork = {
+                onNetworkAsked()
+                network
+            },
             now = { testScheduler.currentTime },
             probeTimeoutMs = 3_000,
             settleMs = 250,
@@ -836,4 +840,29 @@ class ServerReachabilityMonitorTest {
         monitor.onStarted().onAnswered()
         assertEquals(Reachability.Reachable, monitor.reachability)
     }
+
+    @Test
+    fun `a server switch while the app comes back confirms nothing for the new server (#1291)`() =
+        runTest {
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+            monitor.onBackground()
+
+            // The old server answered a moment ago, and the switch comes while the network is
+            // looked at.
+            probe = { false }
+            onNetworkAsked = {
+                onNetworkAsked = {}
+                monitor.reset()
+            }
+            monitor.onForeground()
+            runCurrent()
+
+            assertTrue(monitor.state.value.unreachable, message = "the new server was probed")
+            assertEquals(1, confirmed)
+        }
 }
