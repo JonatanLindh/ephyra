@@ -140,7 +140,9 @@ class ServerReachabilityMonitor(
         val wantsProbe =
             synchronized(lock) {
                 foreground = true
-                tracker.wantsProbe()
+                // A recent answer says nothing while the grace period hides a moment without a
+                // network.
+                tracker.wantsProbe() || noNetworkHidden
             }
         // Without a probe (the server answered a moment ago) the sign itself is passed on.
         if (wantsProbe) requestProbe() else _serverConfirmed.tryEmit(Unit)
@@ -180,6 +182,8 @@ class ServerReachabilityMonitor(
         synchronized(lock) {
             server++
             tracker.reset()
+            // A gap hidden for the old server is not passed on for the new one.
+            noNetworkHidden = false
             publish()
         }
         // A probe under way asked the old server: ask again after it.
