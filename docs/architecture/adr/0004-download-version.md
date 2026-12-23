@@ -133,6 +133,13 @@ What limits the design:
   the only one that says which version the series takes. It reads the series' downloads before
   the removal and, when it removed one, names the version most like it for the first episode it
   queues (`versionToRepeat`); the others follow that episode.
+- A download that took its version to be like an earlier one is marked (`sources.followed`, also
+  schema 27) and is passed over as the reference while a choice is left. Without the mark, an
+  episode that lacks the version chosen and takes another became what the rest of the season
+  followed.
+- When the episode the season dialog listed is no longer the first to queue, the new first names
+  its own version most like the one picked (`versionMostLike`).
+- A portrait frame is named after its short side, and a width alone is enough to name a frame.
 - A read of the first episode that answers after its question was closed is dropped
   (`EpisodeDownloadPrompts.askQuality` compares the episode asked for with the one waited for).
 - The Downloads screen names the resolution ("1080p", "Converted from 1080p"), not the version's

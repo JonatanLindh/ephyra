@@ -35,7 +35,11 @@ interface DownloadSources {
     /** The local sources downloaded: a path without `.download`. */
     suspend fun completedDownloadSources(): List<StoredSource>
 
-    /** Stores [source] of [itemId] as a local source at [path], replacing a row with its id. */
+    /**
+     * Stores [source] of [itemId] as a local source at [path], replacing a row with its
+     * id. #1294: [followed] says the version was taken to be like an earlier download of the
+     * series.
+     */
     suspend fun insertSource(
         itemId: ItemId,
         source: ItemSource,
@@ -43,6 +47,7 @@ interface DownloadSources {
         downloadId: Long,
         downloadMaxBitrate: Int?,
         smartQueued: Boolean,
+        followed: Boolean = false,
     )
 
     /** The download of source [id] finished at [path] (its final name) at [downloadedAt]. */

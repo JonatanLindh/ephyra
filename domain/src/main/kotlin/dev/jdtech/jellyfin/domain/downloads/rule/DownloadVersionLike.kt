@@ -13,15 +13,19 @@ data class EarlierVersion(val name: String, val height: Int? = null, val bitrate
 
 /**
  * The resolution of the version's video as the height it is named after (1080 for "1080p"), when
- * the server says its size. It goes by the width as well as the height, so a film in a wide frame
- * (1920 by 800) and a cinema frame (4096 by 1716) count as 1080 and 2160, and two versions of one
- * resolution compare as equal whatever their frames.
+ * the server says its size (the width alone will do). It goes by the width as well as the height,
+ * so a film in a wide frame (1920 by 800) and a cinema frame (4096 by 1716) count as 1080 and 2160,
+ * and two versions of one resolution compare as equal whatever their frames.
  */
 val ItemSource.videoHeight: Int?
     get() {
         val video = mediaStreams.firstOrNull { it.type == MediaStreamType.VIDEO } ?: return null
-        val height = video.height ?: return null
-        return resolutionOf(video.width ?: 0, height)
+        val width = video.width ?: 0
+        val height = video.height ?: 0
+        if (width <= 0 && height <= 0) return null
+        // A portrait frame is named after its short side, as a landscape one is.
+        return if (height > width && width > 0) resolutionOf(height, width)
+        else resolutionOf(width, height)
     }
 
 /** The common resolution a frame of [width] by [height] belongs to, or [height] below them all. */

@@ -28,6 +28,11 @@ data class StoredSource(
     val height: Int? = null,
     val bitrate: Int? = null,
     val transcoded: Boolean? = null,
+    /**
+     * #1294: true when the version was taken because an earlier download of the series took one
+     * like it; false when it was named or was the rule's own pick; null when it is not known.
+     */
+    val followed: Boolean? = null,
 )
 
 /** A stored media stream (an external subtitle) of a downloaded source. */

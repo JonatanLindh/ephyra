@@ -20,6 +20,7 @@ class DownloadVersionLikeTest {
         height: Int? = null,
         bitrate: Int? = null,
         type: ItemSourceType = ItemSourceType.REMOTE,
+        width: Int? = null,
     ) =
         ItemSource(
             id = "id-$name".toMediaSourceId(),
@@ -29,7 +30,7 @@ class DownloadVersionLikeTest {
             size = 0L,
             mediaStreams =
                 listOfNotNull(
-                    height?.let {
+                    (height ?: width)?.let {
                         MediaStream(
                             title = "",
                             displayTitle = null,
@@ -41,8 +42,8 @@ class DownloadVersionLikeTest {
                             path = null,
                             channelLayout = null,
                             videoRangeType = null,
-                            height = it,
-                            width = null,
+                            height = height,
+                            width = width,
                             videoDoViTitle = null,
                         )
                     },
@@ -168,6 +169,14 @@ class DownloadVersionLikeTest {
         // Without a width the height decides.
         assertEquals(1080, resolutionOf(0, 1080))
         assertEquals(120, resolutionOf(160, 120))
+    }
+
+    @Test
+    fun `a portrait frame and a frame of known width only are named like any other`() {
+        assertEquals(1080, version("portrait", height = 1920, width = 1080).videoHeight)
+        assertEquals(1080, version("wide only", width = 1920).videoHeight)
+        assertEquals(720, version("high only", height = 720).videoHeight)
+        assertEquals(null, version("no sizes").videoHeight)
     }
 
     @Test

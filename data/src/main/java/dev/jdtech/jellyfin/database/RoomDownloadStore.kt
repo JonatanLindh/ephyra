@@ -110,6 +110,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
         downloadId: Long,
         downloadMaxBitrate: Int?,
         smartQueued: Boolean,
+        followed: Boolean,
     ) {
         database.insertSource(
             source
@@ -118,6 +119,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
                     downloadId = downloadId,
                     downloadMaxBitrate = downloadMaxBitrate,
                     smartQueued = smartQueued,
+                    followed = followed,
                 ),
         )
     }
@@ -464,6 +466,7 @@ private fun ItemSourceEntity.toStoredSource() =
         height = videoHeight,
         bitrate = bitrate,
         transcoded = transcoded,
+        followed = followed,
     )
 
 private fun StoredSource.toEntity() =
@@ -480,6 +483,7 @@ private fun StoredSource.toEntity() =
         videoHeight = height,
         bitrate = bitrate,
         transcoded = transcoded,
+        followed = followed,
     )
 
 private fun MediaStreamEntity.toStoredMediaStream() =

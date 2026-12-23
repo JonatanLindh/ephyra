@@ -85,6 +85,9 @@ class ServerDatabaseMigrationTest {
 
     @Test fun `schema 20 migrates with its data`() = migratesWithData(20)
 
+    /** #1294: the last schema before a source row says what version it took. */
+    @Test fun `schema 26 migrates with its data`() = migratesWithData(26)
+
     @Test
     fun `an older build leaves a newer database intact`() = runBlocking {
         val file = context.getDatabasePath("servers")
@@ -663,7 +666,13 @@ class ServerDatabaseMigrationTest {
             assertEquals(TOKEN, dao.getServerCurrentUser(SERVER.toServerId())!!.accessToken)
             assertEquals(ADDRESS, dao.getServerCurrentAddress(SERVER.toServerId())!!.address)
             assertEquals("Movie", dao.getMovie(MOVIE.toItemId()).name)
-            assertEquals(PATH, dao.getSources(MOVIE.toItemId()).single().path)
+            val source = dao.getSources(MOVIE.toItemId()).single()
+            assertEquals(PATH, source.path)
+            // #1294: a download from before schema 27 does not say what version it took.
+            assertEquals(
+                listOf<Any?>(null, null, null, null),
+                listOf(source.videoHeight, source.bitrate, source.transcoded, source.followed),
+            )
             assertEquals(
                 POSITION,
                 dao.getUserData(MOVIE.toItemId(), USER.toUserId())!!.playbackPositionTicks,
@@ -932,6 +941,7 @@ class ServerDatabaseMigrationTest {
                 "sources column videoHeight INTEGER 0 NULL 0",
                 "sources column bitrate INTEGER 0 NULL 0",
                 "sources column transcoded INTEGER 0 NULL 0",
+                "sources column followed INTEGER 0 NULL 0",
             )
         /** CE (#1215): the original language of downloaded movies, shows and episodes. */
         val ORIGINAL_LANGUAGE_COLUMNS =

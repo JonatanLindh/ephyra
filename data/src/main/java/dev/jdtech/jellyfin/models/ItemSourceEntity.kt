@@ -43,6 +43,12 @@ data class ItemSourceEntity(
     @ColumnInfo(defaultValue = "NULL") val videoHeight: Int? = null,
     @ColumnInfo(defaultValue = "NULL") val bitrate: Int? = null,
     @ColumnInfo(defaultValue = "NULL") val transcoded: Boolean? = null,
+    /**
+     * CE (#1294): true when the version was taken because an earlier download of the series took
+     * one like it, false when it was named or was the rule's own pick. Null for a row from before
+     * schema 27. A download that followed is not itself followed: the choice stays the reference.
+     */
+    @ColumnInfo(defaultValue = "NULL") val followed: Boolean? = null,
 )
 
 fun ItemSource.toItemSourceEntity(itemId: ItemId, path: String): ItemSourceEntity {

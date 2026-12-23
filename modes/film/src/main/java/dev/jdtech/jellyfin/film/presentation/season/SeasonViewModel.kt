@@ -418,7 +418,7 @@ constructor(
             return
         }
 
-        downloadQueue.enqueueAnswer(toQueue, answer)
+        downloadQueue.enqueueAnswer(toQueue, answer) { catalog.getEpisode(it.id).sources }
         eventsChannel.send(
             SeasonEvent.DownloadResult(started = toQueue.size, skipped = skipped, failed = 0),
         )

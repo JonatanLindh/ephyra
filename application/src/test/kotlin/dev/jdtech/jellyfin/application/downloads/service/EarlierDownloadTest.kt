@@ -52,6 +52,20 @@ class EarlierDownloadTest {
     }
 
     @Test
+    fun `a download that followed another is passed over, so the choice stays the reference`() {
+        // The first episode's 1080p was picked; the second lacks it and took 2160p.
+        val picked = source("1080p", "/d/e1.mkv", downloadedAt = 1L).copy(followed = false)
+        val fellBack = source("2160p", "/d/e2.mkv.download", downloadId = 12L).copy(followed = true)
+
+        assertEquals("1080p", listOf(picked, fellBack).nearestEarlier()?.name)
+        // With the choice gone, what followed it is the best there is.
+        assertEquals("2160p", listOf(fellBack).nearestEarlier()?.name)
+        // A download from before this was kept counts as a choice.
+        val legacy = source("720p", "/d/e0.mkv", downloadedAt = 5L)
+        assertEquals("720p", listOf(picked, legacy, fellBack).nearestEarlier()?.name)
+    }
+
+    @Test
     fun `otherwise the one that finished last`() {
         val sources =
             listOf(

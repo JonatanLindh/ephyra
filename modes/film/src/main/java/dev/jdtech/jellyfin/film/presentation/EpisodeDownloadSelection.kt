@@ -2,11 +2,15 @@ package dev.jdtech.jellyfin.film.presentation
 
 import dev.jdtech.jellyfin.application.catalog.port.ItemCatalog
 import dev.jdtech.jellyfin.application.downloads.port.DownloadQueuePort
+import dev.jdtech.jellyfin.application.downloads.service.versionMostLike
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.isDownloaded
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.isWork
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
+import dev.jdtech.jellyfin.domain.downloads.rule.videoHeight
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -105,6 +109,8 @@ internal class EpisodeDownloadPrompts {
         val unwatchedOnly: Boolean,
         val firstId: ItemId? = null,
         val sourceId: MediaSourceId? = null,
+        /** What [sourceId] is like, for when another episode has become the first. */
+        val like: EarlierVersion? = null,
     )
 
     private var episodes: List<Episode> = emptyList()
@@ -165,7 +171,9 @@ internal class EpisodeDownloadPrompts {
      */
     fun chooseQuality(maxBitrate: Int?, sourceId: MediaSourceId? = null): Answer? {
         val asked = _prompt.value as? DownloadPrompt.Quality ?: return null
-        val answer = Answer(episodes, maxBitrate, unwatchedOnly, asked.first?.id, sourceId)
+        val picked = asked.first?.sources?.firstOrNull { it.id == sourceId }
+        val like = picked?.let { EarlierVersion(it.name, it.videoHeight, it.bitrate) }
+        val answer = Answer(episodes, maxBitrate, unwatchedOnly, asked.first?.id, sourceId, like)
         dismiss()
         return answer
     }
@@ -198,17 +206,25 @@ internal suspend fun EpisodeDownloadPrompts.askQualityWith(catalog: ItemCatalog)
 }
 
 /**
- * CE (#1294, ADR 0004 decision 4): queues [toQueue] as [answer] says. The episode the quality
- * question listed names the version picked for it, when it is still the first; the others name
- * none, and the downloader has them follow it.
+ * CE (#1294, ADR 0004 decision 4): queues [toQueue] as [answer] says. The first episode names the
+ * version picked; the others name none, and the downloader has them follow it. When the episode the
+ * question listed is no longer the first (another path queued it meanwhile), the first names its
+ * own version most like the one picked, read through [versionsOf].
  */
 internal suspend fun DownloadQueuePort.enqueueAnswer(
     toQueue: List<Episode>,
     answer: EpisodeDownloadPrompts.Answer,
+    versionsOf: suspend (Episode) -> List<ItemSource>,
 ) {
-    val first = toQueue.firstOrNull()
-    if (answer.sourceId != null && first != null && first.id == answer.firstId) {
-        enqueue(first, answer.maxBitrate, sourceId = answer.sourceId)
+    val first = toQueue.firstOrNull() ?: return
+    val named =
+        when {
+            answer.sourceId == null -> null
+            first.id == answer.firstId -> answer.sourceId
+            else -> versionMostLike(answer.like) { versionsOf(first) }
+        }
+    if (named != null) {
+        enqueue(first, answer.maxBitrate, sourceId = named)
         enqueueAll(toQueue.drop(1), answer.maxBitrate)
     } else {
         enqueueAll(toQueue, answer.maxBitrate)

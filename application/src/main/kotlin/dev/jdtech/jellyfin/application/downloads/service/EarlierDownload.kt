@@ -17,11 +17,19 @@ import kotlinx.coroutines.CancellationException
  * download repeats. One that is still downloading is the most recent choice (a season being queued
  * follows its first episode), and of several the one started last: a download id is minted at the
  * start and only counts up. Otherwise the one that finished last; otherwise any.
+ *
+ * A download that itself followed an earlier one is passed over while a choice is left: an episode
+ * that had to take another version (it lacks the one chosen) must not become what the rest of the
+ * season follows.
  */
-fun List<StoredSource>.nearestEarlier(): StoredSource? =
-    filter { DownloadFiles.isPartial(it.path) }.maxByOrNull { it.downloadId ?: Long.MIN_VALUE }
-        ?: filter { it.downloadedAt != null }.maxByOrNull { it.downloadedAt ?: 0L }
-        ?: firstOrNull()
+fun List<StoredSource>.nearestEarlier(): StoredSource? {
+    val choices = filter { it.followed != true }.ifEmpty { this }
+    return choices
+        .filter { DownloadFiles.isPartial(it.path) }
+        .maxByOrNull { it.downloadId ?: Long.MIN_VALUE }
+        ?: choices.filter { it.downloadedAt != null }.maxByOrNull { it.downloadedAt ?: 0L }
+        ?: choices.firstOrNull()
+}
 
 /**
  * CE (#1294, ADR 0004 decision 4): the version a download of [item] that names none should be like:
@@ -53,7 +61,17 @@ suspend fun versionToRepeat(
     earlier: StoredSource?,
     versions: suspend () -> List<ItemSource>,
 ): MediaSourceId? {
-    val like = earlier?.asEarlierVersion() ?: return null
+    return versionMostLike(earlier?.asEarlierVersion(), versions)
+}
+
+/**
+ * Of the [versions] of an item, the id of the one most like [like]; null when it cannot be told.
+ */
+suspend fun versionMostLike(
+    like: EarlierVersion?,
+    versions: suspend () -> List<ItemSource>,
+): MediaSourceId? {
+    if (like == null) return null
     val offered =
         try {
             versions()

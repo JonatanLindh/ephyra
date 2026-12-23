@@ -10,6 +10,7 @@ import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import java.util.UUID
 import kotlin.test.assertEquals
 import kotlinx.coroutines.runBlocking
@@ -229,11 +230,18 @@ class EpisodeDownloadSelectionTest {
 
         val answer =
             EpisodeDownloadPrompts.Answer(episodes, 4_000_000, false, episodes[0].id, version)
-        queue.enqueueAnswer(episodes, answer)
-        // The episode the question listed is no longer the first: nothing names a version.
-        queue.enqueueAnswer(episodes.drop(1), answer)
+        val none: suspend (Episode) -> List<ItemSource> = { emptyList() }
+        queue.enqueueAnswer(episodes, answer, none)
+        // The episode the question listed is no longer the first, and nothing says what the
+        // pick was like: nothing names a version.
+        queue.enqueueAnswer(episodes.drop(1), answer, none)
         // A cap only.
-        queue.enqueueAnswer(episodes, EpisodeDownloadPrompts.Answer(episodes, null, false))
+        queue.enqueueAnswer(episodes, EpisodeDownloadPrompts.Answer(episodes, null, false), none)
+        // No longer the first, but the pick is known: the new first names its version like it.
+        val known = answer.copy(like = EarlierVersion("1080p"))
+        queue.enqueueAnswer(episodes.drop(1), known) {
+            listOf(source("2160p"), source("1080p"))
+        }
 
         assertEquals(
             listOf(
@@ -241,6 +249,8 @@ class EpisodeDownloadSelectionTest {
                 "all:[1, 2]:4000000",
                 "all:[1, 2]:4000000",
                 "all:[0, 1, 2]:null",
+                "one:1:4000000:1080p",
+                "all:[2]:4000000",
             ),
             calls,
         )
@@ -324,5 +334,15 @@ class EpisodeDownloadSelectionTest {
             images = ItemImages(),
             chapters = emptyList(),
             trickplayInfo = null,
+        )
+
+    private fun source(name: String) =
+        ItemSource(
+            id = name.toMediaSourceId(),
+            name = name,
+            type = ItemSourceType.REMOTE,
+            path = "",
+            size = 0L,
+            mediaStreams = emptyList(),
         )
 }

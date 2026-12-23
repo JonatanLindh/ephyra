@@ -477,7 +477,7 @@ internal constructor(
                 downloadQueue.inFlightIds(),
                 answer.unwatchedOnly,
             )
-        downloadQueue.enqueueAnswer(toQueue, answer)
+        downloadQueue.enqueueAnswer(toQueue, answer) { catalog.getEpisode(it.id).sources }
         eventsChannel.send(ShowEvent.DownloadResult(toQueue.size, skipped, 0))
         loadShow(showId)
     }
