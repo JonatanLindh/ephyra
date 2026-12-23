@@ -31,7 +31,6 @@ class DownloadedVersionsTest {
             listOf(
                     source("file", "/d/a.mkv", height = 1080, transcoded = false),
                     source("converted", "/d/b.ts", height = 2160, transcoded = true),
-                    source("wide", "/d/c.mkv", height = 800),
                 )
                 .downloadedVersions()
 
@@ -39,7 +38,6 @@ class DownloadedVersionsTest {
             mapOf(
                 "file".toItemId() to DownloadedVersion("1080p", converted = false),
                 "converted".toItemId() to DownloadedVersion("2160p", converted = true),
-                "wide".toItemId() to DownloadedVersion("1080p", converted = false),
             ),
             versions,
         )

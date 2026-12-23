@@ -10,7 +10,12 @@ import org.junit.jupiter.api.Test
 
 /** CE (#1294, ADR 0004 decision 4): which of a series' downloads the next one repeats. */
 class EarlierDownloadTest {
-    private fun source(name: String, path: String, downloadedAt: Long? = null) =
+    private fun source(
+        name: String,
+        path: String,
+        downloadedAt: Long? = null,
+        downloadId: Long? = null,
+    ) =
         StoredSource(
             id = name.toMediaSourceId(),
             itemId = "item-$name".toItemId(),
@@ -18,6 +23,7 @@ class EarlierDownloadTest {
             type = ItemSourceType.LOCAL,
             path = path,
             downloadedAt = downloadedAt,
+            downloadId = downloadId,
         )
 
     @Test
@@ -29,6 +35,18 @@ class EarlierDownloadTest {
             )
 
         assertEquals("running", sources.nearestEarlier()?.name)
+    }
+
+    @Test
+    fun `of two downloads in progress, the one started last`() {
+        val sources =
+            listOf(
+                source("second", "/d/e2.mkv.download", downloadId = 12L),
+                source("third", "/d/e3.mkv.download", downloadId = 13L),
+                source("first", "/d/e1.mkv.download", downloadId = 11L),
+            )
+
+        assertEquals("third", sources.nearestEarlier()?.name)
     }
 
     @Test

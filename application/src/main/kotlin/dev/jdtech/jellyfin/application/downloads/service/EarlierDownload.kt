@@ -11,10 +11,11 @@ import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 /**
  * CE (#1294, ADR 0004 decision 4): of a series' stored downloads, the one whose choice the next
  * download repeats. One that is still downloading is the most recent choice (a season being queued
- * follows its first episode); otherwise the one that finished last; otherwise any.
+ * follows its first episode), and of several the one started last: a download id is minted at the
+ * start and only counts up. Otherwise the one that finished last; otherwise any.
  */
 fun List<StoredSource>.nearestEarlier(): StoredSource? =
-    firstOrNull { DownloadFiles.isPartial(it.path) }
+    filter { DownloadFiles.isPartial(it.path) }.maxByOrNull { it.downloadId ?: Long.MIN_VALUE }
         ?: filter { it.downloadedAt != null }.maxByOrNull { it.downloadedAt ?: 0L }
         ?: firstOrNull()
 

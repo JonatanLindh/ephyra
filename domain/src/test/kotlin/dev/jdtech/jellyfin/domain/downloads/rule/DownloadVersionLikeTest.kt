@@ -4,6 +4,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
+import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -130,28 +131,47 @@ class DownloadVersionLikeTest {
     }
 
     @Test
-    fun `a wide frame is as high as its resolution`() {
-        fun height(width: Int?, height: Int) =
-            version("v", height).let { source ->
-                source
-                    .copy(mediaStreams = source.mediaStreams.map { it.copy(width = width) })
-                    .videoHeight
-            }
+    fun `two versions of the same name are told apart by height and bitrate`() {
+        val low = version("HD", 720, 3_000_000).copy(id = "low".toMediaSourceId())
+        val high = version("HD", 1080, 9_000_000).copy(id = "high".toMediaSourceId())
+        val other = version("4K", 2160, 40_000_000)
 
-        assertEquals(1080, height(1920, 800))
-        assertEquals(720, height(1280, 534))
-        assertEquals(576, height(720, 576))
-        assertEquals(800, height(null, 800))
+        assertEquals(
+            "high",
+            versionLike(listOf(low, high, other), EarlierVersion("HD", 1080))?.id?.asString(),
+        )
+        assertEquals(
+            "high",
+            versionLike(listOf(low, high, other), EarlierVersion("HD", null, 8_000_000))
+                ?.id
+                ?.asString(),
+        )
+        // Nothing to tell them apart with: the first of that name, never another name.
+        assertEquals(
+            "low",
+            versionLike(listOf(other, low, high), EarlierVersion("HD"))?.id?.asString(),
+        )
     }
 
     @Test
-    fun `a height is named after the next common resolution`() {
+    fun `a frame counts as the resolution it is named after`() {
+        assertEquals(1080, resolutionOf(1920, 1080))
+        assertEquals(1080, resolutionOf(1920, 800))
+        assertEquals(720, resolutionOf(1280, 534))
+        assertEquals(576, resolutionOf(720, 576))
+        assertEquals(480, resolutionOf(720, 480))
+        assertEquals(360, resolutionOf(640, 360))
+        // Cinema frames are wider than 16:9 at the same resolution.
+        assertEquals(2160, resolutionOf(4096, 1716))
+        assertEquals(2160, resolutionOf(4096, 2160))
+        assertEquals(1080, resolutionOf(2048, 858))
+        // Without a width the height decides.
+        assertEquals(1080, resolutionOf(0, 1080))
+        assertEquals(120, resolutionOf(160, 120))
+    }
+
+    @Test
+    fun `a stored height is shown as its resolution`() {
         assertEquals("1080p", resolutionLabel(1080))
-        assertEquals("1080p", resolutionLabel(800))
-        assertEquals("720p", resolutionLabel(720))
-        assertEquals("576p", resolutionLabel(576))
-        assertEquals("2160p", resolutionLabel(2160))
-        assertEquals("360p", resolutionLabel(360))
-        assertEquals("5000p", resolutionLabel(5000))
     }
 }

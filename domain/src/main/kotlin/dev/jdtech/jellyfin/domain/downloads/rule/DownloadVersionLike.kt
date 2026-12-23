@@ -12,16 +12,37 @@ import kotlin.math.abs
 data class EarlierVersion(val name: String, val height: Int? = null, val bitrate: Int? = null)
 
 /**
- * The height of the version's video as a 16:9 frame of its width would have it, when the server
- * says them: a film in a wide frame (1920 by 800) is as high as its resolution (1080), so two
- * versions of one resolution compare as equal whatever their frames.
+ * The resolution of the version's video as the height it is named after (1080 for "1080p"), when
+ * the server says its size. It goes by the width as well as the height, so a film in a wide frame
+ * (1920 by 800) and a cinema frame (4096 by 1716) count as 1080 and 2160, and two versions of one
+ * resolution compare as equal whatever their frames.
  */
 val ItemSource.videoHeight: Int?
     get() {
         val video = mediaStreams.firstOrNull { it.type == MediaStreamType.VIDEO } ?: return null
         val height = video.height ?: return null
-        return maxOf(height, (video.width ?: 0) * 9 / 16)
+        return resolutionOf(video.width ?: 0, height)
     }
+
+/** The common resolution a frame of [width] by [height] belongs to, or [height] below them all. */
+internal fun resolutionOf(width: Int, height: Int): Int =
+    RESOLUTIONS.firstOrNull { width >= it.minWidth || height >= it.minHeight }?.name ?: height
+
+private class Resolution(val name: Int, val minWidth: Int, val minHeight: Int)
+
+/** Highest first. A width never decides for 576 (PAL): it shares its width with 480. */
+private val RESOLUTIONS =
+    listOf(
+        Resolution(4320, 7600, 4000),
+        Resolution(2160, 3800, 2000),
+        Resolution(1440, 2500, 1400),
+        Resolution(1080, 1900, 1000),
+        Resolution(720, 1260, 700),
+        Resolution(576, Int.MAX_VALUE, 560),
+        Resolution(480, 700, 440),
+        Resolution(360, 600, 340),
+        Resolution(240, 400, 220),
+    )
 
 /**
  * CE (#1294, ADR 0004 decision 4): of [versions] (an item's sources on the server), the one most
@@ -30,25 +51,25 @@ val ItemSource.videoHeight: Int?
  *
  * With one version, that one. Otherwise the version with the same name: Jellyfin names a version
  * after the file's suffix, which a season usually shares, and which keeps a cut (extended stays
- * extended). Otherwise one of the same height, the closest in bitrate; otherwise the closest in
- * bitrate of all. Null when nothing can be compared, and the caller's own rule decides.
+ * extended). Among several of that name, or among all when none has it: one of the same height, the
+ * closest in bitrate; otherwise the closest in bitrate. Null when nothing can be compared, and the
+ * caller's own rule decides.
  */
 fun versionLike(versions: List<ItemSource>, earlier: EarlierVersion): ItemSource? {
     val remote = versions.filter { it.type == ItemSourceType.REMOTE }.distinctBy { it.id }
     if (remote.size <= 1) return remote.firstOrNull()
     val name = earlier.name.trim()
-    if (name.isNotEmpty()) {
-        remote
-            .firstOrNull { it.name.trim().equals(name, ignoreCase = true) }
-            ?.let {
-                return it
-            }
-    }
-    val sameHeight = earlier.height?.let { height -> remote.filter { it.videoHeight == height } }
-    if (!sameHeight.isNullOrEmpty()) {
-        return earlier.bitrate?.let { sameHeight.closestTo(it) } ?: sameHeight.first()
-    }
-    return earlier.bitrate?.let { remote.closestTo(it) }
+    val sameName = remote.filter { name.isNotEmpty() && it.name.trim().equals(name, true) }
+    // Two versions can share a name: the height and the bitrate then choose between them.
+    val candidates = sameName.ifEmpty { remote }
+    if (candidates.size == 1) return candidates.first()
+    val sameHeight =
+        earlier.height?.let { height -> candidates.filter { it.videoHeight == height } }
+    val closest = earlier.bitrate?.let { bitrate -> sameHeight.orEmpty().closestTo(bitrate) }
+    return closest
+        ?: sameHeight?.firstOrNull()
+        ?: earlier.bitrate?.let { candidates.closestTo(it) }
+        ?: sameName.firstOrNull()
 }
 
 private fun List<ItemSource>.closestTo(bitrate: Int): ItemSource? = filter {
@@ -57,13 +78,7 @@ private fun List<ItemSource>.closestTo(bitrate: Int): ItemSource? = filter {
     .minByOrNull { abs((it.bitrate ?: 0).toLong() - bitrate) }
 
 /**
- * CE (#1294, ADR 0004 decision 7): the name of a video [height] as a resolution, "1080p". A film in
- * a wide frame is lower than its resolution's name (1920 by 800), so a height counts up to the next
- * common one.
+ * CE (#1294, ADR 0004 decision 7): the name of a stored [height] ([videoHeight]) as a resolution,
+ * "1080p".
  */
-fun resolutionLabel(height: Int): String {
-    val common = COMMON_HEIGHTS.firstOrNull { height <= it } ?: height
-    return "${common}p"
-}
-
-private val COMMON_HEIGHTS = listOf(240, 360, 480, 576, 720, 1080, 1440, 2160, 4320)
+fun resolutionLabel(height: Int): String = "${height}p"

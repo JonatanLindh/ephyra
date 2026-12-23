@@ -118,8 +118,11 @@ What limits the design:
 - A stored download did not keep its video stream, so it now keeps the height, the bitrate and
   whether the server converted it (`sources.videoHeight`, `bitrate`, `transcoded`, schema 27). A
   download from before has only its name: it matches by name or not at all.
-- The height is kept as a 16:9 frame of the width would have it, so a film in a wide frame (1920
-  by 800) counts as 1080 and compares as equal to a 1920 by 1080 version.
+- The height is kept as the resolution the frame is named after, by its width as well as its
+  height (`resolutionOf`), so a film in a wide frame (1920 by 800) or a cinema frame (4096 by 1716)
+  counts as 1080 or 2160 and compares as equal to a 16:9 version of that resolution.
+- Of several downloads in progress, the one started last is followed (the highest download id).
+  Two versions of one name are told apart by height and bitrate.
 - The season and show dialog lists the outcomes of the first episode it will queue, read from the
   server when the question opens (`DownloadPrompt.Loading`, then `Quality(first)`), with a note
   that the sizes are that episode's. That episode names the version picked; the others name none
