@@ -42,4 +42,5 @@
     <locale android:name="zh-TW"/> <!-- Chinese (Traditional) -->
     <locale android:name="fa"/> <!-- Persian -->
     <locale android:name="th"/> <!-- Thai -->
+    <locale android:name="el"/> <!-- Greek -->
 </locale-config>

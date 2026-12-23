@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Προσθήκη διακομιστή</string>
+    <string name="add_server_btn_connect">Σύνδεση</string>
+    <string name="add_server_error_empty_address">Κενή διεύθυνση διακομιστή</string>
+    <string name="add_server_error_no_id">Ο διακομιστής δεν έχει αναγνωριστικό. Κάτι φαίνεται να μην λειτουργεί σωστά.</string>
+    <string name="add_server_error_not_found">Ο διακομιστής δεν βρέθηκε</string>
+    <string name="add_server_error_not_jellyfin">Δεν είναι διακομιστής Jellyfin: %1$s</string>
+    <string name="add_server_error_outdated">Παρωχημένη έκδοση διακομιστή: %1$s. Ενημερώστε τον διακομιστή σας.</string>
+    <string name="add_server_error_slow">Ο διακομιστής αργεί υπερβολικά να απαντήσει: %1$s</string>
+    <string name="add_server_error_version">Μη υποστηριζόμενη έκδοση διακομιστή: %1$s. Ενημερώστε τον διακομιστή σας.</string>
+    <string name="edit_text_password_hint">Κωδικός πρόσβασης</string>
+    <string name="edit_text_server_address_hint">Διεύθυνση διακομιστή</string>
+    <string name="edit_text_username_hint">Όνομα χρήστη</string>
+    <string name="login">Σύνδεση</string>
+    <string name="login_btn_login">Σύνδεση</string>
+    <string name="login_btn_quick_connect">Γρήγορη σύνδεση</string>
+    <string name="login_error_wrong_username_password">Λάθος όνομα χρήστη ή κωδικός πρόσβασης</string>
+    <string name="servers">Διακομιστές</string>
+    <string name="servers_no_servers">Δεν βρέθηκαν διακομιστές</string>
+    <string name="servers_btn_add_server">Προσθήκη διακομιστή</string>
+    <string name="remove_server_dialog">Κατάργηση διακομιστή</string>
+    <string name="remove_server_dialog_text">Θέλετε σίγουρα να καταργήσετε τον διακομιστή %s;</string>
+    <string name="welcome">Καλώς ήρθατε στο Findroid</string>
+    <string name="welcome_btn_continue">Συνέχεια</string>
+    <string name="welcome_btn_learn_more">Μάθετε περισσότερα για το Jellyfin</string>
+    <string name="welcome_text">Το Findroid είναι μια εφαρμογή τρίτου κατασκευαστή για το Jellyfin. Το Findroid δεν περιέχει δικά του πολυμέσα.\n\nΓια να χρησιμοποιήσετε την εφαρμογή, χρειάζεστε δικό σας διακομιστή Jellyfin.</string>
+    <string name="permission_btn_grant">Να επιτρέπεται</string>
+    <string name="permission_btn_not_now">Όχι τώρα</string>
+    <string name="permission_btn_open_settings">Άνοιγμα ρυθμίσεων</string>
+    <string name="permission_permanently_denied">Δεν επιτράπηκε η πρόσβαση (%1$s). Για να τη χρησιμοποιήσετε, επιτρέψτε την στις ρυθμίσεις συστήματος.</string>
+    <string name="confirm">Επιβεβαίωση</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="or">Ή</string>
+    <string name="server_subtitle">Διακομιστής: %s</string>
+    <string name="users">Χρήστες</string>
+    <string name="users_no_users">Δεν βρέθηκαν χρήστες</string>
+    <string name="users_btn_add_user">Προσθήκη χρήστη</string>
+    <string name="remove_user_dialog">Κατάργηση χρήστη</string>
+    <string name="remove_user_dialog_text">Θέλετε σίγουρα να καταργήσετε τον χρήστη %s;</string>
+    <string name="addresses">Διευθύνσεις</string>
+    <string name="add_address">Προσθήκη διεύθυνσης</string>
+    <string name="add_server_address">Προσθήκη διεύθυνσης διακομιστή</string>
+    <string name="remove_server_address">Κατάργηση διεύθυνσης διακομιστή</string>
+    <string name="remove_server_address_dialog_text">Θέλετε σίγουρα να καταργήσετε τη διεύθυνση διακομιστή %1$s;</string>
+</resources>
