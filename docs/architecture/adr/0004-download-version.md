@@ -129,8 +129,8 @@ What limits the design:
   and follow it through the rule above, because it is started first. When the episode cannot be
   read, the dialog lists the caps only.
 - An episode row in a season list still opens the dialog with caps only.
-- Smart Downloads removes watched episodes before it queues the next. When a pass removes every
-  download of the series, nothing is left to follow, so it first reads the versions of the first
+- Smart Downloads removes watched episodes before it queues the next. When a pass removes the
+  series' nearest download, the next episode would follow another or nothing, so it first reads the versions of the first
   episode it will queue and names the one most like the nearest download (`versionToRepeat`).
   When that read fails it keeps the nearest download for that pass. A version named this way is
   stored as taken: if that episode lacks the version, the ones after it follow what it took. The
