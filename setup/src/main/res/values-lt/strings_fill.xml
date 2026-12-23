@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Pridėti serverį</string>
+    <string name="add_server_btn_connect">Prisijungti</string>
+    <string name="add_server_error_empty_address">Serverio adresas neįvestas</string>
+    <string name="add_server_error_no_id">Serveris neturi identifikatoriaus. Panašu, kad serveris veikia netinkamai.</string>
+    <string name="add_server_error_not_found">Serveris nerastas</string>
+    <string name="add_server_error_not_jellyfin">Tai ne „Jellyfin“ serveris: %1$s</string>
+    <string name="add_server_error_outdated">Pasenusi serverio versija: %1$s. Atnaujinkite serverį.</string>
+    <string name="add_server_error_slow">Serveris atsako per lėtai: %1$s</string>
+    <string name="add_server_error_version">Nepalaikoma serverio versija: %1$s. Atnaujinkite serverį.</string>
+    <string name="edit_text_password_hint">Slaptažodis</string>
+    <string name="edit_text_server_address_hint">Serverio adresas</string>
+    <string name="edit_text_username_hint">Naudotojo vardas</string>
+    <string name="login">Prisijungimas</string>
+    <string name="login_btn_login">Prisijungti</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Neteisingas naudotojo vardas arba slaptažodis</string>
+    <string name="servers">Serveriai</string>
+    <string name="servers_no_servers">Serverių nerasta</string>
+    <string name="servers_btn_add_server">Pridėti serverį</string>
+    <string name="remove_server_dialog">Pašalinti serverį</string>
+    <string name="remove_server_dialog_text">Ar tikrai norite pašalinti serverį %s?</string>
+    <string name="welcome">Sveiki atvykę į „Findroid“</string>
+    <string name="welcome_btn_continue">Tęsti</string>
+    <string name="welcome_btn_learn_more">Sužinoti daugiau apie „Jellyfin“</string>
+    <string name="welcome_text">„Findroid“ yra trečiosios šalies „Jellyfin“ klientas. Pačioje „Findroid“ programėlėje medijos nėra.\n\nNorėdami naudotis šia programėle, turite turėti savo „Jellyfin“ serverį.</string>
+    <string name="permission_btn_grant">Suteikti leidimą</string>
+    <string name="permission_btn_not_now">Ne dabar</string>
+    <string name="permission_btn_open_settings">Atverti nustatymus</string>
+    <string name="permission_permanently_denied">Leidimas „%1$s“ nesuteiktas. Norėdami juo naudotis, suteikite leidimą sistemos nustatymuose.</string>
+    <string name="confirm">Patvirtinti</string>
+    <string name="cancel">Atšaukti</string>
+    <string name="or">ARBA</string>
+    <string name="server_subtitle">Serveris: %s</string>
+    <string name="users">Naudotojai</string>
+    <string name="users_no_users">Naudotojų nerasta</string>
+    <string name="users_btn_add_user">Pridėti naudotoją</string>
+    <string name="remove_user_dialog">Pašalinti naudotoją</string>
+    <string name="remove_user_dialog_text">Ar tikrai norite pašalinti naudotoją %s?</string>
+    <string name="addresses">Adresai</string>
+    <string name="add_address">Pridėti adresą</string>
+    <string name="add_server_address">Pridėti serverio adresą</string>
+    <string name="remove_server_address">Pašalinti serverio adresą</string>
+    <string name="remove_server_address_dialog_text">Ar tikrai norite pašalinti serverio adresą %1$s?</string>
+</resources>

@@ -3,7 +3,7 @@
 check-translations.py
 
 Checks that all CE-only string resources (strings and plurals) are translated
-into all 45 supported languages in their respective <module>/src/main/res/values-<lang>/strings_ce.xml.
+into all 46 supported languages in their respective <module>/src/main/res/values-<lang>/strings_ce.xml.
 
 Definition of "CE-only":
 Any translatable <string> or <plurals> in the default res/values/ of a module
@@ -31,7 +31,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../..
 LANGUAGES = [
     'ar', 'az', 'b+es+419', 'b+fil', 'bg', 'bn', 'ca', 'cs-rCZ', 'da', 'de', 'el', 'eo', 'es', 'es-rMX',
     'et', 'fa', 'fi', 'fr', 'hi', 'hr', 'hu', 'in', 'it', 'iw', 'ja', 'ko',
-    'ms', 'nl', 'nb', 'nn', 'pl', 'pt', 'pt-rBR', 'ro', 'ru', 'sk', 'sl', 'sv',
+    'lt', 'ms', 'nl', 'nb', 'nn', 'pl', 'pt', 'pt-rBR', 'ro', 'ru', 'sk', 'sl', 'sv',
     'th', 'tr', 'uk', 'vi', 'yue', 'zh-rCN', 'zh-rTW'
 ]
 
@@ -72,6 +72,9 @@ PLURAL_REQUIRED_QUANTITIES = {
     'pt': ['one', 'other'],
     'pt-rBR': ['one', 'other'],
     'sv': ['one', 'other'],
+
+    # Baltic
+    'lt': ['one', 'few', 'many', 'other'],
 
     # Slavic / Eastern European
     'cs-rCZ': ['one', 'few', 'other'],

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">Pasirinkti garso takelį</string>
+    <string name="select_subtitle_track">Pasirinkti subtitrų takelį</string>
+    <string name="select_playback_speed">Pasirinkti atkūrimo greitį</string>
+    <string name="select_a_version">Pasirinkti versiją</string>
+    <string name="external">Išorinis</string>
+    <string name="none">Nėra</string>
+    <string name="player_controls_picture_in_picture">Įjungti vaizdo vaizde režimą</string>
+    <string name="player_controls_lock">Užrakinti grotuvą</string>
+    <string name="player_controls_skip_back">Peršokti atgal</string>
+    <string name="player_controls_play_pause">Leisti arba pristabdyti</string>
+    <string name="player_controls_rewind">Greitai atsukti</string>
+    <string name="player_controls_exit">Išeiti iš grotuvo</string>
+    <string name="player_controls_fast_forward">Greitai persukti pirmyn</string>
+    <string name="player_controls_skip_forward">Peršokti pirmyn</string>
+    <string name="player_trickplay">Peržiūros slenkant</string>
+    <string name="player_controls_progress">Eigos juosta</string>
+    <string name="player_controls_skip_intro">Praleisti įžangą</string>
+    <string name="player_controls_skip_outro">Praleisti pabaigą</string>
+    <string name="player_controls_next_episode">Kita serija</string>
+    <string name="player_controls_skip_recap">Praleisti santrauką</string>
+    <string name="player_controls_skip_preview">Praleisti anonsą</string>
+    <string name="player_controls_skip_commercial">Praleisti reklamą</string>
+    <string name="player_controls_skip_unknown">Praleisti</string>
+</resources>
