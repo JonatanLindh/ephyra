@@ -99,8 +99,10 @@ What limits the design:
 - A season's episode rows open the dialog for one episode, but the episodes of a season list
   carry no versions, and `SeasonAction.DownloadEpisode` has no version. Those rows keep the list
   of caps and leave the version to decision 5, until decision 4 is built.
-- With "Convert Dolby Vision downloads" on, a Dolby Vision version listed as "File on the server"
-  is still converted by the server. The row does not say so.
+- With "Convert Dolby Vision downloads" on, a Dolby Vision version is converted by the server
+  though no cap asks for it. Its row says so in place of "File on the server" and shows no size,
+  because what comes out cannot be estimated (#1308, `DownloadOption.dolbyVisionConverted`). A
+  server that cannot convert sends the file, and the row says that.
 - `Downloader.downloadItem` had two forms, with and without a source. It has one now, with an
   optional version, and asks the server once per start instead of twice.
 - `DownloadFacts` and the pending row carry the version; the row of a download in progress does

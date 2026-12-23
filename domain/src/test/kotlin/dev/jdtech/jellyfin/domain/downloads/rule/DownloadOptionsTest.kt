@@ -2,6 +2,8 @@ package dev.jdtech.jellyfin.domain.downloads.rule
 
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.common.rule.Ticks
 import kotlin.test.assertEquals
@@ -80,6 +82,56 @@ class DownloadOptionsTest {
             )
 
         assertEquals(3_600_000_000L, options[1].sizeBytes)
+    }
+
+    private fun dolbyVision(name: String, bitrate: Int, size: Long) =
+        source(name, bitrate, size)
+            .copy(
+                mediaStreams =
+                    listOf(
+                        MediaStream(
+                            title = "",
+                            displayTitle = null,
+                            language = "",
+                            type = MediaStreamType.VIDEO,
+                            codec = "hevc",
+                            profile = null,
+                            isExternal = false,
+                            path = null,
+                            channelLayout = null,
+                            videoRangeType = null,
+                            height = 2160,
+                            width = 3840,
+                            videoDoViTitle = "DV Profile 8.1",
+                        ),
+                    ),
+            )
+
+    @Test
+    fun `a Dolby Vision file the server will convert says so and has no size`() {
+        val versions =
+            listOf(
+                dolbyVision("2160p DV", 60_000_000, size = 900L),
+                source("1080p", 8_000_000, 100L),
+            )
+
+        val converting =
+            downloadOptions(versions, emptyList(), twoHours, convertsDolbyVision = true)
+        // #1308: not the size of a file that is not what arrives.
+        assertEquals(
+            listOf(true to 0L, false to 100L),
+            converting.map { it.converted to it.sizeBytes },
+        )
+        assertEquals(listOf(true, false), converting.map { it.dolbyVisionConverted })
+        // It is still the row of that version, without a cap.
+        assertEquals(listOf("2160p DV", "1080p"), names(converting))
+
+        // With the setting off it is the file, with its size.
+        val asFiles = downloadOptions(versions, emptyList(), twoHours)
+        assertEquals(
+            listOf(false to 900L, false to 100L),
+            asFiles.map { it.converted to it.sizeBytes },
+        )
     }
 
     @Test

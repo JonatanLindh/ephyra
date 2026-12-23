@@ -1,6 +1,8 @@
 package dev.jdtech.jellyfin.presentation.film.components
 
 import android.app.Application
+import android.text.format.Formatter
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -11,9 +13,12 @@ import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovie
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
+import dev.jdtech.jellyfin.presentation.utils.LocalDownloadConvertsDolbyVision
 import dev.jdtech.jellyfin.settings.domain.VideoQualities
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -116,6 +121,89 @@ class DownloadQualityDialogTest {
             onNodeWithText("4 Mbps").performClick()
             assertEquals(listOf(null to "1080p", 4_000_000 to "1080p"), picked)
         }
+
+    private fun dolbyVision(name: String) =
+        version(name, 60_000_000)
+            .copy(
+                mediaStreams =
+                    listOf(
+                        MediaStream(
+                            title = "",
+                            displayTitle = null,
+                            language = "",
+                            type = MediaStreamType.VIDEO,
+                            codec = "hevc",
+                            profile = null,
+                            isExternal = false,
+                            path = null,
+                            channelLayout = null,
+                            videoRangeType = null,
+                            height = 2160,
+                            width = 3840,
+                            videoDoViTitle = "DV Profile 8.1",
+                        ),
+                    ),
+            )
+
+    /** The texts of the dialog for a movie with one Dolby Vision version, 1 GB on the server. */
+    private fun ComposeUiTest.dolbyVisionDialog(convert: Boolean, capped: Boolean = true) {
+        val movie = dummyMovie.copy(sources = listOf(dolbyVision("2160p DV")))
+        setContent {
+            FindroidTheme {
+                CompositionLocalProvider(LocalDownloadConvertsDolbyVision provides { convert }) {
+                    DownloadQualityDialog(
+                        capped = capped,
+                        onSelect = {},
+                        onDismiss = {},
+                        item = movie,
+                    )
+                }
+            }
+        }
+        waitForIdle()
+    }
+
+    private val file by lazy { text(CoreR.string.ce_download_option_file) }
+    /** The size of the version on the server, as the row of a file shows it. */
+    private val fileSize by lazy {
+        Formatter.formatShortFileSize(
+            ApplicationProvider.getApplicationContext<Application>(),
+            1_000_000_000L,
+        )
+    }
+    private val dolbyVisionConverted by lazy {
+        text(CoreR.string.ce_download_option_dolby_vision) +
+            " · " +
+            text(CoreR.string.ce_download_option_converted_single)
+    }
+
+    @Test
+    fun `a Dolby Vision version says it is converted when the setting is on`() = runComposeUiTest {
+        dolbyVisionDialog(convert = true)
+
+        // #1308: not "File on the server" with the size of the original.
+        onNodeWithText(dolbyVisionConverted).assertExists()
+        assertEquals(0, onAllNodesWithText(file).fetchSemanticsNodes().size)
+        assertEquals(0, onAllNodesWithText(fileSize).fetchSemanticsNodes().size)
+        // Still the one version of the item: the row is the original's.
+        onNodeWithText(original).assertExists()
+    }
+
+    @Test
+    fun `a Dolby Vision version is a file when the setting is off, or the server cannot convert`() {
+        for ((convert, capped) in listOf(false to true, true to false)) {
+            runComposeUiTest {
+                dolbyVisionDialog(convert, capped)
+
+                onNodeWithText(file).assertExists()
+                assertEquals(
+                    0,
+                    onAllNodesWithText(dolbyVisionConverted).fetchSemanticsNodes().size,
+                )
+                onNodeWithText(fileSize).assertExists()
+            }
+        }
+    }
 
     @Test
     fun `an item with one version lists the original and the conversions below it`() =
