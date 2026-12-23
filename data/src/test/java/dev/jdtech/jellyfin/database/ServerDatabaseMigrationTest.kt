@@ -85,6 +85,9 @@ class ServerDatabaseMigrationTest {
 
     @Test fun `schema 20 migrates with its data`() = migratesWithData(20)
 
+    /** #1294: the last schema before a source row says what version it took. */
+    @Test fun `schema 26 migrates with its data`() = migratesWithData(26)
+
     @Test
     fun `an older build leaves a newer database intact`() = runBlocking {
         val file = context.getDatabasePath("servers")
@@ -169,6 +172,7 @@ class ServerDatabaseMigrationTest {
                         MOVIE_KIND_COLUMN -
                         PENDING_SAVED_AT_COLUMN -
                         PENDING_SOURCE_COLUMN -
+                        SOURCE_VERSION_COLUMNS -
                         ORIGINAL_LANGUAGE_COLUMNS -
                         ADDRESS_ORDER_COLUMNS,
                     message = "the migration changed more than the servers table's new column",
@@ -202,6 +206,7 @@ class ServerDatabaseMigrationTest {
                         MOVIE_KIND_COLUMN -
                         PENDING_SAVED_AT_COLUMN -
                         PENDING_SOURCE_COLUMN -
+                        SOURCE_VERSION_COLUMNS -
                         ORIGINAL_LANGUAGE_COLUMNS -
                         ADDRESS_ORDER_COLUMNS,
                     message = "the migration changed more than the movies table's new column",
@@ -661,7 +666,20 @@ class ServerDatabaseMigrationTest {
             assertEquals(TOKEN, dao.getServerCurrentUser(SERVER.toServerId())!!.accessToken)
             assertEquals(ADDRESS, dao.getServerCurrentAddress(SERVER.toServerId())!!.address)
             assertEquals("Movie", dao.getMovie(MOVIE.toItemId()).name)
-            assertEquals(PATH, dao.getSources(MOVIE.toItemId()).single().path)
+            val source = dao.getSources(MOVIE.toItemId()).single()
+            assertEquals(PATH, source.path)
+            // #1294: a download from before schema 27 does not say what version it took.
+            assertEquals(
+                List<Any?>(6) { null },
+                listOf(
+                    source.videoHeight,
+                    source.bitrate,
+                    source.transcoded,
+                    source.likeName,
+                    source.likeHeight,
+                    source.likeBitrate,
+                ),
+            )
             assertEquals(
                 POSITION,
                 dao.getUserData(MOVIE.toItemId(), USER.toUserId())!!.playbackPositionTicks,
@@ -924,6 +942,16 @@ class ServerDatabaseMigrationTest {
         const val PENDING_SAVED_AT_COLUMN = "pending_downloads column savedAt INTEGER 0 NULL 0"
         // #1294: the version a pending download names.
         const val PENDING_SOURCE_COLUMN = "pending_downloads column sourceId TEXT 0 NULL 0"
+        // #1294: what version a download took.
+        val SOURCE_VERSION_COLUMNS =
+            setOf(
+                "sources column videoHeight INTEGER 0 NULL 0",
+                "sources column bitrate INTEGER 0 NULL 0",
+                "sources column transcoded INTEGER 0 NULL 0",
+                "sources column likeName TEXT 0 NULL 0",
+                "sources column likeHeight INTEGER 0 NULL 0",
+                "sources column likeBitrate INTEGER 0 NULL 0",
+            )
         /** CE (#1215): the original language of downloaded movies, shows and episodes. */
         val ORIGINAL_LANGUAGE_COLUMNS =
             listOf("movies", "shows", "episodes").map {

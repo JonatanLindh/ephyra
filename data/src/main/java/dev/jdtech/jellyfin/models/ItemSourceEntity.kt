@@ -10,6 +10,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
+import dev.jdtech.jellyfin.domain.downloads.rule.videoHeight
 import java.io.File
 
 @Entity(tableName = "sources", indices = [Index("itemId")])
@@ -34,6 +35,25 @@ data class ItemSourceEntity(
      * later. Rows from before the column existed default to false (user-owned).
      */
     @ColumnInfo(defaultValue = "0") val smartQueued: Boolean = false,
+    /**
+     * CE (#1294): the height and the bitrate of the version taken, and whether the server converted
+     * it. Null for a row from before schema 27. The next download of the series finds the version
+     * most like this one with them, and the Downloads screen says what was taken.
+     */
+    @ColumnInfo(defaultValue = "NULL") val videoHeight: Int? = null,
+    @ColumnInfo(defaultValue = "NULL") val bitrate: Int? = null,
+    @ColumnInfo(defaultValue = "NULL") val transcoded: Boolean? = null,
+    /**
+     * CE (#1294): the version this download was meant to be like, when it took its version after an
+     * earlier download of the series: that download's name, height and bitrate, or what that one
+     * was itself meant to be like. All null for a download whose version was named or was the
+     * rule's own pick, and for a row from before schema 27. The next download is compared with
+     * these before [videoHeight] and [bitrate], so an episode that lacks the version chosen and
+     * takes another does not change what the rest of the series follows.
+     */
+    @ColumnInfo(defaultValue = "NULL") val likeName: String? = null,
+    @ColumnInfo(defaultValue = "NULL") val likeHeight: Int? = null,
+    @ColumnInfo(defaultValue = "NULL") val likeBitrate: Int? = null,
 )
 
 fun ItemSource.toItemSourceEntity(itemId: ItemId, path: String): ItemSourceEntity {
@@ -43,6 +63,9 @@ fun ItemSource.toItemSourceEntity(itemId: ItemId, path: String): ItemSourceEntit
         name = name,
         type = ItemSourceType.LOCAL,
         path = path,
+        videoHeight = videoHeight,
+        bitrate = bitrate,
+        transcoded = transcoded,
     )
 }
 

@@ -34,6 +34,7 @@ import dev.jdtech.jellyfin.domain.common.model.MediaStreamId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
 import dev.jdtech.jellyfin.domain.common.model.UserId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.domain.playback.rule.originalLanguageCode
 import dev.jdtech.jellyfin.domain.playback.rule.storedOriginalLanguage
 import dev.jdtech.jellyfin.domain.server.model.AccountKey
@@ -88,6 +89,12 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
     override suspend fun sourcesOfServer(itemId: ItemId, serverId: ServerId): List<StoredSource> =
         database.getSourcesOfServer(itemId, serverId).map { it.toStoredSource() }
 
+    override suspend fun sourcesOfSeries(
+        seriesId: ItemId,
+        serverId: ServerId,
+    ): List<StoredSource> =
+        database.getSourcesOfSeries(seriesId, serverId).map { it.toStoredSource() }
+
     override suspend fun sourceByDownloadId(downloadId: Long): StoredSource? =
         database.getSourceByDownloadId(downloadId)?.toStoredSource()
 
@@ -104,6 +111,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
         downloadId: Long,
         downloadMaxBitrate: Int?,
         smartQueued: Boolean,
+        like: EarlierVersion?,
     ) {
         database.insertSource(
             source
@@ -112,6 +120,9 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
                     downloadId = downloadId,
                     downloadMaxBitrate = downloadMaxBitrate,
                     smartQueued = smartQueued,
+                    likeName = like?.name,
+                    likeHeight = like?.height,
+                    likeBitrate = like?.bitrate,
                 ),
         )
     }
@@ -455,6 +466,10 @@ private fun ItemSourceEntity.toStoredSource() =
         downloadMaxBitrate = downloadMaxBitrate,
         downloadedAt = downloadedAt,
         smartQueued = smartQueued,
+        height = videoHeight,
+        bitrate = bitrate,
+        transcoded = transcoded,
+        like = likeName?.let { EarlierVersion(it, likeHeight, likeBitrate) },
     )
 
 private fun StoredSource.toEntity() =
@@ -468,6 +483,12 @@ private fun StoredSource.toEntity() =
         downloadMaxBitrate = downloadMaxBitrate,
         downloadedAt = downloadedAt,
         smartQueued = smartQueued,
+        videoHeight = height,
+        bitrate = bitrate,
+        transcoded = transcoded,
+        likeName = like?.name,
+        likeHeight = like?.height,
+        likeBitrate = like?.bitrate,
     )
 
 private fun MediaStreamEntity.toStoredMediaStream() =

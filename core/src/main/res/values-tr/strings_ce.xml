@@ -147,4 +147,5 @@
     <string name="ce_download_option_file">Sunucudaki dosya</string>
     <string name="ce_download_option_converted">%1$s sürümünden dönüştürüldü</string>
     <string name="ce_download_option_converted_single">Sunucu tarafından dönüştürüldü</string>
+    <string name="ce_download_option_first_episode">Boyutlar ilk bölüm içindir. Diğer bölümler aynı sürümü alır.</string>
 </resources>

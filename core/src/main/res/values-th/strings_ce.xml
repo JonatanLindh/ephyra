@@ -146,4 +146,5 @@
     <string name="ce_download_option_file">ไฟล์บนเซิร์ฟเวอร์</string>
     <string name="ce_download_option_converted">แปลงจาก %1$s</string>
     <string name="ce_download_option_converted_single">แปลงโดยเซิร์ฟเวอร์</string>
+    <string name="ce_download_option_first_episode">ขนาดเป็นของตอนแรก ตอนอื่นจะใช้เวอร์ชันเดียวกัน</string>
 </resources>

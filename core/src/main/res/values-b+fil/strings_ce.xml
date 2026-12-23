@@ -150,4 +150,5 @@
     <string name="ce_download_option_file">File sa server</string>
     <string name="ce_download_option_converted">Na-convert mula sa %1$s</string>
     <string name="ce_download_option_converted_single">Kino-convert ng server</string>
+    <string name="ce_download_option_first_episode">Para sa unang episode ang mga laki. Ang ibang mga episode ay kukuha ng parehong bersyon.</string>
 </resources>

@@ -4,6 +4,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.domain.server.model.AccountKey
 
 /**
@@ -21,6 +22,12 @@ interface DownloadSources {
     /** The source rows of [itemId] stored for [serverId] (#718). */
     suspend fun sourcesOfServer(itemId: ItemId, serverId: ServerId): List<StoredSource>
 
+    /**
+     * #1294: the local source rows of every episode of [seriesId] stored for [serverId], finished
+     * or not.
+     */
+    suspend fun sourcesOfSeries(seriesId: ItemId, serverId: ServerId): List<StoredSource>
+
     suspend fun sourceByDownloadId(downloadId: Long): StoredSource?
 
     /** The local sources still downloading: a `.download` path. */
@@ -29,7 +36,10 @@ interface DownloadSources {
     /** The local sources downloaded: a path without `.download`. */
     suspend fun completedDownloadSources(): List<StoredSource>
 
-    /** Stores [source] of [itemId] as a local source at [path], replacing a row with its id. */
+    /**
+     * Stores [source] of [itemId] as a local source at [path], replacing a row with its
+     * id. #1294: [like] is the earlier download of the series the version was taken to be like.
+     */
     suspend fun insertSource(
         itemId: ItemId,
         source: ItemSource,
@@ -37,6 +47,7 @@ interface DownloadSources {
         downloadId: Long,
         downloadMaxBitrate: Int?,
         smartQueued: Boolean,
+        like: EarlierVersion? = null,
     )
 
     /** The download of source [id] finished at [path] (its final name) at [downloadedAt]. */

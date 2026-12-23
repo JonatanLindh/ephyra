@@ -23,6 +23,7 @@ import dev.jdtech.jellyfin.application.downloads.port.QueuedDownloads
 import dev.jdtech.jellyfin.application.downloads.port.StoredMediaStream
 import dev.jdtech.jellyfin.application.downloads.port.StoredPendingDownload
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
+import dev.jdtech.jellyfin.application.downloads.service.earlierVersionFor
 import dev.jdtech.jellyfin.application.playback.port.PlaybackMedia
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
@@ -66,6 +67,7 @@ import dev.jdtech.jellyfin.domain.downloads.rule.sweepActiveSource
 import dev.jdtech.jellyfin.domain.downloads.rule.trackFinalize
 import dev.jdtech.jellyfin.domain.downloads.rule.transferPercent
 import dev.jdtech.jellyfin.domain.downloads.rule.trickplaySheetCount
+import dev.jdtech.jellyfin.domain.downloads.rule.versionLike
 import dev.jdtech.jellyfin.utils.download.MediaDownloadEngine
 import dev.jdtech.jellyfin.work.ImagesDownloaderWorker
 import java.io.File
@@ -238,8 +240,12 @@ class DownloaderImpl(
                 return@coroutineScope DownloadStart.Failed(DownloadFailure.StartError(e))
             }
         // CE (#1294): the version asked for, or the rule's pick when none was named.
+        // An episode that names none repeats the series' nearest earlier download (decision 4).
+        val like =
+            if (sourceId == null) downloadSources.earlierVersionFor(item, serverId, maxBitrate)
+            else null
         val source =
-            downloadSource(sources, capped = maxBitrate != null, named = sourceId)
+            downloadSource(sources, capped = maxBitrate != null, named = sourceId, like = like)
                 ?: return@coroutineScope DownloadStart.Failed(
                     if (sourceId != null) DownloadFailure.VersionGone
                     else DownloadFailure.NoSources,
@@ -339,6 +345,9 @@ class DownloaderImpl(
                 downloadId = downloadId,
                 downloadMaxBitrate = maxBitrate,
                 smartQueued = smartQueued,
+                // Only a comparison that found this version is handed down: one that matched
+                // nothing would be handed down for ever, and the series would never settle.
+                like = like?.takeIf { versionLike(sources, it)?.id == source.id },
             )
             // Progress from an earlier download of this item that has not reached the server yet
             // is newer than what the server sent with the item: keep it.

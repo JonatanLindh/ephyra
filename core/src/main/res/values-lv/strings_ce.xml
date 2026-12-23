@@ -154,4 +154,5 @@
     <string name="ce_download_option_file">Fails serverī</string>
     <string name="ce_download_option_converted">Pārveidots no %1$s</string>
     <string name="ce_download_option_converted_single">Pārveido serveris</string>
+    <string name="ce_download_option_first_episode">Izmēri attiecas uz pirmo sēriju. Pārējās sērijas izmanto to pašu versiju.</string>
 </resources>

@@ -147,4 +147,5 @@
     <string name="ce_download_option_file">서버에 있는 파일</string>
     <string name="ce_download_option_converted">%1$s에서 변환</string>
     <string name="ce_download_option_converted_single">서버에서 변환</string>
+    <string name="ce_download_option_first_episode">크기는 첫 번째 에피소드 기준입니다. 나머지 에피소드도 같은 버전을 받습니다.</string>
 </resources>

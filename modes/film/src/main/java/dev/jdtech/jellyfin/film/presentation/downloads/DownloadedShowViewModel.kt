@@ -6,6 +6,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.jdtech.jellyfin.application.downloads.port.DownloadDeleter
 import dev.jdtech.jellyfin.application.downloads.port.DownloadList
 import dev.jdtech.jellyfin.application.downloads.port.DownloadQueuePort
+import dev.jdtech.jellyfin.application.downloads.port.DownloadSources
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
@@ -30,13 +31,14 @@ constructor(
     private val downloadDeleter: DownloadDeleter,
     private val downloadList: DownloadList,
     private val currentServer: CurrentServerId,
+    private val downloadSources: DownloadSources,
 ) : ViewModel() {
     private val _state = MutableStateFlow(DownloadedShowState())
     val state = _state.asStateFlow()
 
     fun loadEpisodes(showId: ItemId) {
         viewModelScope.launch {
-            val (episodes, sizes) =
+            val (episodes, sizes, versions) =
                 withContext(Dispatchers.IO) {
                     val userId = account.getUserId()
                     // Episodes with only a `.download` source are still in progress.
@@ -56,7 +58,14 @@ constructor(
                                 File(src.path).takeIf { it.exists() }?.length() ?: 0L
                             }
                     }
-                    episodes to sizes
+                    // #1294: the version each episode's download took.
+                    val versions =
+                        currentServer
+                            .get()
+                            ?.let { downloadSources.sourcesOfSeries(showId, it) }
+                            .orEmpty()
+                            .downloadedVersions()
+                    Triple(episodes, sizes, versions)
                 }
             val seasons =
                 episodes
@@ -69,7 +78,12 @@ constructor(
                         )
                     }
             _state.emit(
-                DownloadedShowState(seasons = seasons, itemSizes = sizes, isLoading = false),
+                DownloadedShowState(
+                    seasons = seasons,
+                    itemSizes = sizes,
+                    versions = versions,
+                    isLoading = false,
+                ),
             )
         }
     }

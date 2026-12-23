@@ -20,6 +20,7 @@ import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.toServerId
 import dev.jdtech.jellyfin.domain.common.model.toUserId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.domain.playback.model.SeriesTrackPreference
 import dev.jdtech.jellyfin.testing.ContractLibrary
 import kotlin.test.assertEquals
@@ -82,6 +83,18 @@ class RoomStoredReadsTest {
             store.storeUserDataOfDownload(userId, e)
             store.insertSource(e.id, e.sources.first(), "/shows/${e.id.value}.mkv", 2L, null, false)
         }
+    }
+
+    @Test
+    fun `a source keeps what it was meant to be like`() = runBlocking {
+        store.insertMovie(movie, serverId)
+        val like = EarlierVersion("1080p", 1080, 8_000_000)
+        store.insertSource(movie.id, movie.sources.first(), "/m.mkv", 1L, null, false, like)
+        store.insertMovie(favorite, serverId)
+        store.insertSource(favorite.id, favorite.sources.first(), "/f.mkv", 2L, null, false)
+
+        assertEquals(like, store.sourcesOfServer(movie.id, serverId).single().like)
+        assertEquals(null, store.sourcesOfServer(favorite.id, serverId).single().like)
     }
 
     @Test

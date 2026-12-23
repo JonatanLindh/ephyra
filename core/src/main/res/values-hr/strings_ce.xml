@@ -154,4 +154,5 @@
     <string name="ce_download_option_file">Datoteka na poslužitelju</string>
     <string name="ce_download_option_converted">Pretvoreno iz %1$s</string>
     <string name="ce_download_option_converted_single">Pretvara poslužitelj</string>
+    <string name="ce_download_option_first_episode">Veličine vrijede za prvu epizodu. Ostale epizode uzimaju istu verziju.</string>
 </resources>

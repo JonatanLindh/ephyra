@@ -147,4 +147,5 @@
     <string name="ce_download_option_file">サーバー上のファイル</string>
     <string name="ce_download_option_converted">%1$s から変換</string>
     <string name="ce_download_option_converted_single">サーバーで変換</string>
+    <string name="ce_download_option_first_episode">サイズは最初のエピソードのものです。他のエピソードも同じバージョンになります。</string>
 </resources>

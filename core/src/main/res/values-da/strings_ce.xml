@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">Fil på serveren</string>
     <string name="ce_download_option_converted">Konverteret fra %1$s</string>
     <string name="ce_download_option_converted_single">Konverteret af serveren</string>
+    <string name="ce_download_option_first_episode">Størrelserne gælder første afsnit. De andre afsnit tager den samme version.</string>
 </resources>

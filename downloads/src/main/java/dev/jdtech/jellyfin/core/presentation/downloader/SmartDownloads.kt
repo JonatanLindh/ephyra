@@ -8,8 +8,9 @@ import dev.jdtech.jellyfin.application.downloads.port.DownloadSources
 import dev.jdtech.jellyfin.application.downloads.port.DownloadUserData
 import dev.jdtech.jellyfin.application.downloads.port.Downloader
 import dev.jdtech.jellyfin.application.downloads.port.SmartDownloadChecker
-import dev.jdtech.jellyfin.application.downloads.port.StoredSource
 import dev.jdtech.jellyfin.application.downloads.service.DownloadQueue
+import dev.jdtech.jellyfin.application.downloads.service.nearestEarlier
+import dev.jdtech.jellyfin.application.downloads.service.versionToRepeat
 import dev.jdtech.jellyfin.application.playback.service.PlaybackEvents
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
@@ -185,7 +186,34 @@ constructor(
             "Smart Downloads: series ${seriesId.asString()}, queue ${plan.toQueue.map { it.describe() }}, remove ${plan.toDelete.map { it.describe() }}",
         )
 
+        val first = plan.toQueue.firstOrNull()
+        val stored = sourcesByEpisode.values.flatten()
+        val earlier = stored.nearestEarlier()
+        val removing = plan.toDelete.map { it.id }.toSet()
+        // #1294: the downloader has the next episode follow the series' nearest download, and
+        // looks when that download starts. When this pass removes that one, the first episode to
+        // queue names the version most like it, read before anything is removed. When that
+        // cannot be read, the nearest download is kept for this pass, so that the next episode
+        // can still follow it.
+        var kept: ItemId? = null
+        val named =
+            if (first != null && earlier != null && earlier.itemId in removing) {
+                try {
+                    val versions = catalog.getEpisode(first.id).sources
+                    versionToRepeat(earlier) { versions }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timber.w(e, "Smart Downloads: no versions of ${first.describe()}")
+                    kept = earlier.itemId
+                    null
+                }
+            } else {
+                null
+            }
+
         for (episode in plan.toDelete) {
+            if (episode.id == kept) continue
             // The player may have opened or queued it since the plan was made.
             if (playbackEvents.holdsDownload(episode.id)) continue
             val source = completed[episode.id]?.firstOrNull() ?: continue
@@ -195,23 +223,12 @@ constructor(
             downloader.deleteItem(episode, itemSource)
         }
 
-        if (plan.toQueue.isEmpty()) return
-        val maxBitrate = qualityOf(sourcesByEpisode.values.flatten())
+        val maxBitrate = earlier?.downloadMaxBitrate
         for (episode in plan.toQueue) {
             Timber.i("Smart Downloads: queueing ${episode.describe()}")
-            downloadQueue.enqueue(episode, maxBitrate, smartQueued = true)
+            val sourceId = named.takeIf { episode.id == first?.id }
+            downloadQueue.enqueue(episode, maxBitrate, smartQueued = true, sourceId = sourceId)
         }
-    }
-
-    /**
-     * The quality of the most recent download of the series, or of any source of it. Null, which
-     * means original quality, when there is none: there is no default download quality to use.
-     */
-    private fun qualityOf(sources: List<StoredSource>): Int? {
-        val latest =
-            sources.filter { it.downloadedAt != null }.maxByOrNull { it.downloadedAt ?: 0L }
-                ?: sources.firstOrNull()
-        return latest?.downloadMaxBitrate
     }
 
     private fun Episode.describe() = "$seriesName S%02dE%02d".format(parentIndexNumber, indexNumber)

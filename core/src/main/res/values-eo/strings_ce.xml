@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">Dosiero en la servilo</string>
     <string name="ce_download_option_converted">Konvertita el %1$s</string>
     <string name="ce_download_option_converted_single">Konvertita de la servilo</string>
+    <string name="ce_download_option_first_episode">La grandoj estas por la unua epizodo. La aliaj epizodoj prenas la saman version.</string>
 </resources>

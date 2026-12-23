@@ -1,13 +1,19 @@
 package dev.jdtech.jellyfin.film.presentation
 
+import dev.jdtech.jellyfin.application.downloads.port.DownloadQueuePort
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
+import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.ItemImages
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
+import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import java.util.UUID
 import kotlin.test.assertEquals
+import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 
 /**
@@ -136,7 +142,12 @@ class EpisodeDownloadSelectionTest {
         assertEquals(null, prompts.chooseQuality(maxBitrate = 1))
 
         prompts.chooseEpisodes(unwatchedOnly = true)
-        assertEquals(DownloadPrompt.Quality, prompts.prompt.value)
+        // #1294: the first episode it will queue is read before the quality is asked.
+        assertEquals(DownloadPrompt.Loading, prompts.prompt.value)
+        assertEquals(unwatched, prompts.firstToQueue)
+        assertEquals(null, prompts.chooseQuality(maxBitrate = 1))
+        prompts.askQuality(prompts.pendingRead, null)
+        assertEquals(DownloadPrompt.Quality(), prompts.prompt.value)
 
         val answer = prompts.chooseQuality(maxBitrate = 4_000_000)
         assertEquals(
@@ -152,7 +163,9 @@ class EpisodeDownloadSelectionTest {
         val prompts = EpisodeDownloadPrompts()
 
         prompts.start(episodes, emptySet())
-        assertEquals(DownloadPrompt.Quality, prompts.prompt.value)
+        assertEquals(DownloadPrompt.Loading, prompts.prompt.value)
+        prompts.askQuality(prompts.pendingRead, null)
+        assertEquals(DownloadPrompt.Quality(), prompts.prompt.value)
         assertEquals(
             EpisodeDownloadPrompts.Answer(episodes, null, false),
             prompts.chooseQuality(maxBitrate = null),
@@ -167,12 +180,126 @@ class EpisodeDownloadSelectionTest {
 
         prompts.start(first, emptySet())
         prompts.start(second, emptySet())
+        prompts.askQuality(prompts.pendingRead, null)
 
-        assertEquals(DownloadPrompt.Quality, prompts.prompt.value)
+        assertEquals(DownloadPrompt.Quality(), prompts.prompt.value)
         assertEquals(
             EpisodeDownloadPrompts.Answer(first, null, false),
             prompts.chooseQuality(maxBitrate = null),
         )
+    }
+
+    @Test
+    fun `the version picked for the first episode is part of the answer`() {
+        val episodes = List(3) { episode(canDownload = true) }
+        val version = "1080p".toMediaSourceId()
+        val prompts = EpisodeDownloadPrompts()
+
+        prompts.start(episodes, inFlightIds = setOf(episodes[0].id))
+        // The first one is in flight already, so the second is the first to queue.
+        assertEquals(episodes[1], prompts.firstToQueue)
+        prompts.askQuality(prompts.pendingRead, episodes[1])
+        assertEquals(null, prompts.firstToQueue)
+
+        assertEquals(
+            EpisodeDownloadPrompts.Answer(episodes, 4_000_000, false, episodes[1].id, version),
+            prompts.chooseQuality(maxBitrate = 4_000_000, sourceId = version),
+        )
+    }
+
+    @Test
+    fun `the first episode names the version picked for it, the others name none`() = runBlocking {
+        val episodes = List(3) { episode(canDownload = true) }
+        val version = "1080p".toMediaSourceId()
+        val calls = mutableListOf<String>()
+        val queue =
+            object : DownloadQueuePort by DownloadQueuePort.None {
+                override suspend fun enqueue(
+                    item: Item,
+                    maxBitrate: Int?,
+                    smartQueued: Boolean,
+                    sourceId: MediaSourceId?,
+                ) {
+                    calls += "one:${episodes.indexOf(item)}:$maxBitrate:${sourceId?.asString()}"
+                }
+
+                override suspend fun enqueueAll(items: List<Item>, maxBitrate: Int?) {
+                    calls += "all:${items.map { episodes.indexOf(it) }}:$maxBitrate"
+                }
+            }
+
+        val answer =
+            EpisodeDownloadPrompts.Answer(episodes, 4_000_000, false, episodes[0].id, version)
+        val none: suspend (Episode) -> List<ItemSource> = { emptyList() }
+        queue.enqueueAnswer(episodes, answer, none)
+        // The episode the question listed is no longer the first, and nothing says what the
+        // pick was like: nothing names a version.
+        queue.enqueueAnswer(episodes.drop(1), answer, none)
+        // A cap only.
+        queue.enqueueAnswer(episodes, EpisodeDownloadPrompts.Answer(episodes, null, false), none)
+        // No longer the first, but the pick is known: the new first names its version like it.
+        val known = answer.copy(like = EarlierVersion("1080p"))
+        queue.enqueueAnswer(episodes.drop(1), known) {
+            listOf(source("2160p"), source("1080p"))
+        }
+        // Its versions cannot be read: everything is queued, without a version.
+        queue.enqueueAnswer(episodes.drop(1), known) { error("the server is away") }
+
+        assertEquals(
+            listOf(
+                "one:0:4000000:1080p",
+                "all:[1, 2]:4000000",
+                "all:[1, 2]:4000000",
+                "all:[0, 1, 2]:null",
+                "one:1:4000000:1080p",
+                "all:[2]:4000000",
+                "all:[1, 2]:4000000",
+            ),
+            calls,
+        )
+    }
+
+    @Test
+    fun `an answer for the first episode of a closed question is dropped`() {
+        val watched = episode(canDownload = true, played = true)
+        val unwatched = episode(canDownload = true)
+        val prompts = EpisodeDownloadPrompts()
+
+        // All episodes: the read of the watched one begins, and the question is closed.
+        prompts.start(listOf(watched, unwatched), emptySet())
+        prompts.chooseEpisodes(unwatchedOnly = false)
+        val stale = prompts.pendingRead
+        assertEquals(watched, stale?.first)
+        prompts.dismiss()
+
+        // Asked again, now for the unwatched ones only. The old read answers first.
+        prompts.start(listOf(watched, unwatched), emptySet())
+        prompts.chooseEpisodes(unwatchedOnly = true)
+        prompts.askQuality(stale, watched)
+        assertEquals(DownloadPrompt.Loading, prompts.prompt.value)
+
+        prompts.askQuality(prompts.pendingRead, unwatched)
+        assertEquals(DownloadPrompt.Quality(unwatched), prompts.prompt.value)
+    }
+
+    @Test
+    fun `a failed read of a closed question does not answer the same episode asked again`() {
+        val episodes = List(2) { episode(canDownload = true) }
+        val prompts = EpisodeDownloadPrompts()
+
+        prompts.start(episodes, emptySet())
+        val old = prompts.pendingRead
+        prompts.dismiss()
+
+        // Asked again, for the same first episode. The old read fails only now.
+        assertEquals(true, prompts.start(episodes, emptySet()))
+        prompts.askQuality(old, null)
+        assertEquals(DownloadPrompt.Loading, prompts.prompt.value)
+
+        prompts.askQuality(prompts.pendingRead, episodes[0])
+        assertEquals(DownloadPrompt.Quality(episodes[0]), prompts.prompt.value)
+        // A tap while the question is open starts nothing.
+        assertEquals(false, prompts.start(episodes, emptySet()))
     }
 
     @Test
@@ -230,5 +357,15 @@ class EpisodeDownloadSelectionTest {
             images = ItemImages(),
             chapters = emptyList(),
             trickplayInfo = null,
+        )
+
+    private fun source(name: String) =
+        ItemSource(
+            id = name.toMediaSourceId(),
+            name = name,
+            type = ItemSourceType.REMOTE,
+            path = "",
+            size = 0L,
+            mediaStreams = emptyList(),
         )
 }

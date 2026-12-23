@@ -150,4 +150,5 @@
     <string name="ce_download_option_file">فایل روی سرور</string>
     <string name="ce_download_option_converted">تبدیل‌شده از %1$s</string>
     <string name="ce_download_option_converted_single">تبدیل توسط سرور</string>
+    <string name="ce_download_option_first_episode">اندازه‌ها مربوط به قسمت اول است. قسمت‌های دیگر همان نسخه را می‌گیرند.</string>
 </resources>

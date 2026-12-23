@@ -147,4 +147,5 @@
     <string name="ce_download_option_file">Tệp trên máy chủ</string>
     <string name="ce_download_option_converted">Chuyển đổi từ %1$s</string>
     <string name="ce_download_option_converted_single">Do máy chủ chuyển đổi</string>
+    <string name="ce_download_option_first_episode">Kích thước là của tập đầu tiên. Các tập khác lấy cùng phiên bản.</string>
 </resources>

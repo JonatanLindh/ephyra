@@ -155,12 +155,19 @@ fun ShowScreen(
                 onSelect = { unwatchedOnly -> viewModel.chooseEpisodes(unwatchedOnly) },
                 onDismiss = { viewModel.dismissDownloadPrompt() },
             )
-        DownloadPrompt.Quality ->
+        // #1294: the versions of the first episode it queues; the others follow the pick.
+        is DownloadPrompt.Quality ->
             DownloadQualityDialog(
                 capped = state.cappedDownloads,
                 onSelect = { maxBitrate -> viewModel.chooseQuality(maxBitrate) },
                 onDismiss = { viewModel.dismissDownloadPrompt() },
+                item = prompt.first,
+                onSelectVersion = { maxBitrate, sourceId ->
+                    viewModel.chooseQuality(maxBitrate, sourceId)
+                },
+                firstOfSeveral = true,
             )
+        DownloadPrompt.Loading,
         null -> Unit
     }
 

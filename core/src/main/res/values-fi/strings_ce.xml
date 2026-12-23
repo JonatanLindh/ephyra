@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">Tiedosto palvelimella</string>
     <string name="ce_download_option_converted">Muunnettu versiosta %1$s</string>
     <string name="ce_download_option_converted_single">Palvelimen muuntama</string>
+    <string name="ce_download_option_first_episode">Koot koskevat ensimmäistä jaksoa. Muut jaksot käyttävät samaa versiota.</string>
 </resources>

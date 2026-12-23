@@ -1,7 +1,7 @@
 # ADR 0004: A download names its version
 
-**Status:** Accepted (2026-12-23, #1294). Decisions 1, 2, 3, 5 and 6 are built (the first two PRs of
-the order below); 4 and 7 are not.
+**Status:** Accepted (2026-12-23, #1294). All seven decisions are built, in the three PRs of the
+order below. What the third one left out is under "What the third PR found".
 
 ## Context
 
@@ -26,7 +26,7 @@ What exists already: `Downloader.downloadItem` has an overload with a `MediaSour
 path and the trickplay sheets are per source (#860), a movie or episode carries its versions in
 `sources` (name, size, bitrate), the size of a capped download is estimated
 (`estimateCappedDownloadSize`), and Smart Downloads repeats the cap of the series' most recent
-download (`qualityOf` in `SmartDownloads.kt`).
+download (`SmartDownloads.kt`).
 
 What limits the design:
 
@@ -106,6 +106,54 @@ What limits the design:
 - `DownloadFacts` and the pending row carry the version; the row of a download in progress does
   not need it, because a resume reads the source row.
 
+## What the third PR found
+
+- The earlier choice needs nothing new in the queue. When a download of an episode names no
+  version, the downloader looks up the series' nearest earlier download itself
+  (`earlierVersionFor`): one still in progress, otherwise the one that finished last. That covers
+  Smart Downloads, a season, a show and an episode row in a season list with one rule.
+- The choice is repeated only when the cap is the same. Another cap is a new choice, and decision 5
+  picks. Without that, a quality set in Settings would convert the large version an old download
+  took, while a file that fits is there.
+- A stored download did not keep its video stream, so it now keeps the height, the bitrate and
+  whether the server converted it (`sources.videoHeight`, `bitrate`, `transcoded`, schema 27). A
+  download from before has only its name: it matches by name or not at all.
+- The height is kept as the resolution the frame is named after, by its width as well as its
+  height (`resolutionOf`), so a film in a wide frame (1920 by 800) or a cinema frame (4096 by 1716)
+  counts as 1080 or 2160 and compares as equal to a 16:9 version of that resolution.
+- Of several downloads in progress, the one started last is followed (the highest download id).
+  Two versions of one name are told apart by height and bitrate.
+- The season and show dialog lists the outcomes of the first episode it will queue, read from the
+  server when the question opens (`DownloadPrompt.Loading`, then `Quality(first)`), with a note
+  that the sizes are that episode's. That episode names the version picked; the others name none
+  and follow it through the rule above, because it is started first. When the episode cannot be
+  read, the dialog lists the caps only.
+- An episode row in a season list still opens the dialog with caps only.
+- Smart Downloads removes watched episodes before it queues the next. When a pass removes the
+  series' nearest download, the next episode would follow another or nothing, so it first reads the versions of the first
+  episode it will queue and names the one most like the nearest download (`versionToRepeat`).
+  When that read fails it keeps the nearest download for that pass. A version named this way is
+  stored as taken: if that episode lacks the version, the ones after it follow what it took. The
+  same holds when the season dialog's first episode changed and the new first names its closest.
+- A download that took its version after an earlier one keeps what it was meant to be like
+  (`sources.likeName`, `likeHeight`, `likeBitrate`, also schema 27), and the next download is
+  compared with that before with what was taken (`asEarlierVersion`). So the choice is handed
+  down unchanged: an episode that lacks the version chosen and takes another does not change
+  what the rest follows, and the chosen download may be removed. The nearest download is still
+  the reference, so the cap is the latest one. A comparison that found no version is not kept:
+  that download is then the reference with what it took.
+- When the episode the season dialog listed is no longer the first to queue, the new first names
+  its own version most like the one picked (`versionMostLike`).
+- A portrait frame is named after its short side, and a width alone is enough to name a frame.
+- A read of the first episode that answers after its question was closed is dropped
+  (`EpisodeDownloadPrompts.askQuality`: each question has a number, and a read answers only the
+  question it was started for).
+- The Downloads screen names the resolution ("1080p", "Converted from 1080p"), not the version's
+  name: for an item with one version the name is the file's name. A download from before schema 27
+  shows nothing.
+- Not checked against a server with several versions per episode: the test server has them for a
+  movie only. The rule and the downloader are covered by unit tests.
+
 ## Consequences
 
 - A Room migration (25 to 26), so the PR gets an independent review.
@@ -114,7 +162,7 @@ What limits the design:
 - `DownloaderImpl` no longer takes the first source: it is given one, or asks the rule of
   decision 5.
 - Decision 4 matches on the stored download's name and cap, which `StoredSource` has. Matching on
-  resolution needs the stored video stream; whether a download keeps it is not checked yet.
+  resolution needed a second migration (26 to 27), see above.
 - Decision 5 needs each version's runtime, which `ItemSource` does not carry yet.
 - `isTranscode` in `DownloadQueue.startDownload` looks at every source for Dolby Vision; it has to
   look at the version being downloaded.

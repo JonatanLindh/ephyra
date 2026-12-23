@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">Fitxer al servidor</string>
     <string name="ce_download_option_converted">Convertit des de %1$s</string>
     <string name="ce_download_option_converted_single">Convertit pel servidor</string>
+    <string name="ce_download_option_first_episode">Les mides són del primer episodi. Els altres episodis agafen la mateixa versió.</string>
 </resources>

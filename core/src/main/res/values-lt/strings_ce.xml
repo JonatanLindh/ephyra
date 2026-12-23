@@ -158,4 +158,5 @@
     <string name="ce_download_option_file">Failas serveryje</string>
     <string name="ce_download_option_converted">Konvertuota iš %1$s</string>
     <string name="ce_download_option_converted_single">Konvertuoja serveris</string>
+    <string name="ce_download_option_first_episode">Dydžiai nurodyti pirmajai serijai. Kitos serijos ima tą pačią versiją.</string>
 </resources>

@@ -150,4 +150,5 @@
     <string name="ce_download_option_file">Αρχείο στον διακομιστή</string>
     <string name="ce_download_option_converted">Μετατροπή από %1$s</string>
     <string name="ce_download_option_converted_single">Μετατροπή από τον διακομιστή</string>
+    <string name="ce_download_option_first_episode">Τα μεγέθη αφορούν το πρώτο επεισόδιο. Τα άλλα επεισόδια παίρνουν την ίδια έκδοση.</string>
 </resources>

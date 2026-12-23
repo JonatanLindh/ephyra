@@ -159,4 +159,5 @@
     <string name="ce_download_option_file">Файл на сервері</string>
     <string name="ce_download_option_converted">Перетворено з %1$s</string>
     <string name="ce_download_option_converted_single">Перетворено сервером</string>
+    <string name="ce_download_option_first_episode">Розміри вказано для першої серії. Інші серії беруть ту саму версію.</string>
 </resources>

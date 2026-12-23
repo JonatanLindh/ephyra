@@ -147,4 +147,5 @@
     <string name="ce_download_option_file">Serverdəki fayl</string>
     <string name="ce_download_option_converted">%1$s faylından çevrilib</string>
     <string name="ce_download_option_converted_single">Server tərəfindən çevrilib</string>
+    <string name="ce_download_option_first_episode">Ölçülər ilk bölümə aiddir. Digər bölümlər eyni versiyanı götürür.</string>
 </resources>

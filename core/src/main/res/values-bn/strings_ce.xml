@@ -150,4 +150,5 @@
     <string name="ce_download_option_file">সার্ভারে থাকা ফাইল</string>
     <string name="ce_download_option_converted">%1$s থেকে রূপান্তরিত</string>
     <string name="ce_download_option_converted_single">সার্ভার রূপান্তর করে</string>
+    <string name="ce_download_option_first_episode">আকারগুলো প্রথম পর্বের। অন্য পর্বগুলো একই সংস্করণ নেয়।</string>
 </resources>
