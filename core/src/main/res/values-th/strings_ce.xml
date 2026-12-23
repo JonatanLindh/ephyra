@@ -143,4 +143,7 @@
     <string name="ce_home_videos_label">วิดีโอส่วนตัว</string>
     <string name="ce_videos_label">วิดีโอ</string>
     <string name="ce_database_open_error">Ephyra เปิดข้อมูลที่บันทึกไว้ไม่ได้ หากติดตั้งเวอร์ชันเก่าไว้ ให้อัปเดต Ephyra</string>
+    <string name="ce_download_option_file">ไฟล์บนเซิร์ฟเวอร์</string>
+    <string name="ce_download_option_converted">แปลงจาก %1$s</string>
+    <string name="ce_download_option_converted_single">แปลงโดยเซิร์ฟเวอร์</string>
 </resources>

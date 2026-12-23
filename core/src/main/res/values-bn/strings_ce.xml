@@ -147,4 +147,7 @@
     <string name="ce_home_videos_label">ব্যক্তিগত ভিডিও</string>
     <string name="ce_videos_label">ভিডিও</string>
     <string name="ce_database_open_error">Ephyra আপনার সংরক্ষিত তথ্য খুলতে পারেনি। পুরোনো সংস্করণ ইনস্টল করে থাকলে Ephyra আপডেট করুন।</string>
+    <string name="ce_download_option_file">সার্ভারে থাকা ফাইল</string>
+    <string name="ce_download_option_converted">%1$s থেকে রূপান্তরিত</string>
+    <string name="ce_download_option_converted_single">সার্ভার রূপান্তর করে</string>
 </resources>

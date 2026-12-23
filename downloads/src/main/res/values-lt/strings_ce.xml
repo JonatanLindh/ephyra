@@ -11,4 +11,5 @@
     </plurals>
     <string name="downloads_channel_name">Atsisiuntimai</string>
     <string name="downloads_channel_description">Vykdomi atsisiuntimai</string>
+    <string name="ce_download_error_version_gone">Šios versijos serveryje nebėra</string>
 </resources>

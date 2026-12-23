@@ -163,9 +163,10 @@ class DownloaderImpl(
         // Match the first in-progress .download source row for this item, regardless of
         // the requested sourceId. The queue dedups by item.id so there is at most one
         // active source per item; constraining on sourceId here would miss the resume for
-        // multi-source items (the 2-arg overload derives sourceId from the server's first
-        // source, which may differ from the one originally downloaded) and would start a
-        // duplicate fresh download. CE (#718): only this server's partial file; another
+        // multi-source items (a caller that names none gets the rule's pick, which may
+        // differ from the one originally downloaded) and would start a duplicate fresh
+        // download. #1294: a version named now is therefore ignored while a partial exists. CE
+        // (#718): only this server's partial file; another
         // server's copy of the item gives way in the fresh branch.
         val existingSource =
             try {

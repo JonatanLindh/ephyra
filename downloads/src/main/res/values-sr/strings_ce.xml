@@ -10,4 +10,5 @@
     </plurals>
     <string name="downloads_channel_name">Преузимања</string>
     <string name="downloads_channel_description">Преузимања у току</string>
+    <string name="ce_download_error_version_gone">Ова верзија више није на серверу</string>
 </resources>

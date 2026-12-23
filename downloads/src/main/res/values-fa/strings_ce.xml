@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">دانلودها</string>
     <string name="downloads_channel_description">فعالیت دانلود در حال انجام</string>
+    <string name="ce_download_error_version_gone">این نسخه دیگر روی سرور نیست</string>
 </resources>

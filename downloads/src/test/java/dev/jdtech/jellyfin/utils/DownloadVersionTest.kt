@@ -185,7 +185,13 @@ class DownloadVersionTest {
                     version("1080p", SMALL, 8_000_000, transcoded = false),
                 )
 
-            val start = downloader.downloadItem(movie(), sourceId = "2160p".toMediaSourceId())
+            // Without a name the cap takes 1080p, which fits; the name asks for the larger file.
+            val start =
+                downloader.downloadItem(
+                    movie(),
+                    maxBitrate = 10_000_000,
+                    sourceId = "2160p".toMediaSourceId(),
+                )
 
             assertEquals(LARGE, refusedSize(start))
         }

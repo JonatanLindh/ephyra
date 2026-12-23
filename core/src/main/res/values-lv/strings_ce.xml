@@ -151,4 +151,7 @@
     <string name="ce_home_videos_label">Mājas video</string>
     <string name="ce_videos_label">Video</string>
     <string name="ce_database_open_error">Ephyra nevarēja atvērt saglabātos datus. Ja instalējāt vecāku versiju, atjauniniet Ephyra.</string>
+    <string name="ce_download_option_file">Fails serverī</string>
+    <string name="ce_download_option_converted">Pārveidots no %1$s</string>
+    <string name="ce_download_option_converted_single">Pārveido serveris</string>
 </resources>
