@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Magdagdag ng server</string>
+    <string name="add_server_btn_connect">Kumonekta</string>
+    <string name="add_server_error_empty_address">Walang inilagay na address ng server</string>
+    <string name="add_server_error_no_id">Walang ID ang server. Mukhang may problema ito.</string>
+    <string name="add_server_error_not_found">Hindi mahanap ang server</string>
+    <string name="add_server_error_not_jellyfin">Hindi ito Jellyfin server: %1$s</string>
+    <string name="add_server_error_outdated">Luma na ang bersyon ng server: %1$s. Paki-update ang server.</string>
+    <string name="add_server_error_slow">Masyadong matagal tumugon ang server: %1$s</string>
+    <string name="add_server_error_version">Hindi suportado ang bersyon ng server: %1$s. Paki-update ang server.</string>
+    <string name="edit_text_password_hint">Password</string>
+    <string name="edit_text_server_address_hint">Address ng server</string>
+    <string name="edit_text_username_hint">Username</string>
+    <string name="login">Mag-sign in</string>
+    <string name="login_btn_login">Mag-sign in</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Mali ang username o password</string>
+    <string name="servers">Mga server</string>
+    <string name="servers_no_servers">Walang nahanap na server</string>
+    <string name="servers_btn_add_server">Magdagdag ng server</string>
+    <string name="remove_server_dialog">Alisin ang server</string>
+    <string name="remove_server_dialog_text">Sigurado ka bang gusto mong alisin ang server na %s?</string>
+    <string name="welcome">Maligayang pagdating sa Findroid</string>
+    <string name="welcome_btn_continue">Magpatuloy</string>
+    <string name="welcome_btn_learn_more">Alamin pa ang tungkol sa Jellyfin</string>
+    <string name="welcome_text">Ang Findroid ay third-party na client para sa Jellyfin. Walang kasamang media ang Findroid.\n\nPara magamit ito, kailangan mong mag-host ng sarili mong Jellyfin server.</string>
+    <string name="permission_btn_grant">Payagan</string>
+    <string name="permission_btn_not_now">Huwag muna</string>
+    <string name="permission_btn_open_settings">Buksan ang mga setting</string>
+    <string name="permission_permanently_denied">Tinanggihan ang %1$s. Para magamit ito, payagan ito sa mga setting ng system.</string>
+    <string name="confirm">Kumpirmahin</string>
+    <string name="cancel">Kanselahin</string>
+    <string name="or">O</string>
+    <string name="server_subtitle">Server: %s</string>
+    <string name="users">Mga user</string>
+    <string name="users_no_users">Walang nahanap na user</string>
+    <string name="users_btn_add_user">Magdagdag ng user</string>
+    <string name="remove_user_dialog">Alisin ang user</string>
+    <string name="remove_user_dialog_text">Sigurado ka bang gusto mong alisin ang user na %s?</string>
+    <string name="addresses">Mga address</string>
+    <string name="add_address">Magdagdag ng address</string>
+    <string name="add_server_address">Magdagdag ng address ng server</string>
+    <string name="remove_server_address">Alisin ang address ng server</string>
+    <string name="remove_server_address_dialog_text">Sigurado ka bang gusto mong alisin ang address ng server na %1$s?</string>
+</resources>
