@@ -44,6 +44,7 @@ internal suspend fun MediaSourceInfo.toItemSource(
         defaultAudioStreamIndex = defaultAudioStreamIndex,
         defaultSubtitleStreamIndex = defaultSubtitleStreamIndex,
         transcodeBitrate = transcodeUrl?.takeIf { transcoded }?.let(::transcodeBitrateOf),
+        runtimeTicks = runTimeTicks,
     )
 }
 

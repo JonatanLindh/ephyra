@@ -223,6 +223,7 @@ ItemSource(
   playSessionId = null
   defaultSubtitleStreamIndex = 0
   transcodeBitrate = null
+  runtimeTicks = 1200230000
 )
 
 == direct, includePath = true
@@ -450,6 +451,7 @@ ItemSource(
   playSessionId = null
   defaultSubtitleStreamIndex = 0
   transcodeBitrate = null
+  runtimeTicks = 1200230000
 )
 
 == transcode, includePath = false
@@ -677,6 +679,7 @@ ItemSource(
   playSessionId = null
   defaultSubtitleStreamIndex = 0
   transcodeBitrate = 300000
+  runtimeTicks = 1200230000
 )
 
 == transcode, includePath = true
@@ -904,4 +907,5 @@ ItemSource(
   playSessionId = null
   defaultSubtitleStreamIndex = 0
   transcodeBitrate = 300000
+  runtimeTicks = 1200230000
 )

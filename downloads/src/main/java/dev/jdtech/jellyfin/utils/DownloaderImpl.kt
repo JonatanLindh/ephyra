@@ -51,6 +51,7 @@ import dev.jdtech.jellyfin.domain.downloads.rule.afterSourceRename
 import dev.jdtech.jellyfin.domain.downloads.rule.afterSourceRowWrite
 import dev.jdtech.jellyfin.domain.downloads.rule.afterTrackRename
 import dev.jdtech.jellyfin.domain.downloads.rule.buildDownloadPath
+import dev.jdtech.jellyfin.domain.downloads.rule.downloadSource
 import dev.jdtech.jellyfin.domain.downloads.rule.estimateCappedDownloadSize
 import dev.jdtech.jellyfin.domain.downloads.rule.guessExtension
 import dev.jdtech.jellyfin.domain.downloads.rule.isGoneFinishedSource
@@ -143,9 +144,6 @@ class DownloaderImpl(
      */
     private val idCounter = AtomicLong(System.currentTimeMillis())
 
-    // TODO: We should probably move most (if not all) code to a worker.
-    //  At this moment it is possible that some things are not downloaded due to the user leaving
-    //  the current screen
     override suspend fun downloadItem(
         item: Item,
         sourceId: MediaSourceId,
@@ -393,7 +391,8 @@ class DownloaderImpl(
                 return DownloadStart.Failed(DownloadFailure.StartError(e))
             }
         val sourceId =
-            sources.firstOrNull()?.id ?: return DownloadStart.Failed(DownloadFailure.NoSources)
+            downloadSource(sources, capped = maxBitrate != null)?.id
+                ?: return DownloadStart.Failed(DownloadFailure.NoSources)
         return downloadItem(
             item = item,
             sourceId = sourceId,
