@@ -64,6 +64,8 @@ fun MediaScreen(
     onItemClick: (Item) -> Unit,
     searchExpanded: Boolean,
     onSearchExpand: (Boolean) -> Unit,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
     viewModel: MediaViewModel = hiltViewModel(),
     searchViewModel: SearchViewModel = hiltViewModel(),
 ) {
@@ -97,6 +99,8 @@ fun MediaScreen(
         searchState = searchState.shownTo(LocalServerSession.current.userId),
         searchExpanded = searchExpanded,
         onSearchExpand = onSearchExpand,
+        searchQuery = searchQuery,
+        onSearchQueryChange = onSearchQueryChange,
         onAction = { action ->
             when (action) {
                 is MediaAction.OnItemClick -> onItemClick(action.item)
@@ -120,6 +124,8 @@ internal fun MediaScreenLayout(
     searchState: SearchState,
     searchExpanded: Boolean,
     onSearchExpand: (Boolean) -> Unit,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
     onAction: (MediaAction) -> Unit,
     onSearchAction: (SearchAction) -> Unit,
 ) {
@@ -171,6 +177,8 @@ internal fun MediaScreenLayout(
             state = searchState,
             expanded = searchExpanded,
             onExpand = onSearchExpand,
+            query = searchQuery,
+            onQueryChange = onSearchQueryChange,
             onAction = onSearchAction,
             // Capped to a readable width while collapsed; the expanded results fill the content
             // area (the window on a phone, the room beside the rail when docked, #439).
@@ -246,6 +254,8 @@ private fun MediaScreenLayoutPreview() {
             searchState = SearchState(),
             searchExpanded = false,
             onSearchExpand = {},
+            searchQuery = "",
+            onSearchQueryChange = {},
             onAction = {},
             onSearchAction = {},
         )

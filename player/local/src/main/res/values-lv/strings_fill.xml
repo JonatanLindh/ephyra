@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">Izvēlēties audio celiņu</string>
+    <string name="select_subtitle_track">Izvēlēties subtitru celiņu</string>
+    <string name="select_playback_speed">Izvēlēties atskaņošanas ātrumu</string>
+    <string name="select_a_version">Izvēlēties versiju</string>
+    <string name="external">Ārējs</string>
+    <string name="none">Nav</string>
+    <string name="player_controls_picture_in_picture">Ieslēgt režīmu Attēls attēlā</string>
+    <string name="player_controls_lock">Bloķēt atskaņotāju</string>
+    <string name="player_controls_skip_back">Pārlēkt atpakaļ</string>
+    <string name="player_controls_play_pause">Atskaņot vai pauzēt</string>
+    <string name="player_controls_rewind">Attīt</string>
+    <string name="player_controls_exit">Iziet no atskaņotāja</string>
+    <string name="player_controls_fast_forward">Ātri tīt uz priekšu</string>
+    <string name="player_controls_skip_forward">Pārlēkt uz priekšu</string>
+    <string name="player_trickplay">Priekšskatījums laika joslā</string>
+    <string name="player_controls_progress">Norises josla</string>
+    <string name="player_controls_skip_intro">Izlaist ievadu</string>
+    <string name="player_controls_skip_outro">Izlaist nobeigumu</string>
+    <string name="player_controls_next_episode">Nākamā sērija</string>
+    <string name="player_controls_skip_recap">Izlaist iepriekšējās sērijas kopsavilkumu</string>
+    <string name="player_controls_skip_preview">Izlaist priekšskatījumu</string>
+    <string name="player_controls_skip_commercial">Izlaist reklāmu</string>
+    <string name="player_controls_skip_unknown">Izlaist</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">Izvēlēties video kvalitāti</string>
+    <string name="video_quality_original">Sākotnējā kvalitāte</string>
+    <string name="select_chapter">Nodaļas</string>
+    <string name="player_controls_chapters">Nodaļas</string>
+    <string name="chapter_number">%1$d. nodaļa</string>
+    <string name="still_watching_title">Vai vēl skaties?</string>
+    <string name="still_watching_message">Ja neatbildēsi, pēc %1$d s atskaņošana tiks pauzēta.</string>
+    <string name="still_watching_continue">Jā, turpināt atskaņošanu</string>
+    <string name="still_watching_pause">Apturēt</string>
+    <string name="player_ends_at">Beidzas plkst. %1$s</string>
+    <string name="player_up_next">Nākamais</string>
+    <string name="player_controls_previous">Iepriekšējā sērija</string>
+    <string name="player_error_title">Šo video nevar atskaņot</string>
+    <string name="sleep_timer">Miega taimeris</string>
+    <string name="sleep_timer_off">Izslēgts</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="zero">%d minūšu</item>
+        <item quantity="one">%d minūte</item>
+        <item quantity="other">%d minūtes</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Šīs sērijas beigās</string>
+    <string name="sleep_timer_pauses_in">Pauzēs pēc %1$s</string>
+    <string name="player_up_next_play_now">Atskaņot tūlīt</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="zero">Sāksies pēc %d sekundēm</item>
+        <item quantity="one">Sāksies pēc %d sekundes</item>
+        <item quantity="other">Sāksies pēc %d sekundēm</item>
+    </plurals>
+    <string name="ce_track_forced">Piespiedu subtitri</string>
+    <string name="ce_player_connection_lost">Savienojums pārtrūka. Atskaņošana turpināsies, kad tīkls atkal būs pieejams.</string>
+    <string name="ce_player_try_again">Mēģināt vēlreiz</string>
+    <string name="ce_subtitle_delay">Subtitru aizkave</string>
+    <string name="ce_subtitle_sync">Subtitru sinhronizācija</string>
+    <string name="ce_capture_spoken_line">Fiksēt frāzes laiku</string>
+    <string name="ce_capture_line_hint">Pieskaries, kad izskan frāze, lai to salāgotu ar subtitru tekstu</string>
+    <string name="ce_no_cues_found">Šīs pozīcijas tuvumā nav atrasta neviena subtitru rinda</string>
+    <string name="ce_reset">Atiestatīt</string>
+    <string name="ce_recapture_spoken_line">Fiksēt vēlreiz</string>
+    <string name="ce_dialogue_near_position">Dialogs ap %1$s:</string>
+    <string name="ce_loading_dialogue">Ielādē dialogu…</string>
+    <string name="ce_decrease_delay">Samazināt aizkavi</string>
+    <string name="ce_increase_delay">Palielināt aizkavi</string>
+    <string name="ce_now_playing_original">Atskaņo sākotnējo failu</string>
+    <string name="ce_now_playing_converted">Serverī pārkodēts</string>
+    <string name="ce_now_playing_download">Atskaņo lejupielādēto failu</string>
+    <string name="ce_now_playing_up_to">līdz %1$s</string>
+    <string name="ce_tv_track_audio">Audio: %1$s</string>
+    <string name="ce_tv_track_subtitles">Subtitri: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Ielādēt no ierīces</string>
+    <string name="ce_subtitle_file_unreadable">Šo failu nevarēja nolasīt</string>
+    <string name="ce_subtitle_file_not_subtitle">Šis nav subtitru fails (SRT, ASS, SSA vai VTT)</string>
+</resources>

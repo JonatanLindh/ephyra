@@ -80,7 +80,7 @@ class ServerReachabilityTracker(private val now: () -> Long) {
         return reachability != Reachability.Unreachable
     }
 
-    /** The app gave up on a request: nothing learnt. */
+    /** The app gave up on a request, or it was for the server before a switch: nothing learnt. */
     fun onRequestCancelled() = requestEnded()
 
     /**

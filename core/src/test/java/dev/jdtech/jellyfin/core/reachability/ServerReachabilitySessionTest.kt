@@ -63,8 +63,7 @@ class ServerReachabilitySessionTest {
         reachability.start()
 
         val watcher = assertNotNull(session.requestWatcher)
-        watcher.onStarted()
-        watcher.onAnswered()
+        watcher.onStarted().onAnswered()
         assertEquals(Reachability.Reachable, reachability.state.value.reachability)
     }
 

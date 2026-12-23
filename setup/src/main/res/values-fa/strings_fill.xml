@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">افزودن سرور</string>
+    <string name="add_server_btn_connect">اتصال</string>
+    <string name="add_server_error_empty_address">نشانی سرور وارد نشده است</string>
+    <string name="add_server_error_no_id">سرور شناسه ندارد. احتمالاً مشکلی در سرور وجود دارد</string>
+    <string name="add_server_error_not_found">سرور پیدا نشد</string>
+    <string name="add_server_error_not_jellyfin">سرور Jellyfin نیست: %1$s</string>
+    <string name="add_server_error_outdated">نسخه سرور قدیمی است: %1$s. سرور را به‌روز کنید</string>
+    <string name="add_server_error_slow">سرور دیر پاسخ می‌دهد: %1$s</string>
+    <string name="add_server_error_version">نسخه سرور پشتیبانی نمی‌شود: %1$s. سرور را به‌روز کنید</string>
+    <string name="edit_text_password_hint">گذرواژه</string>
+    <string name="edit_text_server_address_hint">نشانی سرور</string>
+    <string name="edit_text_username_hint">نام کاربری</string>
+    <string name="login">ورود</string>
+    <string name="login_btn_login">ورود</string>
+    <string name="login_btn_quick_connect">اتصال سریع</string>
+    <string name="login_error_wrong_username_password">نام کاربری یا گذرواژه نادرست است</string>
+    <string name="servers">سرورها</string>
+    <string name="servers_no_servers">سروری پیدا نشد</string>
+    <string name="servers_btn_add_server">افزودن سرور</string>
+    <string name="remove_server_dialog">حذف سرور</string>
+    <string name="remove_server_dialog_text">آیا می‌خواهید سرور %s را حذف کنید؟</string>
+    <string name="welcome">به Findroid خوش آمدید</string>
+    <string name="welcome_btn_continue">ادامه</string>
+    <string name="welcome_btn_learn_more">آشنایی بیشتر با Jellyfin</string>
+    <string name="welcome_text">Findroid برنامه‌ای مستقل برای اتصال به Jellyfin است و خودش هیچ محتوای رسانه‌ای ندارد.\n\nبرای استفاده از این برنامه، باید سرور Jellyfin خودتان را راه‌اندازی کنید.</string>
+    <string name="permission_btn_grant">دادن مجوز</string>
+    <string name="permission_btn_not_now">فعلاً نه</string>
+    <string name="permission_btn_open_settings">باز کردن تنظیمات</string>
+    <string name="permission_permanently_denied">مجوز %1$s رد شد. برای استفاده، آن را در تنظیمات سیستم مجاز کنید.</string>
+    <string name="confirm">تأیید</string>
+    <string name="cancel">لغو</string>
+    <string name="or">یا</string>
+    <string name="server_subtitle">سرور: %s</string>
+    <string name="users">کاربران</string>
+    <string name="users_no_users">کاربری پیدا نشد</string>
+    <string name="users_btn_add_user">افزودن کاربر</string>
+    <string name="remove_user_dialog">حذف کاربر</string>
+    <string name="remove_user_dialog_text">آیا می‌خواهید کاربر %s را حذف کنید؟</string>
+    <string name="addresses">نشانی‌ها</string>
+    <string name="add_address">افزودن نشانی</string>
+    <string name="add_server_address">افزودن نشانی سرور</string>
+    <string name="remove_server_address">حذف نشانی سرور</string>
+    <string name="remove_server_address_dialog_text">آیا می‌خواهید نشانی سرور %1$s را حذف کنید؟</string>
+</resources>

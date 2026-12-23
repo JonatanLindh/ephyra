@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">เพิ่มเซิร์ฟเวอร์</string>
+    <string name="add_server_btn_connect">เชื่อมต่อ</string>
+    <string name="add_server_error_empty_address">ยังไม่ได้ระบุที่อยู่เซิร์ฟเวอร์</string>
+    <string name="add_server_error_no_id">เซิร์ฟเวอร์ไม่มีรหัสระบุ ดูเหมือนว่าเซิร์ฟเวอร์มีปัญหา</string>
+    <string name="add_server_error_not_found">ไม่พบเซิร์ฟเวอร์</string>
+    <string name="add_server_error_not_jellyfin">ไม่ใช่เซิร์ฟเวอร์ Jellyfin: %1$s</string>
+    <string name="add_server_error_outdated">เซิร์ฟเวอร์เป็นเวอร์ชันเก่า: %1$s โปรดอัปเดตเซิร์ฟเวอร์</string>
+    <string name="add_server_error_slow">เซิร์ฟเวอร์ตอบสนองช้าเกินไป: %1$s</string>
+    <string name="add_server_error_version">ไม่รองรับเวอร์ชันเซิร์ฟเวอร์: %1$s โปรดอัปเดตเซิร์ฟเวอร์</string>
+    <string name="edit_text_password_hint">รหัสผ่าน</string>
+    <string name="edit_text_server_address_hint">ที่อยู่เซิร์ฟเวอร์</string>
+    <string name="edit_text_username_hint">ชื่อผู้ใช้</string>
+    <string name="login">เข้าสู่ระบบ</string>
+    <string name="login_btn_login">เข้าสู่ระบบ</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</string>
+    <string name="servers">เซิร์ฟเวอร์</string>
+    <string name="servers_no_servers">ไม่พบเซิร์ฟเวอร์</string>
+    <string name="servers_btn_add_server">เพิ่มเซิร์ฟเวอร์</string>
+    <string name="remove_server_dialog">นำเซิร์ฟเวอร์ออก</string>
+    <string name="remove_server_dialog_text">ต้องการนำเซิร์ฟเวอร์ %s ออกหรือไม่</string>
+    <string name="welcome">ยินดีต้อนรับสู่ Findroid</string>
+    <string name="welcome_btn_continue">ดำเนินการต่อ</string>
+    <string name="welcome_btn_learn_more">ดูข้อมูลเพิ่มเติมเกี่ยวกับ Jellyfin</string>
+    <string name="welcome_text">Findroid เป็นแอปไคลเอนต์สำหรับ Jellyfin ที่พัฒนาโดยบุคคลที่สาม ตัวแอปไม่มีสื่อในตัว\n\nคุณต้องมีเซิร์ฟเวอร์ Jellyfin ของตนเองเพื่อใช้แอปนี้</string>
+    <string name="permission_btn_grant">อนุญาต</string>
+    <string name="permission_btn_not_now">ไว้ทีหลัง</string>
+    <string name="permission_btn_open_settings">เปิดการตั้งค่า</string>
+    <string name="permission_permanently_denied">ไม่ได้รับอนุญาตให้ใช้ %1$s หากต้องการใช้ ให้เปิดสิทธิ์ในการตั้งค่าระบบ</string>
+    <string name="confirm">ยืนยัน</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="or">หรือ</string>
+    <string name="server_subtitle">เซิร์ฟเวอร์: %s</string>
+    <string name="users">ผู้ใช้</string>
+    <string name="users_no_users">ไม่พบผู้ใช้</string>
+    <string name="users_btn_add_user">เพิ่มผู้ใช้</string>
+    <string name="remove_user_dialog">นำผู้ใช้ออก</string>
+    <string name="remove_user_dialog_text">ต้องการนำผู้ใช้ %s ออกหรือไม่</string>
+    <string name="addresses">ที่อยู่</string>
+    <string name="add_address">เพิ่มที่อยู่</string>
+    <string name="add_server_address">เพิ่มที่อยู่เซิร์ฟเวอร์</string>
+    <string name="remove_server_address">นำที่อยู่เซิร์ฟเวอร์ออก</string>
+    <string name="remove_server_address_dialog_text">ต้องการนำที่อยู่เซิร์ฟเวอร์ %1$s ออกหรือไม่</string>
+</resources>

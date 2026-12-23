@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">অডিও ট্র্যাক বেছে নিন</string>
+    <string name="select_subtitle_track">সাবটাইটেল ট্র্যাক বেছে নিন</string>
+    <string name="select_playback_speed">চালানোর গতি বেছে নিন</string>
+    <string name="select_a_version">একটি সংস্করণ বেছে নিন</string>
+    <string name="external">বাহ্যিক</string>
+    <string name="none">কোনোটিই নয়</string>
+    <string name="player_controls_picture_in_picture">পিকচার-ইন-পিকচার চালু করুন</string>
+    <string name="player_controls_lock">প্লেয়ারের নিয়ন্ত্রণ লক করুন</string>
+    <string name="player_controls_skip_back">পেছনে যান</string>
+    <string name="player_controls_play_pause">চালান বা বিরতি দিন</string>
+    <string name="player_controls_rewind">দ্রুত পেছনে যান</string>
+    <string name="player_controls_exit">প্লেয়ার থেকে বের হন</string>
+    <string name="player_controls_fast_forward">দ্রুত সামনে যান</string>
+    <string name="player_controls_skip_forward">সামনে যান</string>
+    <string name="player_trickplay">সময়ের পূর্বরূপ</string>
+    <string name="player_controls_progress">অগ্রগতি বার</string>
+    <string name="player_controls_skip_intro">শুরুর অংশ এড়িয়ে যান</string>
+    <string name="player_controls_skip_outro">শেষাংশ এড়িয়ে যান</string>
+    <string name="player_controls_next_episode">পরের পর্ব</string>
+    <string name="player_controls_skip_recap">পূর্বকথা এড়িয়ে যান</string>
+    <string name="player_controls_skip_preview">পূর্বরূপ এড়িয়ে যান</string>
+    <string name="player_controls_skip_commercial">বিজ্ঞাপন এড়িয়ে যান</string>
+    <string name="player_controls_skip_unknown">এড়িয়ে যান</string>
+</resources>

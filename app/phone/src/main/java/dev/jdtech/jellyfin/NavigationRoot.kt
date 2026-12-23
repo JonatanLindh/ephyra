@@ -152,6 +152,7 @@ fun NavigationRoot(
     // nav3 caches per back stack snapshot, always read the current value.
     val searchExpanded = rememberSearchExpanded()
     val searchFromHome = rememberSearchFromHome()
+    val searchQuery = rememberSearchQuery()
 
     // Live setup condition: keep the back stacks in a consistent state across mode switches. The
     // stacks are reconciled during composition (rather than in a LaunchedEffect, which only runs
@@ -205,6 +206,7 @@ fun NavigationRoot(
                 showFavoritesTab = showFavoritesTab,
                 searchExpanded = searchExpanded,
                 searchFromHome = searchFromHome,
+                searchQuery = searchQuery,
                 permissionViewModel = permissionViewModel,
                 permissionApplicable = permissionState.currentRequest != null,
             )
@@ -235,15 +237,24 @@ internal fun rememberSearchFromHome(): MutableState<Boolean> = rememberSaveable 
 }
 
 /**
+ * What is typed in the My media search. Saved with the open state (#387), and owned here and not by
+ * the bar, because the search can close while the bar is not on screen (#1281).
+ */
+@Composable
+internal fun rememberSearchQuery(): MutableState<String> = rememberSaveable { mutableStateOf("") }
+
+/**
  * The My media search: whether it is open, and whether Home's search button opened it (#394).
  * Home's button opens it on the My media tab, because the search bar lives there; closing a search
  * opened that way goes back to Home instead of leaving the user on My media. Picking My media in
  * the bar or the rail (which stays beside a docked search, #439) makes it a My media search, and
- * leaving the tab forgets both.
+ * leaving the tab forgets both. A search that closes forgets its query (#1281): the next one starts
+ * with an empty field, while coming back from a result to the open search still shows it.
  */
 internal class MediaSearch(
     val expanded: MutableState<Boolean>,
     private val fromHome: MutableState<Boolean>,
+    val query: MutableState<String> = mutableStateOf(""),
 ) {
     /** Home's search button. The caller switches to My media. */
     fun openFromHome() {
@@ -262,6 +273,7 @@ internal class MediaSearch(
     /** The search bar opened or closed itself: Back, its arrow, Esc. Returns the tab to go to. */
     fun setExpanded(expand: Boolean): NavKey? {
         expanded.value = expand
+        if (!expand) query.value = ""
         if (expand || !fromHome.value) return null
         fromHome.value = false
         return HomeRoute
@@ -272,6 +284,7 @@ internal class MediaSearch(
         if (route == MediaRoute) return
         expanded.value = false
         fromHome.value = false
+        query.value = ""
     }
 }
 
@@ -396,11 +409,14 @@ private fun MainNavigation(
     showFavoritesTab: Boolean,
     searchExpanded: MutableState<Boolean>,
     searchFromHome: MutableState<Boolean>,
+    searchQuery: MutableState<String>,
     permissionViewModel: PermissionViewModel,
     permissionApplicable: Boolean,
 ) {
     val mediaSearch =
-        remember(searchExpanded, searchFromHome) { MediaSearch(searchExpanded, searchFromHome) }
+        remember(searchExpanded, searchFromHome, searchQuery) {
+            MediaSearch(searchExpanded, searchFromHome, searchQuery)
+        }
     val navigationItems =
         when {
             showFavoritesTab -> listOf(homeTab, favoritesTab, mediaTab, downloadsTab)
@@ -677,6 +693,8 @@ private fun EntryProviderScope<NavKey>.mainEntries(
         MediaScreen(
             onItemClick = resumedAction { item -> navigateToItem(navigator, item) },
             searchExpanded = mediaSearch.expanded.value,
+            searchQuery = mediaSearch.query.value,
+            onSearchQueryChange = { mediaSearch.query.value = it },
             onSearchExpand = { expand ->
                 mediaSearch.setExpanded(expand)?.let { tab -> navigator.navigate(tab) }
             },
