@@ -135,6 +135,16 @@ What limits the design:
   When that read fails it keeps the nearest download for that pass. A version named this way is
   stored as taken: if that episode lacks the version, the ones after it follow what it took. The
   same holds when the season dialog's first episode changed and the new first names its closest.
+- A download that took its version after an earlier one keeps what it was meant to be like
+  (`sources.likeName`, `likeHeight`, `likeBitrate`, also schema 27), and the next download is
+  compared with that before with what was taken (`asEarlierVersion`). So the choice is handed
+  down unchanged: an episode that lacks the version chosen and takes another does not change
+  what the rest follows, and the chosen download may be removed. The nearest download is still
+  the reference, so the cap is the latest one. A comparison that found no version is not kept:
+  that download is then the reference with what it took.
+- When the episode the season dialog listed is no longer the first to queue, the new first names
+  its own version most like the one picked (`versionMostLike`).
+- A portrait frame is named after its short side, and a width alone is enough to name a frame.
 - A read of the first episode that answers after its question was closed is dropped
   (`EpisodeDownloadPrompts.askQuality`: each question has a number, and a read answers only the
   question it was started for).
