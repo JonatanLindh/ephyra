@@ -421,6 +421,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
                 savedAt = pending.savedAt,
                 maxBitrate = pending.maxBitrate,
                 smartQueued = pending.smartQueued,
+                sourceId = pending.sourceId,
             ),
         )
     }
@@ -438,6 +439,7 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
                 savedAt = it.savedAt ?: it.addedAt,
                 maxBitrate = it.maxBitrate,
                 smartQueued = it.smartQueued,
+                sourceId = it.sourceId,
             )
         }
 }

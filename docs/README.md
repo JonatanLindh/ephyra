@@ -26,7 +26,7 @@ Kept current, and checked against the tree on every pull request (`check-docs.py
 | [architecture/README.md](architecture/README.md) | The module layout, the ports and stores, the architecture rules R1 to R29, and what is not done |
 | [architecture/modules.md](architecture/modules.md) | Every module, what it is and what it depends on. Generated from the build files |
 | [architecture/rules.md](architecture/rules.md) | The rules with the test that enforces each. Generated from the Konsist tests |
-| [architecture/adr/](architecture/adr) | The architecture decisions: ports and adapters, hexagonal with DDD, the use cases of playback and downloads, and (proposed) a download that names its version |
+| [architecture/adr/](architecture/adr) | The architecture decisions: ports and adapters, hexagonal with DDD, the use cases of playback and downloads, and a download that names its version |
 | [architecture/model/](architecture/model) | The LikeC4 model behind the [interactive view](https://midasvo.nl/ephyra/dev/architecture/model/) |
 | [tv-research/adr/](tv-research/adr) | The eight architecture decisions for the TV app |
 

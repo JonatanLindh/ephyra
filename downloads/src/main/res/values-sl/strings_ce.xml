@@ -11,4 +11,5 @@
     </plurals>
     <string name="downloads_channel_name">Prenosi</string>
     <string name="downloads_channel_description">Tekoče dejavnosti prenosov</string>
+    <string name="ce_download_error_version_gone">Te različice ni več na strežniku</string>
 </resources>

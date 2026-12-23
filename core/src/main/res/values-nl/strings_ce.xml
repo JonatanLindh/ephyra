@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">Thuisvideo\'s</string>
     <string name="ce_videos_label">Video\'s</string>
     <string name="ce_database_open_error">Ephyra kon je opgeslagen gegevens niet openen. Heb je een oudere versie geïnstalleerd? Werk Ephyra dan bij.</string>
+    <string name="ce_download_option_file">Bestand op de server</string>
+    <string name="ce_download_option_converted">Omgezet van %1$s</string>
+    <string name="ce_download_option_converted_single">Omgezet door de server</string>
 </resources>

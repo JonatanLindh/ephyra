@@ -177,4 +177,22 @@ class DownloadSourceTest {
             ),
         )
     }
+
+    @Test
+    fun `a named version is taken, capped or not, whatever fits`() {
+        val sources =
+            listOf(
+                source("2160p", 60_000_000, transcoded = true),
+                source("1080p", 8_000_000, transcoded = false),
+            )
+        val named = "2160p".toMediaSourceId()
+        assertEquals("2160p", downloadSource(sources, capped = true, named = named)?.name)
+        assertEquals("2160p", downloadSource(sources, capped = false, named = named)?.name)
+    }
+
+    @Test
+    fun `a named version the server no longer has gives none`() {
+        val sources = listOf(source("2160p", 60_000_000, transcoded = false))
+        assertNull(downloadSource(sources, capped = false, named = "1080p".toMediaSourceId()))
+    }
 }

@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">डाउनलोड</string>
     <string name="downloads_channel_description">चल रही डाउनलोड गतिविधि</string>
+    <string name="ce_download_error_version_gone">यह संस्करण अब सर्वर पर नहीं है</string>
 </resources>

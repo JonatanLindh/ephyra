@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Download</string>
     <string name="downloads_channel_description">Attività di download in corso</string>
+    <string name="ce_download_error_version_gone">Questa versione non è più sul server</string>
 </resources>

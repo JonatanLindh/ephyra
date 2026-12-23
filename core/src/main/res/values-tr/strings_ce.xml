@@ -144,4 +144,7 @@
     <string name="ce_home_videos_label">Ev videoları</string>
     <string name="ce_videos_label">Videolar</string>
     <string name="ce_database_open_error">Ephyra kayıtlı verilerinizi açamadı. Daha eski bir sürüm yüklediyseniz Ephyra’yı güncelleyin.</string>
+    <string name="ce_download_option_file">Sunucudaki dosya</string>
+    <string name="ce_download_option_converted">%1$s sürümünden dönüştürüldü</string>
+    <string name="ce_download_option_converted_single">Sunucu tarafından dönüştürüldü</string>
 </resources>

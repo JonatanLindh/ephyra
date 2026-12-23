@@ -144,4 +144,7 @@
     <string name="ce_home_videos_label">ホームビデオ</string>
     <string name="ce_videos_label">ビデオ</string>
     <string name="ce_database_open_error">Ephyra は保存済みデータを開けませんでした。古いバージョンをインストールした場合は、Ephyra を更新してください。</string>
+    <string name="ce_download_option_file">サーバー上のファイル</string>
+    <string name="ce_download_option_converted">%1$s から変換</string>
+    <string name="ce_download_option_converted_single">サーバーで変換</string>
 </resources>

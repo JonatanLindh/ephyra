@@ -15,6 +15,9 @@ sealed interface DownloadFailure {
     /** The item has no source to download. */
     data object NoSources : DownloadFailure
 
+    /** The version asked for is no longer on the server (#1294). */
+    data object VersionGone : DownloadFailure
+
     /** The download could not start because of [error]. Its own message is never shown. */
     data class StartError(val error: Throwable) : DownloadFailure
 

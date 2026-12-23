@@ -155,4 +155,7 @@
     <string name="ce_home_videos_label">Asmeniniai vaizdo įrašai</string>
     <string name="ce_videos_label">Vaizdo įrašai</string>
     <string name="ce_database_open_error">Ephyra nepavyko atverti išsaugotų duomenų. Jei įdiegėte senesnę versiją, atnaujinkite Ephyra.</string>
+    <string name="ce_download_option_file">Failas serveryje</string>
+    <string name="ce_download_option_converted">Konvertuota iš %1$s</string>
+    <string name="ce_download_option_converted_single">Konvertuoja serveris</string>
 </resources>

@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">होम वीडियो</string>
     <string name="ce_videos_label">वीडियो</string>
     <string name="ce_database_open_error">Ephyra आपका सहेजा गया डेटा नहीं खोल सका। अगर आपने कोई पुराना वर्शन इंस्टॉल किया है, तो Ephyra को अपडेट करें।</string>
+    <string name="ce_download_option_file">सर्वर पर मौजूद फ़ाइल</string>
+    <string name="ce_download_option_converted">%1$s से बदला गया</string>
+    <string name="ce_download_option_converted_single">सर्वर द्वारा बदला गया</string>
 </resources>

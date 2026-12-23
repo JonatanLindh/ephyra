@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Nedlastinger</string>
     <string name="downloads_channel_description">Pågående nedlastinger</string>
+    <string name="ce_download_error_version_gone">Denne versjonen finnes ikke lenger på serveren</string>
 </resources>

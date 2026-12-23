@@ -4,6 +4,8 @@ import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
+import dev.jdtech.jellyfin.domain.downloads.model.DownloadEvent
+import dev.jdtech.jellyfin.domain.downloads.model.DownloadFacts
 
 /**
  * Stores the rows of a download, starts the engine, finalizes and deletes. `DownloadQueue` is its
@@ -20,24 +22,17 @@ interface Downloader : DownloadDeleter {
      * as queued by Smart Downloads, which lets it remove the download later; it is stored on the
      * new source row. [resumeDownloadId] names the partial download to resume when the item has
      * more than one (#1109); without it, or when no partial has that id, the item's first partial
-     * on the current server is resumed.
+     * on the current server is resumed. [sourceId] is the version to download (#1294); a start that
+     * names one the server no longer has fails with `DownloadFailure.VersionGone`. Without it the
+     * downloader picks: the default version, or under a cap one that fits (`downloadSource`).
      */
     suspend fun downloadItem(
         item: Item,
-        sourceId: MediaSourceId,
         storageIndex: Int = 0,
         maxBitrate: Int? = null,
         smartQueued: Boolean = false,
         resumeDownloadId: Long? = null,
-    ): DownloadStart
-
-    /** Resolves the first available media source for the item and starts the download. */
-    suspend fun downloadItem(
-        item: Item,
-        storageIndex: Int = 0,
-        maxBitrate: Int? = null,
-        smartQueued: Boolean = false,
-        resumeDownloadId: Long? = null,
+        sourceId: MediaSourceId? = null,
     ): DownloadStart
 
     suspend fun cancelDownload(item: Item, downloadId: Long)
@@ -95,7 +90,19 @@ interface Downloader : DownloadDeleter {
         val maxBitrate: Int?,
         /** True when Smart Downloads queued it, so it stays removable by Smart Downloads. */
         val smartQueued: Boolean,
-    )
+        /** The version asked for when it was queued (#1294); null when none was named. */
+        val sourceId: MediaSourceId? = null,
+    ) {
+        /** The row of a queued download with [facts]. */
+        constructor(
+            item: Item,
+            facts: DownloadFacts,
+        ) : this(item, facts.addedAt, facts.maxBitrate, facts.smartQueued, facts.sourceId)
+
+        /** What the queue is told when this row is found at process start (row 30). */
+        fun restoredEvent() =
+            DownloadEvent.RestoredPending(item.id, maxBitrate, smartQueued, addedAt, sourceId)
+    }
 
     /**
      * Returns every in-flight download known to the DB. Used on app startup to re-attach the queue

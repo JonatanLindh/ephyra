@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">Koduvideod</string>
     <string name="ce_videos_label">Videod</string>
     <string name="ce_database_open_error">Ephyra ei saanud salvestatud andmeid avada. Kui paigaldasid vanema versiooni, uuenda Ephyrat.</string>
+    <string name="ce_download_option_file">Fail serveris</string>
+    <string name="ce_download_option_converted">Teisendatud versioonist %1$s</string>
+    <string name="ce_download_option_converted_single">Serveri teisendatud</string>
 </resources>

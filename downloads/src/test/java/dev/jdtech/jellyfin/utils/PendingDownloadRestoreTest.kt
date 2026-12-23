@@ -14,6 +14,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.ItemImages
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.toItemId
+import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.testing.FakeRoles
 import dev.jdtech.jellyfin.testing.TestCurrentServerId
 import dev.jdtech.jellyfin.testing.TestDownloadSettings
@@ -48,15 +49,24 @@ class PendingDownloadRestoreTest {
     private val now = System.currentTimeMillis()
 
     @Test
-    fun `a pending download comes back with the saved queue time, quality and mark`() =
+    fun `a pending download comes back with the saved queue time, quality, mark and version`() =
         runBlocking {
             val downloader = downloader()
             val addedAt = now - HOUR
-            val saved = Downloader.PendingDownload(resolves, addedAt, 2_000_000, true)
+            // #1294: with the version that was named for it.
+            val saved =
+                Downloader.PendingDownload(
+                    resolves,
+                    addedAt,
+                    2_000_000,
+                    true,
+                    "1080p".toMediaSourceId(),
+                )
             downloader.savePendingDownload(saved)
 
             assertEquals(listOf(saved), downloader.getPendingDownloads())
             assertEquals(listOf(resolves.id), rows.ids())
+            assertEquals(listOf("1080p".toMediaSourceId()), rows.versions())
         }
 
     @Test
@@ -129,6 +139,8 @@ class PendingDownloadRestoreTest {
         fun add(row: StoredPendingDownload) = synchronized(rows) { rows.add(row) }
 
         fun ids() = synchronized(rows) { rows.map { it.itemId } }
+
+        fun versions() = synchronized(rows) { rows.map { it.sourceId } }
 
         override suspend fun insertPendingDownload(pending: StoredPendingDownload) {
             synchronized(rows) {

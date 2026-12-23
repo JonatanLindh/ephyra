@@ -91,7 +91,13 @@ fun DownloadStage?.on(event: DownloadEvent, now: Long): Transition =
         is DownloadEvent.RestoredPending ->
             // Row 30.
             restored(
-                DownloadFacts(event.itemId, event.maxBitrate, event.smartQueued, event.addedAt),
+                DownloadFacts(
+                    event.itemId,
+                    event.maxBitrate,
+                    event.smartQueued,
+                    event.addedAt,
+                    sourceId = event.sourceId,
+                ),
             )
         is DownloadEvent.Reattached -> reattached(event, now)
     }
@@ -119,7 +125,15 @@ private fun DownloadStage?.enqueue(event: DownloadEvent.Enqueue, now: Long): Tra
     // Rows 1 and 2: new, or afresh after a failure or a finish.
     if (this == null || this is Failed || this is Finished) {
         return Transition(
-            Queued(DownloadFacts(event.itemId, event.maxBitrate, event.smartQueued, now)),
+            Queued(
+                DownloadFacts(
+                    event.itemId,
+                    event.maxBitrate,
+                    event.smartQueued,
+                    now,
+                    sourceId = event.sourceId,
+                ),
+            ),
             listOf(SavePendingRow),
         )
     }
@@ -160,6 +174,13 @@ private fun DownloadStage?.startFailed(event: DownloadEvent.StartFailed): Transi
             Transition(
                 copy(waitingForNetwork = true, startAttemptId = null),
                 listOf(SavePendingRow),
+            )
+        // Row 10a (#1294): the server answered, and no longer has the version that was named. Its
+        // return cures nothing, so it waits for the user, and no pending row brings it back.
+        event.reason == DownloadFailure.VersionGone ->
+            Transition(
+                Failed(facts, event.reason, resumesWhenServerReturns = false),
+                listOf(DeletePendingRow),
             )
         // Row 10: most likely the server did not answer, so it goes on when the server is back
         // (#912), whatever the reason. The pending row was never deleted.

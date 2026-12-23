@@ -3,9 +3,16 @@ package dev.jdtech.jellyfin.presentation.film.components
 import android.app.Application
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.test.core.app.ApplicationProvider
 import dev.jdtech.jellyfin.core.R as CoreR
+import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovie
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
+import dev.jdtech.jellyfin.domain.common.model.asString
+import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.settings.domain.VideoQualities
 import kotlin.test.assertEquals
@@ -47,4 +54,93 @@ class DownloadQualityDialogTest {
     fun `a server that cannot gets the original only`() = runComposeUiTest {
         assertEquals(listOf(original), shown(capped = false))
     }
+
+    private fun version(name: String, bitrate: Int) =
+        ItemSource(
+            id = name.toMediaSourceId(),
+            name = name,
+            type = ItemSourceType.REMOTE,
+            path = "",
+            size = 1_000_000_000L,
+            mediaStreams = emptyList(),
+            bitrate = bitrate,
+            runtimeTicks = 72_000_000_000L,
+        )
+
+    private fun text(id: Int, vararg args: Any) =
+        ApplicationProvider.getApplicationContext<Application>().getString(id, *args)
+
+    @Test
+    fun `an item with two versions lists each file and the conversions of the smallest`() =
+        runComposeUiTest {
+            val movie =
+                dummyMovie.copy(
+                    sources = listOf(version("2160p", 60_000_000), version("1080p", 5_000_000)),
+                    runtimeTicks = 72_000_000_000L,
+                )
+            val picked = mutableListOf<Pair<Int?, String>>()
+            setContent {
+                FindroidTheme {
+                    DownloadQualityDialog(
+                        capped = true,
+                        onSelect = {},
+                        onDismiss = {},
+                        item = movie,
+                        onSelectVersion = { cap, source -> picked += cap to source.asString() },
+                    )
+                }
+            }
+            waitForIdle()
+
+            // The files, by name, and no "Original quality" row for either.
+            onNodeWithText("2160p").assertExists()
+            onNodeWithText("1080p").assertExists()
+            assertEquals(0, onAllNodesWithText(original).fetchSemanticsNodes().size)
+            assertEquals(
+                2,
+                onAllNodesWithText(text(CoreR.string.ce_download_option_file))
+                    .fetchSemanticsNodes()
+                    .size,
+            )
+            // 5 Mbps is the smallest version: 4 Mbps and lower are conversions of it, 6 Mbps and
+            // up would only give a file again.
+            assertEquals(0, onAllNodesWithText("6 Mbps").fetchSemanticsNodes().size)
+            onNodeWithText("4 Mbps").assertExists()
+            assertTrue(
+                onAllNodesWithText(text(CoreR.string.ce_download_option_converted, "1080p"))
+                    .fetchSemanticsNodes()
+                    .isNotEmpty(),
+            )
+
+            onNodeWithText("1080p").performClick()
+            onNodeWithText("4 Mbps").performClick()
+            assertEquals(listOf(null to "1080p", 4_000_000 to "1080p"), picked)
+        }
+
+    @Test
+    fun `an item with one version lists the original and the conversions below it`() =
+        runComposeUiTest {
+            val movie = dummyMovie.copy(sources = listOf(version("Movie", 5_000_000)))
+            setContent {
+                FindroidTheme {
+                    DownloadQualityDialog(
+                        capped = true,
+                        onSelect = {},
+                        onDismiss = {},
+                        item = movie,
+                    )
+                }
+            }
+            waitForIdle()
+
+            onNodeWithText(original).assertExists()
+            assertEquals(0, onAllNodesWithText("Movie").fetchSemanticsNodes().size)
+            assertEquals(0, onAllNodesWithText("6 Mbps").fetchSemanticsNodes().size)
+            onNodeWithText("4 Mbps").assertExists()
+            assertTrue(
+                onAllNodesWithText(text(CoreR.string.ce_download_option_converted_single))
+                    .fetchSemanticsNodes()
+                    .isNotEmpty(),
+            )
+        }
 }

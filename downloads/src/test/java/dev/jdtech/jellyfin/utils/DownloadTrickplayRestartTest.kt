@@ -293,7 +293,9 @@ class DownloadTrickplayRestartTest {
         val downloader = newProcessDownloader()
         val episodeWithoutTrickplay = serverEpisode(trickplayInfo = null)
 
-        val start = runBlocking { downloader.downloadItem(episodeWithoutTrickplay, sourceId) }
+        val start = runBlocking {
+            downloader.downloadItem(episodeWithoutTrickplay, sourceId = sourceId)
+        }
         assertIs<DownloadStart.Started>(start, "Expected a started download")
 
         val storedInfo = runBlocking { dao.getTrickplayInfo(sourceId) }?.toItemTrickplayInfo()
@@ -307,7 +309,9 @@ class DownloadTrickplayRestartTest {
         // The server's answer when Trickplay was asked: a map, here without this source.
         val episodeWithoutThisSource = serverEpisode(trickplayInfo = emptyMap())
 
-        val start = runBlocking { downloader.downloadItem(episodeWithoutThisSource, sourceId) }
+        val start = runBlocking {
+            downloader.downloadItem(episodeWithoutThisSource, sourceId = sourceId)
+        }
         val downloadId = assertIs<DownloadStart.Started>(start, "Expected a start").downloadId
         // The caller's map is the server's answer: the start does not ask again.
         assertEquals(emptyList(), catalogCalls.toList())

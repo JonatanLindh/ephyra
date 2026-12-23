@@ -164,4 +164,7 @@
     <string name="ce_home_videos_label">الفيديوهات المنزلية</string>
     <string name="ce_videos_label">مقاطع الفيديو</string>
     <string name="ce_database_open_error">تعذّر على Ephyra فتح بياناتك المحفوظة. إذا ثبّتّ إصدارًا أقدم، فحدّث Ephyra.</string>
+    <string name="ce_download_option_file">ملف على الخادم</string>
+    <string name="ce_download_option_converted">محوَّل من %1$s</string>
+    <string name="ce_download_option_converted_single">محوَّل بواسطة الخادم</string>
 </resources>

@@ -10,4 +10,5 @@
     </plurals>
     <string name="downloads_channel_name">Stahování</string>
     <string name="downloads_channel_description">Probíhající stahování</string>
+    <string name="ce_download_error_version_gone">Tato verze už na serveru není</string>
 </resources>

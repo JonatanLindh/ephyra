@@ -8,4 +8,5 @@
     </plurals>
     <string name="downloads_channel_name">下載</string>
     <string name="downloads_channel_description">進行中嘅下載活動</string>
+    <string name="ce_download_error_version_gone">呢個版本已經唔喺伺服器度</string>
 </resources>

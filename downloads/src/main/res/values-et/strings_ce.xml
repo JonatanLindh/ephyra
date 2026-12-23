@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Allalaadimised</string>
     <string name="downloads_channel_description">Käimasolev allalaadimistegevus</string>
+    <string name="ce_download_error_version_gone">Seda versiooni pole enam serveris</string>
 </resources>

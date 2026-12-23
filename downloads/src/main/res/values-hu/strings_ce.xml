@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Letöltések</string>
     <string name="downloads_channel_description">Folyamatban lévő letöltések</string>
+    <string name="ce_download_error_version_gone">Ez a verzió már nincs a szerveren</string>
 </resources>

@@ -431,6 +431,13 @@ private fun MovieScreenLayout(
                     }
                     downloadQualityDialogOpen = false
                 },
+                item = state.movie,
+                onSelectVersion = { maxBitrate, sourceId ->
+                    state.movie?.let { movie ->
+                        onDownloaderAction(DownloaderAction.Download(movie, maxBitrate, sourceId))
+                    }
+                    downloadQualityDialogOpen = false
+                },
                 onDismiss = { downloadQualityDialogOpen = false },
             )
         }

@@ -10,4 +10,5 @@
     </plurals>
     <string name="downloads_channel_name">Descărcări</string>
     <string name="downloads_channel_description">Activitate de descărcare în curs</string>
+    <string name="ce_download_error_version_gone">Această versiune nu mai este pe server</string>
 </resources>

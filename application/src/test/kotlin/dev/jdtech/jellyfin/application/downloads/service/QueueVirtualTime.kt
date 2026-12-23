@@ -142,6 +142,7 @@ internal object TestQueueTexts : DownloadQueueTexts {
     const val DOWNLOADING_ERROR = 4
     const val NO_SOURCES = 5
     const val SERVER_REFUSED = 6
+    const val VERSION_GONE = 7
 
     override fun failureText(reason: DownloadFailure): DownloadText =
         when (reason) {
@@ -149,6 +150,7 @@ internal object TestQueueTexts : DownloadQueueTexts {
                 DownloadText.Resource(NOT_ENOUGH_STORAGE, reason.neededBytes, reason.availableBytes)
             DownloadFailure.StorageUnavailable -> DownloadText.Resource(STORAGE_UNAVAILABLE)
             DownloadFailure.NoSources -> DownloadText.Resource(NO_SOURCES)
+            DownloadFailure.VersionGone -> DownloadText.Resource(VERSION_GONE)
             is DownloadFailure.StartError -> DownloadText.Resource(START_ERROR)
             is DownloadFailure.ServerRefused ->
                 DownloadText.Resource(SERVER_REFUSED, reason.httpStatus)

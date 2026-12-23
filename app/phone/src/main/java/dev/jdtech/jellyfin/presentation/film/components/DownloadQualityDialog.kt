@@ -1,6 +1,9 @@
 package dev.jdtech.jellyfin.presentation.film.components
 
+import android.text.format.Formatter
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,10 +17,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.jdtech.jellyfin.core.R as CoreR
+import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
+import dev.jdtech.jellyfin.domain.common.model.asString
+import dev.jdtech.jellyfin.domain.downloads.rule.DownloadOption
+import dev.jdtech.jellyfin.domain.downloads.rule.downloadOptions
 import dev.jdtech.jellyfin.presentation.components.BaseDialog
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.presentation.theme.spacings
@@ -39,12 +49,21 @@ import dev.jdtech.jellyfin.settings.domain.VideoQualities
  *
  * #1241: with a quality set in Settings (Downloads), the dialog does not show: the download starts
  * at that quality as soon as it opens.
+ *
+ * #1294 (ADR 0004): for an [item] whose versions are known the dialog lists what can end up on the
+ * device ([downloadOptions]): each version as the file it is, then the conversions, each with its
+ * size and the version it is made from. A tap gives [onSelectVersion] the cap and that version.
+ * Without an item (a season, a show) it lists the caps as before.
  */
 @Composable
 fun DownloadQualityDialog(
     capped: Boolean,
     onSelect: (maxBitrate: Int?) -> Unit,
     onDismiss: () -> Unit,
+    item: Item? = null,
+    onSelectVersion: (maxBitrate: Int?, sourceId: MediaSourceId) -> Unit = { maxBitrate, _ ->
+        onSelect(maxBitrate)
+    },
 ) {
     val lazyListState = rememberLazyListState()
     val requestNotificationPermission = LocalNotificationPermissionRequest.current
@@ -59,6 +78,19 @@ fun DownloadQualityDialog(
         return
     }
 
+    val options =
+        remember(item, capped) {
+            item
+                ?.let {
+                    downloadOptions(
+                        it.sources,
+                        VideoQualities.downloadChoices(capped),
+                        it.runtimeTicks,
+                    )
+                }
+                .orEmpty()
+        }
+
     BaseDialog(title = stringResource(CoreR.string.download_quality), onDismiss = onDismiss) {
         if (lazyListState.canScrollBackward) {
             HorizontalDivider()
@@ -67,29 +99,100 @@ fun DownloadQualityDialog(
             modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
             state = lazyListState,
         ) {
-            items(items = VideoQualities.downloadChoices(capped), key = { it }) { bitrate ->
-                Text(
-                    text =
-                        VideoQualities.label(bitrate)
-                            ?: stringResource(CoreR.string.download_quality_original),
-                    modifier =
-                        Modifier.fillMaxWidth()
-                            .clickable {
-                                onSelect(bitrate.takeIf { it > 0 })
-                                requestNotificationPermission()
-                            }
-                            .padding(
-                                horizontal = MaterialTheme.spacings.default,
-                                vertical = MaterialTheme.spacings.medium,
-                            ),
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+            if (options.isNotEmpty()) {
+                val oneVersion = options.count { !it.converted } == 1
+                items(
+                    items = options,
+                    key = { "${it.source.id.asString()}@${it.maxBitrate ?: 0}" },
+                ) { option ->
+                    DownloadOptionRow(
+                        option = option,
+                        oneVersion = oneVersion,
+                        onClick = {
+                            onSelectVersion(option.maxBitrate, option.source.id)
+                            requestNotificationPermission()
+                        },
+                    )
+                }
+            } else {
+                items(items = VideoQualities.downloadChoices(capped), key = { it }) { bitrate ->
+                    Text(
+                        text =
+                            VideoQualities.label(bitrate)
+                                ?: stringResource(CoreR.string.download_quality_original),
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .clickable {
+                                    onSelect(bitrate.takeIf { it > 0 })
+                                    requestNotificationPermission()
+                                }
+                                .padding(
+                                    horizontal = MaterialTheme.spacings.default,
+                                    vertical = MaterialTheme.spacings.medium,
+                                ),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
             }
         }
         if (lazyListState.canScrollForward) {
             HorizontalDivider()
         }
         Spacer(modifier = Modifier.height(MaterialTheme.spacings.default))
+    }
+}
+
+/**
+ * #1294: one outcome. The title is the version's name (the original's label when the item has
+ * [oneVersion]) or the cap; under it where it comes from, and at the end its size, an estimate
+ * (`~`) for a conversion.
+ */
+@Composable
+private fun DownloadOptionRow(option: DownloadOption, oneVersion: Boolean, onClick: () -> Unit) {
+    val context = LocalContext.current
+    val cap = option.maxBitrate?.let { VideoQualities.label(it) }
+    val title =
+        cap
+            ?: option.source.name.takeIf { !oneVersion && it.isNotBlank() }
+            ?: stringResource(CoreR.string.download_quality_original)
+    val origin =
+        when {
+            !option.converted -> stringResource(CoreR.string.ce_download_option_file)
+            oneVersion || option.source.name.isBlank() ->
+                stringResource(CoreR.string.ce_download_option_converted_single)
+            else -> stringResource(CoreR.string.ce_download_option_converted, option.source.name)
+        }
+    val size =
+        option.sizeBytes
+            .takeIf { it > 0 }
+            ?.let { Formatter.formatShortFileSize(context, it) }
+            ?.let { if (option.converted) "~$it" else it }
+    Row(
+        modifier =
+            Modifier.fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(
+                    horizontal = MaterialTheme.spacings.default,
+                    vertical = MaterialTheme.spacings.small,
+                ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = title, color = MaterialTheme.colorScheme.onSurface)
+            Text(
+                text = origin,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (size != null) {
+            Text(
+                text = size,
+                modifier = Modifier.padding(start = MaterialTheme.spacings.default),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

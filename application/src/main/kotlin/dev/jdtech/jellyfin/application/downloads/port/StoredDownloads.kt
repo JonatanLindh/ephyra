@@ -53,4 +53,6 @@ data class StoredPendingDownload(
     val maxBitrate: Int? = null,
     /** Smart Downloads queued it, so the download stays removable by it. */
     val smartQueued: Boolean = false,
+    /** The version asked for (#1294), null when none was named. */
+    val sourceId: MediaSourceId? = null,
 )

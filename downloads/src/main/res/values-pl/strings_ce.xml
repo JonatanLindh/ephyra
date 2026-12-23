@@ -11,4 +11,5 @@
     </plurals>
     <string name="downloads_channel_name">Pobieranie</string>
     <string name="downloads_channel_description">Bieżące operacje pobierania</string>
+    <string name="ce_download_error_version_gone">Tej wersji nie ma już na serwerze</string>
 </resources>

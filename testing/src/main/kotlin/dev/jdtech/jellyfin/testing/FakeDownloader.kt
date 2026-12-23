@@ -72,22 +72,13 @@ open class FakeDownloader : Downloader {
 
     override suspend fun downloadItem(
         item: Item,
-        sourceId: MediaSourceId,
         storageIndex: Int,
         maxBitrate: Int?,
         smartQueued: Boolean,
         resumeDownloadId: Long?,
+        sourceId: MediaSourceId?,
     ): DownloadStart =
         start(StartCall(item, sourceId, storageIndex, maxBitrate, smartQueued, resumeDownloadId))
-
-    override suspend fun downloadItem(
-        item: Item,
-        storageIndex: Int,
-        maxBitrate: Int?,
-        smartQueued: Boolean,
-        resumeDownloadId: Long?,
-    ): DownloadStart =
-        start(StartCall(item, null, storageIndex, maxBitrate, smartQueued, resumeDownloadId))
 
     /** Records [call] and answers it. */
     protected open suspend fun start(call: StartCall): DownloadStart {

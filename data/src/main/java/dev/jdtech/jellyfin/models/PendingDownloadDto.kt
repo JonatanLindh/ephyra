@@ -4,6 +4,7 @@ import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 
 /**
  * Persisted record of a queued download waiting for a free slot. When the app is killed while items
@@ -21,4 +22,6 @@ data class PendingDownloadDto(
     @ColumnInfo(defaultValue = "0") val smartQueued: Boolean = false,
     /** Null for rows written before queue order and expiry used separate timestamps. */
     @ColumnInfo(defaultValue = "NULL") val savedAt: Long? = null,
+    /** CE (#1294): the version asked for; null when none was named, and for rows from before. */
+    @ColumnInfo(defaultValue = "NULL") val sourceId: MediaSourceId? = null,
 )

@@ -156,4 +156,7 @@
     <string name="ce_home_videos_label">Домашние видео</string>
     <string name="ce_videos_label">Видео</string>
     <string name="ce_database_open_error">Ephyra не удалось открыть сохранённые данные. Если вы установили более старую версию, обновите Ephyra.</string>
+    <string name="ce_download_option_file">Файл на сервере</string>
+    <string name="ce_download_option_converted">Преобразовано из %1$s</string>
+    <string name="ce_download_option_converted_single">Преобразовано сервером</string>
 </resources>

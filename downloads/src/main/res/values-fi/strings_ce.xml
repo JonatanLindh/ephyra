@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Lataukset</string>
     <string name="downloads_channel_description">Käynnissä oleva lataustoiminta</string>
+    <string name="ce_download_error_version_gone">Tätä versiota ei enää ole palvelimella</string>
 </resources>

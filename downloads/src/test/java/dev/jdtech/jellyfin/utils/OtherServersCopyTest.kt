@@ -306,9 +306,7 @@ class OtherServersCopyTest {
             val start =
                 downloader.downloadItem(
                     movie,
-                    "source-${movieId.asString()}".toMediaSourceId(),
-                    0,
-                    null,
+                    sourceId = "source-${movieId.asString()}".toMediaSourceId(),
                 )
 
             assertIs<DownloadStart.Failed>(start, "the refusal")
@@ -331,9 +329,7 @@ class OtherServersCopyTest {
         val start =
             downloader.downloadItem(
                 movie,
-                "source-${movieId.asString()}".toMediaSourceId(),
-                0,
-                null,
+                sourceId = "source-${movieId.asString()}".toMediaSourceId(),
             )
 
         assertIs<DownloadStart.Failed>(start)

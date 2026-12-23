@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Mga download</string>
     <string name="downloads_channel_description">Mga kasalukuyang pag-download</string>
+    <string name="ce_download_error_version_gone">Wala na sa server ang bersyong ito</string>
 </resources>

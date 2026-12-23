@@ -10,4 +10,5 @@
     </plurals>
     <string name="downloads_channel_name">Lejupielādes</string>
     <string name="downloads_channel_description">Notiekošās lejupielādes</string>
+    <string name="ce_download_error_version_gone">Šīs versijas serverī vairs nav</string>
 </resources>

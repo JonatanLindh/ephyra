@@ -8,4 +8,5 @@
     </plurals>
     <string name="downloads_channel_name">การดาวน์โหลด</string>
     <string name="downloads_channel_description">กิจกรรมการดาวน์โหลดที่กำลังดำเนินการ</string>
+    <string name="ce_download_error_version_gone">เวอร์ชันนี้ไม่มีบนเซิร์ฟเวอร์แล้ว</string>
 </resources>

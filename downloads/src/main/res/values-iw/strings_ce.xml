@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">הורדות</string>
     <string name="downloads_channel_description">פעילות הורדה פעילה</string>
+    <string name="ce_download_error_version_gone">הגרסה הזו כבר לא נמצאת בשרת</string>
 </resources>

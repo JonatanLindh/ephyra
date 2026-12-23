@@ -28,6 +28,7 @@ class DownloadFailureTextTest {
             mapOf(
                 DownloadFailure.StorageUnavailable to TestDownloadTexts.STORAGE_UNAVAILABLE,
                 DownloadFailure.NoSources to DownloadsR.string.download_error_no_sources,
+                DownloadFailure.VersionGone to DownloadsR.string.ce_download_error_version_gone,
                 DownloadFailure.StartError(IOException("x")) to TestDownloadTexts.START_ERROR,
                 DownloadFailure.DownloadingError to TestDownloadTexts.DOWNLOADING_ERROR,
             )

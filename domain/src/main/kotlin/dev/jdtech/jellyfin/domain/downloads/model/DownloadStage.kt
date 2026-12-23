@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.domain.downloads.model
 
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 
 /**
  * Where one download stands in the queue (#970, ADR 0003). The stages and their transitions are the
@@ -79,6 +80,8 @@ data class DownloadFacts(
     val addedAt: Long,
     /** How many auto-retries it has had since it was queued. */
     val retryCount: Int = 0,
+    /** The version asked for (#1294), or null when none was named and the downloader picks one. */
+    val sourceId: MediaSourceId? = null,
 )
 
 /** One run of the engine for a download. */

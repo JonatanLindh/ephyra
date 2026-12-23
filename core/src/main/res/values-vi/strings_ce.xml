@@ -144,4 +144,7 @@
     <string name="ce_home_videos_label">Video gia đình</string>
     <string name="ce_videos_label">Video</string>
     <string name="ce_database_open_error">Ephyra không thể mở dữ liệu đã lưu của bạn. Nếu bạn đã cài đặt phiên bản cũ hơn, hãy cập nhật Ephyra.</string>
+    <string name="ce_download_option_file">Tệp trên máy chủ</string>
+    <string name="ce_download_option_converted">Chuyển đổi từ %1$s</string>
+    <string name="ce_download_option_converted_single">Do máy chủ chuyển đổi</string>
 </resources>

@@ -6,6 +6,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.ItemImages
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.toItemId
+import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStage
 import dev.jdtech.jellyfin.testing.FakeDownloader
 import dev.jdtech.jellyfin.testing.TestDownloadSettings
@@ -60,6 +61,29 @@ class DownloadQueuePendingPersistenceTest {
             assertTrue(active.smartQueued)
             awaitPendingRemoved()
         }
+
+    @Test
+    fun `the version a download asked for is started, also after a restart`() = runTest {
+        // #1294: the choice made in the dialog is kept in the pending row.
+        val version = "version-1080p".toMediaSourceId()
+        downloader.startResult = START_FAILED
+
+        val firstQueue = queue()
+        firstQueue.enqueue(item, maxBitrate = 2_000_000, sourceId = version)
+        awaitEntry(firstQueue) { it.stage is DownloadStage.Failed }
+        awaitPumpIdle(firstQueue)
+        assertEquals(version, downloader.starts.last().sourceId)
+        assertEquals(version, downloader.rows[item.id]?.sourceId)
+
+        downloader.startResult = DownloadStart.Started(DOWNLOAD_ID)
+        val restoredQueue = queue()
+        restoredQueue.restoreAll()
+
+        awaitEntry(restoredQueue) { it.stage is DownloadStage.Running }
+        assertEquals(version, downloader.starts.last().sourceId)
+        assertEquals(2_000_000, downloader.starts.last().maxBitrate)
+        awaitPendingRemoved()
+    }
 
     @Test
     fun `a capped download of a version that fits is not shown as a conversion`() = runTest {

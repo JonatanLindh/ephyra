@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Λήψεις</string>
     <string name="downloads_channel_description">Λήψεις σε εξέλιξη</string>
+    <string name="ce_download_error_version_gone">Αυτή η έκδοση δεν υπάρχει πλέον στον διακομιστή</string>
 </resources>
