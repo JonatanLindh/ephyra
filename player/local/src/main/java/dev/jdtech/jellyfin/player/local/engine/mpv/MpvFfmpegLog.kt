@@ -2,6 +2,7 @@ package dev.jdtech.jellyfin.player.local.engine.mpv
 
 import android.content.Context
 import dev.jdtech.mpv.MPVLib
+import dev.jdtech.mpv.setLogcatLevel
 import java.util.concurrent.CopyOnWriteArrayList
 import timber.log.Timber
 
@@ -76,6 +77,9 @@ internal class MpvFfmpegLog {
                 mpv.setOptionString("idle", "yes")
                 // As in MPVPlayer: verbose lines carry the URLs with the Jellyfin token.
                 mpv.requestLogMessages("warn")
+                // #1280: and an error line carries one too, so none goes to logcat from the
+                // wrapper.
+                mpv.setLogcatLevel(MPVLib.MpvLogLevel.MPV_LOG_LEVEL_NONE)
                 mpv.init()
                 mpv.addLogObserver(
                     object : MPVLib.LogObserver {

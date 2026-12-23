@@ -185,6 +185,19 @@ class PlayerInvariantsTest {
     }
 
     @Test
+    fun `mpv's log lines do not go to logcat from the wrapper`() {
+        // #1280: libmpv prints every line it delivers to logcat itself, in a release build too,
+        // and "stream: Failed to open <URL>" is an error line with the access token in the URL.
+        // Both mpv instances of the app turn that echo off; the log observers still get the lines.
+        for (path in listOf("engine/mpv/MPVPlayer.kt", "engine/mpv/MpvFfmpegLog.kt")) {
+            assertTrue(
+                source(path).contains("setLogcatLevel(MPVLib.MpvLogLevel.MPV_LOG_LEVEL_NONE)"),
+                message = "$path must turn off the wrapper's logcat echo (#1280)",
+            )
+        }
+    }
+
+    @Test
     fun `mpv sets a network timeout`() {
         // #460: with mpv's default of 60 s a stalled read blocked recovery for over a minute
         // after the network came back. 10 s used up ffmpeg's reconnects during a longer stall.

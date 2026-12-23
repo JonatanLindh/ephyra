@@ -44,6 +44,7 @@ import dev.jdtech.jellyfin.settings.domain.Constants
 import dev.jdtech.mpv.MPVLib
 import dev.jdtech.mpv.MPVLib.MpvEvent
 import dev.jdtech.mpv.MPVLib.MpvFormat
+import dev.jdtech.mpv.setLogcatLevel
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
@@ -324,6 +325,11 @@ class MPVPlayer(
         // verbose ones include the URLs mpv opens, with the Jellyfin token. The log observer only
         // acts on errors, so warnings are enough.
         mpvLib.requestLogMessages("warn")
+        // #1280: an error line has the URL too ("stream: Failed to open <URL>"), and the wrapper
+        // prints what it gets to logcat itself, in a release build as well. Nothing of mpv's goes
+        // to logcat from there: the log observer has every line, and what the app prints of them
+        // goes through Timber, which is redacted or silent in a release build.
+        mpvLib.setLogcatLevel(MPVLib.MpvLogLevel.MPV_LOG_LEVEL_NONE)
 
         // General
         mpvLib.setOptionString("config", "yes")
