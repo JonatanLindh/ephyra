@@ -115,7 +115,7 @@ EPHYRA_WRITE_GENERATED=1 ./gradlew :architecture:test --rerun --tests '*Generate
 
 ### Rough numbers
 
-Counted as `@Test` annotations in tracked files: about 3,250 tests. A contract suite runs once
+Counted as `@Test` annotations in tracked files: about 3,600 tests. A contract suite runs once
 per subclass, so more tests run than are written. `check-docs.py` counts them again on every
 pull request. It fails when the total is more than a tenth off, or a row of the table by more than
 a fifth and more than 15 tests.
