@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.core.reachability
 
 import dev.jdtech.jellyfin.domain.server.port.RequestWatcher
+import dev.jdtech.jellyfin.domain.server.port.WatchedRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -58,7 +59,7 @@ class ServerReachabilityMonitor(
 
     private var probing = false
 
-    /** Counts the servers asked about: a probe's answer only counts for the one it asked. */
+    /** Counts the servers asked about: an answer only counts for the one that was asked. */
     private var server = 0
     private var retryJob: Job? = null
     private var slowRequestJob: Job? = null
@@ -81,40 +82,54 @@ class ServerReachabilityMonitor(
      */
     private var noNetworkHidden = false
 
-    override fun onStarted() {
+    override fun onStarted(): WatchedRequest =
         synchronized(lock) {
             tracker.onRequestStarted()
             if (slowRequestJob?.isActive != true) {
                 slowRequestJob = scope.launch { watchSlowRequest() }
             }
+            RequestTo(server)
         }
-    }
 
-    override fun onAnswered() {
-        val returned =
+    /**
+     * A request to the server that was number [askedServer] in [server]. After a switch its end is
+     * still counted, but says nothing about the server in use now (#1289).
+     */
+    private inner class RequestTo(private val askedServer: Int) : WatchedRequest {
+        override fun onAnswered() {
             synchronized(lock) {
-                val wasUnreachable = tracker.state.unreachable || noNetworkHidden
+                if (endedForOldServer()) return
+                val returned = tracker.state.unreachable || noNetworkHidden
                 noNetworkHidden = false
                 tracker.onRequestAnswered()
                 publish()
-                wasUnreachable
+                // CE (#912): a request of the app that finds the server back says so too, not only
+                // a probe. Under the lock, so a switch cannot come between (#1291).
+                if (returned) _serverConfirmed.tryEmit(Unit)
             }
-        // CE (#912): a request of the app that finds the server back says so too, not only a probe.
-        if (returned) _serverConfirmed.tryEmit(Unit)
-    }
+        }
 
-    override fun onUnanswered() {
-        val wantsProbe =
-            synchronized(lock) {
-                val wanted = tracker.onRequestFailed()
-                publish()
-                wanted
-            }
-        if (wantsProbe) requestProbe()
-    }
+        override fun onUnanswered() {
+            val wantsProbe =
+                synchronized(lock) {
+                    if (endedForOldServer()) return
+                    val wanted = tracker.onRequestFailed()
+                    publish()
+                    wanted
+                }
+            if (wantsProbe) requestProbe()
+        }
 
-    override fun onCancelled() {
-        synchronized(lock) { tracker.onRequestCancelled() }
+        override fun onCancelled() {
+            synchronized(lock) { tracker.onRequestCancelled() }
+        }
+
+        /** Call with [lock] held. True, with the request ended, when the server has changed. */
+        private fun endedForOldServer(): Boolean {
+            if (askedServer == server) return false
+            tracker.onRequestCancelled()
+            return true
+        }
     }
 
     /**
@@ -137,13 +152,26 @@ class ServerReachabilityMonitor(
     }
 
     fun onForeground() {
+        val askedServer: Int
         val wantsProbe =
             synchronized(lock) {
                 foreground = true
-                tracker.wantsProbe()
+                askedServer = server
+                // A recent answer says nothing while the grace period hides a moment without a
+                // network.
+                tracker.wantsProbe() || noNetworkHidden
             }
-        // Without a probe (the server answered a moment ago) the sign itself is passed on.
-        if (wantsProbe) requestProbe() else _serverConfirmed.tryEmit(Unit)
+        // Without a probe (the server answered a moment ago) the sign itself is passed on. With the
+        // network just gone neither happens: a probe now could call the server unreachable at once,
+        // and onNetworkChanged starts one with a grace period.
+        if (wantsProbe) {
+            requestProbe()
+        } else if (hasNetwork()) {
+            synchronized(lock) {
+                // The recent answer was the old server's when a switch came meanwhile (#1291).
+                if (askedServer == server) _serverConfirmed.tryEmit(Unit)
+            }
+        }
     }
 
     fun onBackground() {
@@ -180,6 +208,8 @@ class ServerReachabilityMonitor(
         synchronized(lock) {
             server++
             tracker.reset()
+            // A gap hidden for the old server is not passed on for the new one.
+            noNetworkHidden = false
             publish()
         }
         // A probe under way asked the old server: ask again after it.

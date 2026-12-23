@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_suggestions_title">Cadangan</string>
+    <string name="home_rows_move_up">Alih ke atas</string>
+    <string name="home_rows_move_down">Alih ke bawah</string>
+    <string name="ce_continue_watching">Sambung tontonan</string>
+</resources>

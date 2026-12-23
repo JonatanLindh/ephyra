@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Pievienot serveri</string>
+    <string name="add_server_btn_connect">Savienoties</string>
+    <string name="add_server_error_empty_address">Nav norādīta servera adrese</string>
+    <string name="add_server_error_no_id">Serverim nav ID. Iespējams, serverī radusies problēma.</string>
+    <string name="add_server_error_not_found">Serveris nav atrasts</string>
+    <string name="add_server_error_not_jellyfin">Tas nav Jellyfin serveris: %1$s</string>
+    <string name="add_server_error_outdated">Novecojusi servera versija: %1$s. Atjauniniet serveri.</string>
+    <string name="add_server_error_slow">Serveris atbild pārāk lēni: %1$s</string>
+    <string name="add_server_error_version">Neatbalstīta servera versija: %1$s. Atjauniniet serveri.</string>
+    <string name="edit_text_password_hint">Parole</string>
+    <string name="edit_text_server_address_hint">Servera adrese</string>
+    <string name="edit_text_username_hint">Lietotājvārds</string>
+    <string name="login">Pieteikšanās</string>
+    <string name="login_btn_login">Pieteikties</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Nepareizs lietotājvārds vai parole</string>
+    <string name="servers">Serveri</string>
+    <string name="servers_no_servers">Nav atrasts neviens serveris</string>
+    <string name="servers_btn_add_server">Pievienot serveri</string>
+    <string name="remove_server_dialog">Noņemt serveri</string>
+    <string name="remove_server_dialog_text">Vai tiešām noņemt serveri %s?</string>
+    <string name="welcome">Laipni lūdzam Findroid</string>
+    <string name="welcome_btn_continue">Turpināt</string>
+    <string name="welcome_btn_learn_more">Uzzināt vairāk par Jellyfin</string>
+    <string name="welcome_text">Findroid ir trešās puses Jellyfin klients. Findroid pašā nav multivides satura.\n\nLai izmantotu šo klientu, jums jāuztur savs Jellyfin serveris.</string>
+    <string name="permission_btn_grant">Atļaut</string>
+    <string name="permission_btn_not_now">Ne tagad</string>
+    <string name="permission_btn_open_settings">Atvērt iestatījumus</string>
+    <string name="permission_permanently_denied">Atļauja %1$s ir liegta. Lai to izmantotu, piešķiriet atļauju sistēmas iestatījumos.</string>
+    <string name="confirm">Apstiprināt</string>
+    <string name="cancel">Atcelt</string>
+    <string name="or">VAI</string>
+    <string name="server_subtitle">Serveris: %s</string>
+    <string name="users">Lietotāji</string>
+    <string name="users_no_users">Nav atrasts neviens lietotājs</string>
+    <string name="users_btn_add_user">Pievienot lietotāju</string>
+    <string name="remove_user_dialog">Noņemt lietotāju</string>
+    <string name="remove_user_dialog_text">Vai tiešām noņemt lietotāju %s?</string>
+    <string name="addresses">Adreses</string>
+    <string name="add_address">Pievienot adresi</string>
+    <string name="add_server_address">Pievienot servera adresi</string>
+    <string name="remove_server_address">Noņemt servera adresi</string>
+    <string name="remove_server_address_dialog_text">Vai tiešām noņemt servera adresi %1$s?</string>
+</resources>

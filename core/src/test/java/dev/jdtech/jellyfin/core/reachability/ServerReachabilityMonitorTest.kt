@@ -1,5 +1,6 @@
 package dev.jdtech.jellyfin.core.reachability
 
+import dev.jdtech.jellyfin.domain.server.port.WatchedRequest
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -22,6 +23,7 @@ class ServerReachabilityMonitorTest {
     private var probes = 0
     private var probe: suspend () -> Boolean? = { true }
     private var network = true
+    private var onNetworkAsked: () -> Unit = {}
 
     private fun TestScope.monitor() =
         ServerReachabilityMonitor(
@@ -30,7 +32,10 @@ class ServerReachabilityMonitorTest {
                 probes++
                 probe()
             },
-            hasNetwork = { network },
+            hasNetwork = {
+                onNetworkAsked()
+                network
+            },
             now = { testScheduler.currentTime },
             probeTimeoutMs = 3_000,
             settleMs = 250,
@@ -139,8 +144,7 @@ class ServerReachabilityMonitorTest {
         probe = { false }
         val monitor = monitor()
 
-        monitor.onStarted()
-        monitor.onUnanswered()
+        monitor.onStarted().onUnanswered()
         runCurrent()
 
         assertEquals(1, probes)
@@ -148,8 +152,7 @@ class ServerReachabilityMonitorTest {
 
         // Screens that keep failing do not keep asking.
         repeat(5) {
-            monitor.onStarted()
-            monitor.onUnanswered()
+            monitor.onStarted().onUnanswered()
         }
         runCurrent()
         assertEquals(1, probes)
@@ -164,8 +167,7 @@ class ServerReachabilityMonitorTest {
         assertTrue(monitor.state.value.unreachable)
         val probesSoFar = probes
 
-        monitor.onStarted()
-        monitor.onAnswered()
+        monitor.onStarted().onAnswered()
 
         assertEquals(Reachability.Reachable, monitor.reachability)
         assertEquals(probesSoFar, probes)
@@ -176,7 +178,7 @@ class ServerReachabilityMonitorTest {
         probe = { false }
         val monitor = monitor()
 
-        monitor.onStarted()
+        val request = monitor.onStarted()
         advanceTimeBy(1_499)
         runCurrent()
         assertEquals(0, probes)
@@ -191,7 +193,7 @@ class ServerReachabilityMonitorTest {
         )
 
         // The request gives up after its own timeout: that confirms.
-        monitor.onUnanswered()
+        request.onUnanswered()
         assertTrue(monitor.state.value.confirmedUnreachable)
     }
 
@@ -200,9 +202,9 @@ class ServerReachabilityMonitorTest {
         val monitor = monitor()
 
         repeat(10) {
-            monitor.onStarted()
+            val request = monitor.onStarted()
             advanceTimeBy(400)
-            monitor.onAnswered()
+            request.onAnswered()
         }
         advanceTimeBy(10_000)
         runCurrent()
@@ -299,14 +301,12 @@ class ServerReachabilityMonitorTest {
             runCurrent()
             assertTrue(monitor.state.value.unreachable)
 
-            monitor.onStarted()
-            monitor.onAnswered()
+            monitor.onStarted().onAnswered()
             runCurrent()
             assertEquals(1, confirmed)
 
             // Answers from a server that is there already say nothing new.
-            monitor.onStarted()
-            monitor.onAnswered()
+            monitor.onStarted().onAnswered()
             runCurrent()
             assertEquals(1, confirmed)
         }
@@ -559,15 +559,13 @@ class ServerReachabilityMonitorTest {
         monitor.onNetworkChanged()
         advanceTimeBy(251)
         runCurrent()
-        monitor.onStarted()
-        monitor.onAnswered()
+        monitor.onStarted().onAnswered()
         runCurrent()
         assertEquals(2, confirmed, message = "the sync starts over as it did when the gap showed")
 
         // The probe times out and is dropped; later answers say nothing new.
         advanceTimeBy(3_000)
-        monitor.onStarted()
-        monitor.onAnswered()
+        monitor.onStarted().onAnswered()
         runCurrent()
         assertEquals(Reachability.Reachable, monitor.reachability)
         assertEquals(2, confirmed)
@@ -589,4 +587,282 @@ class ServerReachabilityMonitorTest {
         runCurrent()
         assertEquals(2, probes)
     }
+
+    @Test
+    fun `a gap hidden for the old server is not passed on after a switch (#1168)`() = runTest {
+        val monitor = monitor()
+        var confirmed = 0
+        backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, confirmed)
+
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(1_000)
+        runCurrent()
+
+        // The network is back, and the first probe on it hangs.
+        probe = { awaitCancellation() }
+        network = true
+        monitor.onNetworkChanged()
+        advanceTimeBy(251)
+        runCurrent()
+
+        // The user switches server, and the new one answers a request.
+        monitor.reset()
+        monitor.onStarted().onAnswered()
+        runCurrent()
+        assertEquals(1, confirmed)
+    }
+
+    @Test
+    fun `back in the app inside a hidden gap it probes instead of confirming (#1168)`() = runTest {
+        val monitor = monitor()
+        var confirmed = 0
+        backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, confirmed)
+        monitor.onBackground()
+
+        network = false
+        monitor.onNetworkChanged()
+        advanceTimeBy(1_000)
+        runCurrent()
+
+        // The server answered a second ago, but the network has gone since.
+        monitor.onForeground()
+        runCurrent()
+        assertEquals(1, confirmed)
+        assertEquals(1, probes, message = "nothing is probed without a network")
+
+        advanceTimeBy(2_001)
+        runCurrent()
+        assertTrue(monitor.state.value.confirmedUnreachable)
+        assertEquals(1, confirmed)
+    }
+
+    @Test
+    fun `back in the app before a lost network has settled it confirms nothing (#1168)`() =
+        runTest {
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+            monitor.onBackground()
+
+            // The network goes, and the app is back before the settle delay of 250 ms ends.
+            network = false
+            monitor.onNetworkChanged()
+            advanceTimeBy(100)
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+
+            // The probe after the change finds no network and leaves it to the grace period.
+            advanceTimeBy(2_899)
+            runCurrent()
+            assertEquals(Reachability.Reachable, monitor.reachability)
+            advanceTimeBy(2)
+            runCurrent()
+            assertTrue(monitor.state.value.confirmedUnreachable)
+            assertEquals(1, probes, message = "nothing is probed without a network")
+            assertEquals(1, confirmed)
+        }
+
+    @Test
+    fun `back in the app before a lost network is reported it waits out the grace period (#1168)`() =
+        runTest {
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            monitor.onForeground()
+            runCurrent()
+            monitor.onBackground()
+
+            // The network is gone, but the app is back before the change is reported.
+            network = false
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+            assertEquals(Reachability.Reachable, monitor.reachability)
+
+            monitor.onNetworkChanged()
+            advanceTimeBy(2_999)
+            runCurrent()
+            assertEquals(Reachability.Reachable, monitor.reachability)
+            advanceTimeBy(2)
+            runCurrent()
+            assertTrue(monitor.state.value.confirmedUnreachable)
+            assertEquals(1, confirmed)
+        }
+
+    @Test
+    fun `an answer to a request from before a server switch says nothing about the new one (#1289)`() =
+        runTest {
+            probe = { awaitCancellation() }
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            val request = monitor.onStarted()
+            monitor.reset()
+            advanceTimeBy(1_000)
+            runCurrent()
+
+            request.onAnswered()
+            assertEquals(Reachability.Unknown, monitor.reachability)
+
+            // The probe of the new server started before that answer, and its failure still counts.
+            advanceTimeBy(2_001)
+            runCurrent()
+            assertEquals(Reachability.Unreachable, monitor.reachability)
+            assertEquals(0, confirmed)
+        }
+
+    @Test
+    fun `an answer from the old server does not clear that the new one is unreachable (#1289)`() =
+        runTest {
+            probe = { false }
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            val request = monitor.onStarted()
+            monitor.reset()
+            runCurrent()
+            assertTrue(monitor.state.value.unreachable)
+
+            request.onAnswered()
+            runCurrent()
+
+            assertTrue(monitor.state.value.unreachable)
+            assertEquals(0, confirmed)
+        }
+
+    @Test
+    fun `back in the app after an answer from the old server the new one is probed (#1289)`() =
+        runTest {
+            probe = { null }
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            val request = monitor.onStarted()
+            monitor.reset()
+            runCurrent()
+            assertEquals(1, probes)
+            request.onAnswered()
+
+            monitor.onForeground()
+            runCurrent()
+
+            assertEquals(2, probes)
+            assertEquals(0, confirmed)
+        }
+
+    @Test
+    fun `a request to the old server that fails does not count against the new one (#1289)`() =
+        runTest {
+            probe = {
+                delay(1_000)
+                false
+            }
+            val monitor = monitor()
+            val request = monitor.onStarted()
+            val later = monitor.onStarted()
+            monitor.reset()
+            runCurrent()
+
+            request.onUnanswered()
+            advanceTimeBy(1_001)
+            runCurrent()
+            assertTrue(monitor.state.value.unreachable)
+            assertFalse(monitor.state.value.confirmed, message = "one failed probe is all there is")
+
+            // While the new server is reachable, such a failure asks for no probe either.
+            monitor.onStarted().onAnswered()
+            later.onUnanswered()
+            advanceTimeBy(1_001)
+            runCurrent()
+            assertEquals(1, probes)
+            assertEquals(Reachability.Reachable, monitor.reachability)
+        }
+
+    @Test
+    fun `requests from before a server switch still end in the count (#1289)`() {
+        val ends =
+            listOf<WatchedRequest.() -> Unit>(
+                WatchedRequest::onAnswered,
+                WatchedRequest::onUnanswered,
+                WatchedRequest::onCancelled,
+            )
+        for (end in ends) runTest {
+            probes = 0
+            val monitor = monitor()
+            val old = monitor.onStarted()
+            monitor.reset()
+            runCurrent()
+            assertEquals(1, probes)
+
+            // One to the new server goes out, and the old one ends while it waits.
+            val request = monitor.onStarted()
+            advanceTimeBy(1_000)
+            old.end()
+            advanceTimeBy(499)
+            runCurrent()
+            assertEquals(1, probes)
+            advanceTimeBy(2)
+            runCurrent()
+            assertEquals(2, probes, message = "the wait is counted from the new request's start")
+
+            // With both ended nothing is waited for any more.
+            request.onAnswered()
+            monitor.onStarted().onAnswered()
+            advanceTimeBy(10_000)
+            runCurrent()
+            assertEquals(2, probes)
+        }
+    }
+
+    @Test
+    fun `a request started after a server switch counts for the new one (#1289)`() = runTest {
+        probe = { false }
+        val monitor = monitor()
+        monitor.onStarted()
+        monitor.reset()
+        runCurrent()
+        assertFalse(monitor.state.value.confirmed)
+
+        monitor.onStarted().onUnanswered()
+        assertTrue(monitor.state.value.confirmedUnreachable)
+
+        monitor.onStarted().onAnswered()
+        assertEquals(Reachability.Reachable, monitor.reachability)
+    }
+
+    @Test
+    fun `a server switch while the app comes back confirms nothing for the new server (#1291)`() =
+        runTest {
+            val monitor = monitor()
+            var confirmed = 0
+            backgroundScope.launch { monitor.serverConfirmed.collect { confirmed++ } }
+            monitor.onForeground()
+            runCurrent()
+            assertEquals(1, confirmed)
+            monitor.onBackground()
+
+            // The old server answered a moment ago, and the switch comes while the network is
+            // looked at.
+            probe = { false }
+            onNetworkAsked = {
+                onNetworkAsked = {}
+                monitor.reset()
+            }
+            monitor.onForeground()
+            runCurrent()
+
+            assertTrue(monitor.state.value.unreachable, message = "the new server was probed")
+            assertEquals(1, confirmed)
+        }
 }

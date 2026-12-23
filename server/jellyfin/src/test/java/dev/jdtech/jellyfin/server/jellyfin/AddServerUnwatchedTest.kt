@@ -8,6 +8,7 @@ import dev.jdtech.jellyfin.api.JellyfinApi
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.domain.server.port.RequestWatcher
 import dev.jdtech.jellyfin.domain.server.port.ServerConnectException
+import dev.jdtech.jellyfin.domain.server.port.WatchedRequest
 import java.net.InetSocketAddress
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
@@ -31,11 +32,12 @@ import org.robolectric.junit.jupiter.RobolectricExtension
 class AddServerUnwatchedTest {
     private val inUse = "http://10.0.2.2:8096"
 
-    private class CountingWatcher : RequestWatcher {
+    private class CountingWatcher : RequestWatcher, WatchedRequest {
         val calls = AtomicInteger()
 
-        override fun onStarted() {
+        override fun onStarted(): WatchedRequest {
             calls.incrementAndGet()
+            return this
         }
 
         override fun onAnswered() {

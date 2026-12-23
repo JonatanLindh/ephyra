@@ -91,9 +91,9 @@ class PlaybackSourceMappingTest {
         assertEquals(
             "${server.baseUrl}/Videos/8f086228-6a92-020d-0cb7-35d734765afe/stream?" +
                 "static=true&mediaSourceId=$SOURCE_ID&streamOptions=%7B%7D" +
-                "&enableAudioVbrEncoding=true",
+                "&enableAudioVbrEncoding=true&ApiKey=token",
             source.path,
-            // The SDK's URL, as it builds it: without credentials in the query.
+            // The SDK's URL, with the token the app adds: the players send no header (#1277).
             message = "the static stream URL",
         )
         assertNull(source.playSessionId, message = "a direct stream has no transcode to end")

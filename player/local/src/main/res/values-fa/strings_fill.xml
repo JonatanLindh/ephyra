@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">انتخاب ترک صدا</string>
+    <string name="select_subtitle_track">انتخاب ترک زیرنویس</string>
+    <string name="select_playback_speed">انتخاب سرعت پخش</string>
+    <string name="select_a_version">انتخاب یک نسخه</string>
+    <string name="external">خارجی</string>
+    <string name="none">هیچ‌کدام</string>
+    <string name="player_controls_picture_in_picture">ورود به حالت تصویر در تصویر</string>
+    <string name="player_controls_lock">قفل پخش‌کننده</string>
+    <string name="player_controls_skip_back">پرش به عقب</string>
+    <string name="player_controls_play_pause">پخش یا مکث</string>
+    <string name="player_controls_rewind">عقب بردن</string>
+    <string name="player_controls_exit">خروج از پخش‌کننده</string>
+    <string name="player_controls_fast_forward">جلو بردن</string>
+    <string name="player_controls_skip_forward">پرش به جلو</string>
+    <string name="player_trickplay">پیش‌نمایش نوار پخش</string>
+    <string name="player_controls_progress">نوار پیشرفت</string>
+    <string name="player_controls_skip_intro">رد کردن تیتراژ آغازین</string>
+    <string name="player_controls_skip_outro">رد کردن تیتراژ پایانی</string>
+    <string name="player_controls_next_episode">قسمت بعدی</string>
+    <string name="player_controls_skip_recap">رد کردن مرور قسمت‌های قبل</string>
+    <string name="player_controls_skip_preview">رد کردن پیش‌نمایش</string>
+    <string name="player_controls_skip_commercial">رد کردن تبلیغ</string>
+    <string name="player_controls_skip_unknown">رد کردن</string>
+</resources>

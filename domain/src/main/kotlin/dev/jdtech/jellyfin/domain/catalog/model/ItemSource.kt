@@ -33,6 +33,11 @@ data class ItemSource(
      * (video and audio together). Null when the server does not say, and for the original file.
      */
     val transcodeBitrate: Int? = null,
+    /**
+     * CE (#1294): how long this version runs, as the server says it. Two versions of an item with
+     * different runtimes are different cuts. Null when the server does not say, and for a download.
+     */
+    val runtimeTicks: Long? = null,
 )
 
 enum class ItemSourceType {

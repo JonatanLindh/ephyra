@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">Нема извора за репродукцију ове ставке</string>
+    <string name="ce_download_error_server">Сервер је одбио преузимање (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">Неуспела преузимања</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="one">Преузима се %d ставка</item>
+        <item quantity="few">Преузимају се %d ставке</item>
+        <item quantity="other">Преузима се %d ставки</item>
+    </plurals>
+    <string name="downloads_channel_name">Преузимања</string>
+    <string name="downloads_channel_description">Преузимања у току</string>
+</resources>

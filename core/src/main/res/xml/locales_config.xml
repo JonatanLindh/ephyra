@@ -22,6 +22,9 @@
     <locale android:name="iw"/> <!-- Hebrew -->
     <locale android:name="ja"/> <!-- Japanese -->
     <locale android:name="ko"/> <!-- Korean -->
+    <locale android:name="lt"/> <!-- Lithuanian -->
+    <locale android:name="lv"/> <!-- Latvian -->
+    <locale android:name="ms"/> <!-- Malay -->
     <locale android:name="nb"/> <!-- Norwegian Bokmål -->
     <locale android:name="nl"/> <!-- Dutch -->
     <locale android:name="nn"/> <!-- Norwegian Nynorsk -->
@@ -32,6 +35,7 @@
     <locale android:name="ru"/> <!-- Russian -->
     <locale android:name="sk"/> <!-- Slovak -->
     <locale android:name="sl"/> <!-- Slovenian -->
+    <locale android:name="sr"/> <!-- Serbian -->
     <locale android:name="sv"/> <!-- Swedish -->
     <locale android:name="tr"/> <!-- Turkish -->
     <locale android:name="uk"/> <!-- Ukrainian -->
@@ -39,4 +43,10 @@
     <locale android:name="yue"/> <!-- Yue Chinese -->
     <locale android:name="zh-CN"/> <!-- Chinese (Simplified) -->
     <locale android:name="zh-TW"/> <!-- Chinese (Traditional) -->
+    <locale android:name="fa"/> <!-- Persian -->
+    <locale android:name="th"/> <!-- Thai -->
+    <locale android:name="el"/> <!-- Greek -->
+    <locale android:name="fil"/> <!-- Filipino -->
+    <locale android:name="bn"/> <!-- Bengali -->
+    <locale android:name="hr"/> <!-- Croatian -->
 </locale-config>

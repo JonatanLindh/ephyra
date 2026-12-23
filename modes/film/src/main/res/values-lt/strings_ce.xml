@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_suggestions_title">Pasiūlymai</string>
+    <string name="home_rows_move_up">Perkelti aukštyn</string>
+    <string name="home_rows_move_down">Perkelti žemyn</string>
+    <string name="ce_continue_watching">Tęsti žiūrėjimą</string>
+</resources>

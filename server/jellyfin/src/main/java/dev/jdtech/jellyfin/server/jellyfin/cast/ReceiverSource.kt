@@ -12,8 +12,8 @@ import org.jellyfin.sdk.model.api.MediaSourceInfo
  * so every URL it gets must carry what it needs: [ItemSource.path] is the server's transcoding URL
  * (which has the token in it), else the file with [accessToken] added; a subtitle's
  * [path][dev.jdtech.jellyfin.domain.catalog.model.MediaStream.path] is its delivery URL when that
- * is on the server ([receiverUrl]), null otherwise. The token is added here and nowhere else: these
- * URLs are not logged.
+ * is on the server ([receiverUrl]), null otherwise. The receiver's URLs get the token here; the
+ * player's own file URL gets it in `withAccessToken` (#1277).
  */
 internal suspend fun MediaSourceInfo.toReceiverSource(
     context: MapperContext,
