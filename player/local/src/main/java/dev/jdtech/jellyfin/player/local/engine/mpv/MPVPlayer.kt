@@ -600,8 +600,9 @@ class MPVPlayer(
     private val loadState = MpvLoadState()
 
     /**
-     * CE (#576): a failed load whose error line never came is reported without one. Removed by a
-     * new load, and by release() with every other callback.
+     * CE (#576): a failed load whose error line never came is reported without one, and (#1314) one
+     * whose reason never came with the line it has. Removed by a new load, and by release() with
+     * every other callback.
      */
     private val loadErrorHoldTimeout = Runnable {
         if (!released && loadState.holdTimedOut()) onLoadError(loadState.failure)
@@ -1016,7 +1017,8 @@ class MPVPlayer(
                         MpvLoadState.End.FAILED -> onLoadError(loadState.failure)
                         MpvLoadState.End.HOLD -> {
                             // #576: mpv's error lines come after END_FILE here. mpv is stopped
-                            // now, so it does not play on; the report waits for the first line.
+                            // now, so it does not play on; the report waits for the line that
+                            // says why (#1314).
                             Timber.d("mpv could not open the file, waiting for its error line")
                             mpv.command(arrayOf("stop", "keep-playlist"))
                             handler.removeCallbacks(loadErrorHoldTimeout)
