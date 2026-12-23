@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">Изаберите квалитет видеа</string>
+    <string name="video_quality_original">Изворни квалитет</string>
+    <string name="select_chapter">Поглавља</string>
+    <string name="player_controls_chapters">Поглавља</string>
+    <string name="chapter_number">Поглавље %1$d</string>
+    <string name="still_watching_title">Да ли још гледате?</string>
+    <string name="still_watching_message">Ако не одговорите, репродукција ће се паузирати за %1$d сек.</string>
+    <string name="still_watching_continue">Да, настави репродукцију</string>
+    <string name="still_watching_pause">Заустави</string>
+    <string name="player_ends_at">Завршава се у %1$s</string>
+    <string name="player_up_next">Следеће на реду</string>
+    <string name="player_controls_previous">Претходна епизода</string>
+    <string name="player_error_title">Овај видео не може да се репродукује</string>
+    <string name="sleep_timer">Тајмер за спавање</string>
+    <string name="sleep_timer_off">Искључено</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d минут</item>
+        <item quantity="few">%d минута</item>
+        <item quantity="other">%d минута</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Крај ове епизоде</string>
+    <string name="sleep_timer_pauses_in">Паузира се за %1$s</string>
+    <string name="player_up_next_play_now">Пусти одмах</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">Почиње за %d секунду</item>
+        <item quantity="few">Почиње за %d секунде</item>
+        <item quantity="other">Почиње за %d секунди</item>
+    </plurals>
+    <string name="ce_track_forced">Принудни</string>
+    <string name="ce_player_connection_lost">Веза је прекинута. Репродукција се наставља кад се веза поново успостави.</string>
+    <string name="ce_player_try_again">Покушај поново</string>
+    <string name="ce_subtitle_delay">Кашњење титла</string>
+    <string name="ce_subtitle_sync">Усклађивање титла</string>
+    <string name="ce_capture_spoken_line">Забележи тренутак реплике</string>
+    <string name="ce_capture_line_hint">Додирните кад чујете реплику да бисте је ускладили с титлом</string>
+    <string name="ce_no_cues_found">Нема реплика у титлу близу овог места</string>
+    <string name="ce_reset">Врати на почетно</string>
+    <string name="ce_recapture_spoken_line">Забележи поново</string>
+    <string name="ce_dialogue_near_position">Дијалог око %1$s:</string>
+    <string name="ce_loading_dialogue">Учитавање дијалога…</string>
+    <string name="ce_decrease_delay">Смањи кашњење</string>
+    <string name="ce_increase_delay">Повећај кашњење</string>
+    <string name="ce_now_playing_original">Репродукује се изворна верзија</string>
+    <string name="ce_now_playing_converted">Сервер је конвертовао видео</string>
+    <string name="ce_now_playing_download">Репродукује се преузета верзија</string>
+    <string name="ce_now_playing_up_to">до %1$s</string>
+    <string name="ce_tv_track_audio">Звук: %1$s</string>
+    <string name="ce_tv_track_subtitles">Титлови: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Учитај са уређаја</string>
+    <string name="ce_subtitle_file_unreadable">Датотека није могла да се прочита</string>
+    <string name="ce_subtitle_file_not_subtitle">Ово није датотека с титлом (SRT, ASS, SSA или VTT)</string>
+</resources>

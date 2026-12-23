@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">Šim vienumam nav atskaņojamu avotu</string>
+    <string name="ce_download_error_server">Serveris noraidīja lejupielādi (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">Neizdevušās lejupielādes</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="zero">Lejupielādē %d vienumu</item>
+        <item quantity="one">Lejupielādē %d vienumu</item>
+        <item quantity="other">Lejupielādē %d vienumus</item>
+    </plurals>
+    <string name="downloads_channel_name">Lejupielādes</string>
+    <string name="downloads_channel_description">Notiekošās lejupielādes</string>
+    <string name="ce_download_error_version_gone">Šīs versijas serverī vairs nav</string>
+</resources>

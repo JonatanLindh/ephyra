@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_suggestions_title">Ieteikumi</string>
+    <string name="home_rows_move_up">Pārvietot augšup</string>
+    <string name="home_rows_move_down">Pārvietot lejup</string>
+    <string name="ce_continue_watching">Turpināt skatīties</string>
+</resources>

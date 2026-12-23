@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">Walang mapagkukunan ng media na mape-play para sa item na ito</string>
+    <string name="ce_download_error_server">Tinanggihan ng server ang pag-download (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">Mga nabigong pag-download</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="one">Dina-download ang %d item</item>
+        <item quantity="other">Dina-download ang %d item</item>
+    </plurals>
+    <string name="downloads_channel_name">Mga download</string>
+    <string name="downloads_channel_description">Mga kasalukuyang pag-download</string>
+    <string name="ce_download_error_version_gone">Wala na sa server ang bersyong ito</string>
+</resources>

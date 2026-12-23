@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_audio_track">Επιλογή κομματιού ήχου</string>
+    <string name="select_subtitle_track">Επιλογή κομματιού υποτίτλων</string>
+    <string name="select_playback_speed">Επιλογή ταχύτητας αναπαραγωγής</string>
+    <string name="select_a_version">Επιλογή έκδοσης</string>
+    <string name="external">Εξωτερικό</string>
+    <string name="none">Κανένα</string>
+    <string name="player_controls_picture_in_picture">Είσοδος σε λειτουργία εικόνας εντός εικόνας</string>
+    <string name="player_controls_lock">Κλείδωμα αναπαραγωγής</string>
+    <string name="player_controls_skip_back">Μετάβαση προς τα πίσω</string>
+    <string name="player_controls_play_pause">Αναπαραγωγή ή παύση</string>
+    <string name="player_controls_rewind">Γρήγορη μετακίνηση προς τα πίσω</string>
+    <string name="player_controls_exit">Έξοδος από την αναπαραγωγή</string>
+    <string name="player_controls_fast_forward">Γρήγορη μετακίνηση προς τα εμπρός</string>
+    <string name="player_controls_skip_forward">Μετάβαση προς τα εμπρός</string>
+    <string name="player_trickplay">Προεπισκόπηση θέσης</string>
+    <string name="player_controls_progress">Γραμμή προόδου</string>
+    <string name="player_controls_skip_intro">Παράλειψη εισαγωγής</string>
+    <string name="player_controls_skip_outro">Παράλειψη τίτλων τέλους</string>
+    <string name="player_controls_next_episode">Επόμενο επεισόδιο</string>
+    <string name="player_controls_skip_recap">Παράλειψη ανακεφαλαίωσης</string>
+    <string name="player_controls_skip_preview">Παράλειψη προεπισκόπησης</string>
+    <string name="player_controls_skip_commercial">Παράλειψη διαφήμισης</string>
+    <string name="player_controls_skip_unknown">Παράλειψη</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">Pasirinkti vaizdo kokybę</string>
+    <string name="video_quality_original">Originalo kokybė</string>
+    <string name="select_chapter">Skyriai</string>
+    <string name="player_controls_chapters">Skyriai</string>
+    <string name="chapter_number">%1$d skyrius</string>
+    <string name="still_watching_title">Ar vis dar žiūrite?</string>
+    <string name="still_watching_message">Jei neatsakysite, atkūrimas bus pristabdytas po %1$d sek.</string>
+    <string name="still_watching_continue">Taip, leisti toliau</string>
+    <string name="still_watching_pause">Stabdyti</string>
+    <string name="player_ends_at">Baigsis %1$s</string>
+    <string name="player_up_next">Toliau</string>
+    <string name="player_controls_previous">Ankstesnė serija</string>
+    <string name="player_error_title">Nepavyksta atkurti šio vaizdo įrašo</string>
+    <string name="sleep_timer">Miego laikmatis</string>
+    <string name="sleep_timer_off">Išjungta</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d minutė</item>
+        <item quantity="few">%d minutės</item>
+        <item quantity="many">%d minutės</item>
+        <item quantity="other">%d minučių</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Šios serijos pabaigoje</string>
+    <string name="sleep_timer_pauses_in">Pristabdys po %1$s</string>
+    <string name="player_up_next_play_now">Leisti dabar</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">Prasidės po %d sekundės</item>
+        <item quantity="few">Prasidės po %d sekundžių</item>
+        <item quantity="many">Prasidės po %d sekundės</item>
+        <item quantity="other">Prasidės po %d sekundžių</item>
+    </plurals>
+    <string name="ce_track_forced">Priverstiniai</string>
+    <string name="ce_player_connection_lost">Ryšys nutrūko. Atkūrimas bus tęsiamas, kai ryšys atsistatys.</string>
+    <string name="ce_player_try_again">Bandyti dar kartą</string>
+    <string name="ce_subtitle_delay">Subtitrų delsa</string>
+    <string name="ce_subtitle_sync">Subtitrų sinchronizavimas</string>
+    <string name="ce_capture_spoken_line">Užfiksuoti ištartą frazę</string>
+    <string name="ce_capture_line_hint">Bakstelėkite išgirdę frazę, kad susietumėte ją su subtitrais</string>
+    <string name="ce_no_cues_found">Netoli šios vietos subtitrų eilučių nerasta</string>
+    <string name="ce_reset">Atkurti pradinę reikšmę</string>
+    <string name="ce_recapture_spoken_line">Užfiksuoti iš naujo</string>
+    <string name="ce_dialogue_near_position">Dialogas ties %1$s:</string>
+    <string name="ce_loading_dialogue">Įkeliamas dialogas…</string>
+    <string name="ce_decrease_delay">Sumažinti delsą</string>
+    <string name="ce_increase_delay">Padidinti delsą</string>
+    <string name="ce_now_playing_original">Leidžiamas originalas</string>
+    <string name="ce_now_playing_converted">Serveris perkodavo</string>
+    <string name="ce_now_playing_download">Leidžiamas atsisiųstas failas</string>
+    <string name="ce_now_playing_up_to">iki %1$s</string>
+    <string name="ce_tv_track_audio">Garsas: %1$s</string>
+    <string name="ce_tv_track_subtitles">Subtitrai: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Įkelti iš įrenginio</string>
+    <string name="ce_subtitle_file_unreadable">Nepavyko perskaityti šio failo</string>
+    <string name="ce_subtitle_file_not_subtitle">Tai ne subtitrų failas (SRT, ASS, SSA arba VTT)</string>
+</resources>

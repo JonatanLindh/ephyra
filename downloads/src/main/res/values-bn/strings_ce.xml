@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">এটি চালানোর জন্য কোনো উৎস পাওয়া যায়নি</string>
+    <string name="ce_download_error_server">সার্ভার ডাউনলোডটি প্রত্যাখ্যান করেছে (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">ব্যর্থ ডাউনলোড</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="one">%dটি ডাউনলোড হচ্ছে</item>
+        <item quantity="other">%dটি ডাউনলোড হচ্ছে</item>
+    </plurals>
+    <string name="downloads_channel_name">ডাউনলোড</string>
+    <string name="downloads_channel_description">চলমান ডাউনলোড</string>
+    <string name="ce_download_error_version_gone">এই সংস্করণটি আর সার্ভারে নেই</string>
+</resources>

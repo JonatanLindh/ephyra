@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">Δεν υπάρχουν διαθέσιμες πηγές αναπαραγωγής για αυτό το στοιχείο</string>
+    <string name="ce_download_error_server">Ο διακομιστής απέρριψε τη λήψη (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">Αποτυχίες λήψεων</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="one">Λήψη %d στοιχείου</item>
+        <item quantity="other">Λήψη %d στοιχείων</item>
+    </plurals>
+    <string name="downloads_channel_name">Λήψεις</string>
+    <string name="downloads_channel_description">Λήψεις σε εξέλιξη</string>
+    <string name="ce_download_error_version_gone">Αυτή η έκδοση δεν υπάρχει πλέον στον διακομιστή</string>
+</resources>

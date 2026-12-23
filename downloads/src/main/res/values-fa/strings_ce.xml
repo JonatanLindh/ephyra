@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">هیچ منبع قابل پخشی برای این مورد در دسترس نیست</string>
+    <string name="ce_download_error_server">سرور دانلود را نپذیرفت (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">خطاهای دانلود</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="one">در حال دانلود %d مورد</item>
+        <item quantity="other">در حال دانلود %d مورد</item>
+    </plurals>
+    <string name="downloads_channel_name">دانلودها</string>
+    <string name="downloads_channel_description">فعالیت دانلود در حال انجام</string>
+    <string name="ce_download_error_version_gone">این نسخه دیگر روی سرور نیست</string>
+</resources>

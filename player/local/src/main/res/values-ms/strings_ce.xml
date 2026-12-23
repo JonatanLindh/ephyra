@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">Pilih kualiti video</string>
+    <string name="video_quality_original">Kualiti asal</string>
+    <string name="select_chapter">Bab</string>
+    <string name="player_controls_chapters">Bab</string>
+    <string name="chapter_number">Bab %1$d</string>
+    <string name="still_watching_title">Masih menonton?</string>
+    <string name="still_watching_message">Main balik akan dijeda dalam %1$d saat jika tiada respons.</string>
+    <string name="still_watching_continue">Ya, teruskan main balik</string>
+    <string name="still_watching_pause">Berhenti</string>
+    <string name="player_ends_at">Tamat pada %1$s</string>
+    <string name="player_up_next">Seterusnya</string>
+    <string name="player_controls_previous">Episod sebelumnya</string>
+    <string name="player_error_title">Video ini tidak dapat dimainkan</string>
+    <string name="sleep_timer">Pemasa tidur</string>
+    <string name="sleep_timer_off">Mati</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="other">%d minit</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Akhir episod ini</string>
+    <string name="sleep_timer_pauses_in">Dijeda dalam %1$s</string>
+    <string name="player_up_next_play_now">Main sekarang</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="other">Bermula dalam %d saat</item>
+    </plurals>
+    <string name="ce_track_forced">Paparan paksa</string>
+    <string name="ce_player_connection_lost">Sambungan terputus. Main balik diteruskan apabila rangkaian pulih.</string>
+    <string name="ce_player_try_again">Cuba lagi</string>
+    <string name="ce_subtitle_delay">Lengah sari kata</string>
+    <string name="ce_subtitle_sync">Segerakkan sari kata</string>
+    <string name="ce_capture_spoken_line">Tangkap baris dialog</string>
+    <string name="ce_capture_line_hint">Ketik ketika dialog dituturkan untuk memadankannya dengan sari kata</string>
+    <string name="ce_no_cues_found">Tiada baris sari kata ditemui berhampiran kedudukan ini</string>
+    <string name="ce_reset">Tetapkan semula</string>
+    <string name="ce_recapture_spoken_line">Tangkap semula</string>
+    <string name="ce_dialogue_near_position">Dialog berhampiran %1$s:</string>
+    <string name="ce_loading_dialogue">Memuatkan dialog…</string>
+    <string name="ce_decrease_delay">Kurangkan lengah</string>
+    <string name="ce_increase_delay">Tambah lengah</string>
+    <string name="ce_now_playing_original">Memainkan video asal</string>
+    <string name="ce_now_playing_converted">Ditukar oleh pelayan</string>
+    <string name="ce_now_playing_download">Memainkan video yang dimuat turun</string>
+    <string name="ce_now_playing_up_to">sehingga %1$s</string>
+    <string name="ce_tv_track_audio">Audio: %1$s</string>
+    <string name="ce_tv_track_subtitles">Sari kata: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Muatkan daripada peranti</string>
+    <string name="ce_subtitle_file_unreadable">Fail ini tidak dapat dibaca</string>
+    <string name="ce_subtitle_file_not_subtitle">Ini bukan fail sari kata (SRT, ASS, SSA atau VTT)</string>
+</resources>

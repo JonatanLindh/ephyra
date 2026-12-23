@@ -250,7 +250,15 @@ class ServerDatabaseMigrationTest {
             assertEquals(listOf(migrated), store.pendingDownloads())
 
             val resaved = migrated.copy(savedAt = 3_000L)
-            val later = StoredPendingDownload(NEW_ITEM.toItemId(), "EPISODE", 2_000L, 2_000L)
+            // #1294: a version named for a download comes back from the row as it was saved.
+            val later =
+                StoredPendingDownload(
+                    NEW_ITEM.toItemId(),
+                    "EPISODE",
+                    2_000L,
+                    2_000L,
+                    sourceId = "1080p".toMediaSourceId(),
+                )
             store.insertPendingDownload(later)
             store.insertPendingDownload(resaved)
             assertEquals(listOf(resaved, later), store.pendingDownloads())
