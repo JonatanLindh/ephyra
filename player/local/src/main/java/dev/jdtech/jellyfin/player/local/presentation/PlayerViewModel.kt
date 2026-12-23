@@ -1939,8 +1939,15 @@ constructor(
         if (!deviceSubtitles.onPicked(trackType, index)) rememberTrackChoice(trackType, index)
     }
 
-    /** CE (#853): adds the subtitle file at [uri], picked on the device, to the playing item. */
-    fun loadDeviceSubtitle(uri: String) = deviceSubtitles.load(uri)
+    /** CE (#1307): the file picker for a subtitle file opens, for the item that plays now. */
+    fun pickingDeviceSubtitle() = deviceSubtitles.picking()
+
+    /**
+     * CE (#853): adds the subtitle file at [uri], picked on the device, to the item the picker
+     * opened for; null when the picker closed without a file.
+     */
+    fun loadDeviceSubtitle(uri: String?) =
+        if (uri == null) deviceSubtitles.pickCancelled() else deviceSubtitles.load(uri)
 
     /**
      * CE (#596): plays the audio stream at [index] of [audioTracks] while the server transcodes.

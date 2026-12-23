@@ -149,7 +149,7 @@ class PlayerActivity : BasePlayerActivity() {
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             pickingDeviceSubtitle = false
             updatePipParams()
-            uri?.let { viewModel.loadDeviceSubtitle(it.toString()) }
+            viewModel.loadDeviceSubtitle(uri?.toString())
         }
 
     /**
@@ -162,9 +162,12 @@ class PlayerActivity : BasePlayerActivity() {
     fun pickDeviceSubtitle() {
         pickingDeviceSubtitle = true
         updatePipParams()
+        // #1307: the file is for the item that plays now, whatever plays when it is picked.
+        viewModel.pickingDeviceSubtitle()
         try {
             deviceSubtitlePicker.launch(arrayOf("*/*"))
         } catch (e: ActivityNotFoundException) {
+            viewModel.loadDeviceSubtitle(null)
             pickingDeviceSubtitle = false
             updatePipParams()
             Timber.w(e, "No app to pick a subtitle file with")

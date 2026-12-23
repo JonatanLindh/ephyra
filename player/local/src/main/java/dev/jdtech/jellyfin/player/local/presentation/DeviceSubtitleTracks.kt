@@ -52,17 +52,39 @@ internal class DeviceSubtitleTracks(
     /** The device files of [itemId], which its media item loads after its own subtitles. */
     fun of(itemId: ItemId): List<DeviceSubtitle> = list.of(itemId)
 
+    /** The item that played when the file picker opened, while a pick is awaited ([picking]). */
+    private var picker: Picker? = null
+
+    private class Picker(val itemId: ItemId?)
+
+    /**
+     * #1307: the file picker opens. The file it returns is for the item that plays now: with
+     * background audio the player can be on the next episode by the time the user picks one.
+     */
+    fun picking() {
+        picker = Picker(currentItemId())
+    }
+
+    /** The picker closed without a file. */
+    fun pickCancelled() {
+        picker = null
+    }
+
     /**
      * Copies the document at [uri] and adds it to the playing item. Without an item there is
-     * nothing to add it to, which the user hears as a file that could not be read.
+     * nothing to add it to, which the user hears as a file that could not be read. So does a file
+     * picked for an item the player has left (#1307), which is not read at all.
      */
     fun load(uri: String) {
-        val itemId =
-            currentItemId()
-                ?: run {
-                    failed(DeviceSubtitleFailure.UNREADABLE)
-                    return
-                }
+        val picked = picker
+        picker = null
+        val playing = currentItemId()
+        // No picker on record: the process died behind it, and the file goes to what plays.
+        val itemId = if (picked != null) picked.itemId else playing
+        if (itemId == null || itemId != playing) {
+            failed(DeviceSubtitleFailure.UNREADABLE)
+            return
+        }
         scope.launch {
             when (val copy = files.copy(uri)) {
                 is DeviceSubtitleCopy.Failed -> failed(copy.reason)

@@ -196,6 +196,54 @@ class DeviceSubtitleTracksTest {
     }
 
     @Test
+    fun `a file picked after the player moved on is not read or added, and the user hears so`() =
+        runTest {
+            // #1307: with background audio the next episode starts behind the open picker.
+            val s = setup()
+            s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
+            s.deviceSubtitles.picking()
+            s.currentItemId = episode
+
+            s.deviceSubtitles.load("content://dutch")
+            runCurrent()
+
+            assertEquals(listOf(DeviceSubtitleFailure.UNREADABLE), s.failures)
+            assertTrue(s.added.isEmpty())
+            assertTrue(s.deviceSubtitles.of(movie).isEmpty())
+            assertTrue(s.deviceSubtitles.of(episode).isEmpty())
+            assertTrue(s.files.copied.isEmpty())
+        }
+
+    @Test
+    fun `a file picked while the same item plays is added`() = runTest {
+        val s = setup()
+        s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
+        s.deviceSubtitles.picking()
+
+        s.deviceSubtitles.load("content://dutch")
+        runCurrent()
+
+        assertTrue(s.failures.isEmpty())
+        assertEquals(listOf(dutch), s.deviceSubtitles.of(movie))
+    }
+
+    @Test
+    fun `a cancelled pick does not tie the next file to the item it was opened on`() = runTest {
+        val s = setup()
+        s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
+        s.deviceSubtitles.picking()
+        s.deviceSubtitles.pickCancelled()
+        s.currentItemId = episode
+
+        // No picker on record, as after the process died behind it: the file is for what plays.
+        s.deviceSubtitles.load("content://dutch")
+        runCurrent()
+
+        assertTrue(s.failures.isEmpty())
+        assertEquals(listOf(dutch), s.deviceSubtitles.of(episode))
+    }
+
+    @Test
     fun `without an item a file is refused as unreadable, and not read`() = runTest {
         val s = setup(current = null)
 
