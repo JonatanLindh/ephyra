@@ -282,9 +282,10 @@ class DownloaderImpl(
             // source.size is always the original file size, even when a quality cap
             // makes the server transcode to a smaller file — estimate the capped
             // download's size from the bitrate cap instead of flagging false positives.
+            // #1294: from the version's own runtime, as the dialog did (another cut differs).
             val expectedSize =
                 if (source.transcoded && maxBitrate != null) {
-                    estimateCappedDownloadSize(item.runtimeTicks, maxBitrate)
+                    estimateCappedDownloadSize(source.runtimeTicks ?: item.runtimeTicks, maxBitrate)
                 } else {
                     source.size
                 }

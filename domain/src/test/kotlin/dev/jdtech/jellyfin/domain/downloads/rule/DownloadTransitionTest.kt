@@ -249,6 +249,22 @@ class DownloadTransitionTest {
     }
 
     @Test
+    fun `row 10a, a named version that is gone waits for the user, not for the server`() {
+        val gone =
+            starting.on(StartFailed(ATTEMPT, DownloadFailure.VersionGone, online = true), NOW)
+
+        assertEquals(
+            Transition(
+                Failed(facts, DownloadFailure.VersionGone, resumesWhenServerReturns = false),
+                listOf(DeletePendingRow),
+            ),
+            gone,
+        )
+        // The server answering again starts nothing.
+        assertEquals(gone.stage, gone.stage.on(ServerConfirmed, NOW).stage)
+    }
+
+    @Test
     fun `row 10, a start that fails online fails, to go on when the server is back`() {
         // Whatever the reason, also a local one, and also without one (#912).
         for (reason in
