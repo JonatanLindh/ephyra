@@ -62,6 +62,18 @@ class DownloadQueuePendingPersistenceTest {
         }
 
     @Test
+    fun `a capped download of a version that fits is not shown as a conversion`() = runTest {
+        // #1294: the downloader says what the version it took is; the cap alone does not.
+        downloader.startResult = DownloadStart.Started(DOWNLOAD_ID, transcoded = false)
+
+        val queue = queue()
+        queue.enqueue(item, maxBitrate = 2_000_000)
+
+        awaitEntry(queue) { it.stage is DownloadStage.Running }
+        assertFalse(entry(queue).isTranscode)
+    }
+
+    @Test
     fun `start throwing online keeps pending row so restoreAll recovers it after process death`() =
         runTest {
             downloader.onStart = { throw IllegalStateException("server unreachable") }

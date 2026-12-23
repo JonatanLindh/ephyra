@@ -51,6 +51,7 @@ import dev.jdtech.jellyfin.domain.downloads.rule.afterSourceRename
 import dev.jdtech.jellyfin.domain.downloads.rule.afterSourceRowWrite
 import dev.jdtech.jellyfin.domain.downloads.rule.afterTrackRename
 import dev.jdtech.jellyfin.domain.downloads.rule.buildDownloadPath
+import dev.jdtech.jellyfin.domain.downloads.rule.downloadSource
 import dev.jdtech.jellyfin.domain.downloads.rule.estimateCappedDownloadSize
 import dev.jdtech.jellyfin.domain.downloads.rule.guessExtension
 import dev.jdtech.jellyfin.domain.downloads.rule.isGoneFinishedSource
@@ -143,9 +144,6 @@ class DownloaderImpl(
      */
     private val idCounter = AtomicLong(System.currentTimeMillis())
 
-    // TODO: We should probably move most (if not all) code to a worker.
-    //  At this moment it is possible that some things are not downloaded due to the user leaving
-    //  the current screen
     override suspend fun downloadItem(
         item: Item,
         sourceId: MediaSourceId,
@@ -218,7 +216,7 @@ class DownloaderImpl(
                     item = item,
                     useCallerTrickplay = false,
                 )
-                DownloadStart.Started(existingDownloadId)
+                DownloadStart.Started(existingDownloadId, source.transcoded)
             } catch (e: Exception) {
                 // On ANY exception in the RESUME branch: do NOT delete the item.
                 // Keep the partial so the next attempt can resume from where it left off.
@@ -347,7 +345,7 @@ class DownloaderImpl(
             ensureTrickplayData(item.id, sourceId, item)
 
             startImagesDownloader(item)
-            return@coroutineScope DownloadStart.Started(downloadId)
+            return@coroutineScope DownloadStart.Started(downloadId, source.transcoded)
         } catch (e: Exception) {
             // Cancel the engine task first — deleteItem() only removes rows/files via the
             // source DB row, which may not have been inserted yet.
@@ -393,7 +391,8 @@ class DownloaderImpl(
                 return DownloadStart.Failed(DownloadFailure.StartError(e))
             }
         val sourceId =
-            sources.firstOrNull()?.id ?: return DownloadStart.Failed(DownloadFailure.NoSources)
+            downloadSource(sources, capped = maxBitrate != null)?.id
+                ?: return DownloadStart.Failed(DownloadFailure.NoSources)
         return downloadItem(
             item = item,
             sourceId = sourceId,

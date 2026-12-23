@@ -845,7 +845,7 @@ class DownloadQueue(
         // be transcoded server-side, which makes the download's length unknown up
         // front — flag it so the UI can say so.
         val facts = activeEntry.stage.facts
-        val isTranscode =
+        val guess =
             facts.maxBitrate != null ||
                 (settings.downloadTranscodeDolbyVision && activeEntry.item.hasDolbyVision())
         val start =
@@ -870,7 +870,7 @@ class DownloadQueue(
         val event =
             when (start) {
                 is DownloadStart.Started ->
-                    DownloadEvent.Started(attemptId, start.downloadId, isTranscode)
+                    DownloadEvent.Started(attemptId, start.downloadId, start.transcoded ?: guess)
                 is DownloadStart.Failed ->
                     DownloadEvent.StartFailed(attemptId, start.reason, connectivity.isOnline())
             }
