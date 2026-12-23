@@ -103,6 +103,8 @@ import timber.log.Timber
 var isControlsLocked: Boolean = false
 
 private const val QUALITY_PICKER_OPEN = "qualityPickerOpen"
+private const val DEVICE_SUBTITLE_PICKER_OPEN = "deviceSubtitlePickerOpen"
+private const val DEVICE_SUBTITLE_PICKER_ITEM = "deviceSubtitlePickerItem"
 
 @AndroidEntryPoint
 class PlayerActivity : BasePlayerActivity() {
@@ -147,9 +149,11 @@ class PlayerActivity : BasePlayerActivity() {
      */
     private val deviceSubtitlePicker =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            val pickedFor = deviceSubtitlePickerItem
             pickingDeviceSubtitle = false
+            deviceSubtitlePickerItem = null
             updatePipParams()
-            uri?.let { viewModel.loadDeviceSubtitle(it.toString()) }
+            uri?.let { viewModel.loadDeviceSubtitle(it.toString(), pickedFor) }
         }
 
     /**
@@ -158,14 +162,26 @@ class PlayerActivity : BasePlayerActivity() {
      */
     private var pickingDeviceSubtitle = false
 
+    /**
+     * CE (#1307): the item that played when the picker opened, which its file is for. With
+     * background audio the next episode can start behind the picker. Kept in the saved state with
+     * [pickingDeviceSubtitle]: the result can arrive in a new activity, also after the process
+     * died.
+     */
+    private var deviceSubtitlePickerItem: String? = null
+
     /** CE (#853): opens the file picker for a subtitle file from the device. */
     fun pickDeviceSubtitle() {
+        // #1307: one picker at a time: the second one's result would have no item of its own.
+        if (pickingDeviceSubtitle) return
         pickingDeviceSubtitle = true
+        deviceSubtitlePickerItem = viewModel.deviceSubtitlePickerItem()
         updatePipParams()
         try {
             deviceSubtitlePicker.launch(arrayOf("*/*"))
         } catch (e: ActivityNotFoundException) {
             pickingDeviceSubtitle = false
+            deviceSubtitlePickerItem = null
             updatePipParams()
             Timber.w(e, "No app to pick a subtitle file with")
             showDeviceSubtitleFailure(DeviceSubtitleFailure.UNREADABLE)
@@ -1241,12 +1257,17 @@ class PlayerActivity : BasePlayerActivity() {
             )
         }
         if (savedInstanceState?.getBoolean(QUALITY_PICKER_OPEN) == true) showQualityPicker()
+        // #1307: a subtitle file picker is still open, and its result comes to this activity.
+        pickingDeviceSubtitle = savedInstanceState?.getBoolean(DEVICE_SUBTITLE_PICKER_OPEN) == true
+        deviceSubtitlePickerItem = savedInstanceState?.getString(DEVICE_SUBTITLE_PICKER_ITEM)
         hideSystemUI()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(QUALITY_PICKER_OPEN, qualityPickerOpen)
+        outState.putBoolean(DEVICE_SUBTITLE_PICKER_OPEN, pickingDeviceSubtitle)
+        outState.putString(DEVICE_SUBTITLE_PICKER_ITEM, deviceSubtitlePickerItem)
     }
 
     private fun showQualityPicker() {

@@ -97,6 +97,9 @@ class DeviceSubtitleTracksTest {
     private fun TestScope.setup(files: FakeFiles = FakeFiles(), current: ItemId? = movie) =
         Setup(this, files, current)
 
+    /** A file picked in a picker that opened a moment ago, on the item that plays. */
+    private fun DeviceSubtitleTracks.load(uri: String) = load(uri, playing())
+
     private fun Setup.load(uri: String, subtitle: DeviceSubtitle, scope: TestScope) {
         files.copies[uri] = DeviceSubtitleCopy.Copied(subtitle)
         deviceSubtitles.load(uri)
@@ -193,6 +196,53 @@ class DeviceSubtitleTracksTest {
         assertTrue(s.files.deleted.isEmpty())
         s.deviceSubtitles.close()
         assertEquals(listOf(dutch), s.files.deleted)
+    }
+
+    @Test
+    fun `a file picked after the player moved on is not read or added, and the user hears so`() =
+        runTest {
+            // #1307: with background audio the next episode starts behind the open picker.
+            val s = setup()
+            s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
+            val pickedFor = s.deviceSubtitles.playing()
+            s.currentItemId = episode
+
+            s.deviceSubtitles.load("content://dutch", pickedFor)
+            runCurrent()
+
+            assertEquals(listOf(DeviceSubtitleFailure.UNREADABLE), s.failures)
+            assertTrue(s.added.isEmpty())
+            assertTrue(s.deviceSubtitles.of(movie).isEmpty())
+            assertTrue(s.deviceSubtitles.of(episode).isEmpty())
+            assertTrue(s.files.copied.isEmpty())
+        }
+
+    @Test
+    fun `a file picked while its item still plays is added`() = runTest {
+        val s = setup()
+        s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
+        val pickedFor = s.deviceSubtitles.playing()
+
+        s.deviceSubtitles.load("content://dutch", pickedFor)
+        runCurrent()
+
+        assertTrue(s.failures.isEmpty())
+        assertEquals(listOf(dutch), s.deviceSubtitles.of(movie))
+    }
+
+    @Test
+    fun `a file from a picker opened while nothing played is refused, and not read`() = runTest {
+        val s = setup(current = null)
+        s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
+        val pickedFor = s.deviceSubtitles.playing()
+        s.currentItemId = movie
+
+        s.deviceSubtitles.load("content://dutch", pickedFor)
+        runCurrent()
+
+        assertEquals(listOf(DeviceSubtitleFailure.UNREADABLE), s.failures)
+        assertTrue(s.files.copied.isEmpty())
+        assertTrue(s.deviceSubtitles.of(movie).isEmpty())
     }
 
     @Test

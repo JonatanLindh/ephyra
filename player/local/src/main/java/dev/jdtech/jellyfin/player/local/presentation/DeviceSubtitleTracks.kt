@@ -52,17 +52,22 @@ internal class DeviceSubtitleTracks(
     /** The device files of [itemId], which its media item loads after its own subtitles. */
     fun of(itemId: ItemId): List<DeviceSubtitle> = list.of(itemId)
 
+    /** The item the player is on, which a file picker opened now is for (#1307). */
+    fun playing(): ItemId? = currentItemId()
+
     /**
-     * Copies the document at [uri] and adds it to the playing item. Without an item there is
-     * nothing to add it to, which the user hears as a file that could not be read.
+     * Copies the document at [uri] and adds it to the playing item. The file was picked for
+     * [pickedFor], the item that played when the picker opened: with background audio the player
+     * can be on the next episode by the time the user picks a file (#1307). A file for an item the
+     * player has left, or picked while nothing played, is not read, which the user hears as a file
+     * that could not be read.
      */
-    fun load(uri: String) {
-        val itemId =
-            currentItemId()
-                ?: run {
-                    failed(DeviceSubtitleFailure.UNREADABLE)
-                    return
-                }
+    fun load(uri: String, pickedFor: ItemId?) {
+        val itemId = pickedFor
+        if (itemId == null || itemId != currentItemId()) {
+            failed(DeviceSubtitleFailure.UNREADABLE)
+            return
+        }
         scope.launch {
             when (val copy = files.copy(uri)) {
                 is DeviceSubtitleCopy.Failed -> failed(copy.reason)
