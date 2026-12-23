@@ -52,9 +52,11 @@ import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.rule.Ticks
 import dev.jdtech.jellyfin.film.presentation.downloads.DownloadedShowViewModel
+import dev.jdtech.jellyfin.film.presentation.downloads.DownloadedVersion
 import dev.jdtech.jellyfin.presentation.film.components.DownloadRow
 import dev.jdtech.jellyfin.presentation.film.components.SwipeActionBackground
 import dev.jdtech.jellyfin.presentation.film.components.downloadRowSize
+import dev.jdtech.jellyfin.presentation.film.components.downloadedVersionText
 import dev.jdtech.jellyfin.presentation.film.components.groupedItemShape
 import dev.jdtech.jellyfin.presentation.film.components.playDownloadedItem
 import dev.jdtech.jellyfin.presentation.film.components.rememberUndoController
@@ -182,6 +184,7 @@ fun DownloadedShowScreen(
                     EpisodeRow(
                         episode = episode,
                         sizeBytes = state.itemSizes[episode.id],
+                        version = state.versions[episode.id],
                         shape = groupedItemShape(index, season.episodes.size),
                         onClick = { onEpisodeClick(episode) },
                         onPlayClick = { context.playDownloadedItem(episode) },
@@ -212,6 +215,7 @@ fun DownloadedShowScreen(
 private fun EpisodeRow(
     episode: Episode,
     sizeBytes: Long?,
+    version: DownloadedVersion?,
     shape: Shape,
     onClick: () -> Unit,
     onPlayClick: () -> Unit,
@@ -233,6 +237,7 @@ private fun EpisodeRow(
                 ),
             )
         }
+        downloadedVersionText(version)?.let { add(it) }
         sizeBytes?.let { add(downloadRowSize(context, it)) }
     }
         .joinToString(" · ")

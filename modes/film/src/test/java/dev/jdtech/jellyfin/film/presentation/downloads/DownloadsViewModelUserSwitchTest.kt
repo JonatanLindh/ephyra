@@ -203,7 +203,8 @@ class DownloadsViewModelUserSwitchTest {
     private fun downloadStore(): FakeRoles =
         FakeRoles(DownloadList::class, DownloadSources::class) { _, method, args ->
             when (method.kotlinName) {
-                "activeDownloadSources" -> emptyList<Any>()
+                "activeDownloadSources",
+                "completedDownloadSources" -> emptyList<Any>()
                 // A finished download of every item asked for.
                 "localSourcesOfItems" ->
                     (args!![0] as Collection<*>).associate { id ->

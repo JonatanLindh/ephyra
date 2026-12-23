@@ -88,6 +88,12 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
     override suspend fun sourcesOfServer(itemId: ItemId, serverId: ServerId): List<StoredSource> =
         database.getSourcesOfServer(itemId, serverId).map { it.toStoredSource() }
 
+    override suspend fun sourcesOfSeries(
+        seriesId: ItemId,
+        serverId: ServerId,
+    ): List<StoredSource> =
+        database.getSourcesOfSeries(seriesId, serverId).map { it.toStoredSource() }
+
     override suspend fun sourceByDownloadId(downloadId: Long): StoredSource? =
         database.getSourceByDownloadId(downloadId)?.toStoredSource()
 
@@ -455,6 +461,9 @@ private fun ItemSourceEntity.toStoredSource() =
         downloadMaxBitrate = downloadMaxBitrate,
         downloadedAt = downloadedAt,
         smartQueued = smartQueued,
+        height = videoHeight,
+        bitrate = bitrate,
+        transcoded = transcoded,
     )
 
 private fun StoredSource.toEntity() =
@@ -468,6 +477,9 @@ private fun StoredSource.toEntity() =
         downloadMaxBitrate = downloadMaxBitrate,
         downloadedAt = downloadedAt,
         smartQueued = smartQueued,
+        videoHeight = height,
+        bitrate = bitrate,
+        transcoded = transcoded,
     )
 
 private fun MediaStreamEntity.toStoredMediaStream() =

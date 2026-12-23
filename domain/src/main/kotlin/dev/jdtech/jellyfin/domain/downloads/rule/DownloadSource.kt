@@ -20,13 +20,22 @@ private const val SAME_CUT_SECONDS = 5L
  *
  * Only a version with the default's runtime is taken in its place: one with another runtime is
  * another cut of the item. A version whose bitrate the server does not say is never preferred.
+ *
+ * Before that rule, [like] (decision 4): the version most like the one an earlier download of the
+ * series took ([versionLike]), when there is one to compare with.
  */
 fun downloadSource(
     sources: List<ItemSource>,
     capped: Boolean,
     named: MediaSourceId? = null,
+    like: EarlierVersion? = null,
 ): ItemSource? {
     if (named != null) return sources.firstOrNull { it.id == named }
+    if (like != null) {
+        versionLike(sources, like)?.let {
+            return it
+        }
+    }
     if (!capped) return sources.firstOrNull()
     val default = sources.firstOrNull() ?: return null
     if (!default.transcoded) return default

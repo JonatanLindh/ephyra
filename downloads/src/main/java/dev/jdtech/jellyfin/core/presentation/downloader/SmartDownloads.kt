@@ -10,6 +10,7 @@ import dev.jdtech.jellyfin.application.downloads.port.Downloader
 import dev.jdtech.jellyfin.application.downloads.port.SmartDownloadChecker
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
 import dev.jdtech.jellyfin.application.downloads.service.DownloadQueue
+import dev.jdtech.jellyfin.application.downloads.service.nearestEarlier
 import dev.jdtech.jellyfin.application.playback.service.PlaybackEvents
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
@@ -204,15 +205,14 @@ constructor(
     }
 
     /**
-     * The quality of the most recent download of the series, or of any source of it. Null, which
-     * means original quality, when there is none: there is no default download quality to use.
+     * The quality of the series' nearest earlier download ([nearestEarlier]). Null, which means
+     * original quality, when there is none: there is no default download quality to use.
+     *
+     * #1294: the downloader takes the version most like that download's when the cap is the same
+     * (`earlierVersionFor`), so Smart Downloads repeats both the cap and the version.
      */
-    private fun qualityOf(sources: List<StoredSource>): Int? {
-        val latest =
-            sources.filter { it.downloadedAt != null }.maxByOrNull { it.downloadedAt ?: 0L }
-                ?: sources.firstOrNull()
-        return latest?.downloadMaxBitrate
-    }
+    private fun qualityOf(sources: List<StoredSource>): Int? =
+        sources.nearestEarlier()?.downloadMaxBitrate
 
     private fun Episode.describe() = "$seriesName S%02dE%02d".format(parentIndexNumber, indexNumber)
 }

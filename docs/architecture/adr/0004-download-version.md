@@ -1,7 +1,7 @@
 # ADR 0004: A download names its version
 
-**Status:** Accepted (2026-12-23, #1294). Decisions 1, 2, 3, 5 and 6 are built (the first two PRs of
-the order below); 4 and 7 are not.
+**Status:** Accepted (2026-12-23, #1294). All seven decisions are built, in the three PRs of the
+order below. What the third one left out is under "What the third PR found".
 
 ## Context
 
@@ -106,6 +106,29 @@ What limits the design:
 - `DownloadFacts` and the pending row carry the version; the row of a download in progress does
   not need it, because a resume reads the source row.
 
+## What the third PR found
+
+- The earlier choice needs nothing new in the queue. When a download of an episode names no
+  version, the downloader looks up the series' nearest earlier download itself
+  (`earlierVersionFor`): one still in progress, otherwise the one that finished last. That covers
+  Smart Downloads, a season, a show and an episode row in a season list with one rule.
+- The choice is repeated only when the cap is the same. Another cap is a new choice, and decision 5
+  picks. Without that, a quality set in Settings would convert the large version an old download
+  took, while a file that fits is there.
+- A stored download did not keep its video stream, so it now keeps the height, the bitrate and
+  whether the server converted it (`sources.videoHeight`, `bitrate`, `transcoded`, schema 27). A
+  download from before has only its name: it matches by name or not at all.
+- The height is kept as a 16:9 frame of the width would have it, so a film in a wide frame (1920
+  by 800) counts as 1080 and compares as equal to a 1920 by 1080 version.
+- The season and show dialog still lists caps only. The first episode of a series with no earlier
+  download is picked by decision 5, and the rest follow it. Listing the first episode's outcomes
+  there, as decision 4 describes, is not built.
+- The Downloads screen names the resolution ("1080p", "Converted from 1080p"), not the version's
+  name: for an item with one version the name is the file's name. A download from before schema 27
+  shows nothing.
+- Not checked against a server with several versions per episode: the test server has them for a
+  movie only. The rule and the downloader are covered by unit tests.
+
 ## Consequences
 
 - A Room migration (25 to 26), so the PR gets an independent review.
@@ -114,7 +137,7 @@ What limits the design:
 - `DownloaderImpl` no longer takes the first source: it is given one, or asks the rule of
   decision 5.
 - Decision 4 matches on the stored download's name and cap, which `StoredSource` has. Matching on
-  resolution needs the stored video stream; whether a download keeps it is not checked yet.
+  resolution needed a second migration (26 to 27), see above.
 - Decision 5 needs each version's runtime, which `ItemSource` does not carry yet.
 - `isTranscode` in `DownloadQueue.startDownload` looks at every source for Dolby Vision; it has to
   look at the version being downloaded.

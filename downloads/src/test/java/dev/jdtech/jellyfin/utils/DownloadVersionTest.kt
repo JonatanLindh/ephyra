@@ -13,16 +13,27 @@ import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.database.RoomDownloadStore
 import dev.jdtech.jellyfin.database.ServerDatabase
 import dev.jdtech.jellyfin.database.ServerDatabaseDao
+import dev.jdtech.jellyfin.domain.catalog.model.Episode
+import dev.jdtech.jellyfin.domain.catalog.model.ItemImages
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
+import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
 import dev.jdtech.jellyfin.domain.catalog.model.Movie
+import dev.jdtech.jellyfin.domain.catalog.model.Season
+import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.toServerId
 import dev.jdtech.jellyfin.domain.common.model.toUserId
 import dev.jdtech.jellyfin.domain.common.rule.Ticks
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFailure
+import dev.jdtech.jellyfin.models.EpisodeEntity
+import dev.jdtech.jellyfin.models.ItemSourceEntity
 import dev.jdtech.jellyfin.models.MovieEntity
+import dev.jdtech.jellyfin.models.SeasonEntity
+import dev.jdtech.jellyfin.models.ShowEntity
+import dev.jdtech.jellyfin.models.toEpisode
 import dev.jdtech.jellyfin.models.toMovie
 import dev.jdtech.jellyfin.testing.FakeRoles
 import dev.jdtech.jellyfin.testing.TestCurrentServerId
@@ -74,6 +85,8 @@ class DownloadVersionTest {
                 when (method.kotlinName) {
                     "getMediaSources" -> serverSources
                     "getServerSegments" -> emptyList<Any>()
+                    "getShow" -> show
+                    "getSeason" -> season
                     else -> throw IllegalStateException(method.kotlinName)
                 }
             }
@@ -199,6 +212,195 @@ class DownloadVersionTest {
 
             val failed = assertIs<DownloadStart.Failed>(start)
             assertEquals(DownloadFailure.VersionGone, failed.reason)
+        }
+
+    private val showId = "00000000-0000-0000-0000-000000000050".toItemId()
+    private val seasonId = "00000000-0000-0000-0000-000000000051".toItemId()
+
+    private val show =
+        Show(
+            id = showId,
+            name = "Show",
+            originalTitle = null,
+            overview = "",
+            sources = emptyList(),
+            seasons = emptyList(),
+            genres = emptyList(),
+            people = emptyList(),
+            runtimeTicks = 0L,
+            unplayedItemCount = null,
+            communityRating = null,
+            officialRating = null,
+            status = "Continuing",
+            productionYear = 2024,
+            endDate = null,
+            trailer = null,
+            canDownload = true,
+            canPlay = true,
+            played = false,
+            favorite = false,
+            images = ItemImages(),
+        )
+
+    private val season =
+        Season(
+            id = seasonId,
+            name = "Season 1",
+            seriesId = showId,
+            seriesName = "Show",
+            originalTitle = null,
+            overview = "",
+            sources = emptyList(),
+            indexNumber = 1,
+            episodes = emptyList(),
+            unplayedItemCount = null,
+            played = false,
+            favorite = false,
+            canPlay = true,
+            canDownload = true,
+            images = ItemImages(),
+        )
+
+    private suspend fun episode(index: Int): Episode {
+        val id = "00000000-0000-0000-0000-00000000006$index".toItemId()
+        database.insertShow(
+            ShowEntity(
+                id = showId,
+                serverId = serverId,
+                name = "Show",
+                originalTitle = null,
+                overview = "",
+                runtimeTicks = 0L,
+                communityRating = null,
+                officialRating = null,
+                status = "Continuing",
+                productionYear = 2024,
+                endDate = null,
+            ),
+        )
+        database.insertSeason(
+            SeasonEntity(
+                id = seasonId,
+                seriesId = showId,
+                name = "Season 1",
+                seriesName = "Show",
+                overview = "",
+                indexNumber = 1,
+            ),
+        )
+        database.insertEpisode(
+            EpisodeEntity(
+                id = id,
+                serverId = serverId,
+                seasonId = seasonId,
+                seriesId = showId,
+                name = "Episode $index",
+                seriesName = "Show",
+                overview = "",
+                indexNumber = index,
+                indexNumberEnd = null,
+                parentIndexNumber = 1,
+                runtimeTicks = 0L,
+                premiereDate = null,
+                communityRating = null,
+                chapters = null,
+            ),
+        )
+        return database.getEpisode(id).toEpisode(database, userId)
+    }
+
+    /** The first episode is downloaded as its 720p version, asked with [cap]. */
+    private suspend fun firstEpisodeTook720p(cap: Int?) {
+        val first = episode(1)
+        database.insertSource(
+            ItemSourceEntity(
+                id = "e1-720p".toMediaSourceId(),
+                itemId = first.id,
+                name = "720p",
+                type = ItemSourceType.LOCAL,
+                path = "/downloads/Show/S01E01.mkv",
+                downloadMaxBitrate = cap,
+                downloadedAt = 1_000L,
+                videoHeight = 720,
+                bitrate = 4_000_000,
+                transcoded = false,
+            ),
+        )
+    }
+
+    @Test
+    fun `the next episode takes the version the series' earlier download took`(): Unit =
+        runBlocking {
+            firstEpisodeTook720p(cap = null)
+            serverSources =
+                listOf(
+                    version("2160p", LARGE, 60_000_000, transcoded = false),
+                    version("720p", SMALL, 4_000_000, transcoded = false),
+                )
+
+            val start = downloader.downloadItem(episode(2))
+
+            assertEquals(SMALL, refusedSize(start))
+        }
+
+    @Test
+    fun `another cap than the earlier download's is a new choice`(): Unit = runBlocking {
+        firstEpisodeTook720p(cap = 2_000_000)
+        serverSources =
+            listOf(
+                version("2160p", LARGE, 60_000_000, transcoded = false),
+                version("720p", SMALL, 4_000_000, transcoded = false),
+            )
+
+        val start = downloader.downloadItem(episode(2))
+
+        assertEquals(LARGE, refusedSize(start))
+    }
+
+    @Test
+    fun `a movie has no series to follow`(): Unit = runBlocking {
+        firstEpisodeTook720p(cap = null)
+        serverSources =
+            listOf(
+                version("2160p", LARGE, 60_000_000, transcoded = false),
+                version("720p", SMALL, 4_000_000, transcoded = false),
+            )
+
+        val start = downloader.downloadItem(movie())
+
+        assertEquals(LARGE, refusedSize(start))
+    }
+
+    @Test
+    fun `a stored download keeps the height, the bitrate and whether it was converted`(): Unit =
+        runBlocking {
+            val store = RoomDownloadStore(database)
+            val video =
+                MediaStream(
+                    title = "",
+                    displayTitle = null,
+                    language = "",
+                    type = MediaStreamType.VIDEO,
+                    codec = "h264",
+                    profile = null,
+                    isExternal = false,
+                    path = null,
+                    channelLayout = null,
+                    videoRangeType = null,
+                    height = 1080,
+                    width = 1920,
+                    videoDoViTitle = null,
+                )
+            val taken =
+                version("1080p", SMALL, 8_000_000, transcoded = true)
+                    .copy(mediaStreams = listOf(video))
+
+            store.insertSource(movieId, taken, "/downloads/Movie.ts.download", 7L, 4_000_000, false)
+
+            val stored = store.sources(movieId).single()
+            assertEquals(1080, stored.height)
+            assertEquals(8_000_000, stored.bitrate)
+            assertEquals(true, stored.transcoded)
         }
 
     private object Online : NetworkConnectivity {

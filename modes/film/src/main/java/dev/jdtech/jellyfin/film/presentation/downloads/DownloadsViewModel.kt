@@ -249,6 +249,7 @@ internal constructor(
             isLoading = false,
             sections = sections,
             itemSizes = library.itemSizes,
+            versions = library.versions,
             episodeCounts = library.episodeCounts,
             sectionBytes = sections.associate { it.id to sectionBytes(it.id) },
         )
@@ -363,6 +364,7 @@ internal constructor(
         val episodesByShow: Map<ItemId, List<ItemId>>,
         val sourcesByItem: Map<ItemId, List<ItemSource>>,
         val itemSizes: Map<ItemId, Long>,
+        val versions: Map<ItemId, DownloadedVersion>,
         val episodeCounts: Map<ItemId, Int>,
     ) {
         /** Changes when files were added or removed, whoever did it. */
@@ -415,6 +417,9 @@ internal constructor(
                 }
             }
 
+            // #1294: what each finished download took.
+            val versions = downloadSources.completedDownloadSources().downloadedVersions()
+
             fun hasCompletedSource(id: ItemId) =
                 sourcesByItem[id].orEmpty().any { !DownloadFiles.isPartial(it.path) }
             // A movie/show with ONLY a .download source is still being downloaded
@@ -429,6 +434,7 @@ internal constructor(
                 episodesByShow = episodesByShow,
                 sourcesByItem = sourcesByItem,
                 itemSizes = itemSizes,
+                versions = versions,
                 episodeCounts = episodeCounts,
             )
         }

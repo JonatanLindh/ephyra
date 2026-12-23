@@ -1,10 +1,13 @@
 package dev.jdtech.jellyfin.film.presentation.downloads
 
 import dev.jdtech.jellyfin.application.downloads.port.DownloadProgress
+import dev.jdtech.jellyfin.application.downloads.port.StoredSource
 import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.UserId
+import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStageView
+import dev.jdtech.jellyfin.domain.downloads.rule.resolutionLabel
 import dev.jdtech.jellyfin.models.CollectionSection
 import dev.jdtech.jellyfin.models.UiText
 
@@ -44,11 +47,31 @@ enum class DownloadSortOrder {
     SIZE,
 }
 
+/**
+ * CE (#1294, ADR 0004 decision 7): which version a download took: its [resolution] ("1080p") and
+ * whether the server [converted] it. A download can be picked without asking (Smart Downloads, a
+ * season, a quality set in Settings), and this is where the pick is seen.
+ */
+data class DownloadedVersion(val resolution: String, val converted: Boolean)
+
+/** #1294: the version each finished download among [this] took. Older rows say nothing. */
+internal fun List<StoredSource>.downloadedVersions(): Map<ItemId, DownloadedVersion> = filter {
+    !DownloadFiles.isPartial(it.path)
+}
+    .mapNotNull { source ->
+        source.height?.let {
+            source.itemId to DownloadedVersion(resolutionLabel(it), source.transcoded == true)
+        }
+    }
+    .toMap()
+
 data class DownloadsState(
     val queueItems: List<ActiveDownload> = emptyList(),
     val sortOrder: DownloadSortOrder = DownloadSortOrder.DATE,
     val sections: List<CollectionSection> = emptyList(),
     val itemSizes: Map<ItemId, Long> = emptyMap(),
+    /** #1294: the version taken, per movie and episode id. Absent for older downloads. */
+    val versions: Map<ItemId, DownloadedVersion> = emptyMap(),
     /** Number of downloaded episodes per show id. */
     val episodeCounts: Map<ItemId, Int> = emptyMap(),
     /**

@@ -44,6 +44,7 @@ import dev.jdtech.jellyfin.core.presentation.spoiler.LocalSpoilers
 import dev.jdtech.jellyfin.core.presentation.spoiler.spoilerImage
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.film.presentation.downloads.DownloadedVersion
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 
 private val GroupOuterCorner = 20.dp
@@ -63,6 +64,19 @@ fun groupedItemShape(index: Int, count: Int): Shape {
         bottomEnd = bottom,
     )
 }
+
+/**
+ * CE (#1294): the version a download took, for a row's metadata: "1080p", or "Converted from 1080p"
+ * when the server converted it. Null when the download does not say.
+ */
+@Composable
+fun downloadedVersionText(version: DownloadedVersion?): String? =
+    when {
+        version == null -> null
+        version.converted ->
+            stringResource(CoreR.string.ce_download_option_converted, version.resolution)
+        else -> version.resolution
+    }
 
 /** A file size for row metadata that stays in one piece when the metadata wraps. */
 fun downloadRowSize(context: Context, bytes: Long): String =

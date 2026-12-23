@@ -21,6 +21,12 @@ interface DownloadSources {
     /** The source rows of [itemId] stored for [serverId] (#718). */
     suspend fun sourcesOfServer(itemId: ItemId, serverId: ServerId): List<StoredSource>
 
+    /**
+     * #1294: the local source rows of every episode of [seriesId] stored for [serverId], finished
+     * or not.
+     */
+    suspend fun sourcesOfSeries(seriesId: ItemId, serverId: ServerId): List<StoredSource>
+
     suspend fun sourceByDownloadId(downloadId: Long): StoredSource?
 
     /** The local sources still downloading: a `.download` path. */

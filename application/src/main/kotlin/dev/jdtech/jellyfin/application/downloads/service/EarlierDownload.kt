@@ -1,0 +1,38 @@
+package dev.jdtech.jellyfin.application.downloads.service
+
+import dev.jdtech.jellyfin.application.downloads.port.DownloadSources
+import dev.jdtech.jellyfin.application.downloads.port.StoredSource
+import dev.jdtech.jellyfin.domain.catalog.model.Episode
+import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.common.model.ServerId
+import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
+
+/**
+ * CE (#1294, ADR 0004 decision 4): of a series' stored downloads, the one whose choice the next
+ * download repeats. One that is still downloading is the most recent choice (a season being queued
+ * follows its first episode); otherwise the one that finished last; otherwise any.
+ */
+fun List<StoredSource>.nearestEarlier(): StoredSource? =
+    firstOrNull { DownloadFiles.isPartial(it.path) }
+        ?: filter { it.downloadedAt != null }.maxByOrNull { it.downloadedAt ?: 0L }
+        ?: firstOrNull()
+
+/**
+ * CE (#1294, ADR 0004 decision 4): the version a download of [item] that names none should be like:
+ * the one the nearest earlier download of its series took, when that download had the same cap
+ * ([maxBitrate]). Another cap is a new choice, and the downloader's own rule decides. Null for
+ * anything but an episode.
+ */
+suspend fun DownloadSources.earlierVersionFor(
+    item: Item,
+    serverId: ServerId?,
+    maxBitrate: Int?,
+): EarlierVersion? {
+    if (item !is Episode || serverId == null) return null
+    val earlier =
+        sourcesOfSeries(item.seriesId, serverId).filter { it.itemId != item.id }.nearestEarlier()
+    return earlier
+        ?.takeIf { it.downloadMaxBitrate == maxBitrate }
+        ?.let { EarlierVersion(it.name, it.height, it.bitrate) }
+}

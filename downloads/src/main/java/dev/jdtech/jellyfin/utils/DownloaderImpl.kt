@@ -23,6 +23,7 @@ import dev.jdtech.jellyfin.application.downloads.port.QueuedDownloads
 import dev.jdtech.jellyfin.application.downloads.port.StoredMediaStream
 import dev.jdtech.jellyfin.application.downloads.port.StoredPendingDownload
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
+import dev.jdtech.jellyfin.application.downloads.service.earlierVersionFor
 import dev.jdtech.jellyfin.application.playback.port.PlaybackMedia
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
@@ -237,8 +238,12 @@ class DownloaderImpl(
                 return@coroutineScope DownloadStart.Failed(DownloadFailure.StartError(e))
             }
         // CE (#1294): the version asked for, or the rule's pick when none was named.
+        // An episode that names none repeats the series' nearest earlier download (decision 4).
+        val like =
+            if (sourceId == null) downloadSources.earlierVersionFor(item, serverId, maxBitrate)
+            else null
         val source =
-            downloadSource(sources, capped = maxBitrate != null, named = sourceId)
+            downloadSource(sources, capped = maxBitrate != null, named = sourceId, like = like)
                 ?: return@coroutineScope DownloadStart.Failed(
                     if (sourceId != null) DownloadFailure.VersionGone
                     else DownloadFailure.NoSources,

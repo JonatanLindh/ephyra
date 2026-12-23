@@ -1,0 +1,51 @@
+package dev.jdtech.jellyfin.application.downloads.service
+
+import dev.jdtech.jellyfin.application.downloads.port.StoredSource
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
+import dev.jdtech.jellyfin.domain.common.model.toItemId
+import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import org.junit.jupiter.api.Test
+
+/** CE (#1294, ADR 0004 decision 4): which of a series' downloads the next one repeats. */
+class EarlierDownloadTest {
+    private fun source(name: String, path: String, downloadedAt: Long? = null) =
+        StoredSource(
+            id = name.toMediaSourceId(),
+            itemId = "item-$name".toItemId(),
+            name = name,
+            type = ItemSourceType.LOCAL,
+            path = path,
+            downloadedAt = downloadedAt,
+        )
+
+    @Test
+    fun `a download in progress is the most recent choice`() {
+        val sources =
+            listOf(
+                source("finished", "/d/e1.mkv", downloadedAt = 2_000L),
+                source("running", "/d/e2.mkv.download"),
+            )
+
+        assertEquals("running", sources.nearestEarlier()?.name)
+    }
+
+    @Test
+    fun `otherwise the one that finished last`() {
+        val sources =
+            listOf(
+                source("old", "/d/e1.mkv", downloadedAt = 1_000L),
+                source("new", "/d/e2.mkv", downloadedAt = 2_000L),
+                source("undated", "/d/e3.mkv"),
+            )
+
+        assertEquals("new", sources.nearestEarlier()?.name)
+    }
+
+    @Test
+    fun `rows without a date still give a choice, and no rows give none`() {
+        assertEquals("undated", listOf(source("undated", "/d/e3.mkv")).nearestEarlier()?.name)
+        assertNull(emptyList<StoredSource>().nearestEarlier())
+    }
+}

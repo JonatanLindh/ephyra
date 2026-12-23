@@ -81,6 +81,7 @@ import dev.jdtech.jellyfin.domain.common.rule.Ticks
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStageView
 import dev.jdtech.jellyfin.film.presentation.downloads.ActiveDownload
 import dev.jdtech.jellyfin.film.presentation.downloads.DownloadSortOrder
+import dev.jdtech.jellyfin.film.presentation.downloads.DownloadedVersion
 import dev.jdtech.jellyfin.film.presentation.downloads.DownloadsState
 import dev.jdtech.jellyfin.film.presentation.downloads.DownloadsViewModel
 import dev.jdtech.jellyfin.film.presentation.downloads.queueCounts
@@ -96,6 +97,7 @@ import dev.jdtech.jellyfin.presentation.film.components.SwipeActionBackground
 import dev.jdtech.jellyfin.presentation.film.components.canPlayDirectly
 import dev.jdtech.jellyfin.presentation.film.components.downloadRowSize
 import dev.jdtech.jellyfin.presentation.film.components.downloadTitles
+import dev.jdtech.jellyfin.presentation.film.components.downloadedVersionText
 import dev.jdtech.jellyfin.presentation.film.components.groupedItemShape
 import dev.jdtech.jellyfin.presentation.film.components.playDownloadedItem
 import dev.jdtech.jellyfin.presentation.film.components.rememberUndoController
@@ -383,6 +385,7 @@ internal fun DownloadsScreenLayout(
                         LibraryRow(
                             item = item,
                             sizeBytes = state.itemSizes[item.id],
+                            version = state.versions[item.id],
                             episodeCount = state.episodeCounts[item.id],
                             shape =
                                 if (expandedWidth) groupedItemShape(0, 1)
@@ -548,6 +551,7 @@ private fun QueueRow(
 private fun LibraryRow(
     item: Item,
     sizeBytes: Long?,
+    version: DownloadedVersion?,
     episodeCount: Int?,
     shape: Shape,
     selected: Boolean?,
@@ -584,6 +588,7 @@ private fun LibraryRow(
             }
             else -> Unit
         }
+        downloadedVersionText(version)?.let { add(it) }
         sizeBytes?.let { add(downloadRowSize(context, it)) }
     }
         .joinToString(" · ")

@@ -245,6 +245,14 @@ interface ServerDatabaseDao {
         serverId: ServerId,
     ): List<ItemSourceEntity>
 
+    /** CE (#1294): the local sources of the episodes of [seriesId] stored for [serverId]. */
+    @Query(
+        "SELECT sources.* FROM sources JOIN episodes ON episodes.id = sources.itemId " +
+            "WHERE episodes.seriesId = :seriesId AND episodes.serverId = :serverId " +
+            "AND sources.type = 'LOCAL'",
+    )
+    suspend fun getSourcesOfSeries(seriesId: ItemId, serverId: ServerId): List<ItemSourceEntity>
+
     /** CE (#718): [getSources], only when the item is stored for [serverId]. */
     @Query("SELECT * FROM sources WHERE itemId = :itemId AND $SOURCE_OF_SERVER")
     suspend fun getSourcesOfServer(itemId: ItemId, serverId: ServerId): List<ItemSourceEntity>

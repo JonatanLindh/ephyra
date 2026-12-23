@@ -21,6 +21,13 @@ data class StoredSource(
     val downloadedAt: Long? = null,
     /** Smart Downloads queued it, which is the only kind it may remove. */
     val smartQueued: Boolean = false,
+    /**
+     * #1294: the height and the bitrate of the version taken, and whether the server converted it.
+     * Null for a download from before they were kept.
+     */
+    val height: Int? = null,
+    val bitrate: Int? = null,
+    val transcoded: Boolean? = null,
 )
 
 /** A stored media stream (an external subtitle) of a downloaded source. */
