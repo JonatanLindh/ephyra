@@ -39,6 +39,7 @@ import androidx.media3.common.util.Clock
 import androidx.media3.common.util.ListenerSet
 import androidx.media3.common.util.Size
 import androidx.media3.common.util.Util
+import dev.jdtech.jellyfin.application.log.service.PlaybackLog
 import dev.jdtech.jellyfin.player.local.mapping.startAudioLanguage
 import dev.jdtech.jellyfin.settings.domain.Constants
 import dev.jdtech.mpv.MPVLib
@@ -584,11 +585,8 @@ class MPVPlayer(
     private val seekCompletionTimeout = Runnable {
         if (!released && seekCompletion.timedOut(SystemClock.elapsedRealtime())) {
             failPlayback(
-                PlaybackException(
-                    "mpv did not complete the seek",
-                    null,
-                    PlaybackException.ERROR_CODE_IO_UNSPECIFIED,
-                ),
+                "mpv did not complete the seek",
+                PlaybackException.ERROR_CODE_IO_UNSPECIFIED,
                 stop = false,
             )
         }
@@ -714,11 +712,8 @@ class MPVPlayer(
                 stalledBuffering = false
                 stallWatch.reset()
                 failPlayback(
-                    PlaybackException(
-                        "Playback stalled",
-                        null,
-                        PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
-                    ),
+                    "Playback stalled",
+                    PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
                     stop = false,
                 )
             }
@@ -1047,7 +1042,7 @@ class MPVPlayer(
         // #474: a reload after a network error that fails is a network error again.
         // #576: so is a first load that could not connect.
         val errorCode = errorRecovery.loadErrorCode(message, failure.errors, failure.mpvError)
-        failPlayback(PlaybackException(message, null, errorCode))
+        failPlayback(message, errorCode)
     }
 
     /**
@@ -1064,20 +1059,24 @@ class MPVPlayer(
         )
         currentPositionMs = broken.positionMs
         failPlayback(
-            PlaybackException(
-                broken.message,
-                null,
-                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
-            ),
+            broken.message,
+            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
             stop = false,
         )
     }
 
     /**
-     * Stops mpv on its current file, or with [stop] false pauses it there, and reports [error],
-     * then IDLE.
+     * Stops mpv on its current file, or with [stop] false pauses it there, and reports an error
+     * with [message] and [errorCode], then IDLE.
      */
-    private fun failPlayback(error: PlaybackException, stop: Boolean = true) {
+    private fun failPlayback(message: String?, errorCode: Int, stop: Boolean = true) {
+        // #1315: mpv's line for a failed open names the URL, with the access token in its query,
+        // and media3's session copies an error's message into the platform's playback state,
+        // which `dumpsys media_session` and a notification listener can read. This is the only
+        // place the player builds its error, so no message leaves it unredacted.
+        // Cut first, as the playback log does: the redaction is slow on a very long line.
+        val text = message?.take(ERROR_MESSAGE_MAX)?.let(PlaybackLog::redact)
+        val error = PlaybackException(text, null, errorCode)
         clearSeekCompletion()
         playerError = error
         itemLeftPosition.clear()
@@ -2792,6 +2791,9 @@ class MPVPlayer(
         }
 
     companion object {
+        /** #1315: the longest player error message, cut before it is redacted. */
+        private const val ERROR_MESSAGE_MAX = 1600
+
         /** Fraction to which audio volume is ducked on loss of audio focus */
         private const val AUDIO_FOCUS_DUCKING = 0.5f
 

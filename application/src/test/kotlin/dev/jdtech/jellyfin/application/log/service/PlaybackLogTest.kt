@@ -187,6 +187,9 @@ class PlaybackLogTest {
                     "Opening https://jf.example.com/Videos/1/stream.mkv?…",
                 "http://10.0.2.2:8096/videos/1/master.m3u8?MediaSourceId=2&ApiKey=abc123 failed" to
                     "http://10.0.2.2:8096/videos/1/master.m3u8?… failed",
+                // #1315: mpv's line for a failed open, which becomes the player error's message.
+                "stream: Failed to open http://10.0.2.2:8096/Videos/1/stream?static=true&ApiKey=abc123." to
+                    "stream: Failed to open http://10.0.2.2:8096/Videos/1/stream?…",
                 "api_key=abc123" to "api_key=…",
                 "header X-Emby-Token: abc123" to "header X-Emby-Token: …",
                 "MediaBrowser Client=\"Ephyra\", Token=\"abc123\"" to
