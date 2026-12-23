@@ -154,7 +154,7 @@
     <string name="about_no_license_text">Šios licencijos tekstas neįtrauktas.</string>
     <string name="about_build_phone">Telefonas, %1$d bitų (%2$s)</string>
     <string name="about_report_problem_summary_phone">Atveria GitHub klaidos ataskaitą su jau įrašyta informacija.</string>
-    <string name="about_source_code">Pradinis kodas</string>
+    <string name="about_source_code">Pirminis programos kodas</string>
     <string name="pref_ask_user_on_start">Paleidžiant klausti, kas žiūri</string>
     <string name="pref_ask_user_on_start_summary">Jei šiame serveryje yra daugiau nei vienas naudotojas, programa atveria naudotojų sąrašą vietoje pradžios ekrano</string>
     <string name="ce_settings_profile_pin">Profilio PIN kodas</string>
@@ -230,10 +230,10 @@
     <string name="ce_pref_cast_max_bitrate_suffix">Mb/s</string>
     <string name="ce_pref_player_quality_group">Srautinio atkūrimo kokybė</string>
     <string name="ce_pref_player_quality_wifi">Naudojant „Wi-Fi“</string>
-    <string name="ce_pref_player_quality_wifi_summary">„Wi-Fi“, Ethernet ir kiti neapmokestinami pagal duomenų kiekį tinklai. Ribos nesiekiantys failai atkuriami be pakeitimų, jei juos palaiko jūsų įrenginys. Grotuve pasirinkta kokybė išsaugoma naudojamam tinklo tipui</string>
+    <string name="ce_pref_player_quality_wifi_summary">„Wi-Fi“, Ethernet ir kiti tinklai, kuriuose duomenų naudojimas neapskaitomas. Ribos nesiekiantys failai atkuriami be pakeitimų, jei juos palaiko jūsų įrenginys. Grotuve pasirinkta kokybė išsaugoma naudojamam tinklo tipui</string>
     <string name="ce_pref_player_quality_mobile">Naudojant mobiliuosius duomenis</string>
-    <string name="ce_pref_player_quality_mobile_summary">Mobilieji duomenys ir kiti riboto duomenų kiekio tinklai, pvz., telefono prieigos taškas ar tinklas, pažymėtas kaip riboto duomenų kiekio. Jei įrenginys palaiko, ribos nesiekiantys failai atkuriami be pakeitimų</string>
-    <string name="ce_pref_player_quality_original">Pradinė kokybė</string>
+    <string name="ce_pref_player_quality_mobile_summary">Mobilieji duomenys ir kiti tinklai, kuriuose duomenų naudojimas apskaitomas, pvz., telefono prieigos taškas arba tinklas, pažymėtas kaip apskaitomas. Jei įrenginys palaiko, ribos nesiekiantys failai atkuriami be pakeitimų</string>
+    <string name="ce_pref_player_quality_original">Originalo kokybė</string>
     <string name="ce_pref_download_quality">Atsisiuntimo kokybė</string>
     <string name="ce_pref_download_quality_summary">Pradinė naujų atsisiuntimų kokybė. Pasirinkite „Klausti kaskart“, jei norite rinktis kiekvienam atsisiuntimui.</string>
     <string name="ce_pref_download_quality_ask">Klausti kaskart</string>

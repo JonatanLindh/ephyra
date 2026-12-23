@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="select_video_quality">Pasirinkti vaizdo kokybę</string>
-    <string name="video_quality_original">Pradinė kokybė</string>
+    <string name="video_quality_original">Originalo kokybė</string>
     <string name="select_chapter">Skyriai</string>
     <string name="player_controls_chapters">Skyriai</string>
     <string name="chapter_number">%1$d skyrius</string>

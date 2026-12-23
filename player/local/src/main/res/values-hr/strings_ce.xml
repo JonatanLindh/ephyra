@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">Odaberite kvalitetu videa</string>
+    <string name="video_quality_original">Izvorna kvaliteta</string>
+    <string name="select_chapter">Poglavlja</string>
+    <string name="player_controls_chapters">Poglavlja</string>
+    <string name="chapter_number">Poglavlje %1$d</string>
+    <string name="still_watching_title">Gledate li još uvijek?</string>
+    <string name="still_watching_message">Pauzira se za %1$ds ako nema odgovora.</string>
+    <string name="still_watching_continue">Da, nastavi</string>
+    <string name="still_watching_pause">Zaustavi</string>
+    <string name="player_ends_at">Završava u %1$s</string>
+    <string name="player_up_next">Sljedeće</string>
+    <string name="player_controls_previous">Prethodna epizoda</string>
+    <string name="player_error_title">Nije moguće reproducirati ovaj video</string>
+    <string name="sleep_timer">Mjerač vremena za spavanje</string>
+    <string name="sleep_timer_off">Isključeno</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d minuta</item>
+        <item quantity="few">%d minute</item>
+        <item quantity="other">%d minuta</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Kraj ove epizode</string>
+    <string name="sleep_timer_pauses_in">Pauzira se za %1$s</string>
+    <string name="player_up_next_play_now">Reproduciraj odmah</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">Počinje za %d sekundu</item>
+        <item quantity="few">Počinje za %d sekunde</item>
+        <item quantity="other">Počinje za %d sekundi</item>
+    </plurals>
+    <string name="ce_track_forced">Prisilni</string>
+    <string name="ce_player_connection_lost">Veza je prekinuta. Reprodukcija će se nastaviti kada mreža ponovno bude dostupna.</string>
+    <string name="ce_player_try_again">Pokušaj ponovno</string>
+    <string name="ce_subtitle_delay">Kašnjenje titlova</string>
+    <string name="ce_subtitle_sync">Sinkronizacija titlova</string>
+    <string name="ce_capture_spoken_line">Zabilježi izgovoreni redak</string>
+    <string name="ce_capture_line_hint">Dodirnite kada se rečenica izgovori kako biste je uskladili s titlovima</string>
+    <string name="ce_no_cues_found">Nema redaka titlova u blizini ovog položaja</string>
+    <string name="ce_reset">Poništi</string>
+    <string name="ce_recapture_spoken_line">Ponovno zabilježi</string>
+    <string name="ce_dialogue_near_position">Dijalog blizu %1$s:</string>
+    <string name="ce_loading_dialogue">Učitavanje dijaloga…</string>
+    <string name="ce_decrease_delay">Smanji kašnjenje</string>
+    <string name="ce_increase_delay">Povećaj kašnjenje</string>
+    <string name="ce_now_playing_original">Reproducira se izvornik</string>
+    <string name="ce_now_playing_converted">Pretvoreno na poslužitelju</string>
+    <string name="ce_now_playing_download">Reproducira se preuzeta datoteka</string>
+    <string name="ce_now_playing_up_to">do %1$s</string>
+    <string name="ce_tv_track_audio">Zvuk: %1$s</string>
+    <string name="ce_tv_track_subtitles">Titlovi: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Učitaj s uređaja</string>
+    <string name="ce_subtitle_file_unreadable">Nije moguće pročitati ovu datoteku</string>
+    <string name="ce_subtitle_file_not_subtitle">Ovo nije datoteka s titlovima (SRT, ASS, SSA ili VTT)</string>
+</resources>

@@ -21,7 +21,7 @@
     <string name="downloaded_to">Išsaugota: %s</string>
     <string name="select_seasons">Pasirinkti sezonus</string>
     <string name="download_quality">Atsisiuntimo kokybė</string>
-    <string name="download_quality_original">Pradinė kokybė</string>
+    <string name="download_quality_original">Originalo kokybė</string>
     <string name="download_queued">Laukiama…</string>
     <string name="download_completed">Baigta</string>
     <string name="download_summary_downloaded">Atsisiųsta %1$d iš %2$d</string>

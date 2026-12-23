@@ -7,11 +7,11 @@
     <string name="external">Išorinis</string>
     <string name="none">Nėra</string>
     <string name="player_controls_picture_in_picture">Įjungti vaizdo vaizde režimą</string>
-    <string name="player_controls_lock">Užrakinti leistuvę</string>
+    <string name="player_controls_lock">Užrakinti grotuvą</string>
     <string name="player_controls_skip_back">Peršokti atgal</string>
     <string name="player_controls_play_pause">Leisti arba pristabdyti</string>
     <string name="player_controls_rewind">Greitai atsukti</string>
-    <string name="player_controls_exit">Išeiti iš leistuvės</string>
+    <string name="player_controls_exit">Išeiti iš grotuvo</string>
     <string name="player_controls_fast_forward">Greitai persukti pirmyn</string>
     <string name="player_controls_skip_forward">Peršokti pirmyn</string>
     <string name="player_trickplay">Peržiūros slenkant</string>
