@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" width="760" height="580" role="img" aria-labelledby="radar-title radar-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <title id="radar-title">What Ephyra adds to Findroid, per area and per app</title>
-<desc id="radar-desc">Downloads: 9 on phone and tablet, 0 on Android TV. Playback: 13 on phone and tablet, 10 on Android TV. Subtitles and audio: 4 on phone and tablet, 4 on Android TV. Cast: 1 on phone and tablet, 0 on Android TV. Library and Home: 8 on phone and tablet, 7 on Android TV. Item pages: 5 on phone and tablet, 4 on Android TV. Profiles: 4 on phone and tablet, 2 on Android TV. Look: 2 on phone and tablet, 1 on Android TV. Made for the device: 7 on phone and tablet, 12 on Android TV.</desc>
+<desc id="radar-desc">Downloads: 9 on phone and tablet, 0 on Android TV. Playback: 14 on phone and tablet, 10 on Android TV. Subtitles and audio: 6 on phone and tablet, 5 on Android TV. Cast: 1 on phone and tablet, 0 on Android TV. Library and Home: 10 on phone and tablet, 8 on Android TV. Item pages: 6 on phone and tablet, 5 on Android TV. Profiles: 4 on phone and tablet, 2 on Android TV. Look: 3 on phone and tablet, 2 on Android TV. Made for the device: 7 on phone and tablet, 13 on Android TV.</desc>
 <rect x="1" y="1" width="758" height="578" rx="24" fill="#F3FBFF" stroke="#BCC9D8"/>
 <polygon points="380,247.5 407.3,257.4 421.9,282.6 416.8,311.3 394.5,329.9 365.5,329.9 343.2,311.3 338.1,282.6 352.7,257.4" fill="none" stroke="#BCC9D8" stroke-width="1"/>
 <text x="386" y="251.5" font-size="11" fill="#3F4F64">4</text>
@@ -19,44 +19,44 @@
 <line x1="380" y1="290" x2="232.8" y2="375" stroke="#BCC9D8" stroke-width="1"/>
 <line x1="380" y1="290" x2="212.6" y2="260.5" stroke="#BCC9D8" stroke-width="1"/>
 <line x1="380" y1="290" x2="270.7" y2="159.8" stroke="#BCC9D8" stroke-width="1"/>
-<polygon points="380,194.4 468.8,184.2 421.9,282.6 389.2,295.3 409.1,369.9 361.8,339.9 343.2,311.3 359.1,286.3 332.2,233" fill="#007A8E" fill-opacity="0.16" stroke="#007A8E" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="380,290 448.3,208.6 421.9,282.6 380,290 405.4,359.9 365.5,329.9 361.6,300.6 369.5,288.2 298,192.3" fill="#6B4FD1" fill-opacity="0.16" stroke="#6B4FD1" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<polygon points="380,194.4 475.6,176.1 442.8,278.9 389.2,295.3 416.3,389.8 358.2,349.9 343.2,311.3 348.6,284.5 332.2,233" fill="#007A8E" fill-opacity="0.16" stroke="#007A8E" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="380,290 448.3,208.6 432.3,280.8 380,290 409.1,369.9 361.8,339.9 361.6,300.6 359.1,286.3 291.2,184.2" fill="#6B4FD1" fill-opacity="0.16" stroke="#6B4FD1" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
 <circle cx="380" cy="194.4" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Downloads: 9 on phone and tablet</title></circle>
 <rect x="375.5" y="285.5" width="9" height="9" transform="rotate(45 380 290)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Downloads: 0 on Android TV</title></rect>
-<circle cx="468.8" cy="184.2" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Playback: 13 on phone and tablet</title></circle>
+<circle cx="475.6" cy="176.1" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Playback: 14 on phone and tablet</title></circle>
 <rect x="443.8" y="204.1" width="9" height="9" transform="rotate(45 448.3 208.6)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Playback: 10 on Android TV</title></rect>
-<circle cx="421.9" cy="282.6" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Subtitles and audio: 4 on phone and tablet</title></circle>
-<rect x="417.4" y="278.1" width="9" height="9" transform="rotate(45 421.9 282.6)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Subtitles and audio: 4 on Android TV</title></rect>
+<circle cx="442.8" cy="278.9" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Subtitles and audio: 6 on phone and tablet</title></circle>
+<rect x="427.8" y="276.3" width="9" height="9" transform="rotate(45 432.3 280.8)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Subtitles and audio: 5 on Android TV</title></rect>
 <circle cx="389.2" cy="295.3" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Cast: 1 on phone and tablet</title></circle>
 <rect x="375.5" y="285.5" width="9" height="9" transform="rotate(45 380 290)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Cast: 0 on Android TV</title></rect>
-<circle cx="409.1" cy="369.9" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Library and Home: 8 on phone and tablet</title></circle>
-<rect x="400.9" y="355.4" width="9" height="9" transform="rotate(45 405.4 359.9)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Library and Home: 7 on Android TV</title></rect>
-<circle cx="361.8" cy="339.9" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Item pages: 5 on phone and tablet</title></circle>
-<rect x="361" y="325.4" width="9" height="9" transform="rotate(45 365.5 329.9)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Item pages: 4 on Android TV</title></rect>
+<circle cx="416.3" cy="389.8" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Library and Home: 10 on phone and tablet</title></circle>
+<rect x="404.6" y="365.4" width="9" height="9" transform="rotate(45 409.1 369.9)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Library and Home: 8 on Android TV</title></rect>
+<circle cx="358.2" cy="349.9" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Item pages: 6 on phone and tablet</title></circle>
+<rect x="357.3" y="335.4" width="9" height="9" transform="rotate(45 361.8 339.9)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Item pages: 5 on Android TV</title></rect>
 <circle cx="343.2" cy="311.3" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Profiles: 4 on phone and tablet</title></circle>
 <rect x="357.1" y="296.1" width="9" height="9" transform="rotate(45 361.6 300.6)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Profiles: 2 on Android TV</title></rect>
-<circle cx="359.1" cy="286.3" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Look: 2 on phone and tablet</title></circle>
-<rect x="365" y="283.7" width="9" height="9" transform="rotate(45 369.5 288.2)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Look: 1 on Android TV</title></rect>
+<circle cx="348.6" cy="284.5" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Look: 3 on phone and tablet</title></circle>
+<rect x="354.6" y="281.8" width="9" height="9" transform="rotate(45 359.1 286.3)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Look: 2 on Android TV</title></rect>
 <circle cx="332.2" cy="233" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"><title>Made for the device: 7 on phone and tablet</title></circle>
-<rect x="293.5" y="187.8" width="9" height="9" transform="rotate(45 298 192.3)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Made for the device: 12 on Android TV</title></rect>
+<rect x="286.7" y="179.7" width="9" height="9" transform="rotate(45 291.2 184.2)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"><title>Made for the device: 13 on Android TV</title></rect>
 <text x="380" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="#0B1326">Downloads</text>
 <circle cx="346" cy="97" r="4.5" fill="#007A8E"/><text x="356" y="101.5" font-size="13" fill="#3F4F64">9</text><rect x="383" y="93" width="8" height="8" transform="rotate(45 387 97)" fill="#6B4FD1"/><text x="398" y="101.5" font-size="13" fill="#3F4F64">0</text>
 <text x="506" y="125.9" text-anchor="start" font-size="15" font-weight="600" fill="#0B1326">Playback</text>
-<circle cx="511" cy="142.9" r="4.5" fill="#007A8E"/><text x="521" y="147.4" font-size="13" fill="#3F4F64">13</text><rect x="548" y="138.9" width="8" height="8" transform="rotate(45 552 142.9)" fill="#6B4FD1"/><text x="563" y="147.4" font-size="13" fill="#3F4F64">10</text>
+<circle cx="511" cy="142.9" r="4.5" fill="#007A8E"/><text x="521" y="147.4" font-size="13" fill="#3F4F64">14</text><rect x="548" y="138.9" width="8" height="8" transform="rotate(45 552 142.9)" fill="#6B4FD1"/><text x="563" y="147.4" font-size="13" fill="#3F4F64">10</text>
 <text x="573" y="252" text-anchor="start" font-size="15" font-weight="600" fill="#0B1326">Subtitles and audio</text>
-<circle cx="578" cy="269" r="4.5" fill="#007A8E"/><text x="588" y="273.5" font-size="13" fill="#3F4F64">4</text><rect x="615" y="265" width="8" height="8" transform="rotate(45 619 269)" fill="#6B4FD1"/><text x="630" y="273.5" font-size="13" fill="#3F4F64">4</text>
+<circle cx="578" cy="269" r="4.5" fill="#007A8E"/><text x="588" y="273.5" font-size="13" fill="#3F4F64">6</text><rect x="615" y="265" width="8" height="8" transform="rotate(45 619 269)" fill="#6B4FD1"/><text x="630" y="273.5" font-size="13" fill="#3F4F64">5</text>
 <text x="549.7" y="384" text-anchor="start" font-size="15" font-weight="600" fill="#0B1326">Cast</text>
 <circle cx="554.7" cy="401" r="4.5" fill="#007A8E"/><text x="564.7" y="405.5" font-size="13" fill="#3F4F64">1</text><rect x="591.7" y="397" width="8" height="8" transform="rotate(45 595.7 401)" fill="#6B4FD1"/><text x="606.7" y="405.5" font-size="13" fill="#3F4F64">0</text>
 <text x="447" y="482.2" text-anchor="start" font-size="15" font-weight="600" fill="#0B1326">Library and Home</text>
-<circle cx="452" cy="499.2" r="4.5" fill="#007A8E"/><text x="462" y="503.7" font-size="13" fill="#3F4F64">8</text><rect x="489" y="495.2" width="8" height="8" transform="rotate(45 493 499.2)" fill="#6B4FD1"/><text x="504" y="503.7" font-size="13" fill="#3F4F64">7</text>
+<circle cx="452" cy="499.2" r="4.5" fill="#007A8E"/><text x="462" y="503.7" font-size="13" fill="#3F4F64">10</text><rect x="489" y="495.2" width="8" height="8" transform="rotate(45 493 499.2)" fill="#6B4FD1"/><text x="504" y="503.7" font-size="13" fill="#3F4F64">8</text>
 <text x="313" y="482.2" text-anchor="end" font-size="15" font-weight="600" fill="#0B1326">Item pages</text>
-<circle cx="240" cy="499.2" r="4.5" fill="#007A8E"/><text x="250" y="503.7" font-size="13" fill="#3F4F64">5</text><rect x="277" y="495.2" width="8" height="8" transform="rotate(45 281 499.2)" fill="#6B4FD1"/><text x="292" y="503.7" font-size="13" fill="#3F4F64">4</text>
+<circle cx="240" cy="499.2" r="4.5" fill="#007A8E"/><text x="250" y="503.7" font-size="13" fill="#3F4F64">6</text><rect x="277" y="495.2" width="8" height="8" transform="rotate(45 281 499.2)" fill="#6B4FD1"/><text x="292" y="503.7" font-size="13" fill="#3F4F64">5</text>
 <text x="210.3" y="396" text-anchor="end" font-size="15" font-weight="600" fill="#0B1326">Profiles</text>
 <circle cx="137.3" cy="413" r="4.5" fill="#007A8E"/><text x="147.3" y="417.5" font-size="13" fill="#3F4F64">4</text><rect x="174.3" y="409" width="8" height="8" transform="rotate(45 178.3 413)" fill="#6B4FD1"/><text x="189.3" y="417.5" font-size="13" fill="#3F4F64">2</text>
 <text x="187" y="252" text-anchor="end" font-size="15" font-weight="600" fill="#0B1326">Look</text>
-<circle cx="114" cy="269" r="4.5" fill="#007A8E"/><text x="124" y="273.5" font-size="13" fill="#3F4F64">2</text><rect x="151" y="265" width="8" height="8" transform="rotate(45 155 269)" fill="#6B4FD1"/><text x="166" y="273.5" font-size="13" fill="#3F4F64">1</text>
+<circle cx="114" cy="269" r="4.5" fill="#007A8E"/><text x="124" y="273.5" font-size="13" fill="#3F4F64">3</text><rect x="151" y="265" width="8" height="8" transform="rotate(45 155 269)" fill="#6B4FD1"/><text x="166" y="273.5" font-size="13" fill="#3F4F64">2</text>
 <text x="254" y="125.9" text-anchor="end" font-size="15" font-weight="600" fill="#0B1326">Made for the device</text>
-<circle cx="181" cy="142.9" r="4.5" fill="#007A8E"/><text x="191" y="147.4" font-size="13" fill="#3F4F64">7</text><rect x="218" y="138.9" width="8" height="8" transform="rotate(45 222 142.9)" fill="#6B4FD1"/><text x="233" y="147.4" font-size="13" fill="#3F4F64">12</text>
+<circle cx="181" cy="142.9" r="4.5" fill="#007A8E"/><text x="191" y="147.4" font-size="13" fill="#3F4F64">7</text><rect x="218" y="138.9" width="8" height="8" transform="rotate(45 222 142.9)" fill="#6B4FD1"/><text x="233" y="147.4" font-size="13" fill="#3F4F64">13</text>
 <line x1="190" y1="546" x2="218" y2="546" stroke="#007A8E" stroke-width="2"/><circle cx="204" cy="546" r="5" fill="#007A8E" stroke="#F3FBFF" stroke-width="2"/><text x="226" y="551" font-size="14" fill="#0B1326">Phone and tablet</text>
 <line x1="414" y1="546" x2="442" y2="546" stroke="#6B4FD1" stroke-width="2" stroke-dasharray="6 4"/><rect x="423.5" y="541.5" width="9" height="9" transform="rotate(45 428 546)" fill="#6B4FD1" stroke="#F3FBFF" stroke-width="2"/><text x="450" y="551" font-size="14" fill="#0B1326">Android TV</text>
 </svg>

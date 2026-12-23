@@ -13,6 +13,75 @@ following the Findroid version they were based on.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v2.12.0] — 2026-12-23
+
+A large release. A download can now be one of the versions the server already has, and a season
+keeps to the version you picked. The player loads a subtitle file from your device, and
+"Original language" is a choice for the audio. The app is in 48 languages, with its own language
+list in Settings. A server with two addresses, one at home and one from outside, is followed by
+itself. Nothing needs doing after the update: an update from v2.11.1 keeps your login, settings,
+downloads and resume positions.
+
+### Added
+- Downloads: the download dialog lists every version of an item as a file on the server, next to
+  the conversions the server can make, each with its size. A quality limit takes a version that
+  fits before it has the server convert one. The episodes of a season and Smart Downloads repeat
+  the version of the series' earlier download (#1294).
+- Downloads: a quality for every new download in Settings → Downloads, or "Ask each time" (#1241).
+- Player: load a subtitle file (SRT, ASS, SSA or VTT) from the device, from the subtitle menu on
+  phone and tablet (#853).
+- Audio: "Original language" as the preferred audio language, for playback and for downloads
+  (#1215). Cast starts an item in its original language too (#1225).
+- Player: switches to hide the buttons at the top of the player you don't use (#1224), and one to
+  turn off the "Up next" card (#1222).
+- Player: the subtitle sheet opens on the track list (#1223), and the player's dialogs follow the
+  app's theme (#1221).
+- TV: remote buttons can be given a track action in the player, such as the next audio track or
+  subtitles on and off, in the TV player settings (#1216).
+- Servers: when the address in use stops answering, the app moves to another address of the same
+  server. The Addresses screen has an order and a switch for it, on by default (#1167).
+- Item pages: watch progress made on another device shows while the page is open (#660).
+- Interface: a Poster size setting; Small shows more titles at once, on phone, tablet and TV
+  (#1240).
+- About: "Export playback log" saves what the player logged during the last playbacks, for a bug
+  report. Tokens are left out (#961).
+- Languages: ten more (Bengali, Croatian, Filipino, Greek, Latvian, Lithuanian, Malay, Persian,
+  Serbian and Thai), plus Norwegian Bokmål and Esperanto, which makes 48. On phone and tablet
+  with Android 13 or newer the app language is chosen from a list of the app's own in Settings.
+  Strings Findroid has no translation of yet are filled in
+  (#1257, #1260, #1261, #1275).
+- Install: Ephyra has its own F-Droid repository, with the phone and the TV app (#1191).
+
+### Fixed
+- Security: on mpv, the error of a failed load no longer carries your access token into the
+  playback state other apps can read; the stream address is cut before it. mpv's log lines no
+  longer go to the device log (#1280, #1315). The TV app's release build keeps tokens out of
+  the device log, and cuts a stream address there before its query (#1277).
+- Player (mpv): a first load the server refuses is reported as a network error, and playback
+  goes on when the server is back (#1314).
+- Player (mpv): the seek bar has the right duration after a reload (#1249).
+- Player: a subtitle file picked while the next episode started is no longer added to that
+  episode (#1307).
+- Downloads: retrying or resuming a download keeps to the version asked for, and a version that
+  is gone from the server waits for you instead of being retried forever (#1304).
+- Downloads: the row of a Dolby Vision version says when the server will convert it (#1308).
+- Servers: fewer false "can't reach the server" banners while the network changes or right after
+  switching servers (#1168, #1289, #1291).
+- TV: the buttons on the About screen stay on screen (#1303), and a season picked from Home opens
+  (#1220).
+- Search: the search field is empty again after the search closes (#1281).
+- Home: the pull-to-refresh indicator shows under the header (#1253).
+- Settings: the app language list marks the right row (#1275).
+- Cast: mistakes in the Cast texts of several languages (#642).
+
+### From Findroid
+- Translations: Norwegian Bokmål and Esperanto are new; Norwegian Nynorsk and Traditional Chinese
+  were updated. No code came in (#1256).
+
+### Maintenance
+- Dependency updates: Kotlin, Compose 1.13.1, Hilt 2.61, Coil 3.7.0, AndroidX Core 1.20.0,
+  Activity 1.13.1, MediaRouter 1.9.1, ZXing 3.6.0 and Gradle 9.9.4.
+
 ## [v2.11.1] — 2026-12-17
 
 Two fixes for Dolby Vision with ExoPlayer, the default player. Files from a UHD Blu-ray (Dolby
@@ -1370,6 +1439,7 @@ Initial CE fork off findroid `1.0.2`. These rapid early iterations established t
 `nl.midasvo.findroid.ce` application ID, downloads and SD-card storage improvements, and ongoing
 tracking of upstream. See the git history between the corresponding tags for commit-level detail.
 
+[v2.12.0]: https://github.com/midasvo/ephyra/releases/tag/v2.12.0
 [v2.11.1]: https://github.com/midasvo/ephyra/releases/tag/v2.11.1
 [v2.11.0]: https://github.com/midasvo/ephyra/releases/tag/v2.11.0
 [v2.10.0]: https://github.com/midasvo/ephyra/releases/tag/v2.10.0
