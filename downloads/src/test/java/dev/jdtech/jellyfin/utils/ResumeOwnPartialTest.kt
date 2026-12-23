@@ -101,7 +101,15 @@ class ResumeOwnPartialTest {
                 method,
                 _ ->
                 when (method.kotlinName) {
-                    "getMediaSources" -> offered.map { serverSource(it) }
+                    // As the repository answers: the server's versions, then the downloads on
+                    // the device, the partial among them.
+                    "getMediaSources" ->
+                        offered.map { serverSource(it) } +
+                            runBlocking { database.getSources(movieId) }
+                                .map {
+                                    serverSource(it.id)
+                                        .copy(type = ItemSourceType.LOCAL, path = it.path)
+                                }
                     "getUserId" -> userId
                     else -> throw IllegalStateException(method.kotlinName)
                 }
@@ -164,7 +172,11 @@ class ResumeOwnPartialTest {
      * A movie of [serverId] with a partial download for each of its two sources, in a file of each
      * own unless [sharedFile]. With [only], just the first of them.
      */
-    private suspend fun storeTwoPartials(sharedFile: Boolean = false, only: Boolean = false) {
+    private suspend fun storeTwoPartials(
+        sharedFile: Boolean = false,
+        only: Boolean = false,
+        cap: Int? = null,
+    ) {
         database.insertMovie(
             MovieEntity(
                 id = movieId,
@@ -197,6 +209,7 @@ class ResumeOwnPartialTest {
                             .apply { writeText("part") }
                             .absolutePath,
                     downloadId = downloadId,
+                    downloadMaxBitrate = cap,
                 ),
             )
         }
@@ -274,6 +287,20 @@ class ResumeOwnPartialTest {
                 assertFalse(file.exists(), "the partial file is removed")
             }
         }
+
+    @Test
+    fun `a start that names the partial's own download resumes it, whatever cap it carries`():
+        Unit = runBlocking {
+        // A download re-attached from an item page has no cap on its entry: that is a
+        // recovery, not a request for another quality.
+        storeTwoPartials(only = true, cap = 4_000_000)
+        val item = downloader.getActiveDownloads().single().item
+
+        val start = downloader.downloadItem(item, maxBitrate = null, resumeDownloadId = FIRST_ID)
+
+        assertEquals(FIRST_ID, assertIs<DownloadStart.Started>(start).downloadId)
+        assertEquals(listOf(firstSource), partialIds())
+    }
 
     @Test
     fun `a resume whose version the server no longer has fails as gone, and the partial goes`():

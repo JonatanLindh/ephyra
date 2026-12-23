@@ -89,9 +89,12 @@ What limits the design:
 6. **A named version that is gone fails the download.** It does not fall back to the default
    version: the user may have picked the small file because the large one does not fit. The failure
    has its own text, and Retry asks the server again. A download that was under way is held to
-   the same: a resume asks for the version it was writing, and when the server no longer has it
-   the download fails as gone and its partial file is removed, because it can never be finished.
-   A retry that names another version, or has another cap, drops the partial and starts fresh
+   the same: a resume asks for the version it was writing. When the server has other versions
+   but no longer that one, the download fails as gone and its partial file is removed, because
+   it can never be finished. When the server answers with no version at all, it fails without
+   one and the partial stays. A retry that names another version, or has another cap, drops the
+   partial and starts fresh; a start that names the partial's own download is a recovery and
+   resumes it
    (#1304).
 
 7. **The Downloads screen says what was taken.** Each download shows its version, and that it was

@@ -31,6 +31,7 @@ import dev.jdtech.jellyfin.application.server.port.CurrentServerId
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.catalog.model.ItemTrickplayInfo
 import dev.jdtech.jellyfin.domain.catalog.model.Movie
 import dev.jdtech.jellyfin.domain.catalog.model.Playable
@@ -178,7 +179,10 @@ class DownloaderImpl(
                 Timber.w(e, "Failed to query existing source for resume check")
                 null
             }
-        val existingSource = partial?.takeIf { it.isAskedAgain(sourceId, maxBitrate) }
+        // A start that names the partial's own id is a recovery, whatever cap it carries.
+        val existingSource = partial?.takeIf {
+            it.downloadId == resumeDownloadId || it.isAskedAgain(sourceId, maxBitrate)
+        }
         if (existingSource == null) partial?.downloadId?.let { cancelDownload(item, it) }
 
         val existingDownloadId = existingSource?.downloadId
@@ -190,13 +194,12 @@ class DownloaderImpl(
                 // The quality cap comes from the row, NOT the caller: the partial on
                 // disk was written at the row's quality, and mixing URL kinds would
                 // append mismatched bytes.
+                // The answer also holds the downloads on the device, this partial among them.
+                val cap = existingSource.downloadMaxBitrate
                 val sources =
-                    media.getMediaSources(
-                        item.id,
-                        true,
-                        transcodeDolbyVision,
-                        existingSource.downloadMaxBitrate,
-                    )
+                    media.getMediaSources(item.id, true, transcodeDolbyVision, cap).filter {
+                        it.type == ItemSourceType.REMOTE
+                    }
                 val source =
                     sources.firstOrNull { it.id == existingSource.id }
                         ?: return@coroutineScope DownloadStart.Failed(
