@@ -144,4 +144,7 @@
     <string name="ce_home_videos_label">家庭影片</string>
     <string name="ce_videos_label">影片</string>
     <string name="ce_database_open_error">Ephyra 開唔到你已儲存嘅資料。如果你裝咗舊版本，請更新 Ephyra。</string>
+    <string name="ce_download_option_file">伺服器上嘅檔案</string>
+    <string name="ce_download_option_converted">由 %1$s 轉換</string>
+    <string name="ce_download_option_converted_single">由伺服器轉換</string>
 </resources>

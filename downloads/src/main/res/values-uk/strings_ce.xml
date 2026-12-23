@@ -11,4 +11,5 @@
     </plurals>
     <string name="downloads_channel_name">Завантаження</string>
     <string name="downloads_channel_description">Поточні процеси завантаження</string>
+    <string name="ce_download_error_version_gone">Цієї версії більше немає на сервері</string>
 </resources>

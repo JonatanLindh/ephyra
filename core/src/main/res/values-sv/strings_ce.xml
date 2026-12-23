@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">Hemvideor</string>
     <string name="ce_videos_label">Videor</string>
     <string name="ce_database_open_error">Ephyra kunde inte öppna dina sparade data. Uppdatera Ephyra om du har installerat en äldre version.</string>
+    <string name="ce_download_option_file">Fil på servern</string>
+    <string name="ce_download_option_converted">Konverterad från %1$s</string>
+    <string name="ce_download_option_converted_single">Konverterad av servern</string>
 </resources>

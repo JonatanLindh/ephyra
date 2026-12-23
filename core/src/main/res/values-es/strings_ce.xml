@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">Vídeos caseros</string>
     <string name="ce_videos_label">Vídeos</string>
     <string name="ce_database_open_error">Ephyra no ha podido abrir tus datos guardados. Si has instalado una versión anterior, actualiza Ephyra.</string>
+    <string name="ce_download_option_file">Archivo en el servidor</string>
+    <string name="ce_download_option_converted">Convertido desde %1$s</string>
+    <string name="ce_download_option_converted_single">Convertido por el servidor</string>
 </resources>

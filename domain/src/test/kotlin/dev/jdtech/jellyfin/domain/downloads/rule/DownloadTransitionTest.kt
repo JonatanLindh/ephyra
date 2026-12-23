@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.domain.downloads.rule
 
 import dev.jdtech.jellyfin.domain.common.model.toItemId
+import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadEffect.CallDownloader
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadEffect.CancelDownload
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadEffect.CancelUnfinished
@@ -89,6 +90,39 @@ class DownloadTransitionTest {
     /** What a fresh queue entry of [item] queued at [NOW] is. */
     private fun requeued(from: DownloadFacts, addedAt: Long = from.addedAt) =
         Transition(Queued(from.copy(addedAt = addedAt, retryCount = 0)), listOf(SavePendingRow))
+
+    @Test
+    fun `an enqueue that names its version keeps it in the facts`() {
+        val version = "version-1080p".toMediaSourceId()
+        val event =
+            DownloadEvent.Enqueue(
+                "00000000-0000-0000-0000-000000001294".toItemId(),
+                maxBitrate = null,
+                smartQueued = false,
+                version,
+            )
+
+        val queued = (null as DownloadStage?).on(event, now = 5L).stage
+
+        assertEquals(version, queued?.facts?.sourceId)
+    }
+
+    @Test
+    fun `a restored pending row keeps the version it names`() {
+        val version = "version-1080p".toMediaSourceId()
+        val event =
+            DownloadEvent.RestoredPending(
+                "00000000-0000-0000-0000-000000001294".toItemId(),
+                maxBitrate = null,
+                smartQueued = false,
+                addedAt = 1L,
+                sourceId = version,
+            )
+
+        val queued = (null as DownloadStage?).on(event, now = 5L).stage
+
+        assertEquals(version, queued?.facts?.sourceId)
+    }
 
     @Test
     fun `row 1, an enqueue queues the download now and saves its pending row`() {

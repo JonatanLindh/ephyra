@@ -1,7 +1,7 @@
 # ADR 0004: A download names its version
 
-**Status:** Proposed (2026-12-23, #1294). Decision 5 is built (the first PR of the order below);
-the rest is not.
+**Status:** Accepted (2026-12-23, #1294). Decisions 1, 2, 3, 5 and 6 are built (the first two PRs of
+the order below); 4 and 7 are not.
 
 ## Context
 
@@ -93,6 +93,18 @@ What limits the design:
 7. **The Downloads screen says what was taken.** Each download shows its version, and that it was
    converted when it was ("1080p", "720p, converted"). Decisions 4 and 5 pick without asking, so
    this is where a pick the user did not want is seen and removed.
+
+## What the second PR found
+
+- A season's episode rows open the dialog for one episode, but the episodes of a season list
+  carry no versions, and `SeasonAction.DownloadEpisode` has no version. Those rows keep the list
+  of caps and leave the version to decision 5, until decision 4 is built.
+- With "Convert Dolby Vision downloads" on, a Dolby Vision version listed as "File on the server"
+  is still converted by the server. The row does not say so.
+- `Downloader.downloadItem` had two forms, with and without a source. It has one now, with an
+  optional version, and asks the server once per start instead of twice.
+- `DownloadFacts` and the pending row carry the version; the row of a download in progress does
+  not need it, because a resume reads the source row.
 
 ## Consequences
 

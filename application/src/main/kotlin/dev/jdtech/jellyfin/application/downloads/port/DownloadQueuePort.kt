@@ -2,6 +2,7 @@ package dev.jdtech.jellyfin.application.downloads.port
 
 import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStageView
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,7 +55,13 @@ data class DownloadEntry(
 interface DownloadQueuePort {
     val queueEntries: StateFlow<List<DownloadEntry>>
 
-    suspend fun enqueue(item: Item, maxBitrate: Int? = null, smartQueued: Boolean = false)
+    /** [sourceId] is the version to download (#1294), or null to leave the choice to the rule. */
+    suspend fun enqueue(
+        item: Item,
+        maxBitrate: Int? = null,
+        smartQueued: Boolean = false,
+        sourceId: MediaSourceId? = null,
+    )
 
     suspend fun enqueueAll(items: List<Item>, maxBitrate: Int? = null)
 
@@ -67,7 +74,12 @@ interface DownloadQueuePort {
     object None : DownloadQueuePort {
         override val queueEntries: StateFlow<List<DownloadEntry>> = MutableStateFlow(emptyList())
 
-        override suspend fun enqueue(item: Item, maxBitrate: Int?, smartQueued: Boolean) = Unit
+        override suspend fun enqueue(
+            item: Item,
+            maxBitrate: Int?,
+            smartQueued: Boolean,
+            sourceId: MediaSourceId?,
+        ) = Unit
 
         override suspend fun enqueueAll(items: List<Item>, maxBitrate: Int?) = Unit
 

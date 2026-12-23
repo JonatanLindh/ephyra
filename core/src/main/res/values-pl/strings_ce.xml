@@ -156,4 +156,7 @@
     <string name="ce_home_videos_label">Filmy domowe</string>
     <string name="ce_videos_label">Filmy wideo</string>
     <string name="ce_database_open_error">Ephyra nie mogła otworzyć zapisanych danych. Jeśli masz zainstalowaną starszą wersję, zaktualizuj aplikację Ephyra.</string>
+    <string name="ce_download_option_file">Plik na serwerze</string>
+    <string name="ce_download_option_converted">Przekonwertowano z %1$s</string>
+    <string name="ce_download_option_converted_single">Przekonwertowano przez serwer</string>
 </resources>

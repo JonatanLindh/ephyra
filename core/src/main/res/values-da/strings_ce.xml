@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">Hjemmevideoer</string>
     <string name="ce_videos_label">Videoer</string>
     <string name="ce_database_open_error">Ephyra kunne ikke åbne dine gemte data. Hvis du har installeret en ældre version, skal du opdatere Ephyra.</string>
+    <string name="ce_download_option_file">Fil på serveren</string>
+    <string name="ce_download_option_converted">Konverteret fra %1$s</string>
+    <string name="ce_download_option_converted_single">Konverteret af serveren</string>
 </resources>

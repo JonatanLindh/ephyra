@@ -144,4 +144,7 @@
     <string name="ce_home_videos_label">Video Rumahan</string>
     <string name="ce_videos_label">Video</string>
     <string name="ce_database_open_error">Ephyra tidak dapat membuka data yang tersimpan. Jika Anda memasang versi lama, perbarui Ephyra.</string>
+    <string name="ce_download_option_file">Berkas di server</string>
+    <string name="ce_download_option_converted">Dikonversi dari %1$s</string>
+    <string name="ce_download_option_converted_single">Dikonversi oleh server</string>
 </resources>

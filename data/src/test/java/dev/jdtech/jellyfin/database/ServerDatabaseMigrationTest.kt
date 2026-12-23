@@ -168,6 +168,7 @@ class ServerDatabaseMigrationTest {
                         SERVER_TYPE_COLUMN -
                         MOVIE_KIND_COLUMN -
                         PENDING_SAVED_AT_COLUMN -
+                        PENDING_SOURCE_COLUMN -
                         ORIGINAL_LANGUAGE_COLUMNS -
                         ADDRESS_ORDER_COLUMNS,
                     message = "the migration changed more than the servers table's new column",
@@ -200,6 +201,7 @@ class ServerDatabaseMigrationTest {
                     after -
                         MOVIE_KIND_COLUMN -
                         PENDING_SAVED_AT_COLUMN -
+                        PENDING_SOURCE_COLUMN -
                         ORIGINAL_LANGUAGE_COLUMNS -
                         ADDRESS_ORDER_COLUMNS,
                     message = "the migration changed more than the movies table's new column",
@@ -912,6 +914,8 @@ class ServerDatabaseMigrationTest {
         const val SERVER_TYPE_COLUMN = "servers column type TEXT 1 'jellyfin' 0"
         const val MOVIE_KIND_COLUMN = "movies column kind TEXT 1 'Movie' 0"
         const val PENDING_SAVED_AT_COLUMN = "pending_downloads column savedAt INTEGER 0 NULL 0"
+        // #1294: the version a pending download names.
+        const val PENDING_SOURCE_COLUMN = "pending_downloads column sourceId TEXT 0 NULL 0"
         /** CE (#1215): the original language of downloaded movies, shows and episodes. */
         val ORIGINAL_LANGUAGE_COLUMNS =
             listOf("movies", "shows", "episodes").map {

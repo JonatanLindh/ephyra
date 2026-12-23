@@ -2,6 +2,7 @@ package dev.jdtech.jellyfin.domain.downloads.rule
 
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.rule.Ticks
 import kotlin.math.abs
 
@@ -20,7 +21,12 @@ private const val SAME_CUT_SECONDS = 5L
  * Only a version with the default's runtime is taken in its place: one with another runtime is
  * another cut of the item. A version whose bitrate the server does not say is never preferred.
  */
-fun downloadSource(sources: List<ItemSource>, capped: Boolean): ItemSource? {
+fun downloadSource(
+    sources: List<ItemSource>,
+    capped: Boolean,
+    named: MediaSourceId? = null,
+): ItemSource? {
+    if (named != null) return sources.firstOrNull { it.id == named }
     if (!capped) return sources.firstOrNull()
     val default = sources.firstOrNull() ?: return null
     if (!default.transcoded) return default
@@ -40,7 +46,7 @@ fun downloadSource(sources: List<ItemSource>, capped: Boolean): ItemSource? {
         ?.takeIf { (it.bitrate ?: Int.MAX_VALUE) < defaultBitrate } ?: default
 }
 
-private fun ItemSource.isSameCutAs(other: ItemSource): Boolean {
+internal fun ItemSource.isSameCutAs(other: ItemSource): Boolean {
     val mine = runtimeTicks ?: return false
     val theirs = other.runtimeTicks ?: return false
     return abs(mine - theirs) <= SAME_CUT_SECONDS * Ticks.PER_SECOND

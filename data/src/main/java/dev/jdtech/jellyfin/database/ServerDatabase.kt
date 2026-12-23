@@ -42,7 +42,7 @@ import dev.jdtech.jellyfin.models.UserEntity
             PendingDownloadDto::class,
             SeriesTrackPreferenceDto::class,
         ],
-    version = 25,
+    version = 26,
     autoMigrations =
         [
             AutoMigration(from = 2, to = 3),
@@ -71,6 +71,8 @@ import dev.jdtech.jellyfin.models.UserEntity
             AutoMigration(from = 23, to = 24),
             // CE (#1167): the order of a server's addresses and its automatic switch.
             AutoMigration(from = 24, to = 25, spec = ServerDatabase.AddressOrderMigration::class),
+            // CE (#1294): the version a queued download asks for, null for the rows there are.
+            AutoMigration(from = 25, to = 26),
         ],
 )
 @ColumnTypeConverters(Converters::class)

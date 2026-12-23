@@ -8,4 +8,5 @@
     </plurals>
     <string name="downloads_channel_name">Tải về</string>
     <string name="downloads_channel_description">Hoạt động tải về đang diễn ra</string>
+    <string name="ce_download_error_version_gone">Phiên bản này không còn trên máy chủ</string>
 </resources>

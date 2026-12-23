@@ -146,11 +146,11 @@ class DownloaderImpl(
 
     override suspend fun downloadItem(
         item: Item,
-        sourceId: MediaSourceId,
         storageIndex: Int,
         maxBitrate: Int?,
         smartQueued: Boolean,
         resumeDownloadId: Long?,
+        sourceId: MediaSourceId?,
     ): DownloadStart = coroutineScope {
         val transcodeDolbyVision = settings.downloadTranscodeDolbyVision
         val allowMetered = settings.downloadOverMobileData
@@ -216,7 +216,7 @@ class DownloaderImpl(
                     item = item,
                     useCallerTrickplay = false,
                 )
-                DownloadStart.Started(existingDownloadId)
+                DownloadStart.Started(existingDownloadId, source.transcoded)
             } catch (e: Exception) {
                 // On ANY exception in the RESUME branch: do NOT delete the item.
                 // Keep the partial so the next attempt can resume from where it left off.
@@ -229,12 +229,22 @@ class DownloaderImpl(
         // Track the minted id so we can cancel the engine task if anything after start() throws
         // (e.g. DB insert fails). Without this the engine task would keep running with no
         // DB row, writing to disk and consuming bandwidth indefinitely.
+        val sources =
+            try {
+                media.getMediaSources(item.id, true, transcodeDolbyVision, maxBitrate)
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to resolve media sources for ${item.name}")
+                return@coroutineScope DownloadStart.Failed(DownloadFailure.StartError(e))
+            }
+        // CE (#1294): the version asked for, or the rule's pick when none was named.
+        val source =
+            downloadSource(sources, capped = maxBitrate != null, named = sourceId)
+                ?: return@coroutineScope DownloadStart.Failed(
+                    if (sourceId != null) DownloadFailure.VersionGone
+                    else DownloadFailure.NoSources,
+                )
         var mintedDownloadId: Long? = null
         try {
-            val source =
-                media.getMediaSources(item.id, true, transcodeDolbyVision, maxBitrate).first {
-                    it.id == sourceId
-                }
             val segments = media.getServerSegments(item.id)
             // CE (#718): what the rows below need from the server, asked before another server's
             // copy gives way, so a server that stops answering here leaves that copy alone.
@@ -342,10 +352,10 @@ class DownloaderImpl(
                 allowRoaming,
             )
 
-            ensureTrickplayData(item.id, sourceId, item)
+            ensureTrickplayData(item.id, source.id, item)
 
             startImagesDownloader(item)
-            return@coroutineScope DownloadStart.Started(downloadId)
+            return@coroutineScope DownloadStart.Started(downloadId, source.transcoded)
         } catch (e: Exception) {
             // Cancel the engine task first — deleteItem() only removes rows/files via the
             // source DB row, which may not have been inserted yet.
@@ -360,8 +370,7 @@ class DownloaderImpl(
                 // CE (#718): a download that failed before another server's copy gave way has
                 // nothing of its own in Room; deleting by the item's id would take that copy.
                 if (!isStoredForAnotherServer(item, serverId)) {
-                    val source = media.getMediaSources(item.id).first { it.id == sourceId }
-                    deleteItem(item, source)
+                    deleteItem(item, media.getMediaSources(item.id).first { it.id == source.id })
                 }
             } catch (e: Exception) {
                 Timber.e(e, "Failed to clean up failed download")
@@ -369,38 +378,6 @@ class DownloaderImpl(
             Timber.e(e)
             return@coroutineScope DownloadStart.Failed(DownloadFailure.StartError(e))
         }
-    }
-
-    override suspend fun downloadItem(
-        item: Item,
-        storageIndex: Int,
-        maxBitrate: Int?,
-        smartQueued: Boolean,
-        resumeDownloadId: Long?,
-    ): DownloadStart {
-        val sources =
-            try {
-                media.getMediaSources(
-                    item.id,
-                    includePath = true,
-                    transcodeDolbyVision = settings.downloadTranscodeDolbyVision,
-                    maxBitrate = maxBitrate,
-                )
-            } catch (e: Exception) {
-                Timber.e(e, "Failed to resolve media sources for ${item.name}")
-                return DownloadStart.Failed(DownloadFailure.StartError(e))
-            }
-        val sourceId =
-            downloadSource(sources, capped = maxBitrate != null)?.id
-                ?: return DownloadStart.Failed(DownloadFailure.NoSources)
-        return downloadItem(
-            item = item,
-            sourceId = sourceId,
-            storageIndex = storageIndex,
-            maxBitrate = maxBitrate,
-            smartQueued = smartQueued,
-            resumeDownloadId = resumeDownloadId,
-        )
     }
 
     override suspend fun cancelDownload(item: Item, downloadId: Long) {
@@ -867,6 +844,7 @@ class DownloaderImpl(
                     savedAt = System.currentTimeMillis(),
                     maxBitrate = pending.maxBitrate,
                     smartQueued = pending.smartQueued,
+                    sourceId = pending.sourceId,
                 ),
             )
         }
@@ -906,6 +884,7 @@ class DownloaderImpl(
                                 row.addedAt,
                                 row.maxBitrate,
                                 row.smartQueued,
+                                row.sourceId,
                             ),
                         )
                     row.savedAt < cutoff -> {

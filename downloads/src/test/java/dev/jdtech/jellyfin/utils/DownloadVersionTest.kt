@@ -176,6 +176,31 @@ class DownloadVersionTest {
         assertEquals(LARGE, refusedSize(start))
     }
 
+    @Test
+    fun `a named version is downloaded, also when another one fits under the cap`(): Unit =
+        runBlocking {
+            serverSources =
+                listOf(
+                    version("2160p", LARGE, 60_000_000, transcoded = false),
+                    version("1080p", SMALL, 8_000_000, transcoded = false),
+                )
+
+            val start = downloader.downloadItem(movie(), sourceId = "2160p".toMediaSourceId())
+
+            assertEquals(LARGE, refusedSize(start))
+        }
+
+    @Test
+    fun `a named version the server no longer has fails, and no other is taken`(): Unit =
+        runBlocking {
+            serverSources = listOf(version("2160p", LARGE, 60_000_000, transcoded = false))
+
+            val start = downloader.downloadItem(movie(), sourceId = "1080p".toMediaSourceId())
+
+            val failed = assertIs<DownloadStart.Failed>(start)
+            assertEquals(DownloadFailure.VersionGone, failed.reason)
+        }
+
     private object Online : NetworkConnectivity {
         override fun isOnline() = true
 

@@ -8,4 +8,5 @@
     </plurals>
     <string name="downloads_channel_name">Unduhan</string>
     <string name="downloads_channel_description">Aktivitas unduhan yang sedang berlangsung</string>
+    <string name="ce_download_error_version_gone">Versi ini sudah tidak ada di server</string>
 </resources>

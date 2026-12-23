@@ -281,6 +281,13 @@ fun EpisodeWideContent(
                     }
                     downloadQualityDialogOpen = false
                 },
+                item = state.episode,
+                onSelectVersion = { maxBitrate, sourceId ->
+                    state.episode?.let { episode ->
+                        onDownloaderAction(DownloaderAction.Download(episode, maxBitrate, sourceId))
+                    }
+                    downloadQualityDialogOpen = false
+                },
                 onDismiss = { downloadQualityDialogOpen = false },
             )
         }

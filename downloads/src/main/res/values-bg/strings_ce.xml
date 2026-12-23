@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Изтегляния</string>
     <string name="downloads_channel_description">Текуща активност по изтеглянията</string>
+    <string name="ce_download_error_version_gone">Тази версия вече не е на сървъра</string>
 </resources>

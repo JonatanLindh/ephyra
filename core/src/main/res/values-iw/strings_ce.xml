@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">סרטונים ביתיים</string>
     <string name="ce_videos_label">סרטונים</string>
     <string name="ce_database_open_error">לא ניתן היה לפתוח את הנתונים השמורים ב-Ephyra. אם התקנת גרסה ישנה יותר, יש לעדכן את Ephyra.</string>
+    <string name="ce_download_option_file">קובץ בשרת</string>
+    <string name="ce_download_option_converted">הומר מתוך %1$s</string>
+    <string name="ce_download_option_converted_single">הומר על ידי השרת</string>
 </resources>

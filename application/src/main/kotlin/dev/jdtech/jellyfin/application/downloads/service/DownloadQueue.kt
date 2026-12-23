@@ -18,6 +18,7 @@ import dev.jdtech.jellyfin.application.server.port.ServerAvailability
 import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.Playable
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadEffect
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadEvent
@@ -193,7 +194,12 @@ class DownloadQueue(
     /** Previous bytes + wall-clock (ms) sample per downloadId, for speed calc. */
     private val lastSamples = mutableMapOf<Long, Pair<Long, Long>>()
 
-    override suspend fun enqueue(item: Item, maxBitrate: Int?, smartQueued: Boolean) {
+    override suspend fun enqueue(
+        item: Item,
+        maxBitrate: Int?,
+        smartQueued: Boolean,
+        sourceId: MediaSourceId?,
+    ) {
         var effects = emptyList<DownloadEffect>()
         mutex.withLock {
             // A live entry of the item first: a restore can also have kept an ended one.
@@ -201,7 +207,7 @@ class DownloadQueue(
                 _entries.value.firstOrNull { it.id == item.id && it.isDownloadWork() }
                     ?: _entries.value.firstOrNull { it.id == item.id }
             val stage = existing?.stage
-            val event = DownloadEvent.Enqueue(item.id, maxBitrate, smartQueued)
+            val event = DownloadEvent.Enqueue(item.id, maxBitrate, smartQueued, sourceId)
             val transition = decide(item.id, stage, event, wallClock())
             effects = transition.effects
             val next = transition.stage
@@ -307,14 +313,7 @@ class DownloadQueue(
             val addedPending = pending.mapNotNull { restored ->
                 val item = restored.item
                 val stage = known[item.id] ?: activeStages[item.id]
-                val event =
-                    DownloadEvent.RestoredPending(
-                        item.id,
-                        restored.maxBitrate,
-                        restored.smartQueued,
-                        restored.addedAt,
-                    )
-                decide(item.id, stage, event, now)
+                decide(item.id, stage, restored.restoredEvent(), now)
                     .stage
                     ?.takeIf { it != stage }
                     ?.toEntry(item, previous = null)
@@ -845,7 +844,7 @@ class DownloadQueue(
         // be transcoded server-side, which makes the download's length unknown up
         // front — flag it so the UI can say so.
         val facts = activeEntry.stage.facts
-        val isTranscode =
+        val guess =
             facts.maxBitrate != null ||
                 (settings.downloadTranscodeDolbyVision && activeEntry.item.hasDolbyVision())
         val start =
@@ -856,6 +855,7 @@ class DownloadQueue(
                     maxBitrate = facts.maxBitrate,
                     smartQueued = facts.smartQueued,
                     resumeDownloadId = activeEntry.resumeDownloadId,
+                    sourceId = facts.sourceId,
                 )
             } catch (e: Exception) {
                 log.error(e, "downloadItem threw for ${activeEntry.item.name}")
@@ -870,7 +870,7 @@ class DownloadQueue(
         val event =
             when (start) {
                 is DownloadStart.Started ->
-                    DownloadEvent.Started(attemptId, start.downloadId, isTranscode)
+                    DownloadEvent.Started(attemptId, start.downloadId, start.transcoded ?: guess)
                 is DownloadStart.Failed ->
                     DownloadEvent.StartFailed(attemptId, start.reason, connectivity.isOnline())
             }
@@ -936,14 +936,7 @@ class DownloadQueue(
                 var saved = false
                 try {
                     val facts = entry.stage.facts
-                    downloader.savePendingDownload(
-                        Downloader.PendingDownload(
-                            entry.item,
-                            facts.addedAt,
-                            facts.maxBitrate,
-                            facts.smartQueued,
-                        ),
-                    )
+                    downloader.savePendingDownload(Downloader.PendingDownload(entry.item, facts))
                     saved = true
                 } catch (e: Exception) {
                     log.error(e, "Failed to persist pending download ${entry.item.name}")

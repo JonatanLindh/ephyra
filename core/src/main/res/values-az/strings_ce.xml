@@ -144,4 +144,7 @@
     <string name="ce_home_videos_label">Ev videoları</string>
     <string name="ce_videos_label">Videolar</string>
     <string name="ce_database_open_error">Ephyra saxlanmış məlumatlarınızı aça bilmədi. Köhnə versiyanı quraşdırmısınızsa, Ephyra-nı yeniləyin.</string>
+    <string name="ce_download_option_file">Serverdəki fayl</string>
+    <string name="ce_download_option_converted">%1$s faylından çevrilib</string>
+    <string name="ce_download_option_converted_single">Server tərəfindən çevrilib</string>
 </resources>

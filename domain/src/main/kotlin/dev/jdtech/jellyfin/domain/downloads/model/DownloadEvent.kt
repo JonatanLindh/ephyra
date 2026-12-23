@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.domain.downloads.model
 
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 
 /**
  * What happens to one download: the user's actions, what the downloader and the engine report, the
@@ -10,10 +11,15 @@ import dev.jdtech.jellyfin.domain.common.model.ItemId
 sealed interface DownloadEvent {
     /**
      * The download is asked for (rows 1 to 4). `enqueueAll` sends one per item, each with its own
-     * time, so they keep their order.
+     * time, so they keep their order. [sourceId] is the version asked for, null when none was named
+     * (#1294).
      */
-    data class Enqueue(val itemId: ItemId, val maxBitrate: Int?, val smartQueued: Boolean) :
-        DownloadEvent
+    data class Enqueue(
+        val itemId: ItemId,
+        val maxBitrate: Int?,
+        val smartQueued: Boolean,
+        val sourceId: MediaSourceId? = null,
+    ) : DownloadEvent
 
     /**
      * The queue picked it to start, as attempt [attemptId] (row 5). Whether the device is online
@@ -106,6 +112,7 @@ sealed interface DownloadEvent {
         val smartQueued: Boolean,
         /** From the row, in epoch milliseconds. */
         val addedAt: Long,
+        val sourceId: MediaSourceId? = null,
     ) : DownloadEvent
 
     /** A detail screen found [downloadId] still downloading and hands it to the queue (row 33). */

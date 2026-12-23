@@ -322,19 +322,11 @@ class DownloadQueueMachineReviewTest {
 
         override suspend fun downloadItem(
             item: Item,
-            sourceId: MediaSourceId,
             storageIndex: Int,
             maxBitrate: Int?,
             smartQueued: Boolean,
             resumeDownloadId: Long?,
-        ) = start(item)
-
-        override suspend fun downloadItem(
-            item: Item,
-            storageIndex: Int,
-            maxBitrate: Int?,
-            smartQueued: Boolean,
-            resumeDownloadId: Long?,
+            sourceId: MediaSourceId?,
         ) = start(item)
 
         override suspend fun cancelDownload(item: Item, downloadId: Long) {

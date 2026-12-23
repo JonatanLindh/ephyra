@@ -10,6 +10,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.catalog.model.isDownloading
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStageView
 import dev.jdtech.jellyfin.utils.toUiText
 import javax.inject.Inject
@@ -81,11 +82,11 @@ constructor(
         }
     }
 
-    private fun download(item: Item, maxBitrate: Int?) {
+    private fun download(item: Item, maxBitrate: Int?, sourceId: MediaSourceId?) {
         trackedItemId = item.id
         wasCompleted = false
         wasFailed = false
-        viewModelScope.launch { downloadQueue.enqueue(item, maxBitrate) }
+        viewModelScope.launch { downloadQueue.enqueue(item, maxBitrate, sourceId = sourceId) }
         startObserving(item.id)
     }
 
@@ -106,7 +107,8 @@ constructor(
 
     fun onAction(action: DownloaderAction) {
         when (action) {
-            is DownloaderAction.Download -> download(action.item, action.maxBitrate)
+            is DownloaderAction.Download ->
+                download(action.item, action.maxBitrate, action.sourceId)
             is DownloaderAction.DeleteDownload -> deleteDownload(action.item)
             is DownloaderAction.CancelDownload -> cancelDownload(action.item)
         }

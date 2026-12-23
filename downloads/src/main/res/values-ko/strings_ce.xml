@@ -8,4 +8,5 @@
     </plurals>
     <string name="downloads_channel_name">다운로드</string>
     <string name="downloads_channel_description">진행 중인 다운로드 활동</string>
+    <string name="ce_download_error_version_gone">이 버전은 더 이상 서버에 없습니다</string>
 </resources>

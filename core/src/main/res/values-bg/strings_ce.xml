@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">Домашни видеоклипове</string>
     <string name="ce_videos_label">Видеоклипове</string>
     <string name="ce_database_open_error">Ephyra не успя да отвори запазените ви данни. Ако сте инсталирали по-стара версия, актуализирайте Ephyra.</string>
+    <string name="ce_download_option_file">Файл на сървъра</string>
+    <string name="ce_download_option_converted">Конвертирано от %1$s</string>
+    <string name="ce_download_option_converted_single">Конвертирано от сървъра</string>
 </resources>

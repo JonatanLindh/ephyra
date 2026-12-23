@@ -144,4 +144,7 @@
     <string name="ce_home_videos_label">家庭视频</string>
     <string name="ce_videos_label">视频</string>
     <string name="ce_database_open_error">Ephyra 无法打开已保存的数据。如果你安装了较旧的版本，请更新 Ephyra。</string>
+    <string name="ce_download_option_file">服务器上的文件</string>
+    <string name="ce_download_option_converted">由 %1$s 转换</string>
+    <string name="ce_download_option_converted_single">由服务器转换</string>
 </resources>

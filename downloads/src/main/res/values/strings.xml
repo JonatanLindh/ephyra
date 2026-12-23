@@ -10,4 +10,5 @@
     </plurals>
     <string name="downloads_channel_name">Downloads</string>
     <string name="downloads_channel_description">Ongoing download activity</string>
+    <string name="ce_download_error_version_gone">This version is no longer on the server</string>
 </resources>

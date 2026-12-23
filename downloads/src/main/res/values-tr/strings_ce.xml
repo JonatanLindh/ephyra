@@ -8,4 +8,5 @@
     </plurals>
     <string name="downloads_channel_name">İndirmeler</string>
     <string name="downloads_channel_description">Devam eden indirme etkinliği</string>
+    <string name="ce_download_error_version_gone">Bu sürüm artık sunucuda yok</string>
 </resources>

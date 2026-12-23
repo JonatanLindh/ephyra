@@ -13,4 +13,5 @@
     </plurals>
     <string name="downloads_channel_name">التنزيلات</string>
     <string name="downloads_channel_description">نشاط التنزيل الجاري</string>
+    <string name="ce_download_error_version_gone">هذه النسخة لم تعد موجودة على الخادم</string>
 </resources>

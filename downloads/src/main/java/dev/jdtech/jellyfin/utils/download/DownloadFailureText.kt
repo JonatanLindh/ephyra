@@ -15,6 +15,8 @@ fun DownloadTexts.failureText(reason: DownloadFailure, fileSize: (Long) -> Strin
         DownloadFailure.StorageUnavailable -> storageUnavailable()
         DownloadFailure.NoSources ->
             UiText.StringResource(DownloadsR.string.download_error_no_sources)
+        DownloadFailure.VersionGone ->
+            UiText.StringResource(DownloadsR.string.ce_download_error_version_gone)
         is DownloadFailure.StartError -> startError(reason.error)
         // #383: the server answered with an HTTP error.
         is DownloadFailure.ServerRefused ->

@@ -148,4 +148,7 @@
     <string name="ce_home_videos_label">Házi videók</string>
     <string name="ce_videos_label">Videók</string>
     <string name="ce_database_open_error">Az Ephyra nem tudta megnyitni a mentett adatokat. Ha régebbi verziót telepítettél, frissítsd az Ephyra alkalmazást.</string>
+    <string name="ce_download_option_file">Fájl a szerveren</string>
+    <string name="ce_download_option_converted">Átalakítva ebből: %1$s</string>
+    <string name="ce_download_option_converted_single">A szerver alakítja át</string>
 </resources>

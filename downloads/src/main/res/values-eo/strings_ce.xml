@@ -9,4 +9,5 @@
     </plurals>
     <string name="downloads_channel_name">Elŝutoj</string>
     <string name="downloads_channel_description">Daŭrantaj elŝutoj</string>
+    <string name="ce_download_error_version_gone">Ĉi tiu versio ne plu estas en la servilo</string>
 </resources>
