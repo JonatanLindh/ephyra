@@ -23,6 +23,7 @@
     <locale android:name="ja"/> <!-- Japanese -->
     <locale android:name="ko"/> <!-- Korean -->
     <locale android:name="lt"/> <!-- Lithuanian -->
+    <locale android:name="lv"/> <!-- Latvian -->
     <locale android:name="ms"/> <!-- Malay -->
     <locale android:name="nb"/> <!-- Norwegian Bokmål -->
     <locale android:name="nl"/> <!-- Dutch -->
