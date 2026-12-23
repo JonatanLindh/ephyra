@@ -4,6 +4,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.domain.server.model.AccountKey
 
 /**
@@ -37,8 +38,7 @@ interface DownloadSources {
 
     /**
      * Stores [source] of [itemId] as a local source at [path], replacing a row with its
-     * id. #1294: [followed] says the version was taken to be like an earlier download of the
-     * series.
+     * id. #1294: [like] is the earlier download of the series the version was taken to be like.
      */
     suspend fun insertSource(
         itemId: ItemId,
@@ -47,7 +47,7 @@ interface DownloadSources {
         downloadId: Long,
         downloadMaxBitrate: Int?,
         smartQueued: Boolean,
-        followed: Boolean = false,
+        like: EarlierVersion? = null,
     )
 
     /** The download of source [id] finished at [path] (its final name) at [downloadedAt]. */

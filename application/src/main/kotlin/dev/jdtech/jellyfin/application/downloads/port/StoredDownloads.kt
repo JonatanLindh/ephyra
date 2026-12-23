@@ -6,6 +6,7 @@ import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.MediaStreamId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 
 /** A stored source row: a download of one version of an item, finished or not. */
 data class StoredSource(
@@ -29,10 +30,10 @@ data class StoredSource(
     val bitrate: Int? = null,
     val transcoded: Boolean? = null,
     /**
-     * #1294: true when the version was taken because an earlier download of the series took one
-     * like it; false when it was named or was the rule's own pick; null when it is not known.
+     * #1294: the version this download was meant to be like, when it took its version after an
+     * earlier download of the series; null when its version was named or was the rule's own pick.
      */
-    val followed: Boolean? = null,
+    val like: EarlierVersion? = null,
 )
 
 /** A stored media stream (an external subtitle) of a downloaded source. */

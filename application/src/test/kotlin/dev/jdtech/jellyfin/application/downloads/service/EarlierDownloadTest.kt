@@ -5,6 +5,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlinx.coroutines.runBlocking
@@ -52,17 +53,18 @@ class EarlierDownloadTest {
     }
 
     @Test
-    fun `a download that followed another is passed over, so the choice stays the reference`() {
+    fun `a download that followed another hands down what it was meant to be like`() {
         // The first episode's 1080p was picked; the second lacks it and took 2160p.
-        val picked = source("1080p", "/d/e1.mkv", downloadedAt = 1L).copy(followed = false)
-        val fellBack = source("2160p", "/d/e2.mkv.download", downloadId = 12L).copy(followed = true)
+        val wanted = EarlierVersion("1080p", 1080, 8_000_000)
+        val fellBack =
+            source("2160p", "/d/e2.mkv.download", downloadId = 12L)
+                .copy(height = 2160, bitrate = 60_000_000, like = wanted)
 
-        assertEquals("1080p", listOf(picked, fellBack).nearestEarlier()?.name)
-        // With the choice gone, what followed it is the best there is.
-        assertEquals("2160p", listOf(fellBack).nearestEarlier()?.name)
-        // A download from before this was kept counts as a choice.
-        val legacy = source("720p", "/d/e0.mkv", downloadedAt = 5L)
-        assertEquals("720p", listOf(picked, legacy, fellBack).nearestEarlier()?.name)
+        // The third episode follows the newest download, and is compared with the choice.
+        assertEquals(wanted, listOf(fellBack).nearestEarlier()?.asEarlierVersion())
+        // A download that followed nothing is compared with what it took.
+        val picked = source("720p", "/d/e1.mkv", downloadedAt = 1L).copy(height = 720)
+        assertEquals(EarlierVersion("720p", 720, null), picked.asEarlierVersion())
     }
 
     @Test
@@ -84,18 +86,21 @@ class EarlierDownloadTest {
     }
 
     @Test
-    fun `the version to repeat is the one most like a download that is about to go`() =
+    fun `the version to repeat is the one named like a download that is about to go`() =
         runBlocking {
             val removed = source("720p", "/d/e1.mkv", downloadedAt = 1L).copy(height = 720)
-            val offered = listOf(version("2160p", 2160), version("720p", 720))
+            val offered = listOf(version("2160p"), version("720p"))
 
             assertEquals("720p".toMediaSourceId(), versionToRepeat(removed) { offered })
+            // One that itself followed a choice is matched by that choice.
+            val follower = removed.copy(like = EarlierVersion("2160p"))
+            assertEquals("2160p".toMediaSourceId(), versionToRepeat(follower) { offered })
             // Nothing earlier, or versions that cannot be read: the downloader's own rule decides.
             assertNull(versionToRepeat(null) { offered })
             assertNull(versionToRepeat(removed) { error("the server is away") })
         }
 
-    private fun version(name: String, height: Int) =
+    private fun version(name: String) =
         ItemSource(
             id = name.toMediaSourceId(),
             name = name,

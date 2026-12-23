@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 27,
-    "identityHash": "32ad3e79ccccd5a748f576b3464c3a52",
+    "identityHash": "fee3722c82ff4c6e06247f8bae99ef65",
     "entities": [
       {
         "tableName": "servers",
@@ -599,7 +599,7 @@
       },
       {
         "tableName": "sources",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `itemId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, `path` TEXT NOT NULL, `downloadId` INTEGER, `downloadMaxBitrate` INTEGER, `downloadedAt` INTEGER, `smartQueued` INTEGER NOT NULL DEFAULT 0, `videoHeight` INTEGER DEFAULT NULL, `bitrate` INTEGER DEFAULT NULL, `transcoded` INTEGER DEFAULT NULL, `followed` INTEGER DEFAULT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `itemId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, `path` TEXT NOT NULL, `downloadId` INTEGER, `downloadMaxBitrate` INTEGER, `downloadedAt` INTEGER, `smartQueued` INTEGER NOT NULL DEFAULT 0, `videoHeight` INTEGER DEFAULT NULL, `bitrate` INTEGER DEFAULT NULL, `transcoded` INTEGER DEFAULT NULL, `likeName` TEXT DEFAULT NULL, `likeHeight` INTEGER DEFAULT NULL, `likeBitrate` INTEGER DEFAULT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -672,8 +672,20 @@
             "defaultValue": "NULL"
           },
           {
-            "fieldPath": "followed",
-            "columnName": "followed",
+            "fieldPath": "likeName",
+            "columnName": "likeName",
+            "affinity": "TEXT",
+            "defaultValue": "NULL"
+          },
+          {
+            "fieldPath": "likeHeight",
+            "columnName": "likeHeight",
+            "affinity": "INTEGER",
+            "defaultValue": "NULL"
+          },
+          {
+            "fieldPath": "likeBitrate",
+            "columnName": "likeBitrate",
             "affinity": "INTEGER",
             "defaultValue": "NULL"
           }
@@ -1082,7 +1094,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '32ad3e79ccccd5a748f576b3464c3a52')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fee3722c82ff4c6e06247f8bae99ef65')"
     ]
   }
 }

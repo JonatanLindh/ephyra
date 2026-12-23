@@ -177,6 +177,8 @@ class DownloadVersionLikeTest {
         assertEquals(1080, version("wide only", width = 1920).videoHeight)
         assertEquals(720, version("high only", height = 720).videoHeight)
         assertEquals(null, version("no sizes").videoHeight)
+        // Below every class the height names it, or the height a 16:9 frame of that width has.
+        assertEquals(180, version("small", width = 320).videoHeight)
     }
 
     @Test

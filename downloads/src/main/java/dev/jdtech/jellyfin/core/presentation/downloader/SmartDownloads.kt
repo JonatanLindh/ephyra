@@ -187,28 +187,33 @@ constructor(
         )
 
         val first = plan.toQueue.firstOrNull()
-        val earlier = sourcesByEpisode.values.flatten().nearestEarlier()
-        // #1294: a download removed below may be the only one that says which version this series
-        // takes, and the downloader looks only when a download starts. So the first episode to
-        // queue names the version most like it, read before anything is removed. When it cannot
-        // be read, nothing is removed or queued: the next check tries again.
+        val stored = sourcesByEpisode.values.flatten()
+        val earlier = stored.nearestEarlier()
+        val removing = plan.toDelete.map { it.id }.toSet()
+        // #1294: the downloader has the next episode follow the series' downloads, and looks when
+        // that download starts. When this pass removes every one of them, nothing is left to
+        // follow: the first episode to queue then names the version most like the nearest, read
+        // before anything is removed. When that cannot be read, the nearest download is kept for
+        // this pass, so that the next episode can still follow it.
+        var kept: ItemId? = null
         val named =
-            if (first != null && earlier != null && plan.toDelete.isNotEmpty()) {
-                val versions =
-                    try {
-                        catalog.getEpisode(first.id).sources
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Timber.w(e, "Smart Downloads: no versions of ${first.describe()}, waiting")
-                        return
-                    }
-                versionToRepeat(earlier) { versions }
+            if (first != null && earlier != null && stored.all { it.itemId in removing }) {
+                try {
+                    val versions = catalog.getEpisode(first.id).sources
+                    versionToRepeat(earlier) { versions }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timber.w(e, "Smart Downloads: no versions of ${first.describe()}")
+                    kept = earlier.itemId
+                    null
+                }
             } else {
                 null
             }
 
         for (episode in plan.toDelete) {
+            if (episode.id == kept) continue
             // The player may have opened or queued it since the plan was made.
             if (playbackEvents.holdsDownload(episode.id)) continue
             val source = completed[episode.id]?.firstOrNull() ?: continue

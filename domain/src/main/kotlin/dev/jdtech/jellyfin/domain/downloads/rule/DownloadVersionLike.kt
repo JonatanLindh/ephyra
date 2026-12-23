@@ -30,7 +30,8 @@ val ItemSource.videoHeight: Int?
 
 /** The common resolution a frame of [width] by [height] belongs to, or [height] below them all. */
 internal fun resolutionOf(width: Int, height: Int): Int =
-    RESOLUTIONS.firstOrNull { width >= it.minWidth || height >= it.minHeight }?.name ?: height
+    RESOLUTIONS.firstOrNull { width >= it.minWidth || height >= it.minHeight }?.name
+        ?: if (height > 0) height else width * 9 / 16
 
 private class Resolution(val name: Int, val minWidth: Int, val minHeight: Int)
 

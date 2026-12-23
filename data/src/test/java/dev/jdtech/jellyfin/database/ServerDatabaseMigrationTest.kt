@@ -670,8 +670,15 @@ class ServerDatabaseMigrationTest {
             assertEquals(PATH, source.path)
             // #1294: a download from before schema 27 does not say what version it took.
             assertEquals(
-                listOf<Any?>(null, null, null, null),
-                listOf(source.videoHeight, source.bitrate, source.transcoded, source.followed),
+                List<Any?>(6) { null },
+                listOf(
+                    source.videoHeight,
+                    source.bitrate,
+                    source.transcoded,
+                    source.likeName,
+                    source.likeHeight,
+                    source.likeBitrate,
+                ),
             )
             assertEquals(
                 POSITION,
@@ -941,7 +948,9 @@ class ServerDatabaseMigrationTest {
                 "sources column videoHeight INTEGER 0 NULL 0",
                 "sources column bitrate INTEGER 0 NULL 0",
                 "sources column transcoded INTEGER 0 NULL 0",
-                "sources column followed INTEGER 0 NULL 0",
+                "sources column likeName TEXT 0 NULL 0",
+                "sources column likeHeight INTEGER 0 NULL 0",
+                "sources column likeBitrate INTEGER 0 NULL 0",
             )
         /** CE (#1215): the original language of downloaded movies, shows and episodes. */
         val ORIGINAL_LANGUAGE_COLUMNS =

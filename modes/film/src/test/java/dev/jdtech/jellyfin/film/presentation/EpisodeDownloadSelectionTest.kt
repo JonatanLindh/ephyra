@@ -242,6 +242,8 @@ class EpisodeDownloadSelectionTest {
         queue.enqueueAnswer(episodes.drop(1), known) {
             listOf(source("2160p"), source("1080p"))
         }
+        // Its versions cannot be read: everything is queued, without a version.
+        queue.enqueueAnswer(episodes.drop(1), known) { error("the server is away") }
 
         assertEquals(
             listOf(
@@ -251,6 +253,7 @@ class EpisodeDownloadSelectionTest {
                 "all:[0, 1, 2]:null",
                 "one:1:4000000:1080p",
                 "all:[2]:4000000",
+                "all:[1, 2]:4000000",
             ),
             calls,
         )

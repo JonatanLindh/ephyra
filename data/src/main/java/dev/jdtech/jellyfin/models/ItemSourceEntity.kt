@@ -44,11 +44,16 @@ data class ItemSourceEntity(
     @ColumnInfo(defaultValue = "NULL") val bitrate: Int? = null,
     @ColumnInfo(defaultValue = "NULL") val transcoded: Boolean? = null,
     /**
-     * CE (#1294): true when the version was taken because an earlier download of the series took
-     * one like it, false when it was named or was the rule's own pick. Null for a row from before
-     * schema 27. A download that followed is not itself followed: the choice stays the reference.
+     * CE (#1294): the version this download was meant to be like, when it took its version after an
+     * earlier download of the series: that download's name, height and bitrate, or what that one
+     * was itself meant to be like. All null for a download whose version was named or was the
+     * rule's own pick, and for a row from before schema 27. The next download is compared with
+     * these before [videoHeight] and [bitrate], so an episode that lacks the version chosen and
+     * takes another does not change what the rest of the series follows.
      */
-    @ColumnInfo(defaultValue = "NULL") val followed: Boolean? = null,
+    @ColumnInfo(defaultValue = "NULL") val likeName: String? = null,
+    @ColumnInfo(defaultValue = "NULL") val likeHeight: Int? = null,
+    @ColumnInfo(defaultValue = "NULL") val likeBitrate: Int? = null,
 )
 
 fun ItemSource.toItemSourceEntity(itemId: ItemId, path: String): ItemSourceEntity {

@@ -344,7 +344,7 @@ class DownloaderImpl(
                 downloadId = downloadId,
                 downloadMaxBitrate = maxBitrate,
                 smartQueued = smartQueued,
-                followed = like != null,
+                like = like,
             )
             // Progress from an earlier download of this item that has not reached the server yet
             // is newer than what the server sent with the item: keep it.

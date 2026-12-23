@@ -17,19 +17,11 @@ import kotlinx.coroutines.CancellationException
  * download repeats. One that is still downloading is the most recent choice (a season being queued
  * follows its first episode), and of several the one started last: a download id is minted at the
  * start and only counts up. Otherwise the one that finished last; otherwise any.
- *
- * A download that itself followed an earlier one is passed over while a choice is left: an episode
- * that had to take another version (it lacks the one chosen) must not become what the rest of the
- * season follows.
  */
-fun List<StoredSource>.nearestEarlier(): StoredSource? {
-    val choices = filter { it.followed != true }.ifEmpty { this }
-    return choices
-        .filter { DownloadFiles.isPartial(it.path) }
-        .maxByOrNull { it.downloadId ?: Long.MIN_VALUE }
-        ?: choices.filter { it.downloadedAt != null }.maxByOrNull { it.downloadedAt ?: 0L }
-        ?: choices.firstOrNull()
-}
+fun List<StoredSource>.nearestEarlier(): StoredSource? =
+    filter { DownloadFiles.isPartial(it.path) }.maxByOrNull { it.downloadId ?: Long.MIN_VALUE }
+        ?: filter { it.downloadedAt != null }.maxByOrNull { it.downloadedAt ?: 0L }
+        ?: firstOrNull()
 
 /**
  * CE (#1294, ADR 0004 decision 4): the version a download of [item] that names none should be like:
@@ -48,7 +40,12 @@ suspend fun DownloadSources.earlierVersionFor(
     return earlier?.takeIf { it.downloadMaxBitrate == maxBitrate }?.asEarlierVersion()
 }
 
-private fun StoredSource.asEarlierVersion() = EarlierVersion(name, height, bitrate)
+/**
+ * What a later download is compared with: what this one was itself meant to be like, when it
+ * followed an earlier one, and otherwise what it took. So the choice is handed down unchanged, also
+ * past an episode that lacks the version and takes another, and after the chosen download is gone.
+ */
+fun StoredSource.asEarlierVersion() = like ?: EarlierVersion(name, height, bitrate)
 
 /**
  * CE (#1294): of the [versions] of an episode about to be queued, the id of the one most like
