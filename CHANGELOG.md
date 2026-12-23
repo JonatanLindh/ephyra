@@ -55,7 +55,8 @@ downloads and resume positions.
 ### Fixed
 - Security: on mpv, the error of a failed load no longer carries your access token into the
   playback state other apps can read; the stream address is cut before it. mpv's log lines no
-  longer go to the device log (#1280, #1315). The TV app keeps stream addresses and tokens out of the device log (#1277).
+  longer go to the device log (#1280, #1315). The TV app's release build keeps tokens out of
+  the device log, and cuts a stream address there before its query (#1277).
 - Player (mpv): a first load the server refuses is reported as a network error, and playback
   goes on when the server is back (#1314).
 - Player (mpv): the seek bar has the right duration after a reload (#1249).
@@ -80,7 +81,6 @@ downloads and resume positions.
 ### Maintenance
 - Dependency updates: Kotlin, Compose 1.13.1, Hilt 2.61, Coil 3.7.0, AndroidX Core 1.20.0,
   Activity 1.13.1, MediaRouter 1.9.1, ZXing 3.6.0 and Gradle 9.9.4.
-- The code was reformatted with a newer ktfmt (#1218).
 
 ## [v2.11.1] — 2026-12-17
 
