@@ -175,9 +175,10 @@ private fun DownloadStage?.startFailed(event: DownloadEvent.StartFailed): Transi
                 copy(waitingForNetwork = true, startAttemptId = null),
                 listOf(SavePendingRow),
             )
-        // Row 10a (#1294): the server answered, and no longer has the version that was named. Its
-        // return cures nothing, so it waits for the user, and no pending row brings it back.
-        event.reason == DownloadFailure.VersionGone ->
+        // Row 10a (#1294, #1304): the server answered, and no longer has the version that was
+        // named, or has no version of the item at all. Its return cures neither, so the download
+        // waits for the user, and no pending row brings it back.
+        event.reason == DownloadFailure.VersionGone || event.reason == DownloadFailure.NoSources ->
             Transition(
                 Failed(facts, event.reason, resumesWhenServerReturns = false),
                 listOf(DeletePendingRow),

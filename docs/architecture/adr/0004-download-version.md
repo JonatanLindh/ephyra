@@ -88,7 +88,11 @@ What limits the design:
 
 6. **A named version that is gone fails the download.** It does not fall back to the default
    version: the user may have picked the small file because the large one does not fit. The failure
-   has its own text, and Retry asks the server again.
+   has its own text, and Retry asks the server again. A download that was under way is held to
+   the same: a resume asks for the version it was writing, and when the server no longer has it
+   the download fails as gone and its partial file is removed, because it can never be finished.
+   A retry that names another version, or has another cap, drops the partial and starts fresh
+   (#1304).
 
 7. **The Downloads screen says what was taken.** Each download shows its version, and that it was
    converted when it was ("1080p", "720p, converted"). Decisions 4 and 5 pick without asking, so

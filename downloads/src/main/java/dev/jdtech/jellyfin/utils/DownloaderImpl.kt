@@ -24,6 +24,7 @@ import dev.jdtech.jellyfin.application.downloads.port.StoredMediaStream
 import dev.jdtech.jellyfin.application.downloads.port.StoredPendingDownload
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
 import dev.jdtech.jellyfin.application.downloads.service.earlierVersionFor
+import dev.jdtech.jellyfin.application.downloads.service.isAskedAgain
 import dev.jdtech.jellyfin.application.playback.port.PlaybackMedia
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
@@ -167,23 +168,25 @@ class DownloaderImpl(
         // active source per item; constraining on sourceId here would miss the resume for
         // multi-source items (a caller that names none gets the rule's pick, which may
         // differ from the one originally downloaded) and would start a duplicate fresh
-        // download. #1294: a version named now is therefore ignored while a partial exists. CE
-        // (#718): only this server's partial file; another
-        // server's copy of the item gives way in the fresh branch.
-        val existingSource =
+        // download. CE (#718): only this server's partial file; another server's copy of the item
+        // gives way in the fresh branch. #1304: a request that names another version, or has
+        // another cap, is another download: the partial goes and it starts fresh.
+        val partial =
             try {
                 partialSourceOfServer(item, serverId, resumeDownloadId)
             } catch (e: Exception) {
                 Timber.w(e, "Failed to query existing source for resume check")
                 null
             }
+        val existingSource = partial?.takeIf { it.isAskedAgain(sourceId, maxBitrate) }
+        if (existingSource == null) partial?.downloadId?.let { cancelDownload(item, it) }
 
         val existingDownloadId = existingSource?.downloadId
         if (existingSource != null && existingDownloadId != null) {
             return@coroutineScope try {
                 // Re-resolve the URL from the server (not persisted). Prefer the existing
-                // row's own source id so we resume the same source that was started; fall
-                // back to the first available source if it is no longer offered.
+                // row's own source id so we resume the same source that was started. #1304:
+                // when the server no longer has it, the partial can never be finished: it goes.
                 // The quality cap comes from the row, NOT the caller: the partial on
                 // disk was written at the row's quality, and mixing URL kinds would
                 // append mismatched bytes.
@@ -196,9 +199,12 @@ class DownloaderImpl(
                     )
                 val source =
                     sources.firstOrNull { it.id == existingSource.id }
-                        ?: sources.firstOrNull()
-                        ?: throw IllegalStateException(
-                            "No media sources for ${item.name} on resume",
+                        ?: return@coroutineScope DownloadStart.Failed(
+                            if (sources.isEmpty()) DownloadFailure.NoSources
+                            else
+                                DownloadFailure.VersionGone.also {
+                                    cancelDownload(item, existingDownloadId)
+                                },
                         )
                 engine.start(
                     MediaDownloadEngine.Request(

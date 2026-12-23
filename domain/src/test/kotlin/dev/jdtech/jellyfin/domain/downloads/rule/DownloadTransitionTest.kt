@@ -249,19 +249,21 @@ class DownloadTransitionTest {
     }
 
     @Test
-    fun `row 10a, a named version that is gone waits for the user, not for the server`() {
-        val gone =
-            starting.on(StartFailed(ATTEMPT, DownloadFailure.VersionGone, online = true), NOW)
+    fun `row 10a, a version that is gone waits for the user, not for the server`() {
+        // Also an item the server has no version of at all (#1304).
+        for (reason in listOf(DownloadFailure.VersionGone, DownloadFailure.NoSources)) {
+            val gone = starting.on(StartFailed(ATTEMPT, reason, online = true), NOW)
 
-        assertEquals(
-            Transition(
-                Failed(facts, DownloadFailure.VersionGone, resumesWhenServerReturns = false),
-                listOf(DeletePendingRow),
-            ),
-            gone,
-        )
-        // The server answering again starts nothing.
-        assertEquals(gone.stage, gone.stage.on(ServerConfirmed, NOW).stage)
+            assertEquals(
+                Transition(
+                    Failed(facts, reason, resumesWhenServerReturns = false),
+                    listOf(DeletePendingRow),
+                ),
+                gone,
+            )
+            // The server answering again starts nothing.
+            assertEquals(gone.stage, gone.stage.on(ServerConfirmed, NOW).stage)
+        }
     }
 
     @Test
@@ -269,7 +271,6 @@ class DownloadTransitionTest {
         // Whatever the reason, also a local one, and also without one (#912).
         for (reason in
             listOf(
-                DownloadFailure.NoSources,
                 DownloadFailure.NotEnoughStorage(neededBytes = 10L, availableBytes = 5L),
                 DownloadFailure.DownloadingError,
                 null,
