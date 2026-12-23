@@ -1,11 +1,13 @@
 package dev.jdtech.jellyfin.application.downloads.service
 
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 
 /** CE (#1294, ADR 0004 decision 4): which of a series' downloads the next one repeats. */
@@ -66,4 +68,26 @@ class EarlierDownloadTest {
         assertEquals("undated", listOf(source("undated", "/d/e3.mkv")).nearestEarlier()?.name)
         assertNull(emptyList<StoredSource>().nearestEarlier())
     }
+
+    @Test
+    fun `the version to repeat is the one most like a download that is about to go`() =
+        runBlocking {
+            val removed = source("720p", "/d/e1.mkv", downloadedAt = 1L).copy(height = 720)
+            val offered = listOf(version("2160p", 2160), version("720p", 720))
+
+            assertEquals("720p".toMediaSourceId(), versionToRepeat(removed) { offered })
+            // Nothing earlier, or versions that cannot be read: the downloader's own rule decides.
+            assertNull(versionToRepeat(null) { offered })
+            assertNull(versionToRepeat(removed) { error("the server is away") })
+        }
+
+    private fun version(name: String, height: Int) =
+        ItemSource(
+            id = name.toMediaSourceId(),
+            name = name,
+            type = ItemSourceType.REMOTE,
+            path = "http://server.invalid/$name",
+            size = 1L,
+            mediaStreams = emptyList(),
+        )
 }

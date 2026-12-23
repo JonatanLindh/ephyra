@@ -4,9 +4,13 @@ import dev.jdtech.jellyfin.application.downloads.port.DownloadSources
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
+import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
 import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
+import dev.jdtech.jellyfin.domain.downloads.rule.versionLike
+import kotlinx.coroutines.CancellationException
 
 /**
  * CE (#1294, ADR 0004 decision 4): of a series' stored downloads, the one whose choice the next
@@ -33,7 +37,30 @@ suspend fun DownloadSources.earlierVersionFor(
     if (item !is Episode || serverId == null) return null
     val earlier =
         sourcesOfSeries(item.seriesId, serverId).filter { it.itemId != item.id }.nearestEarlier()
-    return earlier
-        ?.takeIf { it.downloadMaxBitrate == maxBitrate }
-        ?.let { EarlierVersion(it.name, it.height, it.bitrate) }
+    return earlier?.takeIf { it.downloadMaxBitrate == maxBitrate }?.asEarlierVersion()
+}
+
+private fun StoredSource.asEarlierVersion() = EarlierVersion(name, height, bitrate)
+
+/**
+ * CE (#1294): of the [versions] of an episode about to be queued, the id of the one most like
+ * [earlier], a download of its series read before it was removed. For a caller that removes the
+ * only download that says which version a series takes (Smart Downloads, replacing a watched
+ * episode): the downloader, which looks when the download starts, would find nothing to repeat.
+ * Null when there is nothing to compare or the versions cannot be read.
+ */
+suspend fun versionToRepeat(
+    earlier: StoredSource?,
+    versions: suspend () -> List<ItemSource>,
+): MediaSourceId? {
+    val like = earlier?.asEarlierVersion() ?: return null
+    val offered =
+        try {
+            versions()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            return null
+        }
+    return versionLike(offered, like)?.id
 }

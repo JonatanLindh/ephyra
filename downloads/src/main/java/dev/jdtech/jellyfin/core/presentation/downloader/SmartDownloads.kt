@@ -8,9 +8,9 @@ import dev.jdtech.jellyfin.application.downloads.port.DownloadSources
 import dev.jdtech.jellyfin.application.downloads.port.DownloadUserData
 import dev.jdtech.jellyfin.application.downloads.port.Downloader
 import dev.jdtech.jellyfin.application.downloads.port.SmartDownloadChecker
-import dev.jdtech.jellyfin.application.downloads.port.StoredSource
 import dev.jdtech.jellyfin.application.downloads.service.DownloadQueue
 import dev.jdtech.jellyfin.application.downloads.service.nearestEarlier
+import dev.jdtech.jellyfin.application.downloads.service.versionToRepeat
 import dev.jdtech.jellyfin.application.playback.service.PlaybackEvents
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
@@ -186,6 +186,7 @@ constructor(
             "Smart Downloads: series ${seriesId.asString()}, queue ${plan.toQueue.map { it.describe() }}, remove ${plan.toDelete.map { it.describe() }}",
         )
 
+        var removed = false
         for (episode in plan.toDelete) {
             // The player may have opened or queued it since the plan was made.
             if (playbackEvents.holdsDownload(episode.id)) continue
@@ -194,25 +195,23 @@ constructor(
             if (playbackEvents.holdsDownload(episode.id)) continue
             Timber.i("Smart Downloads: removing watched ${episode.describe()}")
             downloader.deleteItem(episode, itemSource)
+            removed = true
         }
 
-        if (plan.toQueue.isEmpty()) return
-        val maxBitrate = qualityOf(sourcesByEpisode.values.flatten())
+        val first = plan.toQueue.firstOrNull() ?: return
+        val earlier = sourcesByEpisode.values.flatten().nearestEarlier()
+        val maxBitrate = earlier?.downloadMaxBitrate
+        // #1294: a download removed above may have been the only one that says which version this
+        // series takes, and the downloader looks only when a download starts. The first episode
+        // then names the version most like it; the others follow that episode.
+        val named =
+            if (removed) versionToRepeat(earlier) { catalog.getEpisode(first.id).sources } else null
         for (episode in plan.toQueue) {
             Timber.i("Smart Downloads: queueing ${episode.describe()}")
-            downloadQueue.enqueue(episode, maxBitrate, smartQueued = true)
+            val sourceId = named.takeIf { episode.id == first.id }
+            downloadQueue.enqueue(episode, maxBitrate, smartQueued = true, sourceId = sourceId)
         }
     }
-
-    /**
-     * The quality of the series' nearest earlier download ([nearestEarlier]). Null, which means
-     * original quality, when there is none: there is no default download quality to use.
-     *
-     * #1294: the downloader takes the version most like that download's when the cap is the same
-     * (`earlierVersionFor`), so Smart Downloads repeats both the cap and the version.
-     */
-    private fun qualityOf(sources: List<StoredSource>): Int? =
-        sources.nearestEarlier()?.downloadMaxBitrate
 
     private fun Episode.describe() = "$seriesName S%02dE%02d".format(parentIndexNumber, indexNumber)
 }

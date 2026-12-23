@@ -26,7 +26,7 @@ What exists already: `Downloader.downloadItem` has an overload with a `MediaSour
 path and the trickplay sheets are per source (#860), a movie or episode carries its versions in
 `sources` (name, size, bitrate), the size of a capped download is estimated
 (`estimateCappedDownloadSize`), and Smart Downloads repeats the cap of the series' most recent
-download (`qualityOf` in `SmartDownloads.kt`).
+download (`SmartDownloads.kt`).
 
 What limits the design:
 
@@ -129,6 +129,12 @@ What limits the design:
   and follow it through the rule above, because it is started first. When the episode cannot be
   read, the dialog lists the caps only.
 - An episode row in a season list still opens the dialog with caps only.
+- Smart Downloads removes a watched episode before it queues the next, and that download can be
+  the only one that says which version the series takes. It reads the series' downloads before
+  the removal and, when it removed one, names the version most like it for the first episode it
+  queues (`versionToRepeat`); the others follow that episode.
+- A read of the first episode that answers after its question was closed is dropped
+  (`EpisodeDownloadPrompts.askQuality` compares the episode asked for with the one waited for).
 - The Downloads screen names the resolution ("1080p", "Converted from 1080p"), not the version's
   name: for an item with one version the name is the file's name. A download from before schema 27
   shows nothing.

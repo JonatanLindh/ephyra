@@ -147,10 +147,16 @@ internal class EpisodeDownloadPrompts {
             else
                 selectEpisodesToDownload(episodes, inFlightIds, unwatchedOnly).toQueue.firstOrNull()
 
-    /** #1294: ends [DownloadPrompt.Loading]: asks the quality, with [first] and its versions. */
-    fun askQuality(first: Episode?) {
+    /**
+     * #1294: ends [DownloadPrompt.Loading]: asks the quality, with [loaded], the episode [asked]
+     * ([firstToQueue] when its read began) with its versions. An answer for another episode than
+     * the one waited for now is dropped: it is of a question that was closed since, and the read of
+     * the open one is still on its way.
+     */
+    fun askQuality(asked: Episode?, loaded: Episode?) {
         if (_prompt.value != DownloadPrompt.Loading) return
-        _prompt.value = DownloadPrompt.Quality(first)
+        if (asked?.id != firstToQueue?.id) return
+        _prompt.value = DownloadPrompt.Quality(loaded)
     }
 
     /**
@@ -188,7 +194,7 @@ internal suspend fun EpisodeDownloadPrompts.askQualityWith(catalog: ItemCatalog)
         } catch (_: Exception) {
             null
         }
-    askQuality(loaded)
+    askQuality(first, loaded)
 }
 
 /**
