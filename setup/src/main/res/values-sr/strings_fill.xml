@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Додај сервер</string>
+    <string name="add_server_btn_connect">Повежи се</string>
+    <string name="add_server_error_empty_address">Адреса сервера није унета</string>
+    <string name="add_server_error_no_id">Сервер нема идентификатор. Могуће је да нешто није у реду са сервером</string>
+    <string name="add_server_error_not_found">Сервер није пронађен</string>
+    <string name="add_server_error_not_jellyfin">Ово није Jellyfin сервер: %1$s</string>
+    <string name="add_server_error_outdated">Верзија сервера је застарела: %1$s. Ажурирајте сервер</string>
+    <string name="add_server_error_slow">Сервер преспоро одговара: %1$s</string>
+    <string name="add_server_error_version">Верзија сервера није подржана: %1$s. Ажурирајте сервер</string>
+    <string name="edit_text_password_hint">Лозинка</string>
+    <string name="edit_text_server_address_hint">Адреса сервера</string>
+    <string name="edit_text_username_hint">Корисничко име</string>
+    <string name="login">Пријава</string>
+    <string name="login_btn_login">Пријави се</string>
+    <string name="login_btn_quick_connect">Брзо повезивање</string>
+    <string name="login_error_wrong_username_password">Погрешно корисничко име или лозинка</string>
+    <string name="servers">Сервери</string>
+    <string name="servers_no_servers">Нема пронађених сервера</string>
+    <string name="servers_btn_add_server">Додај сервер</string>
+    <string name="remove_server_dialog">Уклони сервер</string>
+    <string name="remove_server_dialog_text">Желите ли да уклоните сервер %s?</string>
+    <string name="welcome">Добро дошли у Findroid</string>
+    <string name="welcome_btn_continue">Настави</string>
+    <string name="welcome_btn_learn_more">Сазнајте више о Jellyfin-у</string>
+    <string name="welcome_text">Findroid је независни клијент за Jellyfin и не садржи медијски садржај.\n\nДа бисте га користили, потребан вам је сопствени Jellyfin сервер.</string>
+    <string name="permission_btn_grant">Дозволи</string>
+    <string name="permission_btn_not_now">Не сада</string>
+    <string name="permission_btn_open_settings">Отвори подешавања</string>
+    <string name="permission_permanently_denied">Дозвола %1$s је одбијена. Ако желите да користите ову функцију, одобрите је у системским подешавањима.</string>
+    <string name="confirm">Потврди</string>
+    <string name="cancel">Откажи</string>
+    <string name="or">ИЛИ</string>
+    <string name="server_subtitle">Сервер: %s</string>
+    <string name="users">Корисници</string>
+    <string name="users_no_users">Нема пронађених корисника</string>
+    <string name="users_btn_add_user">Додај корисника</string>
+    <string name="remove_user_dialog">Уклони корисника</string>
+    <string name="remove_user_dialog_text">Желите ли да уклоните корисника %s?</string>
+    <string name="addresses">Адресе</string>
+    <string name="add_address">Додај адресу</string>
+    <string name="add_server_address">Додај адресу сервера</string>
+    <string name="remove_server_address">Уклони адресу сервера</string>
+    <string name="remove_server_address_dialog_text">Желите ли да уклоните адресу сервера %1$s?</string>
+</resources>

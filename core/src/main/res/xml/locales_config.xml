@@ -35,6 +35,7 @@
     <locale android:name="ru"/> <!-- Russian -->
     <locale android:name="sk"/> <!-- Slovak -->
     <locale android:name="sl"/> <!-- Slovenian -->
+    <locale android:name="sr"/> <!-- Serbian -->
     <locale android:name="sv"/> <!-- Swedish -->
     <locale android:name="tr"/> <!-- Turkish -->
     <locale android:name="uk"/> <!-- Ukrainian -->
