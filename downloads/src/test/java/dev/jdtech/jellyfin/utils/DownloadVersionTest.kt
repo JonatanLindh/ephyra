@@ -22,6 +22,7 @@ import dev.jdtech.jellyfin.domain.common.model.toServerId
 import dev.jdtech.jellyfin.domain.common.model.toUserId
 import dev.jdtech.jellyfin.domain.common.rule.Ticks
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFailure
+import dev.jdtech.jellyfin.domain.downloads.rule.estimateCappedDownloadSize
 import dev.jdtech.jellyfin.models.MovieEntity
 import dev.jdtech.jellyfin.models.toMovie
 import dev.jdtech.jellyfin.testing.FakeRoles
@@ -194,6 +195,28 @@ class DownloadVersionTest {
                 )
 
             assertEquals(LARGE, refusedSize(start))
+        }
+
+    @Test
+    fun `the space a conversion needs goes by the runtime of the version taken`(): Unit =
+        runBlocking {
+            // A cut far longer than the item says, so that its conversion cannot fit.
+            val runtime = 100_000_000_000L * Ticks.PER_SECOND
+            serverSources =
+                listOf(
+                    version("theatrical", SMALL, 8_000_000, transcoded = false),
+                    version("extended", SMALL, 60_000_000, transcoded = true)
+                        .copy(runtimeTicks = runtime),
+                )
+
+            val start =
+                downloader.downloadItem(
+                    movie(),
+                    maxBitrate = 1_000_000,
+                    sourceId = "extended".toMediaSourceId(),
+                )
+
+            assertEquals(estimateCappedDownloadSize(runtime, 1_000_000), refusedSize(start))
         }
 
     @Test
