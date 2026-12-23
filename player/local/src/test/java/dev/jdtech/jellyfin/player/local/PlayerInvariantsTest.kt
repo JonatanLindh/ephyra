@@ -1,6 +1,7 @@
 package dev.jdtech.jellyfin.player.local
 
 import java.io.File
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
@@ -199,6 +200,20 @@ class PlayerInvariantsTest {
                 message = "$path must turn off the wrapper's logcat echo: $call (#1280)",
             )
         }
+    }
+
+    @Test
+    fun `mpv's player error is built in one place, with its message redacted`() {
+        // #1315: mpv's line for a failed open has the URL with the access token, and media3's
+        // session puts an error's message in the platform's playback state. An error built
+        // anywhere else in the file would skip the redaction.
+        val built = source("engine/mpv/MPVPlayer.kt").lines().filter { "PlaybackException(" in it }
+        assertEquals(
+            listOf(
+                "val error = PlaybackException(message?.let(PlaybackLog::redact), null, errorCode)",
+            ),
+            built.map { it.trim() },
+        )
     }
 
     @Test
