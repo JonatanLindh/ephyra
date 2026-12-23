@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next_up">Seterusnya</string>
+    <string name="continue_watching">Sambung tontonan</string>
+    <string name="latest_library">%1$s terkini</string>
+    <string name="search_placeholder">Cari filem dan rancangan TV</string>
+</resources>

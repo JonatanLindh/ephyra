@@ -3,7 +3,7 @@
 check-translations.py
 
 Checks that all CE-only string resources (strings and plurals) are translated
-into all 38 supported languages in their respective <module>/src/main/res/values-<lang>/strings_ce.xml.
+into all 39 supported languages in their respective <module>/src/main/res/values-<lang>/strings_ce.xml.
 
 Definition of "CE-only":
 Any translatable <string> or <plurals> in the default res/values/ of a module
@@ -31,7 +31,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../..
 LANGUAGES = [
     'ar', 'az', 'b+es+419', 'bg', 'ca', 'cs-rCZ', 'da', 'de', 'eo', 'es', 'es-rMX',
     'et', 'fi', 'fr', 'hi', 'hu', 'in', 'it', 'iw', 'ja', 'ko',
-    'nl', 'nb', 'nn', 'pl', 'pt', 'pt-rBR', 'ro', 'ru', 'sk', 'sl', 'sv',
+    'ms', 'nl', 'nb', 'nn', 'pl', 'pt', 'pt-rBR', 'ro', 'ru', 'sk', 'sl', 'sv',
     'tr', 'uk', 'vi', 'yue', 'zh-rCN', 'zh-rTW'
 ]
 
@@ -39,6 +39,7 @@ MODULES = ["core", "data", "downloads", "settings", "setup", "player/local", "mo
 
 PLURAL_REQUIRED_QUANTITIES = {
     # Asian / agglutinative / no plural inflections (only 'other' needed in Android)
+    'ms': ['other'],
     'az': ['other'],
     'in': ['other'],
     'ja': ['other'],
