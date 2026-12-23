@@ -14,7 +14,7 @@
     <string name="ce_profile_pin_set">Tetapkan PIN</string>
     <string name="ce_profile_pin_change">Tukar PIN</string>
     <string name="ce_profile_pin_remove">Alih keluar PIN</string>
-    <string name="ce_profile_pin_ask_on_start">Minta PIN semasa aplikasi dibuka</string>
+    <string name="ce_profile_pin_ask_on_start">Minta PIN semasa apl dibuka</string>
     <string name="ce_profile_pin_ask_on_start_summary">Jika dimatikan, PIN hanya diminta apabila anda bertukar ke profil ini</string>
     <string name="ce_profile_pin_enter">Masukkan PIN untuk %1$s</string>
     <string name="ce_profile_pin_enter_current">Masukkan PIN semasa anda</string>
@@ -35,7 +35,7 @@
     <string name="ce_profile_lock_type">Jenis kunci</string>
     <string name="ce_profile_lock_type_pin_summary">4 hingga 6 digit</string>
     <string name="ce_profile_lock_type_pattern">Corak</string>
-    <string name="ce_profile_lock_ask_on_start">Minta buka kunci semasa aplikasi dibuka</string>
+    <string name="ce_profile_lock_ask_on_start">Minta buka kunci semasa apl dibuka</string>
     <string name="ce_profile_lock_ask_on_start_summary">Jika dimatikan, kunci hanya perlu dibuka apabila anda bertukar ke profil ini</string>
     <string name="ce_profile_pattern_change">Tukar corak</string>
     <string name="ce_profile_pattern_remove">Alih keluar corak</string>

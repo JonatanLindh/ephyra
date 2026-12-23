@@ -4,7 +4,7 @@
     <string name="pref_download_max_concurrent">Had muat turun serentak</string>
     <string name="pref_download_smart">Muat Turun Pintar</string>
     <string name="pref_download_smart_summary">Kekalkan muat turun episod seterusnya bagi siri yang sedang anda tonton dan padam episod yang dimuat turun oleh ciri ini selepas anda menontonnya</string>
-    <string name="pref_download_smart_keep">Episod yang disediakan</string>
+    <string name="pref_download_smart_keep">Episod untuk disimpan sedia</string>
     <string name="pref_download_smart_keep_summary">Episod belum ditonton yang dikekalkan sebagai muat turun untuk siri yang sedang anda tonton</string>
     <string name="pref_download_transcode_dovi">Transkod muat turun Dolby Vision</string>
     <string name="pref_download_transcode_dovi_summary">Muat turun salinan fail Dolby Vision yang serasi dengan peranti supaya dapat dimainkan di luar talian. Fail lain masih dimuat turun dalam bentuk asal.</string>
@@ -13,7 +13,7 @@
     <string name="player_gestures_hold">Gerak isyarat tekan lama</string>
     <string name="player_gestures_hold_chapter">Langkau bab</string>
     <string name="player_gestures_hold_speed">Kelajuan 2×</string>
-    <string name="player_gestures_hold_disabled">Dilumpuhkan</string>
+    <string name="player_gestures_hold_disabled">Dinyahdayakan</string>
     <string name="pref_player_background_group">Main balik di latar belakang</string>
     <string name="pref_player_background_audio">Main di latar belakang</string>
     <string name="pref_player_background_audio_summary">Teruskan memainkan audio apabila skrin dimatikan, apabila anda meninggalkan apl dan apabila anda menutup tetingkap gambar dalam gambar</string>
@@ -48,7 +48,7 @@
     <string name="subtitle_color_black">Hitam</string>
     <string name="subtitle_color_translucent_black">Hitam lut cahaya</string>
     <string name="subtitle_color_translucent_white">Putih lut cahaya</string>
-    <string name="subtitle_color_transparent">Lutsinar</string>
+    <string name="subtitle_color_transparent">Lut sinar</string>
     <string name="subtitle_system_caption_settings">Tetapan kapsyen sistem</string>
     <string name="pref_player_media_segments_action_intro">Pembukaan</string>
     <string name="pref_player_media_segments_action_outro">Penutup</string>
@@ -59,7 +59,7 @@
     <string name="media_segments_action_ask">Tanya sebelum melangkau</string>
     <string name="media_segments_action_ignore">Jangan buat apa-apa</string>
     <string name="export_device_profile">Eksport profil peranti</string>
-    <string name="export_device_profile_summary">Salinan JSON maklumat tentang format yang peranti ini beritahu pelayan boleh dimainkan. Tampalkannya dalam laporan pepijat jika media enggan dimainkan terus atau ditranskod tanpa sebab.</string>
+    <string name="export_device_profile_summary">Salinan JSON tentang format yang dilaporkan oleh peranti ini sebagai boleh dimainkan kepada pelayan. Tampalkannya dalam laporan pepijat jika media enggan dimainkan terus atau ditranskod walaupun tidak sepatutnya.</string>
     <string name="export_device_profile_copy">Salin</string>
     <string name="export_device_profile_copied">Profil peranti disalin ke papan klip</string>
     <string name="export_device_profile_failed">Profil peranti tidak dapat dijana</string>
@@ -224,7 +224,7 @@
     <string name="ce_pref_cast_max_bitrate_suffix">Mbps</string>
     <string name="ce_pref_player_quality_group">Kualiti penstriman</string>
     <string name="ce_pref_player_quality_wifi">Pada Wi-Fi</string>
-    <string name="ce_pref_player_quality_wifi_summary">Wi-Fi, Ethernet dan rangkaian lain tanpa pemeteran. Fail di bawah had dimainkan tanpa perubahan apabila disokong oleh peranti anda. Kualiti yang dipilih dalam pemain disimpan untuk jenis rangkaian yang sedang anda gunakan</string>
+    <string name="ce_pref_player_quality_wifi_summary">Wi-Fi, Ethernet dan rangkaian lain yang tidak bermeter. Fail di bawah had dimainkan tanpa perubahan apabila disokong oleh peranti anda. Kualiti yang dipilih dalam pemain disimpan untuk jenis rangkaian yang sedang anda gunakan</string>
     <string name="ce_pref_player_quality_mobile">Pada data mudah alih</string>
     <string name="ce_pref_player_quality_mobile_summary">Data mudah alih dan rangkaian bermeter lain, seperti titik akses telefon atau rangkaian yang ditandai sebagai bermeter. Fail di bawah had dimainkan tanpa perubahan apabila disokong oleh peranti anda</string>
     <string name="ce_pref_player_quality_original">Kualiti asal</string>
@@ -239,7 +239,7 @@
     <string name="ce_pref_poster_size">Saiz poster</string>
     <string name="ce_poster_size_small">Kecil</string>
     <string name="ce_poster_size_medium">Sederhana</string>
-    <string name="ce_pref_hide_spoilers">Sembunyikan bocoran jalan cerita</string>
+    <string name="ce_pref_hide_spoilers">Sembunyikan spoiler</string>
     <string name="ce_pref_hide_spoilers_summary">Kaburkan imej dan sembunyikan tajuk serta sinopsis episod yang belum ditonton. Tekan dan tahan episod untuk melihatnya</string>
     <string name="ce_pref_player_up_next_card">Tunjukkan kad \"Seterusnya\"</string>
     <string name="ce_pref_player_up_next_card_summary">Menjelang akhir episod, kad menunjukkan episod seterusnya. Jika dimatikan, episod dimainkan hingga tamat dan tetapan di atas menentukan sama ada episod seterusnya bermula</string>
@@ -253,7 +253,7 @@
     <string name="ce_pref_player_tv_button_summary">Tekan OK, kemudian tekan butang pada alat kawalan jauh yang akan melaksanakan tindakan ini semasa main balik. Pad arah, OK, Kembali dan butang media tidak boleh digunakan.</string>
     <string name="ce_tv_button_press">Tekan butang pada alat kawalan jauh anda</string>
     <string name="ce_tv_button_reserved">Pemain sudah menggunakan butang ini. Tekan butang lain.</string>
-    <string name="ce_tv_button_in_use">%1$s sudah melaksanakan “%2$s”. Tekan sekali lagi untuk menggunakannya di sini.</string>
+    <string name="ce_tv_button_in_use">%1$s sudah melaksanakan “%2$s”. Tekan sekali lagi untuk menggunakannya di sini sebagai gantinya.</string>
     <string name="ce_tv_button_clear">Kosongkan</string>
     <string name="ce_tv_button_red">Butang merah</string>
     <string name="ce_tv_button_green">Butang hijau</string>

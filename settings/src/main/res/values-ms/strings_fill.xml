@@ -11,7 +11,7 @@
     <string name="settings_category_device">Peranti</string>
     <string name="settings_category_cache">Cache</string>
     <string name="settings_use_cache_title">Simpan imej dalam cache</string>
-    <string name="settings_use_cache_summary">Simpan imej dalam cache pada cakera untuk mempercepatkan pemuatan. Berkuat kuasa selepas apl dimulakan semula.</string>
+    <string name="settings_use_cache_summary">Simpan imej dalam cache pada cakera untuk mempercepat pemuatan. Berkuat kuasa selepas apl dimulakan semula.</string>
     <string name="settings_cache_size">Saiz cache</string>
     <string name="settings_cache_size_message">Apl akan menggunakan ruang cakera sebanyak jumlah MB ini untuk menyimpan imej daripada pelayan Jellyfin. Nilai lebih besar mungkin membantu pada rangkaian perlahan.</string>
     <string name="settings_category_network">Rangkaian</string>
@@ -41,7 +41,7 @@
     <string name="player_gestures">Gerak isyarat pemain</string>
     <string name="player_gestures_vb">Gerak isyarat kelantangan dan kecerahan</string>
     <string name="player_gestures_zoom">Gerak isyarat zum</string>
-    <string name="player_gestures_seek">Gerak isyarat untuk mengubah kedudukan main balik</string>
+    <string name="player_gestures_seek">Gerak isyarat maju &amp; undur</string>
     <string name="player_gestures_vb_summary">Leret ke atas dan ke bawah di sebelah kanan skrin untuk mengubah kelantangan, dan di sebelah kiri untuk mengubah kecerahan</string>
     <string name="player_gestures_zoom_summary">Cubit untuk memenuhi skrin dengan video</string>
     <string name="player_gestures_seek_summary">Leret secara mendatar untuk maju atau undur</string>
