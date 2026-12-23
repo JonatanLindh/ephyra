@@ -28,6 +28,7 @@ import dev.jdtech.jellyfin.core.presentation.spoiler.Spoilers
 import dev.jdtech.jellyfin.domain.server.port.ServerSession
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.presentation.utils.KeyboardShortcuts
+import dev.jdtech.jellyfin.presentation.utils.LocalDownloadConvertsDolbyVision
 import dev.jdtech.jellyfin.presentation.utils.LocalDownloadQuality
 import dev.jdtech.jellyfin.presentation.utils.LocalNotificationPermissionRequest
 import dev.jdtech.jellyfin.presentation.utils.LocalServerStatus
@@ -110,6 +111,12 @@ class MainActivity : AppCompatActivity() {
                         LocalDownloadQuality provides
                             {
                                 appPreferences.getValue(appPreferences.downloadQuality)
+                            },
+                        LocalDownloadConvertsDolbyVision provides
+                            {
+                                appPreferences.getValue(
+                                    appPreferences.downloadTranscodeDolbyVision,
+                                )
                             },
                     ) {
                         // CE (#571): the error screens know when local network access is what

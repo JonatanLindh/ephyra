@@ -31,6 +31,7 @@ import dev.jdtech.jellyfin.domain.downloads.rule.downloadOptions
 import dev.jdtech.jellyfin.presentation.components.BaseDialog
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.presentation.theme.spacings
+import dev.jdtech.jellyfin.presentation.utils.LocalDownloadConvertsDolbyVision
 import dev.jdtech.jellyfin.presentation.utils.LocalDownloadQuality
 import dev.jdtech.jellyfin.presentation.utils.LocalNotificationPermissionRequest
 import dev.jdtech.jellyfin.settings.domain.VideoQualities
@@ -52,10 +53,11 @@ import dev.jdtech.jellyfin.settings.domain.VideoQualities
  *
  * #1294 (ADR 0004): for an [item] whose versions are known the dialog lists what can end up on the
  * device ([downloadOptions]): each version as the file it is, then the conversions, each with its
- * size and the version it is made from. A tap gives [onSelectVersion] the cap and that version.
- * Without an item it lists the caps as before. A season or a show gives the first episode it queues
- * as [item] and says so with [firstOfSeveral]: the dialog then notes that the sizes are that
- * episode's and that the others follow its version.
+ * size and the version it is made from. #1308: a Dolby Vision version the server will convert
+ * because of the setting says so in place of "File on the server", and shows no size. A tap gives
+ * [onSelectVersion] the cap and that version. Without an item it lists the caps as before. A season
+ * or a show gives the first episode it queues as [item] and says so with [firstOfSeveral]: the
+ * dialog then notes that the sizes are that episode's and that the others follow its version.
  */
 @Composable
 fun DownloadQualityDialog(
@@ -81,6 +83,10 @@ fun DownloadQualityDialog(
         return
     }
 
+    // #1308: read when the dialog opens, like the quality above. A server type that cannot
+    // convert sends the file whatever the setting says. What this user may do on the server is
+    // not known here: one who may not convert gets the file, as with the capped rows.
+    val convertsDolbyVision = LocalDownloadConvertsDolbyVision.current
     val options =
         remember(item, capped) {
             item
@@ -89,6 +95,7 @@ fun DownloadQualityDialog(
                         it.sources,
                         VideoQualities.downloadChoices(capped),
                         it.runtimeTicks,
+                        convertsDolbyVision = capped && convertsDolbyVision(),
                     )
                 }
                 .orEmpty()
@@ -116,7 +123,7 @@ fun DownloadQualityDialog(
             state = lazyListState,
         ) {
             if (options.isNotEmpty()) {
-                val oneVersion = options.count { !it.converted } == 1
+                val oneVersion = options.count { it.maxBitrate == null } == 1
                 items(
                     items = options,
                     key = { "${it.source.id.asString()}@${it.maxBitrate ?: 0}" },
@@ -173,6 +180,11 @@ private fun DownloadOptionRow(option: DownloadOption, oneVersion: Boolean, onCli
             ?: stringResource(CoreR.string.download_quality_original)
     val origin =
         when {
+            // #1308: converted because of the setting, not a cap: the row says why.
+            option.dolbyVisionConverted ->
+                stringResource(CoreR.string.ce_download_option_dolby_vision) +
+                    " · " +
+                    stringResource(CoreR.string.ce_download_option_converted_single)
             !option.converted -> stringResource(CoreR.string.ce_download_option_file)
             oneVersion || option.source.name.isBlank() ->
                 stringResource(CoreR.string.ce_download_option_converted_single)
