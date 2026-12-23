@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">Επιλογή ποιότητας βίντεο</string>
+    <string name="video_quality_original">Αρχική ποιότητα</string>
+    <string name="select_chapter">Κεφάλαια</string>
+    <string name="player_controls_chapters">Κεφάλαια</string>
+    <string name="chapter_number">Κεφάλαιο %1$d</string>
+    <string name="still_watching_title">Συνεχίζετε να παρακολουθείτε;</string>
+    <string name="still_watching_message">Παύση σε %1$d δ. αν δεν απαντήσετε.</string>
+    <string name="still_watching_continue">Ναι, συνέχιση αναπαραγωγής</string>
+    <string name="still_watching_pause">Διακοπή</string>
+    <string name="player_ends_at">Τελειώνει στις %1$s</string>
+    <string name="player_up_next">Ακολουθεί</string>
+    <string name="player_controls_previous">Προηγούμενο επεισόδιο</string>
+    <string name="player_error_title">Δεν είναι δυνατή η αναπαραγωγή του βίντεο</string>
+    <string name="sleep_timer">Χρονοδιακόπτης ύπνου</string>
+    <string name="sleep_timer_off">Ανενεργός</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d λεπτό</item>
+        <item quantity="other">%d λεπτά</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Τέλος αυτού του επεισοδίου</string>
+    <string name="sleep_timer_pauses_in">Παύση σε %1$s</string>
+    <string name="player_up_next_play_now">Αναπαραγωγή τώρα</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">Ξεκινά σε %d δευτερόλεπτο</item>
+        <item quantity="other">Ξεκινά σε %d δευτερόλεπτα</item>
+    </plurals>
+    <string name="ce_track_forced">Υποχρεωτικοί</string>
+    <string name="ce_player_connection_lost">Η σύνδεση χάθηκε. Η αναπαραγωγή συνεχίζεται όταν επανέλθει το δίκτυο.</string>
+    <string name="ce_player_try_again">Δοκιμή ξανά</string>
+    <string name="ce_subtitle_delay">Καθυστέρηση υποτίτλων</string>
+    <string name="ce_subtitle_sync">Συγχρονισμός υποτίτλων</string>
+    <string name="ce_capture_spoken_line">Καταγραφή ατάκας</string>
+    <string name="ce_capture_line_hint">Πατήστε μόλις ακουστεί μια ατάκα για να την αντιστοιχίσετε με τους υπότιτλους</string>
+    <string name="ce_no_cues_found">Δεν βρέθηκαν υπότιτλοι κοντά σε αυτή τη θέση</string>
+    <string name="ce_reset">Επαναφορά</string>
+    <string name="ce_recapture_spoken_line">Νέα καταγραφή</string>
+    <string name="ce_dialogue_near_position">Διάλογος κοντά στο %1$s:</string>
+    <string name="ce_loading_dialogue">Φόρτωση διαλόγου…</string>
+    <string name="ce_decrease_delay">Μείωση καθυστέρησης</string>
+    <string name="ce_increase_delay">Αύξηση καθυστέρησης</string>
+    <string name="ce_now_playing_original">Αναπαραγωγή αρχικού αρχείου</string>
+    <string name="ce_now_playing_converted">Μετατροπή από τον διακομιστή</string>
+    <string name="ce_now_playing_download">Αναπαραγωγή ληφθέντος αρχείου</string>
+    <string name="ce_now_playing_up_to">έως %1$s</string>
+    <string name="ce_tv_track_audio">Ήχος: %1$s</string>
+    <string name="ce_tv_track_subtitles">Υπότιτλοι: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Φόρτωση από τη συσκευή</string>
+    <string name="ce_subtitle_file_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου</string>
+    <string name="ce_subtitle_file_not_subtitle">Το αρχείο δεν είναι αρχείο υποτίτλων (SRT, ASS, SSA ή VTT)</string>
+</resources>
