@@ -34,7 +34,8 @@ class AboutScreenLayoutTest {
     private val longInfo =
         previewInfo.copy(
             versionName = "2.11.2-beta.648",
-            model = "MiTV-AFMU0 with a model name that wraps over several lines of the column",
+            model =
+                "MiTV-AFMU0 with a model name that wraps over several lines of the column, and then over a few more so that the sections are a good deal higher than the screen",
             videoDecoders =
                 listOf("av1", "h263", "h264", "hevc", "mpeg2", "mpeg4", "vp8", "vp9", "vc1", "avs"),
             dolbyVisionProfiles = listOf(4, 5, 7, 8, 9, 10),
@@ -44,7 +45,7 @@ class AboutScreenLayoutTest {
         AboutServer(
             name = "A server with a long name that wraps",
             address =
-                "https://jellyfin.a-long-subdomain.example.com:8920/a/long/base/path/jellyfin",
+                "https://jellyfin.a-long-subdomain.example.com:8920/a/long/base/path/jellyfin/and/some/more/of/it/so/that/the/address/alone/takes/many/lines/of/the/column/on/any/tv",
             userName = "a-user-with-a-long-name@example.com",
             jellyfinVersion = "10.11.2",
         )
@@ -109,5 +110,27 @@ class AboutScreenLayoutTest {
         // Scrolled to the end, the last row is in view and Down has gone on to the buttons.
         assertTrue(last.getUnclippedBoundsInRoot().bottom <= areaBottom, "the last row is hidden")
         onNodeWithTag(ABOUT_LICENSES_TAG).assertIsFocused()
+    }
+
+    // A lower screen, so that more than two steps are hidden.
+    @Test
+    @Config(sdk = [34], application = Application::class, qualifiers = "w960dp-h400dp")
+    fun keysPressedDuringAScrollAllCount() = runComposeUiTest {
+        setUp()
+        onNodeWithTag(ABOUT_LICENSES_TAG).performKeyInput { pressKey(Key.DirectionUp) }
+        waitForIdle()
+        val row = onNodeWithText("10.11.2")
+        val before = row.getUnclippedBoundsInRoot().top
+
+        // Two presses with the clock stopped: the second arrives while the first still scrolls.
+        mainClock.autoAdvance = false
+        onNodeWithTag(ABOUT_INFO_TAG).performKeyInput { pressKey(Key.DirectionDown) }
+        mainClock.advanceTimeBy(50)
+        onNodeWithTag(ABOUT_INFO_TAG).performKeyInput { pressKey(Key.DirectionDown) }
+        mainClock.autoAdvance = true
+        waitForIdle()
+
+        val moved = before - row.getUnclippedBoundsInRoot().top
+        assertTrue(moved >= 190.dp, "two steps of 96 dp moved the sections $moved")
     }
 }

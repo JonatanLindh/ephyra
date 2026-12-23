@@ -3,7 +3,6 @@ package dev.jdtech.jellyfin.ce.presentation.settings.about
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -77,7 +77,9 @@ import dev.jdtech.jellyfin.viewmodels.AboutEvent
 import dev.jdtech.jellyfin.viewmodels.AboutState
 import dev.jdtech.jellyfin.viewmodels.AboutViewModel
 import dev.jdtech.jellyfin.viewmodels.LogTarget
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -289,6 +291,8 @@ private fun AboutInfoArea(
     val step = with(LocalDensity.current) { INFO_SCROLL_STEP.toPx() }
     val overflows = scrollState.maxValue > 0
     var focused by remember { mutableStateOf(false) }
+    var target by remember { mutableIntStateOf(0) }
+    var scrolling by remember { mutableStateOf<Job?>(null) }
     val barColor =
         if (focused) MaterialTheme.colorScheme.primary
         else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
@@ -306,7 +310,13 @@ private fun AboutInfoArea(
                             event.key == Key.DirectionUp && scrollState.canScrollBackward -> -step
                             else -> 0f
                         }
-                    if (delta != 0f) scope.launch { scrollState.animateScrollBy(delta) }
+                    if (delta != 0f) {
+                        // A new scroll cancels the one in progress, so a repeated key adds its
+                        // step to where that one was going, not to where it had got to.
+                        val from = if (scrolling?.isActive == true) target else scrollState.value
+                        target = (from + delta.roundToInt()).coerceIn(0, scrollState.maxValue)
+                        scrolling = scope.launch { scrollState.animateScrollTo(target) }
+                    }
                     delta != 0f
                 }
                 // Down at the end goes to the first button, whichever is nearest.
