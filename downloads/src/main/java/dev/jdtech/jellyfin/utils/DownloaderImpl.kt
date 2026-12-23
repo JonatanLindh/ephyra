@@ -216,7 +216,7 @@ class DownloaderImpl(
                     item = item,
                     useCallerTrickplay = false,
                 )
-                DownloadStart.Started(existingDownloadId)
+                DownloadStart.Started(existingDownloadId, source.transcoded)
             } catch (e: Exception) {
                 // On ANY exception in the RESUME branch: do NOT delete the item.
                 // Keep the partial so the next attempt can resume from where it left off.
@@ -345,7 +345,7 @@ class DownloaderImpl(
             ensureTrickplayData(item.id, sourceId, item)
 
             startImagesDownloader(item)
-            return@coroutineScope DownloadStart.Started(downloadId)
+            return@coroutineScope DownloadStart.Started(downloadId, source.transcoded)
         } catch (e: Exception) {
             // Cancel the engine task first — deleteItem() only removes rows/files via the
             // source DB row, which may not have been inserted yet.
