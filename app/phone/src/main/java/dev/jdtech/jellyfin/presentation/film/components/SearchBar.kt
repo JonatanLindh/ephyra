@@ -68,6 +68,8 @@ fun FilmSearchBar(
     state: SearchState,
     expanded: Boolean,
     onExpand: (Boolean) -> Unit,
+    query: String,
+    onQueryChange: (String) -> Unit,
     onAction: (SearchAction) -> Unit,
     modifier: Modifier = Modifier,
     paddingStart: Dp = 0.dp,
@@ -77,8 +79,6 @@ fun FilmSearchBar(
 ) {
     val focusRequester = remember { FocusRequester() }
     val safePadding = rememberSafePadding()
-
-    var query by rememberSaveable { mutableStateOf("") }
 
     val searchBarPaddingStart by
         animateDpAsState(
@@ -151,7 +151,7 @@ fun FilmSearchBar(
             SearchBarDefaults.InputField(
                 query = query,
                 onQueryChange = {
-                    query = it
+                    onQueryChange(it)
                     if (!expanded && it.isNotEmpty()) onExpand(true)
                 },
                 onSearch = { onExpand(true) },
@@ -224,7 +224,7 @@ fun FilmSearchBar(
                     if (state.loading) {
                         Box(modifier = Modifier.size(32.dp)) { CircularProgressIndicator() }
                     } else if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) {
+                        IconButton(onClick = { onQueryChange("") }) {
                             Icon(
                                 painter = painterResource(CoreR.drawable.ic_x),
                                 contentDescription = null,
@@ -267,7 +267,11 @@ fun FilmSearchBar(
                         DownloadsOnlyLine()
                     }
                 }
-                items(items = state.items, key = { it.id }) { item ->
+                // #1281: an empty field has no results. The view model can still hold those of a
+                // search that closed while this bar was off screen, until it hears of the empty
+                // query.
+                val results = if (query.isBlank()) emptyList() else state.items
+                items(items = results, key = { it.id }) { item ->
                     ItemCard(
                         item = item,
                         direction = Direction.VERTICAL,

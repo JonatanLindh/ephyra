@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">ভিডিওর মান বেছে নিন</string>
+    <string name="video_quality_original">মূল মান</string>
+    <string name="select_chapter">অধ্যায়</string>
+    <string name="player_controls_chapters">অধ্যায়</string>
+    <string name="chapter_number">অধ্যায় %1$d</string>
+    <string name="still_watching_title">এখনও দেখছেন?</string>
+    <string name="still_watching_message">সাড়া না পেলে %1$d সেকেন্ড পর বিরতি দেওয়া হবে।</string>
+    <string name="still_watching_continue">হ্যাঁ, চালিয়ে যান</string>
+    <string name="still_watching_pause">থামান</string>
+    <string name="player_ends_at">শেষ হবে %1$s-এ</string>
+    <string name="player_up_next">এরপর আসছে</string>
+    <string name="player_controls_previous">আগের পর্ব</string>
+    <string name="player_error_title">এই ভিডিওটি চালানো যাচ্ছে না</string>
+    <string name="sleep_timer">স্লিপ টাইমার</string>
+    <string name="sleep_timer_off">বন্ধ</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d মিনিট</item>
+        <item quantity="other">%d মিনিট</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">এই পর্বের শেষে</string>
+    <string name="sleep_timer_pauses_in">%1$s পর বিরতি</string>
+    <string name="player_up_next_play_now">এখনই চালান</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">%d সেকেন্ড পর শুরু হবে</item>
+        <item quantity="other">%d সেকেন্ড পর শুরু হবে</item>
+    </plurals>
+    <string name="ce_track_forced">বাধ্যতামূলক</string>
+    <string name="ce_player_connection_lost">সংযোগ বিচ্ছিন্ন হয়েছে। নেটওয়ার্ক ফিরলে আবার চলবে।</string>
+    <string name="ce_player_try_again">আবার চেষ্টা করুন</string>
+    <string name="ce_subtitle_delay">সাবটাইটেলের বিলম্ব</string>
+    <string name="ce_subtitle_sync">সাবটাইটেল মেলান</string>
+    <string name="ce_capture_spoken_line">সংলাপ ধরুন</string>
+    <string name="ce_capture_line_hint">সংলাপ শোনামাত্র ট্যাপ করুন, যাতে সেটি সাবটাইটেলের সঙ্গে মেলানো যায়</string>
+    <string name="ce_no_cues_found">এই সময়ের কাছাকাছি কোনো সাবটাইটেল পাওয়া যায়নি</string>
+    <string name="ce_reset">রিসেট করুন</string>
+    <string name="ce_recapture_spoken_line">আবার ধরুন</string>
+    <string name="ce_dialogue_near_position">%1$s-এর কাছাকাছি সংলাপ:</string>
+    <string name="ce_loading_dialogue">সংলাপ লোড হচ্ছে…</string>
+    <string name="ce_decrease_delay">বিলম্ব কমান</string>
+    <string name="ce_increase_delay">বিলম্ব বাড়ান</string>
+    <string name="ce_now_playing_original">মূল ফাইল চলছে</string>
+    <string name="ce_now_playing_converted">সার্ভার রূপান্তর করেছে</string>
+    <string name="ce_now_playing_download">ডাউনলোড করা ফাইল চলছে</string>
+    <string name="ce_now_playing_up_to">সর্বোচ্চ %1$s</string>
+    <string name="ce_tv_track_audio">অডিও: %1$s</string>
+    <string name="ce_tv_track_subtitles">সাবটাইটেল: %1$s</string>
+    <string name="ce_subtitle_load_from_device">ডিভাইস থেকে লোড করুন</string>
+    <string name="ce_subtitle_file_unreadable">এই ফাইলটি পড়া যায়নি</string>
+    <string name="ce_subtitle_file_not_subtitle">এটি সাবটাইটেল ফাইল নয় (SRT, ASS, SSA বা VTT)</string>
+</resources>

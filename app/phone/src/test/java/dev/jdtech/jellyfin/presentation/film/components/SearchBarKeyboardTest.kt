@@ -40,6 +40,7 @@ import org.robolectric.junit.jupiter.RobolectricExtension
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalTestApi::class)
 class SearchBarKeyboardTest {
     private var expanded by mutableStateOf(false)
+    private var query by mutableStateOf("")
     private lateinit var inputModeManager: InputModeManager
 
     private fun AndroidComposeUiTest<ComponentActivity>.setBar() {
@@ -49,6 +50,8 @@ class SearchBarKeyboardTest {
                 state = SearchState(),
                 expanded = expanded,
                 onExpand = { expanded = it },
+                query = query,
+                onQueryChange = { query = it },
                 onAction = {},
             )
         }

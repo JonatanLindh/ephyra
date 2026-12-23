@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_error_no_sources">Nėra šaltinių šiam elementui atkurti</string>
+    <string name="ce_download_error_server">Serveris atmetė atsisiuntimo užklausą (HTTP %1$d)</string>
+    <string name="download_failures_channel_name">Nepavykę atsisiuntimai</string>
+    <plurals name="downloads_in_progress_title">
+        <item quantity="one">Atsisiunčiamas %d elementas</item>
+        <item quantity="few">Atsisiunčiami %d elementai</item>
+        <item quantity="many">Atsisiunčiama %d elemento</item>
+        <item quantity="other">Atsisiunčiama %d elementų</item>
+    </plurals>
+    <string name="downloads_channel_name">Atsisiuntimai</string>
+    <string name="downloads_channel_description">Vykdomi atsisiuntimai</string>
+</resources>

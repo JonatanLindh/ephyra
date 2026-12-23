@@ -2,12 +2,18 @@ package dev.jdtech.jellyfin.domain.server.port
 
 /**
  * CE (#281): how the app's requests to the server go, for whoever keeps track of whether the server
- * answers. Every [onStarted] is followed by exactly one of the other three. The calls come on the
- * request's own thread: return at once.
+ * answers. The calls come on the request's own thread: return at once.
  */
 interface RequestWatcher {
-    fun onStarted()
+    /**
+     * A request goes out. How it ends is told to the [WatchedRequest] this returns, so the watcher
+     * knows which server the request was for when the app has switched since (#1289).
+     */
+    fun onStarted(): WatchedRequest
+}
 
+/** One request that is out. It ends with exactly one of these calls. */
+interface WatchedRequest {
     /** The server answered, with whatever status below 500. */
     fun onAnswered()
 

@@ -24,9 +24,48 @@ import org.robolectric.junit.jupiter.RobolectricExtension
 @Config(sdk = [34], application = Application::class)
 class MediaSearchTest {
     private val expanded = mutableStateOf(false)
-    private val search = MediaSearch(expanded, mutableStateOf(false))
+    private val query = mutableStateOf("")
+    private val search = MediaSearch(expanded, mutableStateOf(false), query)
 
     private fun homeSearchButton() = search.openFromHome()
+
+    /** #1281: the search that was closed came back with its last query still in the field. */
+    @Test
+    fun closingTheSearchForgetsItsQuery() =
+        runAndroidComposeUiTest<ComponentActivity> {
+            search.onTabClick(MediaRoute, current = MediaRoute)
+            query.value = "dra"
+
+            search.setExpanded(false)
+
+            assertEquals("", query.value)
+        }
+
+    /** #1281: the bar is not on screen when another tab closes the search, so it can't forget. */
+    @Test
+    fun aSearchLeftForAnotherTabIsEmptyWhenHomeOpensItAgain() =
+        runAndroidComposeUiTest<ComponentActivity> {
+            search.onTabClick(MediaRoute, current = MediaRoute)
+            query.value = "dra"
+
+            search.onTopLevelRoute(HomeRoute)
+            homeSearchButton()
+
+            assertTrue(expanded.value)
+            assertEquals("", query.value)
+        }
+
+    @Test
+    fun anOpenSearchKeepsItsQuery() =
+        runAndroidComposeUiTest<ComponentActivity> {
+            search.onTabClick(MediaRoute, current = MediaRoute)
+            query.value = "dra"
+
+            // Coming back from a result: the tab is still My media and the search still open.
+            search.onTopLevelRoute(MediaRoute)
+
+            assertEquals("dra", query.value)
+        }
 
     @Test
     fun closingASearchOpenedOnHomeGoesBackToHome() =

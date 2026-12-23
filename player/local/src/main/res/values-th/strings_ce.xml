@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">เลือกคุณภาพวิดีโอ</string>
+    <string name="video_quality_original">คุณภาพต้นฉบับ</string>
+    <string name="select_chapter">บท</string>
+    <string name="player_controls_chapters">บท</string>
+    <string name="chapter_number">บทที่ %1$d</string>
+    <string name="still_watching_title">ยังรับชมอยู่ไหม</string>
+    <string name="still_watching_message">จะหยุดชั่วคราวใน %1$d วินาทีหากไม่มีการตอบสนอง</string>
+    <string name="still_watching_continue">ใช่ เล่นต่อ</string>
+    <string name="still_watching_pause">หยุด</string>
+    <string name="player_ends_at">จบเวลา %1$s</string>
+    <string name="player_up_next">รายการถัดไป</string>
+    <string name="player_controls_previous">ตอนก่อนหน้า</string>
+    <string name="player_error_title">เล่นวิดีโอนี้ไม่ได้</string>
+    <string name="sleep_timer">ตั้งเวลาหยุดเล่น</string>
+    <string name="sleep_timer_off">ปิด</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="other">%d นาที</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">จบตอนนี้</string>
+    <string name="sleep_timer_pauses_in">หยุดชั่วคราวใน %1$s</string>
+    <string name="player_up_next_play_now">เล่นทันที</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="other">เริ่มใน %d วินาที</item>
+    </plurals>
+    <string name="ce_track_forced">บังคับแสดง</string>
+    <string name="ce_player_connection_lost">การเชื่อมต่อขาดหาย จะเล่นต่อเมื่อเครือข่ายกลับมา</string>
+    <string name="ce_player_try_again">ลองอีกครั้ง</string>
+    <string name="ce_subtitle_delay">หน่วงเวลาคำบรรยาย</string>
+    <string name="ce_subtitle_sync">ซิงค์คำบรรยาย</string>
+    <string name="ce_capture_spoken_line">จับจังหวะบทพูด</string>
+    <string name="ce_capture_line_hint">แตะเมื่อได้ยินบทพูดเพื่อจับคู่กับคำบรรยาย</string>
+    <string name="ce_no_cues_found">ไม่พบคำบรรยายใกล้ตำแหน่งนี้</string>
+    <string name="ce_reset">รีเซ็ต</string>
+    <string name="ce_recapture_spoken_line">จับจังหวะใหม่</string>
+    <string name="ce_dialogue_near_position">บทพูดใกล้เวลา %1$s:</string>
+    <string name="ce_loading_dialogue">กำลังโหลดบทพูด…</string>
+    <string name="ce_decrease_delay">ลดเวลาหน่วง</string>
+    <string name="ce_increase_delay">เพิ่มเวลาหน่วง</string>
+    <string name="ce_now_playing_original">กำลังเล่นต้นฉบับ</string>
+    <string name="ce_now_playing_converted">แปลงโดยเซิร์ฟเวอร์</string>
+    <string name="ce_now_playing_download">กำลังเล่นไฟล์ที่ดาวน์โหลด</string>
+    <string name="ce_now_playing_up_to">สูงสุด %1$s</string>
+    <string name="ce_tv_track_audio">เสียง: %1$s</string>
+    <string name="ce_tv_track_subtitles">คำบรรยาย: %1$s</string>
+    <string name="ce_subtitle_load_from_device">โหลดจากอุปกรณ์</string>
+    <string name="ce_subtitle_file_unreadable">อ่านไฟล์นี้ไม่ได้</string>
+    <string name="ce_subtitle_file_not_subtitle">ไฟล์นี้ไม่ใช่ไฟล์คำบรรยาย (SRT, ASS, SSA หรือ VTT)</string>
+</resources>

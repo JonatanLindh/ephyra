@@ -6,6 +6,7 @@ import dev.jdtech.jellyfin.api.JellyfinApi
 import dev.jdtech.jellyfin.domain.common.model.toUserId
 import dev.jdtech.jellyfin.domain.server.port.RequestWatcher
 import dev.jdtech.jellyfin.domain.server.port.ServerSession
+import dev.jdtech.jellyfin.domain.server.port.WatchedRequest
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertSame
@@ -107,8 +108,8 @@ class JellyfinServerSessionTest {
     @Test
     fun `the request watcher is the client's own field`() {
         val watcher =
-            object : RequestWatcher {
-                override fun onStarted() = Unit
+            object : RequestWatcher, WatchedRequest {
+                override fun onStarted(): WatchedRequest = this
 
                 override fun onAnswered() = Unit
 
