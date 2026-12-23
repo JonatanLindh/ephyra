@@ -2,24 +2,44 @@ package dev.jdtech.jellyfin.ce.presentation.settings.about
 
 import android.widget.Toast
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -57,15 +77,17 @@ import dev.jdtech.jellyfin.viewmodels.AboutEvent
 import dev.jdtech.jellyfin.viewmodels.AboutState
 import dev.jdtech.jellyfin.viewmodels.AboutViewModel
 import dev.jdtech.jellyfin.viewmodels.LogTarget
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * CE (#211): Settings → About on TV. One screen, no scrolling: the version and a QR code for a bug
- * report on the left, what you'd put in that report on the right, and buttons for the longer lists
- * (licenses, device profile). There's no link to open: most TVs have no browser, so the QR code is
- * the way to GitHub.
+ * CE (#211): Settings → About on TV. One screen: the version and a QR code for a bug report on the
+ * left, what you'd put in that report on the right, and buttons for the longer lists (licenses,
+ * device profile) and the playback log. Only the sections scroll, and only when they don't fit
+ * (#1303). There's no link to open: most TVs have no browser, so the QR code is the way to GitHub.
  */
 @Composable
 fun AboutScreen(
@@ -126,6 +148,13 @@ fun AboutScreen(
 }
 
 internal const val ABOUT_LICENSES_TAG = "ce_about_licenses"
+internal const val ABOUT_DEVICE_PROFILE_TAG = "ce_about_device_profile"
+internal const val ABOUT_SAVE_LOG_TAG = "ce_about_save_log"
+internal const val ABOUT_INFO_TAG = "ce_about_info"
+
+private val INFO_SCROLL_STEP = 96.dp
+private val INFO_BAR_GAP = 12.dp
+private val INFO_BAR_WIDTH = 4.dp
 
 /**
  * How far a focused pill button reaches past its bottom edge: tv-material's 1.1 focus scale of a 40
@@ -187,25 +216,31 @@ internal fun AboutScreenLayout(
                 style = MaterialTheme.typography.displaySmall,
             )
             Spacer(Modifier.height(MaterialTheme.spacings.default))
-            state.info?.let { info ->
-                Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.large)) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.default),
+            // #1303: the sections take what the summary and the buttons leave, and scroll when
+            // that is too little, so the buttons are always on screen.
+            AboutInfoArea(below = firstButton, modifier = Modifier.weight(1f).fillMaxWidth()) {
+                state.info?.let { info ->
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacings.large),
                     ) {
-                        AppSection(info)
-                        state.server?.let { ServerSection(it) }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement =
+                                Arrangement.spacedBy(MaterialTheme.spacings.default),
+                        ) {
+                            AppSection(info)
+                            state.server?.let { ServerSection(it) }
+                        }
+                        DeviceSection(info = info, modifier = Modifier.weight(1f))
                     }
-                    DeviceSection(info = info, modifier = Modifier.weight(1f))
                 }
             }
-            Spacer(Modifier.weight(1f))
             // CE (#961): what the playback log holds, before it is saved.
             Text(
                 text = stringResource(SettingsR.string.ce_export_playback_log_summary),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = MaterialTheme.spacings.small),
+                modifier = Modifier.padding(vertical = MaterialTheme.spacings.small),
             )
             // #539: room below for the focused button's scale and ring, inside the safe area.
             Row(
@@ -219,10 +254,18 @@ internal fun AboutScreenLayout(
                 ) {
                     Text(stringResource(SettingsR.string.about_licenses))
                 }
-                OutlinedButton(onClick = onDeviceProfileClick, border = ephyraButtonBorder()) {
+                OutlinedButton(
+                    onClick = onDeviceProfileClick,
+                    border = ephyraButtonBorder(),
+                    modifier = Modifier.testTag(ABOUT_DEVICE_PROFILE_TAG),
+                ) {
                     Text(stringResource(SettingsR.string.about_device_profile))
                 }
-                OutlinedButton(onClick = onSavePlaybackLog, border = ephyraButtonBorder()) {
+                OutlinedButton(
+                    onClick = onSavePlaybackLog,
+                    border = ephyraButtonBorder(),
+                    modifier = Modifier.testTag(ABOUT_SAVE_LOG_TAG),
+                ) {
                     Text(stringResource(SettingsR.string.ce_save_playback_log))
                 }
             }
@@ -230,6 +273,74 @@ internal fun AboutScreenLayout(
     }
 
     LaunchedEffect(Unit) { firstButton.requestFocus() }
+}
+
+/**
+ * The sections of the About screen (#1303). They fit on most TVs. Where they don't (a long server
+ * address, a long decoder list, a language with longer words), the area scrolls: it then takes
+ * focus above the buttons, Up and Down scroll it, and a bar in the margin shows where you are.
+ */
+@Composable
+private fun AboutInfoArea(
+    below: FocusRequester,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val scrollState = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    val step = with(LocalDensity.current) { INFO_SCROLL_STEP.toPx() }
+    val overflows = scrollState.maxValue > 0
+    var focused by remember { mutableStateOf(false) }
+    var target by remember { mutableIntStateOf(0) }
+    var scrolling by remember { mutableStateOf<Job?>(null) }
+    val barColor =
+        if (focused) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+
+    Box(
+        modifier =
+            modifier
+                .testTag(ABOUT_INFO_TAG)
+                .onFocusChanged { focused = it.isFocused }
+                .onPreviewKeyEvent { event ->
+                    val delta =
+                        when {
+                            event.type != KeyEventType.KeyDown -> 0f
+                            event.key == Key.DirectionDown && scrollState.canScrollForward -> step
+                            event.key == Key.DirectionUp && scrollState.canScrollBackward -> -step
+                            else -> 0f
+                        }
+                    if (delta != 0f) {
+                        // A new scroll cancels the one in progress, so a repeated key adds its
+                        // step to where that one was going, not to where it had got to.
+                        val from = if (scrolling?.isActive == true) target else scrollState.value
+                        target = (from + delta.roundToInt()).coerceIn(0, scrollState.maxValue)
+                        scrolling = scope.launch { scrollState.animateScrollTo(target) }
+                    }
+                    delta != 0f
+                }
+                // Down at the end goes to the first button, whichever is nearest.
+                .focusProperties { down = below }
+                .focusable(enabled = overflows)
+                .drawWithContent {
+                    drawContent()
+                    val hidden = scrollState.maxValue
+                    if (hidden > 0) {
+                        // In the safe-area margin, so it covers no text.
+                        val thumb = size.height * size.height / (size.height + hidden)
+                        val top = (size.height - thumb) * scrollState.value / hidden
+                        drawRoundRect(
+                            color = barColor,
+                            topLeft = Offset(size.width + INFO_BAR_GAP.toPx(), top),
+                            size = Size(INFO_BAR_WIDTH.toPx(), thumb),
+                            cornerRadius = CornerRadius(INFO_BAR_WIDTH.toPx() / 2),
+                        )
+                    }
+                }
+                .verticalScroll(scrollState),
+    ) {
+        content()
+    }
 }
 
 @Composable

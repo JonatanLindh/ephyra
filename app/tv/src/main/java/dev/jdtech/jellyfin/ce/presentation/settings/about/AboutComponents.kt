@@ -38,8 +38,8 @@ internal fun InfoSection(
 }
 
 /**
- * A read-only label (none when empty) and value. It isn't focusable: the About screen fits without
- * scrolling.
+ * A read-only label (none when empty) and value. It isn't focusable: the About screen's sections
+ * scroll as one area (`AboutInfoArea`).
  */
 @Composable
 internal fun InfoRow(label: String, value: String, labelWidth: Dp = 136.dp) {
