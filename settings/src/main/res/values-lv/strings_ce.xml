@@ -230,7 +230,7 @@
     <string name="ce_pref_player_quality_wifi">Wi-Fi tīklā</string>
     <string name="ce_pref_player_quality_wifi_summary">Wi-Fi, Ethernet un citi tīkli bez datu patēriņa uzskaites. Failus zem robežas atskaņo bez izmaiņām, ja ierīce tos atbalsta. Atskaņotājā izvēlētā kvalitāte tiek saglabāta pašreizējam tīkla veidam</string>
     <string name="ce_pref_player_quality_mobile">Izmantojot mobilos datus</string>
-    <string name="ce_pref_player_quality_mobile_summary">Mobilie dati un citi tīkli ar datu patēriņa uzskaiti, piemēram, telefona tīklājs vai tīkls, kas atzīmēts kā uzskaitīts. Failus zem robežas atskaņo bez izmaiņām, ja ierīce tos atbalsta</string>
+    <string name="ce_pref_player_quality_mobile_summary">Mobilie dati un citi tīkli ar datu patēriņa uzskaiti, piemēram, tālruņa tīklājs vai tīkls, kam ieslēgta datu patēriņa uzskaite. Failus zem ierobežojuma atskaņo bez izmaiņām, ja ierīce tos atbalsta</string>
     <string name="ce_pref_player_quality_original">Sākotnējā kvalitāte</string>
     <string name="ce_pref_download_quality">Lejupielādes kvalitāte</string>
     <string name="ce_pref_download_quality_summary">Jaunu lejupielāžu sākotnējā kvalitāte. Izvēlieties „Jautāt katru reizi“, lai kvalitāti norādītu katrai lejupielādei.</string>

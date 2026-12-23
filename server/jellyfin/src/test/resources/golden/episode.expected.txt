@@ -75,6 +75,7 @@ Episode(
         playSessionId = null
         defaultSubtitleStreamIndex = null
         transcodeBitrate = null
+        runtimeTicks = 1200230000
       )
   ]
   played = true

@@ -17,9 +17,9 @@
     <string name="player_trickplay">Priekšskatījums laika joslā</string>
     <string name="player_controls_progress">Norises josla</string>
     <string name="player_controls_skip_intro">Izlaist ievadu</string>
-    <string name="player_controls_skip_outro">Izlaist nobeigumu</string>
+    <string name="player_controls_skip_outro">Izlaist noslēgumu</string>
     <string name="player_controls_next_episode">Nākamā sērija</string>
-    <string name="player_controls_skip_recap">Izlaist iepriekšējās sērijas kopsavilkumu</string>
+    <string name="player_controls_skip_recap">Izlaist iepriekšējo notikumu kopsavilkumu</string>
     <string name="player_controls_skip_preview">Izlaist priekšskatījumu</string>
     <string name="player_controls_skip_commercial">Izlaist reklāmu</string>
     <string name="player_controls_skip_unknown">Izlaist</string>

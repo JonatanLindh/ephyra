@@ -134,7 +134,7 @@
     <string name="ce_track_original">Oriģināls</string>
     <string name="ce_track_sdh">SDH</string>
     <string name="ce_track_number">%1$d. celiņš</string>
-    <string name="ce_server_unreachable_downloads">Lejupielādes joprojām var atskaņot.</string>
+    <string name="ce_server_unreachable_downloads">Lejupielādēto saturu joprojām var atskaņot.</string>
     <string name="ce_server_banner_show">Serveris nav sasniedzams. Skatīt informāciju</string>
     <string name="ce_downloads_only">Rāda tikai lejupielādes</string>
     <string name="ce_favorites_none_downloaded">Izlasē nav lejupielādētu vienumu</string>
