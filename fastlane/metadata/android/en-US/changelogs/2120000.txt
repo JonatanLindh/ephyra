@@ -5,4 +5,4 @@ Downloads can take a version the server already has, and the app is in 48 langua
 - "Original language" as preferred audio.
 - The app moves to another address of your server when one stops answering.
 - A Poster size setting, and an app language list in Settings.
-- mpv no longer exposes the stream address on a failed load.
+- mpv no longer exposes your access token on a failed load.

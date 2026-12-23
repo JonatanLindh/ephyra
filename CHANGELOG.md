@@ -46,15 +46,16 @@ downloads and resume positions.
 - About: "Export playback log" saves what the player logged during the last playbacks, for a bug
   report. Tokens are left out (#961).
 - Languages: ten more (Bengali, Croatian, Filipino, Greek, Latvian, Lithuanian, Malay, Persian,
-  Serbian and Thai), plus Norwegian Bokmål and Esperanto, which makes 48. The app language is
-  chosen from a list in Settings, and strings Findroid has no translation of yet are filled in
+  Serbian and Thai), plus Norwegian Bokmål and Esperanto, which makes 48. On phone and tablet
+  with Android 13 or newer the app language is chosen from a list of the app's own in Settings.
+  Strings Findroid has no translation of yet are filled in
   (#1257, #1260, #1261, #1275).
 - Install: Ephyra has its own F-Droid repository, with the phone and the TV app (#1191).
 
 ### Fixed
-- Security: on mpv, a failed load no longer puts the stream address with your access token in the
-  playback state other apps can read, and mpv's log lines no longer go to the device log (#1280,
-  #1315). The TV app keeps stream addresses and tokens out of the device log (#1277).
+- Security: on mpv, the error of a failed load no longer carries your access token into the
+  playback state other apps can read; the stream address is cut before it. mpv's log lines no
+  longer go to the device log (#1280, #1315). The TV app keeps stream addresses and tokens out of the device log (#1277).
 - Player (mpv): a first load the server refuses is reported as a network error, and playback
   goes on when the server is back (#1314).
 - Player (mpv): the seek bar has the right duration after a reload (#1249).

@@ -327,9 +327,8 @@ features:
   - id: languages
     area: look
     title: 48 languages
-    text: With a language list of the app's own in Settings.
+    text: On a phone or tablet with Android 13 or newer, Settings → Language → App language lists them.
     on: [phone, tablet, tv]
-    setting: Settings → Language → App language
   - id: material-you
     area: look
     title: Material You colours
