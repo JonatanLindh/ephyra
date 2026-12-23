@@ -52,36 +52,19 @@ internal class DeviceSubtitleTracks(
     /** The device files of [itemId], which its media item loads after its own subtitles. */
     fun of(itemId: ItemId): List<DeviceSubtitle> = list.of(itemId)
 
-    /** The item that played when the file picker opened, while a pick is awaited ([picking]). */
-    private var picker: Picker? = null
-
-    private class Picker(val itemId: ItemId?)
+    /** The item the player is on, which a file picker opened now is for (#1307). */
+    fun playing(): ItemId? = currentItemId()
 
     /**
-     * #1307: the file picker opens. The file it returns is for the item that plays now: with
-     * background audio the player can be on the next episode by the time the user picks one.
+     * Copies the document at [uri] and adds it to the playing item. The file was picked for
+     * [pickedFor], the item that played when the picker opened: with background audio the player
+     * can be on the next episode by the time the user picks a file (#1307). A file for an item the
+     * player has left, or picked while nothing played, is not read, which the user hears as a file
+     * that could not be read.
      */
-    fun picking() {
-        picker = Picker(currentItemId())
-    }
-
-    /** The picker closed without a file. */
-    fun pickCancelled() {
-        picker = null
-    }
-
-    /**
-     * Copies the document at [uri] and adds it to the playing item. Without an item there is
-     * nothing to add it to, which the user hears as a file that could not be read. So does a file
-     * picked for an item the player has left (#1307), which is not read at all.
-     */
-    fun load(uri: String) {
-        val picked = picker
-        picker = null
-        val playing = currentItemId()
-        // No picker on record: the process died behind it, and the file goes to what plays.
-        val itemId = if (picked != null) picked.itemId else playing
-        if (itemId == null || itemId != playing) {
+    fun load(uri: String, pickedFor: ItemId? = currentItemId()) {
+        val itemId = pickedFor
+        if (itemId == null || itemId != currentItemId()) {
             failed(DeviceSubtitleFailure.UNREADABLE)
             return
         }

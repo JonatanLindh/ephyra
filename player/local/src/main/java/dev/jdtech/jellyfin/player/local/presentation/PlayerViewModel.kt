@@ -1939,15 +1939,18 @@ constructor(
         if (!deviceSubtitles.onPicked(trackType, index)) rememberTrackChoice(trackType, index)
     }
 
-    /** CE (#1307): the file picker for a subtitle file opens, for the item that plays now. */
-    fun pickingDeviceSubtitle() = deviceSubtitles.picking()
+    /**
+     * CE (#1307): the item a subtitle file picker that opens now is for, as the activity keeps it
+     * in its saved state while the picker is open; null when nothing plays.
+     */
+    fun deviceSubtitlePickerItem(): String? = deviceSubtitles.playing()?.asString()
 
     /**
-     * CE (#853): adds the subtitle file at [uri], picked on the device, to the item the picker
-     * opened for; null when the picker closed without a file.
+     * CE (#853): adds the subtitle file at [uri], picked on the device for [pickedFor]
+     * ([deviceSubtitlePickerItem] when the picker opened), if that item still plays.
      */
-    fun loadDeviceSubtitle(uri: String?) =
-        if (uri == null) deviceSubtitles.pickCancelled() else deviceSubtitles.load(uri)
+    fun loadDeviceSubtitle(uri: String, pickedFor: String?) =
+        deviceSubtitles.load(uri, pickedFor?.toItemId())
 
     /**
      * CE (#596): plays the audio stream at [index] of [audioTracks] while the server transcodes.

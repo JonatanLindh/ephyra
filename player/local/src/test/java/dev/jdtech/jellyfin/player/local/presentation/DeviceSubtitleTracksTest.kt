@@ -201,10 +201,10 @@ class DeviceSubtitleTracksTest {
             // #1307: with background audio the next episode starts behind the open picker.
             val s = setup()
             s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
-            s.deviceSubtitles.picking()
+            val pickedFor = s.deviceSubtitles.playing()
             s.currentItemId = episode
 
-            s.deviceSubtitles.load("content://dutch")
+            s.deviceSubtitles.load("content://dutch", pickedFor)
             runCurrent()
 
             assertEquals(listOf(DeviceSubtitleFailure.UNREADABLE), s.failures)
@@ -215,12 +215,12 @@ class DeviceSubtitleTracksTest {
         }
 
     @Test
-    fun `a file picked while the same item plays is added`() = runTest {
+    fun `a file picked while its item still plays is added`() = runTest {
         val s = setup()
         s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
-        s.deviceSubtitles.picking()
+        val pickedFor = s.deviceSubtitles.playing()
 
-        s.deviceSubtitles.load("content://dutch")
+        s.deviceSubtitles.load("content://dutch", pickedFor)
         runCurrent()
 
         assertTrue(s.failures.isEmpty())
@@ -228,19 +228,18 @@ class DeviceSubtitleTracksTest {
     }
 
     @Test
-    fun `a cancelled pick does not tie the next file to the item it was opened on`() = runTest {
-        val s = setup()
+    fun `a file from a picker opened while nothing played is refused, and not read`() = runTest {
+        val s = setup(current = null)
         s.files.copies["content://dutch"] = DeviceSubtitleCopy.Copied(dutch)
-        s.deviceSubtitles.picking()
-        s.deviceSubtitles.pickCancelled()
-        s.currentItemId = episode
+        val pickedFor = s.deviceSubtitles.playing()
+        s.currentItemId = movie
 
-        // No picker on record, as after the process died behind it: the file is for what plays.
-        s.deviceSubtitles.load("content://dutch")
+        s.deviceSubtitles.load("content://dutch", pickedFor)
         runCurrent()
 
-        assertTrue(s.failures.isEmpty())
-        assertEquals(listOf(dutch), s.deviceSubtitles.of(episode))
+        assertEquals(listOf(DeviceSubtitleFailure.UNREADABLE), s.failures)
+        assertTrue(s.files.copied.isEmpty())
+        assertTrue(s.deviceSubtitles.of(movie).isEmpty())
     }
 
     @Test
