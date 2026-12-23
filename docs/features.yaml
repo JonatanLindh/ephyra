@@ -59,8 +59,9 @@ features:
   - id: downloads-quality
     area: downloads
     title: A quality per download
-    text: The original file, or a bitrate limit from 120 Mbps down to 720 kbps. The server converts a file above the limit.
+    text: The dialog lists each version the server has as a file, and each conversion from 120 Mbps down to 720 kbps, with its size. A season keeps to the version you picked. Settings can set one quality for every download.
     on: [phone, tablet]
+    setting: Settings → Downloads → Download quality
   - id: downloads-bulk
     area: downloads
     title: Whole seasons and series at once
@@ -156,6 +157,12 @@ features:
     text: At the end of an episode, with Cancel and Play now. It can be turned off; the next episode then starts at the end, or not, as autoplay is set.
     on: [phone, tablet, tv]
     setting: Settings → Player → Show the "Up next" card
+  - id: player-buttons
+    area: playback
+    title: Hide the player buttons you don't use
+    text: A switch per button at the top of the player.
+    on: [phone, tablet]
+    setting: Settings → Player → Buttons in the player
   - id: sleep-timer
     area: playback
     title: Sleep timer
@@ -188,6 +195,18 @@ features:
     title: Audio and subtitle choice remembered
     text: Per series and per user, for streams and for downloads.
     on: [phone, tablet, tv]
+
+  - id: subtitle-file
+    area: subtitles
+    title: Load a subtitle file from the device
+    text: SRT, ASS, SSA or VTT, from the subtitle menu in the player.
+    on: [phone, tablet]
+  - id: original-language
+    area: subtitles
+    title: Original language as the preferred audio
+    text: Plays an item in the language it was made in when the file has that track, for streams, downloads and Cast.
+    on: [phone, tablet, tv]
+    setting: Settings → Language → Preferred audio language
 
   - id: chromecast
     area: cast
@@ -230,6 +249,18 @@ features:
     title: A banner when the server doesn't answer
     text: It leads to your downloads and goes by itself when the server is back.
     on: [phone, tablet]
+  - id: address-switch
+    area: library
+    title: Follows a server with more than one address
+    text: When the address in use stops answering, the app moves to another address of the same server, such as from the one at home to the one from outside.
+    on: [phone, tablet]
+    setting: Servers → Addresses → Switch addresses automatically
+  - id: poster-size
+    area: library
+    title: Poster size
+    text: Small shows more titles at once.
+    on: [phone, tablet, tv]
+    setting: Settings → Interface → Poster size
   - id: error-screens
     area: library
     title: Error screens with Retry, and empty states
@@ -248,6 +279,11 @@ features:
     on: [phone, tablet, tv]
     optIn: true
     setting: Settings → Interface → Detail pages → External ratings (MDBList)
+  - id: pushed-progress
+    area: pages
+    title: Progress from your other devices, live
+    text: What you watch elsewhere shows on an open item page without a refresh.
+    on: [phone, tablet, tv]
   - id: media-badges
     area: pages
     title: HDR10+ and Dolby Atmos badges
@@ -288,6 +324,12 @@ features:
     title: Its own identity
     text: Deep navy, cyan for what is playing, downloading or focused, violet for what is yours (favorites, watched, ratings), the Outfit typeface and pill buttons.
     on: [phone, tablet, tv]
+  - id: languages
+    area: look
+    title: 48 languages
+    text: With a language list of the app's own in Settings.
+    on: [phone, tablet, tv]
+    setting: Settings → Language → App language
   - id: material-you
     area: look
     title: Material You colours
@@ -338,6 +380,12 @@ features:
     title: Side drawer
     text: Search, Home, Favorites, your libraries and Settings.
     on: [tv]
+  - id: tv-remote-buttons
+    area: device
+    title: Remote buttons for tracks
+    text: Give a button of the remote a track action in the player, such as the next audio track or subtitles on and off.
+    on: [tv]
+    setting: Settings → Player → Remote buttons
   - id: tv-home
     area: device
     title: Home with a hero for the focused item

@@ -1,0 +1,8 @@
+The app is in 48 languages, and remote buttons can switch tracks in the player.
+
+- Give remote buttons a track action in the TV player settings.
+- "Original language" as preferred audio.
+- A Poster size setting: Small shows more titles at once.
+- Watch progress from other devices shows on an open page.
+- The About screen's buttons stay on screen.
+- Stream addresses and tokens stay out of the device log.

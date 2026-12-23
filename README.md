@@ -77,7 +77,7 @@ from Findroid CE, the update installs over it and
 
 ### [Downloads](https://midasvo.nl/ephyra/guide/downloads/)
 
-A quality per download: the original, or a bitrate limit from 120 Mbps down to 720 kbps. Whole
+A quality per download: any version the server has, or a conversion from 120 Mbps down to 720 kbps. Whole
 seasons or only the unwatched episodes, to internal storage or an SD card, and home videos and music videos too. Smart
 Downloads keeps the next episodes ready. There is no offline mode to switch on: downloads just
 play, Home shows them while the server is away, and what you watched is sent to the server when
@@ -97,7 +97,8 @@ Dolby Vision played directly where the device can, converted where it can't. A v
 before playing, a quality switch during it, and a default quality for Wi-Fi and one for mobile
 data. Intros and credits skipped, asked or left alone, per kind. An "Up next" card, a sleep
 timer, and [subtitles](https://midasvo.nl/ephyra/guide/subtitles-and-audio/) you can style and
-put back in sync, with your audio and subtitle choice remembered per series.
+put back in sync, a subtitle file loaded from your device, audio in the original language, and
+your audio and subtitle choice remembered per series.
 
 <p align="center">
   <img src="images/screenshots/player-quality.webp" alt="Video quality dialog open over the player" width="49%">
@@ -193,7 +194,7 @@ the versions are in [gradle/libs.versions.toml](gradle/libs.versions.toml), and
 - [About 3,600 unit tests](docs/testing.md), run on every pull request that changes code, with
   contract suites that a server adapter has to pass.
 - Two player engines, ExoPlayer and mpv, behind one interface.
-- Translations in 38 languages, checked on every pull request
+- Translations in 48 languages, checked on every pull request
   ([how the translations work](https://midasvo.nl/ephyra/guide/findroid/#translations)).
 - Reproducible builds: every APK of a release (phone, TV and the Cast build) can be built
   again from its tag and matches the published file apart from the signature

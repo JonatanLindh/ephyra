@@ -1,0 +1,8 @@
+Downloads can take a version the server already has, and the app is in 48 languages.
+
+- The download dialog lists each version and conversion with its size; a season keeps to your choice.
+- Load a subtitle file from your device in the player.
+- "Original language" as preferred audio.
+- The app moves to another address of your server when one stops answering.
+- A Poster size setting, and an app language list in Settings.
+- mpv no longer exposes the stream address on a failed load.
