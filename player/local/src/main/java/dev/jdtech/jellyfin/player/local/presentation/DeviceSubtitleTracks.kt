@@ -62,7 +62,7 @@ internal class DeviceSubtitleTracks(
      * player has left, or picked while nothing played, is not read, which the user hears as a file
      * that could not be read.
      */
-    fun load(uri: String, pickedFor: ItemId? = currentItemId()) {
+    fun load(uri: String, pickedFor: ItemId?) {
         val itemId = pickedFor
         if (itemId == null || itemId != currentItemId()) {
             failed(DeviceSubtitleFailure.UNREADABLE)

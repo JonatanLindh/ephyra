@@ -97,6 +97,9 @@ class DeviceSubtitleTracksTest {
     private fun TestScope.setup(files: FakeFiles = FakeFiles(), current: ItemId? = movie) =
         Setup(this, files, current)
 
+    /** A file picked in a picker that opened a moment ago, on the item that plays. */
+    private fun DeviceSubtitleTracks.load(uri: String) = load(uri, playing())
+
     private fun Setup.load(uri: String, subtitle: DeviceSubtitle, scope: TestScope) {
         files.copies[uri] = DeviceSubtitleCopy.Copied(subtitle)
         deviceSubtitles.load(uri)
