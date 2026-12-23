@@ -146,7 +146,7 @@ class EpisodeDownloadSelectionTest {
         assertEquals(DownloadPrompt.Loading, prompts.prompt.value)
         assertEquals(unwatched, prompts.firstToQueue)
         assertEquals(null, prompts.chooseQuality(maxBitrate = 1))
-        prompts.askQuality(prompts.firstToQueue, null)
+        prompts.askQuality(prompts.pendingRead, null)
         assertEquals(DownloadPrompt.Quality(), prompts.prompt.value)
 
         val answer = prompts.chooseQuality(maxBitrate = 4_000_000)
@@ -164,7 +164,7 @@ class EpisodeDownloadSelectionTest {
 
         prompts.start(episodes, emptySet())
         assertEquals(DownloadPrompt.Loading, prompts.prompt.value)
-        prompts.askQuality(prompts.firstToQueue, null)
+        prompts.askQuality(prompts.pendingRead, null)
         assertEquals(DownloadPrompt.Quality(), prompts.prompt.value)
         assertEquals(
             EpisodeDownloadPrompts.Answer(episodes, null, false),
@@ -180,7 +180,7 @@ class EpisodeDownloadSelectionTest {
 
         prompts.start(first, emptySet())
         prompts.start(second, emptySet())
-        prompts.askQuality(prompts.firstToQueue, null)
+        prompts.askQuality(prompts.pendingRead, null)
 
         assertEquals(DownloadPrompt.Quality(), prompts.prompt.value)
         assertEquals(
@@ -198,7 +198,7 @@ class EpisodeDownloadSelectionTest {
         prompts.start(episodes, inFlightIds = setOf(episodes[0].id))
         // The first one is in flight already, so the second is the first to queue.
         assertEquals(episodes[1], prompts.firstToQueue)
-        prompts.askQuality(episodes[1], episodes[1])
+        prompts.askQuality(prompts.pendingRead, episodes[1])
         assertEquals(null, prompts.firstToQueue)
 
         assertEquals(
@@ -265,8 +265,8 @@ class EpisodeDownloadSelectionTest {
         // All episodes: the read of the watched one begins, and the question is closed.
         prompts.start(listOf(watched, unwatched), emptySet())
         prompts.chooseEpisodes(unwatchedOnly = false)
-        val stale = prompts.firstToQueue
-        assertEquals(watched, stale)
+        val stale = prompts.pendingRead
+        assertEquals(watched, stale?.first)
         prompts.dismiss()
 
         // Asked again, now for the unwatched ones only. The old read answers first.
@@ -275,8 +275,28 @@ class EpisodeDownloadSelectionTest {
         prompts.askQuality(stale, watched)
         assertEquals(DownloadPrompt.Loading, prompts.prompt.value)
 
-        prompts.askQuality(prompts.firstToQueue, unwatched)
+        prompts.askQuality(prompts.pendingRead, unwatched)
         assertEquals(DownloadPrompt.Quality(unwatched), prompts.prompt.value)
+    }
+
+    @Test
+    fun `a failed read of a closed question does not answer the same episode asked again`() {
+        val episodes = List(2) { episode(canDownload = true) }
+        val prompts = EpisodeDownloadPrompts()
+
+        prompts.start(episodes, emptySet())
+        val old = prompts.pendingRead
+        prompts.dismiss()
+
+        // Asked again, for the same first episode. The old read fails only now.
+        assertEquals(true, prompts.start(episodes, emptySet()))
+        prompts.askQuality(old, null)
+        assertEquals(DownloadPrompt.Loading, prompts.prompt.value)
+
+        prompts.askQuality(prompts.pendingRead, episodes[0])
+        assertEquals(DownloadPrompt.Quality(episodes[0]), prompts.prompt.value)
+        // A tap while the question is open starts nothing.
+        assertEquals(false, prompts.start(episodes, emptySet()))
     }
 
     @Test

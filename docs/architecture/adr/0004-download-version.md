@@ -130,9 +130,10 @@ What limits the design:
   read, the dialog lists the caps only.
 - An episode row in a season list still opens the dialog with caps only.
 - Smart Downloads removes a watched episode before it queues the next, and that download can be
-  the only one that says which version the series takes. It reads the series' downloads before
-  the removal and, when it removed one, names the version most like it for the first episode it
-  queues (`versionToRepeat`); the others follow that episode.
+  the only one that says which version the series takes. Before it removes anything it reads the
+  versions of the first episode it will queue and names the one most like that download
+  (`versionToRepeat`); the others follow that episode. When that read fails it removes and queues
+  nothing, and the next check tries again.
 - A download that took its version to be like an earlier one is marked (`sources.followed`, also
   schema 27) and is passed over as the reference while a choice is left. Without the mark, an
   episode that lacks the version chosen and takes another became what the rest of the season
@@ -141,7 +142,8 @@ What limits the design:
   its own version most like the one picked (`versionMostLike`).
 - A portrait frame is named after its short side, and a width alone is enough to name a frame.
 - A read of the first episode that answers after its question was closed is dropped
-  (`EpisodeDownloadPrompts.askQuality` compares the episode asked for with the one waited for).
+  (`EpisodeDownloadPrompts.askQuality`: each question has a number, and a read answers only the
+  question it was started for).
 - The Downloads screen names the resolution ("1080p", "Converted from 1080p"), not the version's
   name: for an item with one version the name is the file's name. A download from before schema 27
   shows nothing.

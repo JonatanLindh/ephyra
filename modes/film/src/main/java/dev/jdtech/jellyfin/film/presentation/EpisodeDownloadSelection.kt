@@ -116,6 +116,7 @@ internal class EpisodeDownloadPrompts {
     private var episodes: List<Episode> = emptyList()
     private var inFlightIds: Set<ItemId> = emptySet()
     private var unwatchedOnly = false
+    private var request = 0
     private val _prompt = MutableStateFlow<DownloadPrompt?>(null)
 
     /** The open question, or null when none is. */
@@ -124,16 +125,18 @@ internal class EpisodeDownloadPrompts {
     /**
      * Starts the questions for a download of [episodes]. While a question is open, another download
      * (one whose episodes were still loading) is ignored, so the question on screen never changes
-     * under the user's answer.
+     * under the user's answer. True when the questions were started.
      */
-    fun start(episodes: List<Episode>, inFlightIds: Set<ItemId>) {
-        if (_prompt.value != null) return
+    fun start(episodes: List<Episode>, inFlightIds: Set<ItemId>): Boolean {
+        if (_prompt.value != null) return false
+        request++
         this.episodes = episodes
         this.inFlightIds = inFlightIds
         unwatchedOnly = false
         val choice = downloadChoiceFor(episodes, inFlightIds)
         _prompt.value =
             if (choice != null) DownloadPrompt.Episodes(choice) else DownloadPrompt.Loading
+        return true
     }
 
     /** The answer to [DownloadPrompt.Episodes]; the quality is asked next. */
@@ -153,15 +156,22 @@ internal class EpisodeDownloadPrompts {
             else
                 selectEpisodesToDownload(episodes, inFlightIds, unwatchedOnly).toQueue.firstOrNull()
 
+    /** #1294: the read of [first] that a question, the one numbered [request], waits for. */
+    data class PendingRead(val request: Int, val first: Episode?)
+
+    /** #1294: what to read while [DownloadPrompt.Loading]; null at any other time. */
+    val pendingRead: PendingRead?
+        get() =
+            if (_prompt.value == DownloadPrompt.Loading) PendingRead(request, firstToQueue)
+            else null
+
     /**
-     * #1294: ends [DownloadPrompt.Loading]: asks the quality, with [loaded], the episode [asked]
-     * ([firstToQueue] when its read began) with its versions. An answer for another episode than
-     * the one waited for now is dropped: it is of a question that was closed since, and the read of
-     * the open one is still on its way.
+     * #1294: ends [DownloadPrompt.Loading]: asks the quality, with [loaded], the episode of [read]
+     * with its versions. The answer of a read that belongs to a question closed since is dropped,
+     * also when it is for the same episode: the read of the open question is still on its way.
      */
-    fun askQuality(asked: Episode?, loaded: Episode?) {
-        if (_prompt.value != DownloadPrompt.Loading) return
-        if (asked?.id != firstToQueue?.id) return
+    fun askQuality(read: PendingRead?, loaded: Episode?) {
+        if (read == null || read != pendingRead) return
         _prompt.value = DownloadPrompt.Quality(loaded)
     }
 
@@ -180,6 +190,7 @@ internal class EpisodeDownloadPrompts {
 
     /** Closes the open question without downloading anything. */
     fun dismiss() {
+        request++
         _prompt.value = null
         episodes = emptyList()
         inFlightIds = emptySet()
@@ -193,16 +204,16 @@ internal class EpisodeDownloadPrompts {
  * asks the quality. Does nothing unless the prompts are waiting for it.
  */
 internal suspend fun EpisodeDownloadPrompts.askQualityWith(catalog: ItemCatalog) {
-    val first = firstToQueue
+    val read = pendingRead ?: return
     val loaded =
         try {
-            first?.let { catalog.getEpisode(it.id) }
+            read.first?.let { catalog.getEpisode(it.id) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             null
         }
-    askQuality(first, loaded)
+    askQuality(read, loaded)
 }
 
 /**

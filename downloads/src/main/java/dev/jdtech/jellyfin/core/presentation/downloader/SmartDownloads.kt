@@ -186,7 +186,28 @@ constructor(
             "Smart Downloads: series ${seriesId.asString()}, queue ${plan.toQueue.map { it.describe() }}, remove ${plan.toDelete.map { it.describe() }}",
         )
 
-        var removed = false
+        val first = plan.toQueue.firstOrNull()
+        val earlier = sourcesByEpisode.values.flatten().nearestEarlier()
+        // #1294: a download removed below may be the only one that says which version this series
+        // takes, and the downloader looks only when a download starts. So the first episode to
+        // queue names the version most like it, read before anything is removed. When it cannot
+        // be read, nothing is removed or queued: the next check tries again.
+        val named =
+            if (first != null && earlier != null && plan.toDelete.isNotEmpty()) {
+                val versions =
+                    try {
+                        catalog.getEpisode(first.id).sources
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Timber.w(e, "Smart Downloads: no versions of ${first.describe()}, waiting")
+                        return
+                    }
+                versionToRepeat(earlier) { versions }
+            } else {
+                null
+            }
+
         for (episode in plan.toDelete) {
             // The player may have opened or queued it since the plan was made.
             if (playbackEvents.holdsDownload(episode.id)) continue
@@ -195,20 +216,12 @@ constructor(
             if (playbackEvents.holdsDownload(episode.id)) continue
             Timber.i("Smart Downloads: removing watched ${episode.describe()}")
             downloader.deleteItem(episode, itemSource)
-            removed = true
         }
 
-        val first = plan.toQueue.firstOrNull() ?: return
-        val earlier = sourcesByEpisode.values.flatten().nearestEarlier()
         val maxBitrate = earlier?.downloadMaxBitrate
-        // #1294: a download removed above may have been the only one that says which version this
-        // series takes, and the downloader looks only when a download starts. The first episode
-        // then names the version most like it; the others follow that episode.
-        val named =
-            if (removed) versionToRepeat(earlier) { catalog.getEpisode(first.id).sources } else null
         for (episode in plan.toQueue) {
             Timber.i("Smart Downloads: queueing ${episode.describe()}")
-            val sourceId = named.takeIf { episode.id == first.id }
+            val sourceId = named.takeIf { episode.id == first?.id }
             downloadQueue.enqueue(episode, maxBitrate, smartQueued = true, sourceId = sourceId)
         }
     }

@@ -450,8 +450,10 @@ internal constructor(
         if (selectEpisodesToDownload(episodes, inFlightIds).toQueue.isEmpty()) {
             enqueue(EpisodeDownloadPrompts.Answer(episodes, null, unwatchedOnly = false))
         } else {
-            downloadPrompts.start(episodes, inFlightIds)
-            downloadPrompts.askQualityWith(catalog)
+            // A tap while a question is open starts nothing, also no second read.
+            if (downloadPrompts.start(episodes, inFlightIds)) {
+                downloadPrompts.askQualityWith(catalog)
+            }
         }
     }
 
