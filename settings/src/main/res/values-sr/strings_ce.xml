@@ -61,7 +61,7 @@
     <string name="export_device_profile">Извези профил уређаја</string>
     <string name="export_device_profile_summary">JSON запис способности репродукције које овај уређај пријављује серверу. Приложите га уз пријаву грешке ако директна репродукција не ради или сервер непотребно конвертује садржај.</string>
     <string name="export_device_profile_copy">Копирај</string>
-    <string name="export_device_profile_copied">Профил уређаја је копиран у привремену меморију</string>
+    <string name="export_device_profile_copied">Профил уређаја је копиран у међуспремник</string>
     <string name="export_device_profile_failed">Прављење профила уређаја није успело</string>
     <string name="pref_player_next_episode">Следећа епизода</string>
     <string name="pref_player_autoplay_next">Аутоматски пусти следећу епизоду</string>
@@ -230,7 +230,7 @@
     <string name="ce_pref_player_quality_wifi">Преко Wi-Fi мреже</string>
     <string name="ce_pref_player_quality_wifi_summary">Wi-Fi, етернет и друге мреже без мерења потрошње. Датотеке испод ограничења се пуштају без измена ако их уређај подржава. Квалитет изабран у плејеру памти се за врсту мреже коју користите</string>
     <string name="ce_pref_player_quality_mobile">Преко мобилне мреже</string>
-    <string name="ce_pref_player_quality_mobile_summary">Мобилна и друге мреже са мерењем потрошње, као што је приступна тачка телефона или мрежа означена као ограничена. Датотеке испод ограничења се пуштају без измена ако их уређај подржава</string>
+    <string name="ce_pref_player_quality_mobile_summary">Мобилни подаци и друге мреже са мерењем потрошње, као што је приступна тачка телефона или мрежа означена као мрежа са мерењем потрошње. Датотеке испод ограничења се пуштају без измена ако их уређај подржава</string>
     <string name="ce_pref_player_quality_original">Изворни квалитет</string>
     <string name="ce_pref_download_quality">Квалитет преузимања</string>
     <string name="ce_pref_download_quality_summary">Почетни квалитет нових преузимања. Изаберите „Питај сваки пут“ да бисте бирали квалитет за свако преузимање.</string>
@@ -271,7 +271,7 @@
     <string name="ce_export_playback_log">Извези дневник репродукције</string>
     <string name="ce_export_playback_log_summary">Запис плејера о једној или две последње репродукције, за пријаву грешке. Токени су изостављени, али је адреса сервера у запису. Прегледајте га пре објављивања.</string>
     <string name="ce_save_playback_log">Сачувај дневник репродукције</string>
-    <string name="ce_playback_log_copied">Дневник репродукције је копиран у привремену меморију</string>
+    <string name="ce_playback_log_copied">Дневник репродукције је копиран у међуспремник</string>
     <string name="ce_playback_log_empty">Ништа није репродуковано од покретања апликације</string>
     <string name="ce_playback_log_saved">Дневник репродукције је сачуван у %1$s</string>
     <string name="ce_playback_log_save_failed">Чување дневника репродукције није успело</string>

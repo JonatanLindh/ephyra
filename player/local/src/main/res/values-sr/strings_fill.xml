@@ -16,7 +16,7 @@
     <string name="player_controls_skip_forward">Скочи унапред</string>
     <string name="player_trickplay">Преглед кадрова</string>
     <string name="player_controls_progress">Трака напретка</string>
-    <string name="player_controls_skip_intro">Прескочи шпицу</string>
+    <string name="player_controls_skip_intro">Прескочи уводну шпицу</string>
     <string name="player_controls_skip_outro">Прескочи одјавну шпицу</string>
     <string name="player_controls_next_episode">Следећа епизода</string>
     <string name="player_controls_skip_recap">Прескочи подсетник</string>

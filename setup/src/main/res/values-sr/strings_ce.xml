@@ -69,7 +69,7 @@
     <string name="ce_quick_connect_approve_unknown">Ниједан уређај не чека са овим кодом. Проверите код или затражите нови на другом уређају.</string>
     <string name="ce_quick_connect_approve_refused">Сервер је одбио код. Можда је брзо повезивање искључено или овај корисник нема дозволу да одобрава кодове.</string>
     <string name="ce_address_auto_switch">Аутоматски мењај адресе</string>
-    <string name="ce_address_auto_switch_summary">Кад тренутна адреса престане да одговара, апликација испробава остале редом од врха списка. По промени мреже враћа се на вишу адресу која одговара.</string>
+    <string name="ce_address_auto_switch_summary">Кад тренутна адреса престане да одговара, апликација испробава остале редом од врха списка. По промени мреже враћа се на адресу која је више на списку и одговара.</string>
     <string name="ce_address_move_up">Помери нагоре</string>
     <string name="ce_address_move_down">Помери надоле</string>
 </resources>
