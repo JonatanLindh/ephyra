@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">Fail serveris</string>
     <string name="ce_download_option_converted">Teisendatud versioonist %1$s</string>
     <string name="ce_download_option_converted_single">Serveri teisendatud</string>
+    <string name="ce_download_option_first_episode">Suurused kehtivad esimese osa kohta. Teised osad võtavad sama versiooni.</string>
 </resources>

@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">सर्वर पर मौजूद फ़ाइल</string>
     <string name="ce_download_option_converted">%1$s से बदला गया</string>
     <string name="ce_download_option_converted_single">सर्वर द्वारा बदला गया</string>
+    <string name="ce_download_option_first_episode">आकार पहले एपिसोड के हैं। बाकी एपिसोड वही संस्करण लेते हैं।</string>
 </resources>

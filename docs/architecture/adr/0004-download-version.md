@@ -120,9 +120,12 @@ What limits the design:
   download from before has only its name: it matches by name or not at all.
 - The height is kept as a 16:9 frame of the width would have it, so a film in a wide frame (1920
   by 800) counts as 1080 and compares as equal to a 1920 by 1080 version.
-- The season and show dialog still lists caps only. The first episode of a series with no earlier
-  download is picked by decision 5, and the rest follow it. Listing the first episode's outcomes
-  there, as decision 4 describes, is not built.
+- The season and show dialog lists the outcomes of the first episode it will queue, read from the
+  server when the question opens (`DownloadPrompt.Loading`, then `Quality(first)`), with a note
+  that the sizes are that episode's. That episode names the version picked; the others name none
+  and follow it through the rule above, because it is started first. When the episode cannot be
+  read, the dialog lists the caps only.
+- An episode row in a season list still opens the dialog with caps only.
 - The Downloads screen names the resolution ("1080p", "Converted from 1080p"), not the version's
   name: for an item with one version the name is the file's name. A download from before schema 27
   shows nothing.

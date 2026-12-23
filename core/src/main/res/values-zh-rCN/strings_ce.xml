@@ -147,4 +147,5 @@
     <string name="ce_download_option_file">服务器上的文件</string>
     <string name="ce_download_option_converted">由 %1$s 转换</string>
     <string name="ce_download_option_converted_single">由服务器转换</string>
+    <string name="ce_download_option_first_episode">大小为第一集的大小。其他剧集使用相同版本。</string>
 </resources>

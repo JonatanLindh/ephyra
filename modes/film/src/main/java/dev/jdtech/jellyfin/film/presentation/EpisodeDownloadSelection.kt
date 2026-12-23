@@ -1,10 +1,13 @@
 package dev.jdtech.jellyfin.film.presentation
 
+import dev.jdtech.jellyfin.application.catalog.port.ItemCatalog
 import dev.jdtech.jellyfin.application.downloads.port.DownloadQueuePort
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.isDownloaded
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.isWork
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -72,8 +75,19 @@ sealed interface DownloadPrompt {
     /** Download all episodes, or only the unwatched ones. Asked only when some are watched. */
     data class Episodes(val choice: EpisodeDownloadChoice) : DownloadPrompt
 
-    /** The quality to download at, asked last. */
-    data object Quality : DownloadPrompt
+    /**
+     * CE (#1294): the quality is asked next, once the first episode's versions are read from the
+     * server. Nothing is on screen meanwhile.
+     */
+    data object Loading : DownloadPrompt
+
+    /**
+     * The quality to download at, asked last. CE (#1294, ADR 0004 decision 4): [first] is the first
+     * episode the download queues, with its versions, so the dialog can list what that episode can
+     * become; the other episodes follow its pick. Null when it could not be read, and the dialog
+     * lists the caps only.
+     */
+    data class Quality(val first: Episode? = null) : DownloadPrompt
 }
 
 /**
@@ -81,10 +95,20 @@ sealed interface DownloadPrompt {
  * are watched), then the quality. Shared by the Season and Show screens' view models.
  */
 internal class EpisodeDownloadPrompts {
-    /** What to queue once both questions are answered. */
-    data class Answer(val episodes: List<Episode>, val maxBitrate: Int?, val unwatchedOnly: Boolean)
+    /**
+     * What to queue once both questions are answered. #1294: [sourceId] is the version picked for
+     * the episode [firstId]; null when the answer was a cap only.
+     */
+    data class Answer(
+        val episodes: List<Episode>,
+        val maxBitrate: Int?,
+        val unwatchedOnly: Boolean,
+        val firstId: ItemId? = null,
+        val sourceId: MediaSourceId? = null,
+    )
 
     private var episodes: List<Episode> = emptyList()
+    private var inFlightIds: Set<ItemId> = emptySet()
     private var unwatchedOnly = false
     private val _prompt = MutableStateFlow<DownloadPrompt?>(null)
 
@@ -99,23 +123,43 @@ internal class EpisodeDownloadPrompts {
     fun start(episodes: List<Episode>, inFlightIds: Set<ItemId>) {
         if (_prompt.value != null) return
         this.episodes = episodes
+        this.inFlightIds = inFlightIds
         unwatchedOnly = false
         val choice = downloadChoiceFor(episodes, inFlightIds)
         _prompt.value =
-            if (choice != null) DownloadPrompt.Episodes(choice) else DownloadPrompt.Quality
+            if (choice != null) DownloadPrompt.Episodes(choice) else DownloadPrompt.Loading
     }
 
     /** The answer to [DownloadPrompt.Episodes]; the quality is asked next. */
     fun chooseEpisodes(unwatchedOnly: Boolean) {
         if (_prompt.value !is DownloadPrompt.Episodes) return
         this.unwatchedOnly = unwatchedOnly
-        _prompt.value = DownloadPrompt.Quality
+        _prompt.value = DownloadPrompt.Loading
     }
 
-    /** The answer to [DownloadPrompt.Quality]: the download to queue, or null if none was asked. */
-    fun chooseQuality(maxBitrate: Int?): Answer? {
-        if (_prompt.value != DownloadPrompt.Quality) return null
-        val answer = Answer(episodes, maxBitrate, unwatchedOnly)
+    /**
+     * #1294: while [DownloadPrompt.Loading], the first episode the download will queue, whose
+     * versions the quality question lists. Null at any other time, or when it queues nothing.
+     */
+    val firstToQueue: Episode?
+        get() =
+            if (_prompt.value != DownloadPrompt.Loading) null
+            else
+                selectEpisodesToDownload(episodes, inFlightIds, unwatchedOnly).toQueue.firstOrNull()
+
+    /** #1294: ends [DownloadPrompt.Loading]: asks the quality, with [first] and its versions. */
+    fun askQuality(first: Episode?) {
+        if (_prompt.value != DownloadPrompt.Loading) return
+        _prompt.value = DownloadPrompt.Quality(first)
+    }
+
+    /**
+     * The answer to [DownloadPrompt.Quality]: the download to queue, or null if none was
+     * asked. #1294: [sourceId] is the version picked for the episode the question listed.
+     */
+    fun chooseQuality(maxBitrate: Int?, sourceId: MediaSourceId? = null): Answer? {
+        val asked = _prompt.value as? DownloadPrompt.Quality ?: return null
+        val answer = Answer(episodes, maxBitrate, unwatchedOnly, asked.first?.id, sourceId)
         dismiss()
         return answer
     }
@@ -124,6 +168,43 @@ internal class EpisodeDownloadPrompts {
     fun dismiss() {
         _prompt.value = null
         episodes = emptyList()
+        inFlightIds = emptySet()
         unwatchedOnly = false
+    }
+}
+
+/**
+ * CE (#1294): after [EpisodeDownloadPrompts.start] or [EpisodeDownloadPrompts.chooseEpisodes],
+ * reads the first episode to queue from the server (the episodes of a list carry no versions) and
+ * asks the quality. Does nothing unless the prompts are waiting for it.
+ */
+internal suspend fun EpisodeDownloadPrompts.askQualityWith(catalog: ItemCatalog) {
+    val first = firstToQueue
+    val loaded =
+        try {
+            first?.let { catalog.getEpisode(it.id) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+    askQuality(loaded)
+}
+
+/**
+ * CE (#1294, ADR 0004 decision 4): queues [toQueue] as [answer] says. The episode the quality
+ * question listed names the version picked for it, when it is still the first; the others name
+ * none, and the downloader has them follow it.
+ */
+internal suspend fun DownloadQueuePort.enqueueAnswer(
+    toQueue: List<Episode>,
+    answer: EpisodeDownloadPrompts.Answer,
+) {
+    val first = toQueue.firstOrNull()
+    if (answer.sourceId != null && first != null && first.id == answer.firstId) {
+        enqueue(first, answer.maxBitrate, sourceId = answer.sourceId)
+        enqueueAll(toQueue.drop(1), answer.maxBitrate)
+    } else {
+        enqueueAll(toQueue, answer.maxBitrate)
     }
 }

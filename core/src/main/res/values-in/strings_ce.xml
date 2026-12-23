@@ -147,4 +147,5 @@
     <string name="ce_download_option_file">Berkas di server</string>
     <string name="ce_download_option_converted">Dikonversi dari %1$s</string>
     <string name="ce_download_option_converted_single">Dikonversi oleh server</string>
+    <string name="ce_download_option_first_episode">Ukuran berlaku untuk episode pertama. Episode lain mengambil versi yang sama.</string>
 </resources>

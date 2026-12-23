@@ -17,13 +17,16 @@ import dev.jdtech.jellyfin.domain.catalog.model.EpisodeField
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.catalog.model.isDownloaded
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStageView
 import dev.jdtech.jellyfin.domain.server.port.CurrentServerCapabilities
 import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 import dev.jdtech.jellyfin.film.presentation.DownloadPrompt
 import dev.jdtech.jellyfin.film.presentation.EpisodeDownloadPrompts
 import dev.jdtech.jellyfin.film.presentation.PushesDuringLoad
+import dev.jdtech.jellyfin.film.presentation.askQualityWith
 import dev.jdtech.jellyfin.film.presentation.downloads.downloadDeletionScope
+import dev.jdtech.jellyfin.film.presentation.enqueueAnswer
 import dev.jdtech.jellyfin.film.presentation.inFlightIds
 import dev.jdtech.jellyfin.film.presentation.selectEpisodesToDownload
 import dev.jdtech.jellyfin.film.presentation.withPushed
@@ -368,14 +371,15 @@ constructor(
     val downloadPrompt: StateFlow<DownloadPrompt?> = downloadPrompts.prompt
 
     /** CE (#636): the answer to [DownloadPrompt.Episodes]. */
-    fun chooseEpisodes(unwatchedOnly: Boolean) = downloadPrompts.chooseEpisodes(unwatchedOnly)
+    fun chooseEpisodes(unwatchedOnly: Boolean) {
+        downloadPrompts.chooseEpisodes(unwatchedOnly)
+        viewModelScope.launch(Dispatchers.IO) { downloadPrompts.askQualityWith(catalog) }
+    }
 
     /** CE (#636): the answer to [DownloadPrompt.Quality], which starts the download. */
-    fun chooseQuality(maxBitrate: Int?) {
-        val answer = downloadPrompts.chooseQuality(maxBitrate) ?: return
-        viewModelScope.launch(Dispatchers.IO) {
-            enqueue(answer.episodes, answer.maxBitrate, answer.unwatchedOnly)
-        }
+    fun chooseQuality(maxBitrate: Int?, sourceId: MediaSourceId? = null) {
+        val answer = downloadPrompts.chooseQuality(maxBitrate, sourceId) ?: return
+        viewModelScope.launch(Dispatchers.IO) { enqueue(answer) }
     }
 
     /** CE (#636): the open question was cancelled, so nothing is downloaded. */
@@ -388,9 +392,10 @@ constructor(
     private suspend fun startDownload(episodes: List<Episode>) {
         val inFlightIds = downloadQueue.inFlightIds()
         if (selectEpisodesToDownload(episodes, inFlightIds).toQueue.isEmpty()) {
-            enqueue(episodes, maxBitrate = null, unwatchedOnly = false)
+            enqueue(EpisodeDownloadPrompts.Answer(episodes, null, unwatchedOnly = false))
         } else {
             downloadPrompts.start(episodes, inFlightIds)
+            downloadPrompts.askQualityWith(catalog)
         }
     }
 
@@ -398,18 +403,22 @@ constructor(
         viewModelScope.launch(Dispatchers.IO) { startDownload(_state.value.episodes) }
     }
 
-    private suspend fun enqueue(episodes: List<Episode>, maxBitrate: Int?, unwatchedOnly: Boolean) {
+    private suspend fun enqueue(answer: EpisodeDownloadPrompts.Answer) {
         // An episode already enqueued (pending/downloading/paused) is "in progress" from the
         // user's perspective, so it counts as skipped rather than being enqueued again.
         val (toQueue, skipped) =
-            selectEpisodesToDownload(episodes, downloadQueue.inFlightIds(), unwatchedOnly)
+            selectEpisodesToDownload(
+                answer.episodes,
+                downloadQueue.inFlightIds(),
+                answer.unwatchedOnly,
+            )
 
         if (toQueue.isEmpty()) {
             eventsChannel.send(SeasonEvent.DownloadResult(0, skipped, 0))
             return
         }
 
-        downloadQueue.enqueueAll(toQueue, maxBitrate)
+        downloadQueue.enqueueAnswer(toQueue, answer)
         eventsChannel.send(
             SeasonEvent.DownloadResult(started = toQueue.size, skipped = skipped, failed = 0),
         )

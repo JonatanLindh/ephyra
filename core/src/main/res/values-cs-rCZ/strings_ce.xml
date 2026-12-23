@@ -155,4 +155,5 @@
     <string name="ce_download_option_file">Soubor na serveru</string>
     <string name="ce_download_option_converted">Převedeno z %1$s</string>
     <string name="ce_download_option_converted_single">Převedeno serverem</string>
+    <string name="ce_download_option_first_episode">Velikosti platí pro první díl. Ostatní díly použijí stejnou verzi.</string>
 </resources>

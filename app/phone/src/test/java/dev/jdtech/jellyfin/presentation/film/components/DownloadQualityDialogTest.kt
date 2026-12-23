@@ -143,4 +143,52 @@ class DownloadQualityDialogTest {
                     .isNotEmpty(),
             )
         }
+
+    @Test
+    fun `for a season the dialog says the sizes are the first episode's`() = runComposeUiTest {
+        val first =
+            dummyMovie.copy(
+                sources = listOf(version("2160p", 60_000_000), version("1080p", 5_000_000)),
+            )
+        setContent {
+            FindroidTheme {
+                DownloadQualityDialog(
+                    capped = true,
+                    onSelect = {},
+                    onDismiss = {},
+                    item = first,
+                    firstOfSeveral = true,
+                )
+            }
+        }
+        waitForIdle()
+
+        onNodeWithText(text(CoreR.string.ce_download_option_first_episode)).assertExists()
+        onNodeWithText("1080p").assertExists()
+    }
+
+    @Test
+    fun `without the first episode's versions a season gets the caps and no note`() =
+        runComposeUiTest {
+            setContent {
+                FindroidTheme {
+                    DownloadQualityDialog(
+                        capped = true,
+                        onSelect = {},
+                        onDismiss = {},
+                        item = null,
+                        firstOfSeveral = true,
+                    )
+                }
+            }
+            waitForIdle()
+
+            onNodeWithText(original).assertExists()
+            assertEquals(
+                0,
+                onAllNodesWithText(text(CoreR.string.ce_download_option_first_episode))
+                    .fetchSemanticsNodes()
+                    .size,
+            )
+        }
 }

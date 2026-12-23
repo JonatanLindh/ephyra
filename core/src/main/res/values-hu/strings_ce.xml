@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">Fájl a szerveren</string>
     <string name="ce_download_option_converted">Átalakítva ebből: %1$s</string>
     <string name="ce_download_option_converted_single">A szerver alakítja át</string>
+    <string name="ce_download_option_first_episode">A méretek az első epizódra vonatkoznak. A többi epizód ugyanazt a verziót kapja.</string>
 </resources>

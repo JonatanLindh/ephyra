@@ -167,4 +167,5 @@
     <string name="ce_download_option_file">ملف على الخادم</string>
     <string name="ce_download_option_converted">محوَّل من %1$s</string>
     <string name="ce_download_option_converted_single">محوَّل بواسطة الخادم</string>
+    <string name="ce_download_option_first_episode">الأحجام تخص الحلقة الأولى. الحلقات الأخرى تأخذ النسخة نفسها.</string>
 </resources>

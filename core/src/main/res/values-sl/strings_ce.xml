@@ -159,4 +159,5 @@
     <string name="ce_download_option_file">Datoteka na strežniku</string>
     <string name="ce_download_option_converted">Pretvorjeno iz %1$s</string>
     <string name="ce_download_option_converted_single">Pretvoril strežnik</string>
+    <string name="ce_download_option_first_episode">Velikosti veljajo za prvo epizodo. Druge epizode vzamejo isto različico.</string>
 </resources>

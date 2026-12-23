@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">Fil på tenaren</string>
     <string name="ce_download_option_converted">Konvertert frå %1$s</string>
     <string name="ce_download_option_converted_single">Konvertert av tenaren</string>
+    <string name="ce_download_option_first_episode">Storleikane gjeld første episode. Dei andre episodane tek same versjon.</string>
 </resources>

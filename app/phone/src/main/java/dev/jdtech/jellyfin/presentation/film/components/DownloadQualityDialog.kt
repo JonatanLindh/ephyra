@@ -53,7 +53,9 @@ import dev.jdtech.jellyfin.settings.domain.VideoQualities
  * #1294 (ADR 0004): for an [item] whose versions are known the dialog lists what can end up on the
  * device ([downloadOptions]): each version as the file it is, then the conversions, each with its
  * size and the version it is made from. A tap gives [onSelectVersion] the cap and that version.
- * Without an item (a season, a show) it lists the caps as before.
+ * Without an item it lists the caps as before. A season or a show gives the first episode it queues
+ * as [item] and says so with [firstOfSeveral]: the dialog then notes that the sizes are that
+ * episode's and that the others follow its version.
  */
 @Composable
 fun DownloadQualityDialog(
@@ -64,6 +66,7 @@ fun DownloadQualityDialog(
     onSelectVersion: (maxBitrate: Int?, sourceId: MediaSourceId) -> Unit = { maxBitrate, _ ->
         onSelect(maxBitrate)
     },
+    firstOfSeveral: Boolean = false,
 ) {
     val lazyListState = rememberLazyListState()
     val requestNotificationPermission = LocalNotificationPermissionRequest.current
@@ -92,6 +95,19 @@ fun DownloadQualityDialog(
         }
 
     BaseDialog(title = stringResource(CoreR.string.download_quality), onDismiss = onDismiss) {
+        if (firstOfSeveral && options.isNotEmpty()) {
+            Text(
+                text = stringResource(CoreR.string.ce_download_option_first_episode),
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .padding(
+                            horizontal = MaterialTheme.spacings.default,
+                            vertical = MaterialTheme.spacings.small,
+                        ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         if (lazyListState.canScrollBackward) {
             HorizontalDivider()
         }

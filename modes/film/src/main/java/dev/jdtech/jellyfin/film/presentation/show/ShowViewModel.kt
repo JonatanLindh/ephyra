@@ -25,6 +25,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.SeasonEpisodeCounts
 import dev.jdtech.jellyfin.domain.catalog.model.Show
 import dev.jdtech.jellyfin.domain.catalog.model.mergeDuplicateRoles
 import dev.jdtech.jellyfin.domain.common.model.ItemId
+import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.server.port.CurrentServerCapabilities
 import dev.jdtech.jellyfin.domain.userdata.port.PushedUserData
 import dev.jdtech.jellyfin.film.presentation.DownloadPrompt
@@ -33,6 +34,8 @@ import dev.jdtech.jellyfin.film.presentation.ExternalRatingsLoader
 import dev.jdtech.jellyfin.film.presentation.PushesDuringLoad
 import dev.jdtech.jellyfin.film.presentation.RelatedItems
 import dev.jdtech.jellyfin.film.presentation.RelatedItemsRequest
+import dev.jdtech.jellyfin.film.presentation.askQualityWith
+import dev.jdtech.jellyfin.film.presentation.enqueueAnswer
 import dev.jdtech.jellyfin.film.presentation.inFlightIds
 import dev.jdtech.jellyfin.film.presentation.keeping
 import dev.jdtech.jellyfin.film.presentation.launchRelatedItems
@@ -424,14 +427,15 @@ internal constructor(
     val downloadPrompt: StateFlow<DownloadPrompt?> = downloadPrompts.prompt
 
     /** CE (#636): the answer to [DownloadPrompt.Episodes]. */
-    fun chooseEpisodes(unwatchedOnly: Boolean) = downloadPrompts.chooseEpisodes(unwatchedOnly)
+    fun chooseEpisodes(unwatchedOnly: Boolean) {
+        downloadPrompts.chooseEpisodes(unwatchedOnly)
+        viewModelScope.launch(ioDispatcher) { downloadPrompts.askQualityWith(catalog) }
+    }
 
     /** CE (#636): the answer to [DownloadPrompt.Quality], which starts the download. */
-    fun chooseQuality(maxBitrate: Int?) {
-        val answer = downloadPrompts.chooseQuality(maxBitrate) ?: return
-        viewModelScope.launch(ioDispatcher) {
-            enqueue(answer.episodes, answer.maxBitrate, answer.unwatchedOnly)
-        }
+    fun chooseQuality(maxBitrate: Int?, sourceId: MediaSourceId? = null) {
+        val answer = downloadPrompts.chooseQuality(maxBitrate, sourceId) ?: return
+        viewModelScope.launch(ioDispatcher) { enqueue(answer) }
     }
 
     /** CE (#636): the open question was cancelled, so nothing is downloaded. */
@@ -444,9 +448,10 @@ internal constructor(
     private suspend fun startDownload(episodes: List<Episode>) {
         val inFlightIds = downloadQueue.inFlightIds()
         if (selectEpisodesToDownload(episodes, inFlightIds).toQueue.isEmpty()) {
-            enqueue(episodes, maxBitrate = null, unwatchedOnly = false)
+            enqueue(EpisodeDownloadPrompts.Answer(episodes, null, unwatchedOnly = false))
         } else {
             downloadPrompts.start(episodes, inFlightIds)
+            downloadPrompts.askQualityWith(catalog)
         }
     }
 
@@ -463,12 +468,16 @@ internal constructor(
         }
     }
 
-    private suspend fun enqueue(episodes: List<Episode>, maxBitrate: Int?, unwatchedOnly: Boolean) {
+    private suspend fun enqueue(answer: EpisodeDownloadPrompts.Answer) {
         // Episodes already in flight count as skipped so the toast count
         // matches what actually got added to the queue.
         val (toQueue, skipped) =
-            selectEpisodesToDownload(episodes, downloadQueue.inFlightIds(), unwatchedOnly)
-        downloadQueue.enqueueAll(toQueue, maxBitrate)
+            selectEpisodesToDownload(
+                answer.episodes,
+                downloadQueue.inFlightIds(),
+                answer.unwatchedOnly,
+            )
+        downloadQueue.enqueueAnswer(toQueue, answer)
         eventsChannel.send(ShowEvent.DownloadResult(toQueue.size, skipped, 0))
         loadShow(showId)
     }

@@ -151,4 +151,5 @@
     <string name="ce_download_option_file">File sul server</string>
     <string name="ce_download_option_converted">Convertito da %1$s</string>
     <string name="ce_download_option_converted_single">Convertito dal server</string>
+    <string name="ce_download_option_first_episode">Le dimensioni riguardano il primo episodio. Gli altri episodi prendono la stessa versione.</string>
 </resources>
