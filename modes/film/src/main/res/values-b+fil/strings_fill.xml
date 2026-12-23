@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next_up">Susunod</string>
+    <string name="continue_watching">Ipagpatuloy ang panonood</string>
+    <string name="latest_library">Pinakabago sa %1$s</string>
+    <string name="search_placeholder">Maghanap ng mga pelikula at palabas sa TV</string>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">Pumili ng kalidad ng video</string>
+    <string name="video_quality_original">Orihinal na kalidad</string>
+    <string name="select_chapter">Mga kabanata</string>
+    <string name="player_controls_chapters">Mga kabanata</string>
+    <string name="chapter_number">Kabanata %1$d</string>
+    <string name="still_watching_title">Nanonood ka pa ba?</string>
+    <string name="still_watching_message">Ipo-pause pagkalipas ng %1$d segundo kung walang tugon.</string>
+    <string name="still_watching_continue">Oo, ipagpatuloy ang pag-play</string>
+    <string name="still_watching_pause">Ihinto</string>
+    <string name="player_ends_at">Matatapos sa %1$s</string>
+    <string name="player_up_next">Susunod</string>
+    <string name="player_controls_previous">Nakaraang episode</string>
+    <string name="player_error_title">Hindi ma-play ang video na ito</string>
+    <string name="sleep_timer">Timer sa pagtulog</string>
+    <string name="sleep_timer_off">Naka-off</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minuto</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">Sa pagtatapos ng episode na ito</string>
+    <string name="sleep_timer_pauses_in">Ipo-pause pagkalipas ng %1$s</string>
+    <string name="player_up_next_play_now">I-play ngayon</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">Magsisimula pagkalipas ng %d segundo</item>
+        <item quantity="other">Magsisimula pagkalipas ng %d segundo</item>
+    </plurals>
+    <string name="ce_track_forced">Awtomatikong ipinapakita</string>
+    <string name="ce_player_connection_lost">Naputol ang koneksyon. Magpapatuloy ang pag-play kapag bumalik ang koneksyon sa network.</string>
+    <string name="ce_player_try_again">Subukan ulit</string>
+    <string name="ce_subtitle_delay">Antala ng subtitle</string>
+    <string name="ce_subtitle_sync">I-sync ang mga subtitle</string>
+    <string name="ce_capture_spoken_line">Itala ang oras ng linya</string>
+    <string name="ce_capture_line_hint">I-tap kapag narinig ang linya para itugma ito sa diyalogo sa subtitle</string>
+    <string name="ce_no_cues_found">Walang nahanap na linya ng subtitle malapit sa puntong ito</string>
+    <string name="ce_reset">I-reset</string>
+    <string name="ce_recapture_spoken_line">Itala ulit</string>
+    <string name="ce_dialogue_near_position">Diyalogo malapit sa %1$s:</string>
+    <string name="ce_loading_dialogue">Nilo-load ang diyalogo…</string>
+    <string name="ce_decrease_delay">Bawasan ang antala</string>
+    <string name="ce_increase_delay">Dagdagan ang antala</string>
+    <string name="ce_now_playing_original">Pine-play ang orihinal</string>
+    <string name="ce_now_playing_converted">Na-convert ng server</string>
+    <string name="ce_now_playing_download">Pine-play ang na-download</string>
+    <string name="ce_now_playing_up_to">hanggang %1$s</string>
+    <string name="ce_tv_track_audio">Audio: %1$s</string>
+    <string name="ce_tv_track_subtitles">Mga subtitle: %1$s</string>
+    <string name="ce_subtitle_load_from_device">Mag-load mula sa device</string>
+    <string name="ce_subtitle_file_unreadable">Hindi mabasa ang file na ito</string>
+    <string name="ce_subtitle_file_not_subtitle">Hindi subtitle file ang file na ito (SRT, ASS, SSA o VTT)</string>
+</resources>
