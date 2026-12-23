@@ -1016,7 +1016,8 @@ class MPVPlayer(
                         MpvLoadState.End.FAILED -> onLoadError(loadState.failure)
                         MpvLoadState.End.HOLD -> {
                             // #576: mpv's error lines come after END_FILE here. mpv is stopped
-                            // now, so it does not play on; the report waits for the first line.
+                            // now, so it does not play on; the report waits for the line that
+                            // says why (#1314).
                             Timber.d("mpv could not open the file, waiting for its error line")
                             mpv.command(arrayOf("stop", "keep-playlist"))
                             handler.removeCallbacks(loadErrorHoldTimeout)

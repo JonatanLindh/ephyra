@@ -27,6 +27,12 @@ import dev.jdtech.mpv.MPVLib.MpvEndFileReason
  * - A failure without an error line yet is held ([End.HOLD]) until the first line arrives or the
  *   caller's timer runs out, so that the report can say what went wrong.
  *
+ * CE (#1314): "stream: Failed to open <URL>" says that the open failed, not why. The reason is
+ * FFmpeg's line ("ffmpeg: tcp: Connection to ... failed: Connection refused"), which comes from
+ * another mpv instance on another thread ([MpvFfmpegLog]) and so before or after END_FILE as it
+ * happens. A failure that has only that first kind of line is held as one without a line is, or a
+ * refused connection was a network error on one start and an unspecified one on the next.
+ *
  * Not thread-safe: [MPVPlayer] calls it on the main thread.
  */
 internal class MpvLoadState {
@@ -49,7 +55,7 @@ internal class MpvLoadState {
     var failed = false
         private set
 
-    /** The failure waits for its first error line. */
+    /** The failure waits for an error line that says why ([saysWhy]). */
     private var holding = false
 
     /** The playlist entry this player last told mpv to play, when it named one. */
@@ -68,8 +74,9 @@ internal class MpvLoadState {
         /** The file failed to load: report [failure]. */
         FAILED,
         /**
-         * The file failed to load, but mpv's error lines are still on their way. Report when
-         * [errorLogged] returns [Logged.COMPLETES_FAILURE], or when [holdTimedOut] returns true.
+         * The file failed to load, but the error line that says why is still on its way. Report
+         * when [errorLogged] returns [Logged.COMPLETES_FAILURE], or when [holdTimedOut] returns
+         * true.
          */
         HOLD,
     }
@@ -127,8 +134,10 @@ internal class MpvLoadState {
     /** mpv logged [message] at error level. */
     fun errorLogged(message: String): Logged {
         if (holding) {
+            if (errors.size < MAX_ERRORS) errors.add(message)
+            // #1314: the line that only says the open failed is not the one the report waits for.
+            if (!saysWhy(message)) return Logged.KEPT
             holding = false
-            errors.add(message)
             return Logged.COMPLETES_FAILURE
         }
         if (failed) return Logged.AFTER_FAILURE
@@ -156,7 +165,7 @@ internal class MpvLoadState {
         if (wanted != null && playingIndex() == wanted) return End.NOT_A_FAILURE
         failed = true
         mpvError = error?.takeIf { reason == MpvEndFileReason.MPV_END_FILE_REASON_ERROR }
-        if (errors.isEmpty()) {
+        if (errors.none(::saysWhy)) {
             holding = true
             return End.HOLD
         }
@@ -188,9 +197,20 @@ internal class MpvLoadState {
     )
 
     companion object {
-        /** How long a failure waits for its error line. They came 20 to 40 ms after END_FILE. */
+        /**
+         * How long a failure waits for its error line. They came 20 to 40 ms after END_FILE;
+         * FFmpeg's reason for a refused connection 70 ms after the report (#1314).
+         */
         const val HOLD_MS = 300L
 
         private const val MAX_ERRORS = 20
+
+        /**
+         * mpv's own line for any open that failed, whatever the reason. Every other error line
+         * counts as a reason.
+         */
+        private const val OPEN_FAILED = "stream: Failed to open "
+
+        private fun saysWhy(error: String) = !error.startsWith(OPEN_FAILED)
     }
 }
