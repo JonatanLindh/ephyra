@@ -1074,7 +1074,9 @@ class MPVPlayer(
         // and media3's session copies an error's message into the platform's playback state,
         // which `dumpsys media_session` and a notification listener can read. This is the only
         // place the player builds its error, so no message leaves it unredacted.
-        val error = PlaybackException(message?.let(PlaybackLog::redact), null, errorCode)
+        // Cut first, as the playback log does: the redaction is slow on a very long line.
+        val text = message?.take(ERROR_MESSAGE_MAX)?.let(PlaybackLog::redact)
+        val error = PlaybackException(text, null, errorCode)
         clearSeekCompletion()
         playerError = error
         itemLeftPosition.clear()
@@ -2789,6 +2791,9 @@ class MPVPlayer(
         }
 
     companion object {
+        /** #1315: the longest player error message, cut before it is redacted. */
+        private const val ERROR_MESSAGE_MAX = 1600
+
         /** Fraction to which audio volume is ducked on loss of audio focus */
         private const val AUDIO_FOCUS_DUCKING = 0.5f
 
