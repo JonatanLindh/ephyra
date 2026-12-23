@@ -24,8 +24,8 @@ import dev.jdtech.mpv.MPVLib.MpvEndFileReason
  * - An END_FILE that comes while mpv is on the entry this player asked for belongs to an earlier
  *   file: one that mpv tried after a failure and that is only delivered after the retry, or the
  *   first entry of a new playlist that mpv had started to open before it was told to play another.
- * - A failure without an error line yet is held ([End.HOLD]) until the first line arrives or the
- *   caller's timer runs out, so that the report can say what went wrong.
+ * - A failure without an error line that says why is held ([End.HOLD]) until such a line arrives or
+ *   the caller's timer runs out, so that the report can say what went wrong (#1314 below).
  *
  * CE (#1314): "stream: Failed to open <URL>" says that the open failed, not why. The reason is
  * FFmpeg's line ("ffmpeg: tcp: Connection to ... failed: Connection refused"), which comes from
@@ -134,10 +134,16 @@ internal class MpvLoadState {
     /** mpv logged [message] at error level. */
     fun errorLogged(message: String): Logged {
         if (holding) {
-            if (errors.size < MAX_ERRORS) errors.add(message)
-            // #1314: the line that only says the open failed is not the one the report waits for.
-            if (!saysWhy(message)) return Logged.KEPT
+            // #1314: a line that only says an open failed is not the one the report waits for.
+            // With a line kept already it is the next entry's, which mpv tried before it was
+            // stopped: it is left out, so the report keeps the line of the file that failed.
+            if (!saysWhy(message)) {
+                if (errors.isEmpty()) errors.add(message)
+                return Logged.KEPT
+            }
             holding = false
+            // Always kept, also past MAX_ERRORS: it decides what kind of failure this is.
+            errors.add(message)
             return Logged.COMPLETES_FAILURE
         }
         if (failed) return Logged.AFTER_FAILURE

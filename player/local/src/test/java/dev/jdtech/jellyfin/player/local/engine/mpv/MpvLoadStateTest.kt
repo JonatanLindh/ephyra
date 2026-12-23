@@ -69,13 +69,28 @@ class MpvLoadStateTest {
     fun `the open-failed line does not end the hold, the timer does (#1314)`() {
         assertEquals(End.HOLD, state.endFile(idle))
 
-        // Also the line of the entry mpv tried next, before it was stopped.
+        // The second is the line of the entry mpv tried next, before it was stopped: the report
+        // keeps the line of the file that failed.
         assertEquals(Logged.KEPT, state.errorLogged("stream: Failed to open episode 2"))
         assertEquals(Logged.KEPT, state.errorLogged("stream: Failed to open episode 3"))
 
         assertTrue(state.holdTimedOut())
-        assertEquals("stream: Failed to open episode 3", state.failure.message)
+        assertEquals("stream: Failed to open episode 2", state.failure.message)
+        assertEquals(listOf("stream: Failed to open episode 2"), state.failure.errors)
         assertEquals(Logged.AFTER_FAILURE, state.errorLogged("ffmpeg: tcp: too late"))
+    }
+
+    @Test
+    fun `the reason is kept however many lines came before it (#1314)`() {
+        repeat(30) { state.errorLogged("ffmpeg: video: decoder noise $it") }
+        state.startFile()
+        repeat(30) { state.errorLogged("stream: Failed to open episode $it") }
+        assertEquals(End.HOLD, state.endFile(idle))
+
+        val reason = "ffmpeg: tcp: Connection to tcp://10.0.2.2:8096 failed: Connection refused"
+        assertEquals(Logged.COMPLETES_FAILURE, state.errorLogged(reason))
+        assertEquals(reason, state.failure.message)
+        assertTrue(state.failure.errors.any(MpvErrorRecovery::isConnectionError))
     }
 
     @Test
@@ -167,7 +182,7 @@ class MpvLoadStateTest {
     fun `the entries mpv tries after a failed open are not reported (#576)`() {
         // Seen with the server gone and two more episodes queued: mpv had failed on all three
         // before the first END_FILE was handled, and each was reported.
-        state.errorLogged("ffmpeg: http: HTTP error 404 Not Found, episode 2")
+        state.errorLogged("file: Cannot open file episode 2")
         assertEquals(End.FAILED, state.endFile(on(2)))
 
         state.startFile()
@@ -177,9 +192,9 @@ class MpvLoadStateTest {
         // Their error lines came after, and do not replace the first failure's.
         assertEquals(
             Logged.AFTER_FAILURE,
-            state.errorLogged("ffmpeg: http: HTTP error 404 Not Found, episode 3"),
+            state.errorLogged("file: Cannot open file episode 3"),
         )
-        assertEquals("ffmpeg: http: HTTP error 404 Not Found, episode 2", state.failure.message)
+        assertEquals("file: Cannot open file episode 2", state.failure.message)
     }
 
     @Test
@@ -214,16 +229,16 @@ class MpvLoadStateTest {
 
     @Test
     fun `Play after a failure reports the next failure`() {
-        state.errorLogged("ffmpeg: http: HTTP error 404 Not Found, episode 2")
+        state.errorLogged("file: Cannot open file episode 2")
         assertEquals(End.FAILED, state.endFile(idle))
 
         state.newLoad(index = 1)
         state.startFile()
-        state.errorLogged("ffmpeg: http: HTTP error 404 Not Found, episode 2, again")
+        state.errorLogged("file: Cannot open file episode 2, again")
 
         assertEquals(End.FAILED, state.endFile(idle))
         assertEquals(
-            listOf("ffmpeg: http: HTTP error 404 Not Found, episode 2, again"),
+            listOf("file: Cannot open file episode 2, again"),
             state.failure.errors,
         )
     }
@@ -233,7 +248,7 @@ class MpvLoadStateTest {
         // The retry after a failure can come before mpv's events for the entries it tried in
         // between: their START_FILE clears what the retry set, and their END_FILE is no failure
         // of the entry mpv is opening now.
-        state.errorLogged("ffmpeg: http: HTTP error 404 Not Found, episode 2")
+        state.errorLogged("file: Cannot open file episode 2")
         assertEquals(End.FAILED, state.endFile(idle))
 
         state.newLoad(index = 1)
@@ -283,7 +298,7 @@ class MpvLoadStateTest {
 
     @Test
     fun `an end with an error is a failure that keeps mpv's error code (#786)`() {
-        state.errorLogged("ffmpeg: http: HTTP error 404 Not Found, http://10.0.2.2/...")
+        state.errorLogged("file: Cannot open file http://10.0.2.2/...")
         state.endFileReason(
             MpvEndFileReason.MPV_END_FILE_REASON_ERROR,
             MpvError.MPV_ERROR_LOADING_FAILED,
@@ -292,7 +307,7 @@ class MpvLoadStateTest {
         assertEquals(End.FAILED, state.endFile(idle))
         assertEquals(MpvError.MPV_ERROR_LOADING_FAILED, state.failure.mpvError)
         assertEquals(
-            "ffmpeg: http: HTTP error 404 Not Found, http://10.0.2.2/...",
+            "file: Cannot open file http://10.0.2.2/...",
             state.failure.message,
         )
 
@@ -328,7 +343,7 @@ class MpvLoadStateTest {
     @Test
     fun `an error reason does not turn the entries mpv tries after a failure into failures`() {
         // #576 still decides these: their ends carry an error too (#786).
-        state.errorLogged("ffmpeg: http: HTTP error 404 Not Found, episode 2")
+        state.errorLogged("file: Cannot open file episode 2")
         state.endFileReason(
             MpvEndFileReason.MPV_END_FILE_REASON_ERROR,
             MpvError.MPV_ERROR_LOADING_FAILED,

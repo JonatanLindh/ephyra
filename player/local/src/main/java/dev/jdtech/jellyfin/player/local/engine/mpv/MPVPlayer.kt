@@ -600,8 +600,9 @@ class MPVPlayer(
     private val loadState = MpvLoadState()
 
     /**
-     * CE (#576): a failed load whose error line never came is reported without one. Removed by a
-     * new load, and by release() with every other callback.
+     * CE (#576): a failed load whose error line never came is reported without one, and (#1314) one
+     * whose reason never came with the line it has. Removed by a new load, and by release() with
+     * every other callback.
      */
     private val loadErrorHoldTimeout = Runnable {
         if (!released && loadState.holdTimedOut()) onLoadError(loadState.failure)
