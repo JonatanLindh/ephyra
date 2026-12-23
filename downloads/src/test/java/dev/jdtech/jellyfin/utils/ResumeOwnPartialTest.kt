@@ -12,6 +12,7 @@ import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.database.RoomDownloadStore
 import dev.jdtech.jellyfin.database.ServerDatabase
 import dev.jdtech.jellyfin.database.ServerDatabaseDao
+import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
@@ -23,6 +24,7 @@ import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.toServerId
 import dev.jdtech.jellyfin.domain.common.model.toUserId
+import dev.jdtech.jellyfin.domain.downloads.model.DownloadFailure
 import dev.jdtech.jellyfin.models.ItemSourceEntity
 import dev.jdtech.jellyfin.models.MediaStreamEntity
 import dev.jdtech.jellyfin.models.MovieEntity
@@ -34,7 +36,9 @@ import dev.jdtech.jellyfin.utils.download.MediaDownloadEngine
 import java.io.File
 import javax.inject.Provider
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlinx.coroutines.runBlocking
@@ -87,6 +91,9 @@ class ResumeOwnPartialTest {
             Online,
         )
 
+    /** The versions the server has of the movie. */
+    private var offered = listOf(firstSource, secondSource)
+
     private val downloader: DownloaderImpl by lazy {
         val repository =
             FakeRoles(ItemCatalog::class, PlaybackMedia::class, CurrentAccount::class) {
@@ -94,8 +101,15 @@ class ResumeOwnPartialTest {
                 method,
                 _ ->
                 when (method.kotlinName) {
+                    // As the repository answers: the server's versions, then the downloads on
+                    // the device, the partial among them.
                     "getMediaSources" ->
-                        listOf(serverSource(firstSource), serverSource(secondSource))
+                        offered.map { serverSource(it) } +
+                            runBlocking { database.getSources(movieId) }
+                                .map {
+                                    serverSource(it.id)
+                                        .copy(type = ItemSourceType.LOCAL, path = it.path)
+                                }
                     "getUserId" -> userId
                     else -> throw IllegalStateException(method.kotlinName)
                 }
@@ -156,9 +170,13 @@ class ResumeOwnPartialTest {
 
     /**
      * A movie of [serverId] with a partial download for each of its two sources, in a file of each
-     * own unless [sharedFile].
+     * own unless [sharedFile]. With [only], just the first of them.
      */
-    private suspend fun storeTwoPartials(sharedFile: Boolean = false) {
+    private suspend fun storeTwoPartials(
+        sharedFile: Boolean = false,
+        only: Boolean = false,
+        cap: Int? = null,
+    ) {
         database.insertMovie(
             MovieEntity(
                 id = movieId,
@@ -176,7 +194,10 @@ class ResumeOwnPartialTest {
                 chapters = null,
             ),
         )
-        for ((source, downloadId) in listOf(firstSource to FIRST_ID, secondSource to SECOND_ID)) {
+        // Removing a download also removes the folder it leaves empty.
+        dir.mkdirs()
+        val partials = listOf(firstSource to FIRST_ID, secondSource to SECOND_ID)
+        for ((source, downloadId) in partials.take(if (only) 1 else 2)) {
             database.insertSource(
                 ItemSourceEntity(
                     id = source,
@@ -188,6 +209,7 @@ class ResumeOwnPartialTest {
                             .apply { writeText("part") }
                             .absolutePath,
                     downloadId = downloadId,
+                    downloadMaxBitrate = cap,
                 ),
             )
         }
@@ -224,6 +246,85 @@ class ResumeOwnPartialTest {
                 assertEquals(FIRST_ID, assertIs<DownloadStart.Started>(start).downloadId)
             }
         }
+
+    /** The movie with one partial download, of [firstSource] without a cap. */
+    private suspend fun onePartial(): Item {
+        storeTwoPartials(only = true)
+        return downloader.getActiveDownloads().single().item
+    }
+
+    private suspend fun partialIds() =
+        database.getSources(movieId).filter { it.path.endsWith(".download") }.map { it.id }
+
+    @Test
+    fun `a request for the partial's own version and cap resumes it`(): Unit = runBlocking {
+        val item = onePartial()
+
+        val start = downloader.downloadItem(item, sourceId = firstSource)
+
+        assertEquals(FIRST_ID, assertIs<DownloadStart.Started>(start).downloadId)
+        assertEquals(listOf(firstSource), partialIds())
+    }
+
+    @Test
+    fun `a request for another version, or another cap, does not go on with the partial`(): Unit =
+        runBlocking {
+            // #1304: the retry of a failed download asks again, and may ask for something else.
+            for (request in
+                listOf<suspend (Item) -> DownloadStart>(
+                    { downloader.downloadItem(it, sourceId = secondSource) },
+                    { downloader.downloadItem(it, maxBitrate = 4_000_000) },
+                )) {
+                val item = onePartial()
+                val file = File(database.getSources(movieId).single().path)
+
+                val start = request(item)
+
+                // The fresh start has no storage to write to in this test: what counts is that
+                // the partial was not resumed and is gone.
+                assertNotEquals(FIRST_ID, (start as? DownloadStart.Started)?.downloadId)
+                assertEquals(emptyList(), partialIds())
+                assertFalse(file.exists(), "the partial file is removed")
+            }
+        }
+
+    @Test
+    fun `a start that names the partial's own download resumes it, whatever cap it carries`():
+        Unit = runBlocking {
+        // A download re-attached from an item page has no cap on its entry: that is a
+        // recovery, not a request for another quality.
+        storeTwoPartials(only = true, cap = 4_000_000)
+        val item = downloader.getActiveDownloads().single().item
+
+        val start = downloader.downloadItem(item, maxBitrate = null, resumeDownloadId = FIRST_ID)
+
+        assertEquals(FIRST_ID, assertIs<DownloadStart.Started>(start).downloadId)
+        assertEquals(listOf(firstSource), partialIds())
+    }
+
+    @Test
+    fun `a resume whose version the server no longer has fails as gone, and the partial goes`():
+        Unit = runBlocking {
+        val item = onePartial()
+        offered = listOf(secondSource)
+
+        val start = downloader.downloadItem(item, resumeDownloadId = FIRST_ID)
+
+        // It does not go on with another version's bytes behind this one's (#1304).
+        assertEquals(DownloadFailure.VersionGone, assertIs<DownloadStart.Failed>(start).reason)
+        assertEquals(emptyList(), partialIds())
+    }
+
+    @Test
+    fun `a resume of an item the server has no version of keeps the partial`(): Unit = runBlocking {
+        val item = onePartial()
+        offered = emptyList()
+
+        val start = downloader.downloadItem(item, resumeDownloadId = FIRST_ID)
+
+        assertEquals(DownloadFailure.NoSources, assertIs<DownloadStart.Failed>(start).reason)
+        assertEquals(listOf(firstSource), partialIds())
+    }
 
     @Test
     fun `two partial rows that share one file both resume the first`(): Unit = runBlocking {

@@ -79,3 +79,11 @@ suspend fun versionMostLike(
         }
     return versionLike(offered, like)?.id
 }
+
+/**
+ * CE (#1304): true when a request for [sourceId] under [maxBitrate] asks for this partial download
+ * again, so that it is resumed. A request that names another version, or has another cap, asks for
+ * another file: the bytes on disk are not part of it.
+ */
+fun StoredSource.isAskedAgain(sourceId: MediaSourceId?, maxBitrate: Int?): Boolean =
+    (sourceId == null || sourceId == id) && maxBitrate == downloadMaxBitrate
