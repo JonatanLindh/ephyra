@@ -83,8 +83,9 @@ fun DownloadQualityDialog(
         return
     }
 
-    // #1308: read when the dialog opens, like the quality above. A server that cannot convert
-    // sends the file whatever the setting says.
+    // #1308: read when the dialog opens, like the quality above. A server type that cannot
+    // convert sends the file whatever the setting says. What this user may do on the server is
+    // not known here: one who may not convert gets the file, as with the capped rows.
     val convertsDolbyVision = LocalDownloadConvertsDolbyVision.current
     val options =
         remember(item, capped) {

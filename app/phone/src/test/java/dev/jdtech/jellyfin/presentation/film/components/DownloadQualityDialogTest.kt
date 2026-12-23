@@ -15,6 +15,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
+import dev.jdtech.jellyfin.domain.catalog.model.VideoRangeType
 import dev.jdtech.jellyfin.domain.common.model.asString
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
@@ -137,7 +138,7 @@ class DownloadQualityDialogTest {
                             isExternal = false,
                             path = null,
                             channelLayout = null,
-                            videoRangeType = null,
+                            videoRangeType = VideoRangeType.DOVI_WITH_HDR10,
                             height = 2160,
                             width = 3840,
                             videoDoViTitle = "DV Profile 8.1",

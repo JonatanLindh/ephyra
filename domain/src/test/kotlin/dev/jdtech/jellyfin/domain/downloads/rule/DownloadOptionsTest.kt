@@ -4,6 +4,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStream
 import dev.jdtech.jellyfin.domain.catalog.model.MediaStreamType
+import dev.jdtech.jellyfin.domain.catalog.model.VideoRangeType
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.common.rule.Ticks
 import kotlin.test.assertEquals
@@ -84,7 +85,13 @@ class DownloadOptionsTest {
         assertEquals(3_600_000_000L, options[1].sizeBytes)
     }
 
-    private fun dolbyVision(name: String, bitrate: Int, size: Long) =
+    private fun dolbyVision(
+        name: String,
+        bitrate: Int,
+        size: Long,
+        codec: String = "hevc",
+        range: VideoRangeType? = VideoRangeType.DOVI_WITH_HDR10,
+    ) =
         source(name, bitrate, size)
             .copy(
                 mediaStreams =
@@ -94,12 +101,12 @@ class DownloadOptionsTest {
                             displayTitle = null,
                             language = "",
                             type = MediaStreamType.VIDEO,
-                            codec = "hevc",
+                            codec = codec,
                             profile = null,
                             isExternal = false,
                             path = null,
                             channelLayout = null,
-                            videoRangeType = null,
+                            videoRangeType = range,
                             height = 2160,
                             width = 3840,
                             videoDoViTitle = "DV Profile 8.1",
@@ -131,6 +138,24 @@ class DownloadOptionsTest {
         assertEquals(
             listOf(false to 900L, false to 100L),
             asFiles.map { it.converted to it.sizeBytes },
+        )
+    }
+
+    @Test
+    fun `Dolby Vision the download profile lets through is still a file`() {
+        // The profile converts HEVC in a Dolby Vision range, nothing else: AV1 has no rule, and
+        // an older server reports profile 7 as plain HDR10 though it names its Dolby Vision.
+        val versions =
+            listOf(
+                dolbyVision("AV1 DV", 60_000_000, size = 900L, codec = "av1"),
+                dolbyVision("P7", 60_000_000, size = 800L, range = VideoRangeType.HDR10),
+            )
+
+        val options = downloadOptions(versions, emptyList(), twoHours, convertsDolbyVision = true)
+
+        assertEquals(
+            listOf(false to 900L, false to 800L),
+            options.map { it.converted to it.sizeBytes },
         )
     }
 

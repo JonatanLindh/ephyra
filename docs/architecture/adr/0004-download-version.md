@@ -108,8 +108,10 @@ What limits the design:
   of caps and leave the version to decision 5, until decision 4 is built.
 - With "Convert Dolby Vision downloads" on, a Dolby Vision version is converted by the server
   though no cap asks for it. Its row says so in place of "File on the server" and shows no size,
-  because what comes out cannot be estimated (#1308, `DownloadOption.dolbyVisionConverted`). A
-  server that cannot convert sends the file, and the row says that.
+  because what comes out cannot be estimated (#1308, `DownloadOption.dolbyVisionConverted`). The
+  row goes by what the download profile converts: HEVC in a Dolby Vision range. A server type
+  that cannot convert sends the file, and the row says that. Whether this user may convert on
+  the server is not known to the dialog, as with the capped rows.
 - `Downloader.downloadItem` had two forms, with and without a source. It has one now, with an
   optional version, and asks the server once per start instead of twice.
 - `DownloadFacts` and the pending row carry the version; the row of a download in progress does
