@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_suggestions_title">Prijedlozi</string>
+    <string name="home_rows_move_up">Pomakni gore</string>
+    <string name="home_rows_move_down">Pomakni dolje</string>
+    <string name="ce_continue_watching">Nastavi gledati</string>
+</resources>
