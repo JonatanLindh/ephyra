@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Tambah pelayan</string>
+    <string name="add_server_btn_connect">Sambung</string>
+    <string name="add_server_error_empty_address">Alamat pelayan kosong</string>
+    <string name="add_server_error_no_id">Pelayan tiada ID. Pelayan mungkin bermasalah.</string>
+    <string name="add_server_error_not_found">Pelayan tidak ditemui</string>
+    <string name="add_server_error_not_jellyfin">Bukan pelayan Jellyfin: %1$s</string>
+    <string name="add_server_error_outdated">Versi pelayan sudah lapuk: %1$s. Sila kemas kini pelayan.</string>
+    <string name="add_server_error_slow">Pelayan terlalu lambat memberi respons: %1$s</string>
+    <string name="add_server_error_version">Versi pelayan tidak disokong: %1$s. Sila kemas kini pelayan.</string>
+    <string name="edit_text_password_hint">Kata laluan</string>
+    <string name="edit_text_server_address_hint">Alamat pelayan</string>
+    <string name="edit_text_username_hint">Nama pengguna</string>
+    <string name="login">Log masuk</string>
+    <string name="login_btn_login">Log masuk</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Nama pengguna atau kata laluan salah</string>
+    <string name="servers">Pelayan</string>
+    <string name="servers_no_servers">Tiada pelayan ditemui</string>
+    <string name="servers_btn_add_server">Tambah pelayan</string>
+    <string name="remove_server_dialog">Alih keluar pelayan</string>
+    <string name="remove_server_dialog_text">Anda pasti mahu mengalih keluar pelayan %s?</string>
+    <string name="welcome">Selamat datang ke Findroid</string>
+    <string name="welcome_btn_continue">Teruskan</string>
+    <string name="welcome_btn_learn_more">Ketahui lebih lanjut tentang Jellyfin</string>
+    <string name="welcome_text">Findroid ialah klien pihak ketiga untuk Jellyfin. Findroid sendiri tidak mengandungi sebarang media.\n\nUntuk menggunakan klien ini, anda perlu mengehos pelayan Jellyfin sendiri.</string>
+    <string name="permission_btn_grant">Benarkan</string>
+    <string name="permission_btn_not_now">Bukan sekarang</string>
+    <string name="permission_btn_open_settings">Buka tetapan</string>
+    <string name="permission_permanently_denied">%1$s ditolak. Untuk menggunakannya, berikan kebenaran dalam tetapan sistem.</string>
+    <string name="confirm">Sahkan</string>
+    <string name="cancel">Batal</string>
+    <string name="or">ATAU</string>
+    <string name="server_subtitle">Pelayan: %s</string>
+    <string name="users">Pengguna</string>
+    <string name="users_no_users">Tiada pengguna ditemui</string>
+    <string name="users_btn_add_user">Tambah pengguna</string>
+    <string name="remove_user_dialog">Alih keluar pengguna</string>
+    <string name="remove_user_dialog_text">Anda pasti mahu mengalih keluar pengguna %s?</string>
+    <string name="addresses">Alamat</string>
+    <string name="add_address">Tambah alamat</string>
+    <string name="add_server_address">Tambah alamat pelayan</string>
+    <string name="remove_server_address">Alih keluar alamat pelayan</string>
+    <string name="remove_server_address_dialog_text">Anda pasti mahu mengalih keluar alamat pelayan %1$s?</string>
+</resources>

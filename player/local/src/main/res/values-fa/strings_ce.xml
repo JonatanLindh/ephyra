@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select_video_quality">انتخاب کیفیت ویدیو</string>
+    <string name="video_quality_original">کیفیت اصلی</string>
+    <string name="select_chapter">فصل‌ها</string>
+    <string name="player_controls_chapters">فصل‌ها</string>
+    <string name="chapter_number">فصل %1$d</string>
+    <string name="still_watching_title">هنوز در حال تماشا هستید؟</string>
+    <string name="still_watching_message">اگر پاسخی ندهید، پخش تا %1$d ثانیه دیگر متوقف می‌شود.</string>
+    <string name="still_watching_continue">بله، پخش ادامه یابد</string>
+    <string name="still_watching_pause">توقف</string>
+    <string name="player_ends_at">پایان در %1$s</string>
+    <string name="player_up_next">قسمت بعدی</string>
+    <string name="player_controls_previous">قسمت قبلی</string>
+    <string name="player_error_title">این ویدیو قابل پخش نیست</string>
+    <string name="sleep_timer">زمان‌سنج خواب</string>
+    <string name="sleep_timer_off">خاموش</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d دقیقه</item>
+        <item quantity="other">%d دقیقه</item>
+    </plurals>
+    <string name="sleep_timer_end_of_episode">پایان این قسمت</string>
+    <string name="sleep_timer_pauses_in">مکث تا %1$s دیگر</string>
+    <string name="player_up_next_play_now">اکنون پخش شود</string>
+    <plurals name="player_up_next_starts_in">
+        <item quantity="one">شروع تا %d ثانیه دیگر</item>
+        <item quantity="other">شروع تا %d ثانیه دیگر</item>
+    </plurals>
+    <string name="ce_track_forced">اجباری</string>
+    <string name="ce_player_connection_lost">اتصال قطع شد. پس از برقراری دوباره اتصال، پخش ادامه می‌یابد.</string>
+    <string name="ce_player_try_again">تلاش دوباره</string>
+    <string name="ce_subtitle_delay">تأخیر زیرنویس</string>
+    <string name="ce_subtitle_sync">همگام‌سازی زیرنویس</string>
+    <string name="ce_capture_spoken_line">ثبت زمان گفت‌وگو</string>
+    <string name="ce_capture_line_hint">هنگام شنیدن جمله بزنید تا با متن زیرنویس همگام شود</string>
+    <string name="ce_no_cues_found">در نزدیکی این زمان، متنی در زیرنویس پیدا نشد</string>
+    <string name="ce_reset">بازنشانی</string>
+    <string name="ce_recapture_spoken_line">ثبت دوباره</string>
+    <string name="ce_dialogue_near_position">گفت‌وگو نزدیک %1$s:</string>
+    <string name="ce_loading_dialogue">در حال بارگیری گفت‌وگو…</string>
+    <string name="ce_decrease_delay">کاهش تأخیر</string>
+    <string name="ce_increase_delay">افزایش تأخیر</string>
+    <string name="ce_now_playing_original">در حال پخش نسخه اصلی</string>
+    <string name="ce_now_playing_converted">تبدیل‌شده توسط سرور</string>
+    <string name="ce_now_playing_download">در حال پخش نسخه دانلودشده</string>
+    <string name="ce_now_playing_up_to">تا %1$s</string>
+    <string name="ce_tv_track_audio">صدا: %1$s</string>
+    <string name="ce_tv_track_subtitles">زیرنویس: %1$s</string>
+    <string name="ce_subtitle_load_from_device">بارگیری از دستگاه</string>
+    <string name="ce_subtitle_file_unreadable">خواندن این فایل ممکن نبود</string>
+    <string name="ce_subtitle_file_not_subtitle">این فایل زیرنویس نیست (SRT، ASS، SSA یا VTT)</string>
+</resources>

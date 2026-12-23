@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_suggestions_title">প্রস্তাবিত</string>
+    <string name="home_rows_move_up">ওপরে সরান</string>
+    <string name="home_rows_move_down">নিচে সরান</string>
+    <string name="ce_continue_watching">দেখা চালিয়ে যান</string>
+</resources>

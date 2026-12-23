@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next_up">এরপর দেখুন</string>
+    <string name="continue_watching">দেখা চালিয়ে যান</string>
+    <string name="latest_library">সাম্প্রতিক সংযোজন · %1$s</string>
+    <string name="search_placeholder">সিনেমা ও টিভি সিরিজ খুঁজুন</string>
+</resources>

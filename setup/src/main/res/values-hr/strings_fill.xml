@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_server">Dodaj poslužitelj</string>
+    <string name="add_server_btn_connect">Poveži</string>
+    <string name="add_server_error_empty_address">Prazna adresa poslužitelja</string>
+    <string name="add_server_error_no_id">Poslužitelj nema ID, čini se da nešto nije u redu s poslužiteljem</string>
+    <string name="add_server_error_not_found">Poslužitelj nije pronađen</string>
+    <string name="add_server_error_not_jellyfin">Nije poslužitelj Jellyfin: %1$s</string>
+    <string name="add_server_error_outdated">Verzija poslužitelja je zastarjela: %1$s. Ažurirajte svoj poslužitelj</string>
+    <string name="add_server_error_slow">Poslužitelj presporo odgovara: %1$s</string>
+    <string name="add_server_error_version">Nepodržana verzija poslužitelja: %1$s. Ažurirajte svoj poslužitelj</string>
+    <string name="edit_text_password_hint">Lozinka</string>
+    <string name="edit_text_server_address_hint">Adresa poslužitelja</string>
+    <string name="edit_text_username_hint">Korisničko ime</string>
+    <string name="login">Prijava</string>
+    <string name="login_btn_login">Prijavi se</string>
+    <string name="login_btn_quick_connect">Quick Connect</string>
+    <string name="login_error_wrong_username_password">Pogrešno korisničko ime ili lozinka</string>
+    <string name="servers">Poslužitelji</string>
+    <string name="servers_no_servers">Nema pronađenih poslužitelja</string>
+    <string name="servers_btn_add_server">Dodaj poslužitelj</string>
+    <string name="remove_server_dialog">Ukloni poslužitelj</string>
+    <string name="remove_server_dialog_text">Jeste li sigurni da želite ukloniti poslužitelj %s?</string>
+    <string name="welcome">Dobro došli u Findroid</string>
+    <string name="welcome_btn_continue">Nastavi</string>
+    <string name="welcome_btn_learn_more">Saznajte više o Jellyfinu</string>
+    <string name="welcome_text">Findroid je klijent treće strane za Jellyfin. Findroid sam po sebi ne sadrži nikakav medijski sadržaj.\n\nDa biste koristili ovaj klijent, morate sami pokrenuti vlastiti poslužitelj Jellyfin.</string>
+    <string name="permission_btn_grant">Dopusti</string>
+    <string name="permission_btn_not_now">Ne sada</string>
+    <string name="permission_btn_open_settings">Otvori postavke</string>
+    <string name="permission_permanently_denied">Dopuštenje „%1$s“ je odbijeno. Da biste ga koristili, omogućite ga u postavkama sustava.</string>
+    <string name="confirm">Potvrdi</string>
+    <string name="cancel">Odustani</string>
+    <string name="or">ILI</string>
+    <string name="server_subtitle">Poslužitelj: %s</string>
+    <string name="users">Korisnici</string>
+    <string name="users_no_users">Nema pronađenih korisnika</string>
+    <string name="users_btn_add_user">Dodaj korisnika</string>
+    <string name="remove_user_dialog">Ukloni korisnika</string>
+    <string name="remove_user_dialog_text">Jeste li sigurni da želite ukloniti korisnika %s?</string>
+    <string name="addresses">Adrese</string>
+    <string name="add_address">Dodaj adresu</string>
+    <string name="add_server_address">Dodaj adresu poslužitelja</string>
+    <string name="remove_server_address">Ukloni adresu poslužitelja</string>
+    <string name="remove_server_address_dialog_text">Jeste li sigurni da želite ukloniti adresu poslužitelja %1$s?</string>
+</resources>
