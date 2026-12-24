@@ -28,6 +28,8 @@ import dev.jdtech.jellyfin.models.ServerEntity
 import dev.jdtech.jellyfin.models.UserDataEntity
 import dev.jdtech.jellyfin.models.UserEntity
 import java.util.Collections
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -37,6 +39,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
@@ -126,12 +129,15 @@ class UserDataPushListenerTest {
         }
     }
 
+    // #1306: no trip to the background between the failure and the next push.
     @Test
-    fun `a flow that fails ends one round and the next round gets the next push`() = runBlocking {
-        session.userDataFlow = { flow { throw IllegalStateException("socket gone") } }
-        withTimeout(2_000) { listener.collectPushes() }
-
-        session.userDataFlow = { session.userDataPushes }
+    fun `a subscription that fails is taken again in the same round`() = runBlocking {
+        listener.retryDelayMillis = { 10L }
+        val calls = AtomicInteger()
+        session.userDataFlow = {
+            if (calls.getAndIncrement() == 0) flow { throw IllegalStateException("socket gone") }
+            else session.userDataPushes
+        }
         val received = launchFirstPush()
         val round = launch(Dispatchers.Default) { listener.collectPushes() }
         try {
@@ -139,12 +145,113 @@ class UserDataPushListenerTest {
             session.userDataPushes.emit(push(USER_ID, MOVIE_A))
 
             assertEquals(setOf(MOVIE_A), withTimeout(2_000) { received.await() }.keys)
-            assertEquals(2, session.userDataSubscriptions.get())
+            assertEquals(2, calls.get())
             assertEquals(0, session.keepAliveCalls.get())
         } finally {
             round.cancel()
         }
     }
+
+    @Test
+    fun `a subscription that ends without failing is taken again too`() = runBlocking {
+        listener.retryDelayMillis = { 10L }
+        val calls = AtomicInteger()
+        session.userDataFlow = {
+            calls.incrementAndGet()
+            flow {}
+        }
+        val round = launch(Dispatchers.Default) { listener.collectPushes() }
+        try {
+            withTimeout(2_000) { while (calls.get() < 3) delay(5) }
+        } finally {
+            round.cancel()
+        }
+    }
+
+    @Test
+    fun `leaving the foreground stops the retries`() = runBlocking {
+        listener.retryDelayMillis = { 10L }
+        val calls = AtomicInteger()
+        session.userDataFlow = {
+            calls.incrementAndGet()
+            flow { throw IllegalStateException("socket gone") }
+        }
+        // The round is what repeatOnLifecycle cancels when the app goes to the background.
+        val round = launch(Dispatchers.Default) { listener.collectPushes() }
+        withTimeout(2_000) { while (calls.get() < 2) delay(5) }
+        round.cancelAndJoin()
+
+        val after = calls.get()
+        delay(100)
+        assertEquals(after, calls.get())
+        assertEquals(0, session.keepAliveCalls.get())
+    }
+
+    @Test
+    fun `every subscription is followed by a wait, counted from the last push`() = runBlocking {
+        // Two that fail, one that delivers a push and ends, one that fails again.
+        val waits = Collections.synchronizedList(mutableListOf<Int>())
+        listener.retryDelayMillis = { emptyRounds ->
+            waits += emptyRounds
+            10L
+        }
+        val calls = AtomicInteger()
+        session.userDataFlow = {
+            if (calls.getAndIncrement() == 2) flow { emit(push(USER_ID, MOVIE_A)) }
+            else flow { throw IllegalStateException("socket gone") }
+        }
+        val round = launch(Dispatchers.Default) { listener.collectPushes() }
+        try {
+            withTimeout(2_000) { while (waits.size < 4) delay(5) }
+            assertEquals(listOf(0, 1, 0, 1), waits.take(4))
+            // One wait per subscription: none is taken without the wait before it.
+            assertTrue(calls.get() <= waits.size + 1, "${calls.get()} subscriptions, $waits")
+        } finally {
+            round.cancel()
+        }
+    }
+
+    @Test
+    fun `the wait is 5 s and doubles to a minute`() {
+        val wait = listener.retryDelayMillis
+        assertEquals(listOf(5_000L, 10_000L, 20_000L, 40_000L, 60_000L, 60_000L), (0..5).map(wait))
+        assertEquals(60_000L, wait(1_000))
+    }
+
+    // A switch to a server without the socket and back, with the app in the foreground all along.
+    @Test
+    fun `a server without the session socket is not subscribed to, until it has one`() =
+        runBlocking {
+            val socket = AtomicBoolean(false)
+            val switching =
+                UserDataPushListener(
+                    session,
+                    { ServerCapabilities.ALL.copy(sessionSocket = socket.get()) },
+                    session.active,
+                    dataChanges,
+                    playbackEvents,
+                    RoomPendingUserDataStore(database),
+                )
+            val waits = AtomicInteger()
+            switching.retryDelayMillis = {
+                waits.incrementAndGet()
+                10L
+            }
+            val received = launchFirstPush()
+            val round = launch(Dispatchers.Default) { switching.collectPushes() }
+            try {
+                withTimeout(2_000) { while (waits.get() < 3) delay(5) }
+                assertEquals(0, session.userDataSubscriptions.get())
+
+                socket.set(true)
+                withTimeout(2_000) { session.userDataPushes.subscriptionCount.first { it > 0 } }
+                session.userDataPushes.emit(push(USER_ID, MOVIE_A))
+                assertEquals(setOf(MOVIE_A), withTimeout(2_000) { received.await() }.keys)
+            } finally {
+                round.cancel()
+                switching.close()
+            }
+        }
 
     @Test
     fun `a push whose handling fails does not stop the next one`() = runBlocking {
@@ -164,13 +271,15 @@ class UserDataPushListenerTest {
                 emit(push(USER_ID, MOVIE_A))
             }
         }
+        // The flow ends after its two pushes; the round then waits before it subscribes again.
+        listener.retryDelayMillis = { 60_000L }
+        val round = launch(Dispatchers.Default) { listener.collectPushes() }
         try {
-            withTimeout(2_000) { listener.collectPushes() }
-
             withTimeout(2_000) { while (received.isEmpty()) delay(10) }
             assertEquals(listOf(setOf(MOVIE_A)), received.map { it.keys })
             assertEquals(0, session.keepAliveCalls.get())
         } finally {
+            round.cancel()
             collector.cancel()
         }
     }

@@ -24,6 +24,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -52,6 +53,14 @@ constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var started = false
 
+    /**
+     * How long to wait before subscribing again, by how many subscriptions before this one ended
+     * without a push: 5 s, then twice as long each time, up to a minute. A test sets its own.
+     */
+    internal var retryDelayMillis: (emptyRounds: Int) -> Long = { emptyRounds ->
+        (RETRY_FIRST_MS shl emptyRounds.coerceIn(0, RETRY_DOUBLINGS)).coerceAtMost(RETRY_MAX_MS)
+    }
+
     /** A push for the rows of downloads, with the account it was received for. */
     internal data class DownloadRefresh(
         val account: AccountKey,
@@ -77,15 +86,30 @@ constructor(
     }
 
     /**
-     * One round in the foreground: collects the pushes until the flow ends, fails or the app goes
-     * to the background. Asks for the capability every time, as the server may have changed.
+     * One round in the foreground: collects the pushes until the app goes to the background. A
+     * subscription that fails or ends is taken again after a wait (#1306), so the pages go on
+     * hearing of changes without a trip to the background; the wait grows while nothing arrives
+     * ([retryDelayMillis]). Leaving the foreground cancels the round, the wait included. Asks for
+     * the capability before every subscription, as the server may have changed: for a server
+     * without the socket it only waits, so a switch back to one that has it is heard again.
      */
     internal suspend fun collectPushes() {
-        if (!capabilities.get().sessionSocket) return
-        serverSession
-            .userDataChanges()
-            .catch { e -> Timber.w(e, "Pushed user data failed") }
-            .collect { push -> onPush(push) }
+        var emptyRounds = 0
+        while (true) {
+            var delivered = false
+            if (capabilities.get().sessionSocket) {
+                serverSession
+                    .userDataChanges()
+                    .catch { e -> Timber.w(e, "Pushed user data failed") }
+                    .collect { push ->
+                        delivered = true
+                        onPush(push)
+                    }
+            }
+            if (delivered) emptyRounds = 0
+            delay(retryDelayMillis(emptyRounds))
+            emptyRounds++
+        }
     }
 
     /** Handles one push without waiting on anything. Never throws. */
@@ -147,5 +171,8 @@ constructor(
 
     private companion object {
         const val DOWNLOAD_BUFFER = 16
+        const val RETRY_FIRST_MS = 5_000L
+        const val RETRY_MAX_MS = 60_000L
+        const val RETRY_DOUBLINGS = 4
     }
 }
