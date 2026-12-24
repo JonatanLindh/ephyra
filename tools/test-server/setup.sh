@@ -445,6 +445,27 @@ if [ ! -f "$ROOT/media/.generated-videos" ]; then
   touch "$ROOT/media/.generated-videos"
 fi
 
+# --- a show whose episodes have two versions, but for two that have only the larger (#1309) ----
+if [ ! -f "$ROOT/media/.generated-versions-show" ]; then
+  docker run --rm --entrypoint bash -v "$ROOT/media:/media" "$IMAGE" -c '
+    set -e
+    FF=/usr/lib/jellyfin-ffmpeg/ffmpeg
+    clip() { # clip <out> <freq> [extra video args]
+      out="$1"; freq="$2"; shift 2
+      $FF -v error -y -f lavfi -i "testsrc2=size=640x360:rate=24:duration=60" \
+          -f lavfi -i "sine=frequency=$freq:duration=60" \
+          -c:v libx264 -preset ultrafast -pix_fmt yuv420p -g 48 "$@" -c:a aac -b:a 96k -shortest "$out"
+    }
+    d="/media/shows/Versions Show (2027)/Season 01"; mkdir -p "$d"
+    for e in 01 02 03 04 05; do
+      [ "$e" = 02 ] || [ "$e" = 04 ] || clip "$d/Versions Show - S01E$e - 360p.mkv" $((400 + 10#$e * 20))
+      clip "$d/Versions Show - S01E$e - 720p.mkv" $((400 + 10#$e * 20)) -vf scale=1280:720
+    done
+    chmod -R a+rX /media
+  '
+  touch "$ROOT/media/.generated-versions-show"
+fi
+
 # --- container -----------------------------------------------------------------------------
 if ! docker ps -a --format '{{.Names}}' | grep -qx "$NAME"; then
   docker run -d --name "$NAME" --restart unless-stopped -p "$PORT:8096" \

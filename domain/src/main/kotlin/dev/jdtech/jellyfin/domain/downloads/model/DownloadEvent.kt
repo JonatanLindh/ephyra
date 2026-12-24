@@ -2,6 +2,7 @@ package dev.jdtech.jellyfin.domain.downloads.model
 
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 
 /**
  * What happens to one download: the user's actions, what the downloader and the engine report, the
@@ -12,13 +13,14 @@ sealed interface DownloadEvent {
     /**
      * The download is asked for (rows 1 to 4). `enqueueAll` sends one per item, each with its own
      * time, so they keep their order. [sourceId] is the version asked for, null when none was named
-     * (#1294).
+     * (#1294). [like] is what the version should be like when none is named (#1309).
      */
     data class Enqueue(
         val itemId: ItemId,
         val maxBitrate: Int?,
         val smartQueued: Boolean,
         val sourceId: MediaSourceId? = null,
+        val like: EarlierVersion? = null,
     ) : DownloadEvent
 
     /**
@@ -113,6 +115,7 @@ sealed interface DownloadEvent {
         /** From the row, in epoch milliseconds. */
         val addedAt: Long,
         val sourceId: MediaSourceId? = null,
+        val like: EarlierVersion? = null,
     ) : DownloadEvent
 
     /** A detail screen found [downloadId] still downloading and hands it to the queue (row 33). */

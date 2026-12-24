@@ -26,6 +26,7 @@ import dev.jdtech.jellyfin.domain.downloads.model.DownloadFailure
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStage
 import dev.jdtech.jellyfin.domain.downloads.model.TransferProgress
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.domain.downloads.rule.Transition
 import dev.jdtech.jellyfin.domain.downloads.rule.estimateCappedDownloadSize
 import dev.jdtech.jellyfin.domain.downloads.rule.mayStart
@@ -199,6 +200,7 @@ class DownloadQueue(
         maxBitrate: Int?,
         smartQueued: Boolean,
         sourceId: MediaSourceId?,
+        like: EarlierVersion?,
     ) {
         var effects = emptyList<DownloadEffect>()
         mutex.withLock {
@@ -207,7 +209,7 @@ class DownloadQueue(
                 _entries.value.firstOrNull { it.id == item.id && it.isDownloadWork() }
                     ?: _entries.value.firstOrNull { it.id == item.id }
             val stage = existing?.stage
-            val event = DownloadEvent.Enqueue(item.id, maxBitrate, smartQueued, sourceId)
+            val event = DownloadEvent.Enqueue(item.id, maxBitrate, smartQueued, sourceId, like)
             val transition = decide(item.id, stage, event, wallClock())
             effects = transition.effects
             val next = transition.stage
@@ -856,6 +858,7 @@ class DownloadQueue(
                     smartQueued = facts.smartQueued,
                     resumeDownloadId = activeEntry.resumeDownloadId,
                     sourceId = facts.sourceId,
+                    like = facts.like,
                 )
             } catch (e: Exception) {
                 log.error(e, "downloadItem threw for ${activeEntry.item.name}")

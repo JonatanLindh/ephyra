@@ -141,11 +141,10 @@ What limits the design:
   read, the dialog lists the caps only.
 - An episode row in a season list still opens the dialog with caps only.
 - Smart Downloads removes watched episodes before it queues the next. When a pass removes the
-  series' nearest download, the next episode would follow another or nothing, so it first reads the versions of the first
-  episode it will queue and names the one most like the nearest download (`versionToRepeat`).
-  When that read fails it keeps the nearest download for that pass. A version named this way is
-  stored as taken: if that episode lacks the version, the ones after it follow what it took. The
-  same holds when the season dialog's first episode changed and the new first names its closest.
+  series' nearest download, the next episode would follow another or nothing. Until #1309 it
+  read the versions of the first episode it would queue and named the one most like the nearest
+  download, and a version named that way was stored as taken: when that episode lacked the
+  version, the ones after it followed what it took. See "What #1309 changed" below.
 - A download that took its version after an earlier one keeps what it was meant to be like
   (`sources.likeName`, `likeHeight`, `likeBitrate`, also schema 27), and the next download is
   compared with that before with what was taken (`asEarlierVersion`). So the choice is handed
@@ -153,8 +152,8 @@ What limits the design:
   what the rest follows, and the chosen download may be removed. The nearest download is still
   the reference, so the cap is the latest one. A comparison that found no version is not kept:
   that download is then the reference with what it took.
-- When the episode the season dialog listed is no longer the first to queue, the new first names
-  its own version most like the one picked (`versionMostLike`).
+- When the episode the season dialog listed is no longer the first to queue, the new first takes
+  what the pick was like with it into the queue (#1309, below).
 - A portrait frame is named after its short side, and a width alone is enough to name a frame.
 - A read of the first episode that answers after its question was closed is dropped
   (`EpisodeDownloadPrompts.askQuality`: each question has a number, and a read answers only the
@@ -162,12 +161,37 @@ What limits the design:
 - The Downloads screen names the resolution ("1080p", "Converted from 1080p"), not the version's
   name: for an item with one version the name is the file's name. A download from before schema 27
   shows nothing.
-- Not checked against a server with several versions per episode: the test server has them for a
-  movie only. The rule and the downloader are covered by unit tests.
+- Checked against a server with several versions per episode since #1309: the test server's
+  Versions Show.
+
+## What #1309 changed
+
+A caller that knows what a download should be like no longer names a version for it. It hands
+the comparison to the queue, and the downloader does the rest at the start.
+
+- `DownloadQueuePort.enqueue` takes `like: EarlierVersion?` next to the version id. It travels as
+  the version id does: `DownloadEvent.Enqueue`, `DownloadFacts.like`, the pending row
+  (`pending_downloads.likeName`, `likeHeight`, `likeBitrate`, schema 28) and
+  `Downloader.downloadItem`.
+- `DownloaderImpl` compares it with the episode's own versions when the download starts, in place
+  of the lookup of the series' nearest download, and stores it with the download. So an episode
+  that lacks the version takes its closest and still hands the choice down. It says nothing for a
+  download that names its version.
+- Smart Downloads reads what the nearest download says (`asEarlierVersion`) before it removes
+  anything and passes it with every episode it queues. It no longer reads an episode's versions
+  from the server, and it no longer keeps a download back when that read fails: a queued episode
+  that starts a pass later, with the nearest download gone, still has the choice.
+- The season and show dialog does the same when the episode it listed is no longer the first:
+  the new first names no version and takes what the pick was like. `versionToRepeat` and
+  `versionMostLike` are gone.
+- Seen before the change on the test server's Versions Show (five episodes; the second and the
+  fourth have only 720p, the others 360p as well), with Smart Downloads keeping one episode ready
+  and the first episode downloaded as 360p: the fourth took 720p and stored nothing it was meant
+  to be like, and the fifth then took 720p, though it has 360p.
 
 ## Consequences
 
-- A Room migration (25 to 26), so the PR gets an independent review.
+- A Room migration (25 to 26, and 27 to 28 for #1309), so the PR gets an independent review.
 - New strings (where an entry comes from, the failure text, the Downloads screen's line) in all 38
   languages.
 - `DownloaderImpl` no longer takes the first source: it is given one, or asks the rule of

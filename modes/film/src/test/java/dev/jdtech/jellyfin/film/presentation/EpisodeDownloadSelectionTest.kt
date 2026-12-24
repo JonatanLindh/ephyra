@@ -219,8 +219,10 @@ class EpisodeDownloadSelectionTest {
                     maxBitrate: Int?,
                     smartQueued: Boolean,
                     sourceId: MediaSourceId?,
+                    like: EarlierVersion?,
                 ) {
-                    calls += "one:${episodes.indexOf(item)}:$maxBitrate:${sourceId?.asString()}"
+                    calls +=
+                        "one:${episodes.indexOf(item)}:$maxBitrate:${sourceId?.asString()}:${like?.name}"
                 }
 
                 override suspend fun enqueueAll(items: List<Item>, maxBitrate: Int?) {
@@ -230,30 +232,25 @@ class EpisodeDownloadSelectionTest {
 
         val answer =
             EpisodeDownloadPrompts.Answer(episodes, 4_000_000, false, episodes[0].id, version)
-        val none: suspend (Episode) -> List<ItemSource> = { emptyList() }
-        queue.enqueueAnswer(episodes, answer, none)
+        queue.enqueueAnswer(episodes, answer)
         // The episode the question listed is no longer the first, and nothing says what the
         // pick was like: nothing names a version.
-        queue.enqueueAnswer(episodes.drop(1), answer, none)
+        queue.enqueueAnswer(episodes.drop(1), answer)
         // A cap only.
-        queue.enqueueAnswer(episodes, EpisodeDownloadPrompts.Answer(episodes, null, false), none)
-        // No longer the first, but the pick is known: the new first names its version like it.
+        queue.enqueueAnswer(episodes, EpisodeDownloadPrompts.Answer(episodes, null, false))
+        // No longer the first, but the pick is known (#1309): the new first names no version and
+        // takes what the pick was like into the queue, without a read of its own versions.
         val known = answer.copy(like = EarlierVersion("1080p"))
-        queue.enqueueAnswer(episodes.drop(1), known) {
-            listOf(source("2160p"), source("1080p"))
-        }
-        // Its versions cannot be read: everything is queued, without a version.
-        queue.enqueueAnswer(episodes.drop(1), known) { error("the server is away") }
+        queue.enqueueAnswer(episodes.drop(1), known)
 
         assertEquals(
             listOf(
-                "one:0:4000000:1080p",
+                "one:0:4000000:1080p:null",
                 "all:[1, 2]:4000000",
                 "all:[1, 2]:4000000",
                 "all:[0, 1, 2]:null",
-                "one:1:4000000:1080p",
+                "one:1:4000000:null:1080p",
                 "all:[2]:4000000",
-                "all:[1, 2]:4000000",
             ),
             calls,
         )

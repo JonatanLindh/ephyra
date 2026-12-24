@@ -24,4 +24,12 @@ data class PendingDownloadDto(
     @ColumnInfo(defaultValue = "NULL") val savedAt: Long? = null,
     /** CE (#1294): the version asked for; null when none was named, and for rows from before. */
     @ColumnInfo(defaultValue = "NULL") val sourceId: MediaSourceId? = null,
+    /**
+     * CE (#1309): what the version should be like when none is named, as on a source row
+     * (`ItemSourceEntity.likeName`); null when the queue was told nothing, and for rows from
+     * before.
+     */
+    @ColumnInfo(defaultValue = "NULL") val likeName: String? = null,
+    @ColumnInfo(defaultValue = "NULL") val likeHeight: Int? = null,
+    @ColumnInfo(defaultValue = "NULL") val likeBitrate: Int? = null,
 )

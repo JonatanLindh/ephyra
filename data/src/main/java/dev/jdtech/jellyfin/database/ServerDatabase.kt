@@ -42,7 +42,7 @@ import dev.jdtech.jellyfin.models.UserEntity
             PendingDownloadDto::class,
             SeriesTrackPreferenceDto::class,
         ],
-    version = 27,
+    version = 28,
     autoMigrations =
         [
             AutoMigration(from = 2, to = 3),
@@ -76,6 +76,9 @@ import dev.jdtech.jellyfin.models.UserEntity
             // CE (#1294): what version a download took (sources.videoHeight, bitrate, transcoded)
             // and what it was meant to be like (likeName, likeHeight, likeBitrate).
             AutoMigration(from = 26, to = 27),
+            // CE (#1309): what a queued download that names no version should be like
+            // (pending_downloads.likeName, likeHeight, likeBitrate), null for the rows there are.
+            AutoMigration(from = 27, to = 28),
         ],
 )
 @ColumnTypeConverters(Converters::class)

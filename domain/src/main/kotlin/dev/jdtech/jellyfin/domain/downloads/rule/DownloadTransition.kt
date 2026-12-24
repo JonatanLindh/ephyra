@@ -97,6 +97,7 @@ fun DownloadStage?.on(event: DownloadEvent, now: Long): Transition =
                     event.smartQueued,
                     event.addedAt,
                     sourceId = event.sourceId,
+                    like = event.like,
                 ),
             )
         is DownloadEvent.Reattached -> reattached(event, now)
@@ -132,6 +133,7 @@ private fun DownloadStage?.enqueue(event: DownloadEvent.Enqueue, now: Long): Tra
                     event.smartQueued,
                     now,
                     sourceId = event.sourceId,
+                    like = event.like,
                 ),
             ),
             listOf(SavePendingRow),

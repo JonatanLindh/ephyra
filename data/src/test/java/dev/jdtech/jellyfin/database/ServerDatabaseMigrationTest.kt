@@ -20,6 +20,7 @@ import dev.jdtech.jellyfin.domain.common.model.toMediaStreamId
 import dev.jdtech.jellyfin.domain.common.model.toServerAddressId
 import dev.jdtech.jellyfin.domain.common.model.toServerId
 import dev.jdtech.jellyfin.domain.common.model.toUserId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.domain.server.model.ServerType
 import dev.jdtech.jellyfin.domain.server.model.serverType
 import dev.jdtech.jellyfin.models.ItemSourceEntity
@@ -87,6 +88,10 @@ class ServerDatabaseMigrationTest {
 
     /** #1294: the last schema before a source row says what version it took. */
     @Test fun `schema 26 migrates with its data`() = migratesWithData(26)
+
+    // #1309: 27 is the schema of v2.12.0, the last one before the queue kept what a download
+    // should be like.
+    @Test fun `schema 27 migrates with its data`() = migratesWithData(27)
 
     @Test
     fun `an older build leaves a newer database intact`() = runBlocking {
@@ -172,6 +177,7 @@ class ServerDatabaseMigrationTest {
                         MOVIE_KIND_COLUMN -
                         PENDING_SAVED_AT_COLUMN -
                         PENDING_SOURCE_COLUMN -
+                        PENDING_LIKE_COLUMNS -
                         SOURCE_VERSION_COLUMNS -
                         ORIGINAL_LANGUAGE_COLUMNS -
                         ADDRESS_ORDER_COLUMNS,
@@ -206,6 +212,7 @@ class ServerDatabaseMigrationTest {
                         MOVIE_KIND_COLUMN -
                         PENDING_SAVED_AT_COLUMN -
                         PENDING_SOURCE_COLUMN -
+                        PENDING_LIKE_COLUMNS -
                         SOURCE_VERSION_COLUMNS -
                         ORIGINAL_LANGUAGE_COLUMNS -
                         ADDRESS_ORDER_COLUMNS,
@@ -252,7 +259,9 @@ class ServerDatabaseMigrationTest {
             val migrated = StoredPendingDownload(EPISODE.toItemId(), "EPISODE", 1_000L, 1_000L)
             assertEquals(listOf(migrated), store.pendingDownloads())
 
-            val resaved = migrated.copy(savedAt = 3_000L)
+            // #1309: and so does what a download that names none should be like.
+            val resaved =
+                migrated.copy(savedAt = 3_000L, like = EarlierVersion("720p", 720, 4_000_000))
             // #1294: a version named for a download comes back from the row as it was saved.
             val later =
                 StoredPendingDownload(
@@ -380,7 +389,13 @@ class ServerDatabaseMigrationTest {
                     USER.toUserId() to MOVIE.toItemId(),
                     userData.userId to userData.itemId,
                 )
-                assertEquals(EPISODE.toItemId(), dao.getPendingDownloads().single().itemId)
+                val pending = dao.getPendingDownloads().single()
+                assertEquals(EPISODE.toItemId(), pending.itemId)
+                // #1309: a queued download from before schema 28 was told nothing to be like.
+                assertEquals(
+                    List<Any?>(3) { null },
+                    listOf(pending.likeName, pending.likeHeight, pending.likeBitrate),
+                )
 
                 dao.insertUser(
                     UserEntity(
@@ -942,6 +957,13 @@ class ServerDatabaseMigrationTest {
         const val PENDING_SAVED_AT_COLUMN = "pending_downloads column savedAt INTEGER 0 NULL 0"
         // #1294: the version a pending download names.
         const val PENDING_SOURCE_COLUMN = "pending_downloads column sourceId TEXT 0 NULL 0"
+        // #1309: what a pending download that names no version should be like.
+        val PENDING_LIKE_COLUMNS =
+            setOf(
+                "pending_downloads column likeName TEXT 0 NULL 0",
+                "pending_downloads column likeHeight INTEGER 0 NULL 0",
+                "pending_downloads column likeBitrate INTEGER 0 NULL 0",
+            )
         // #1294: what version a download took.
         val SOURCE_VERSION_COLUMNS =
             setOf(

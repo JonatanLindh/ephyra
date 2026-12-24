@@ -1,14 +1,12 @@
 package dev.jdtech.jellyfin.application.downloads.service
 
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
-import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSourceType
 import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 
 /** CE (#1294, ADR 0004 decision 4): which of a series' downloads the next one repeats. */
@@ -86,27 +84,11 @@ class EarlierDownloadTest {
     }
 
     @Test
-    fun `the version to repeat is the one named like a download that is about to go`() =
-        runBlocking {
-            val removed = source("720p", "/d/e1.mkv", downloadedAt = 1L).copy(height = 720)
-            val offered = listOf(version("2160p"), version("720p"))
-
-            assertEquals("720p".toMediaSourceId(), versionToRepeat(removed) { offered })
-            // One that itself followed a choice is matched by that choice.
-            val follower = removed.copy(like = EarlierVersion("2160p"))
-            assertEquals("2160p".toMediaSourceId(), versionToRepeat(follower) { offered })
-            // Nothing earlier, or versions that cannot be read: the downloader's own rule decides.
-            assertNull(versionToRepeat(null) { offered })
-            assertNull(versionToRepeat(removed) { error("the server is away") })
-        }
-
-    private fun version(name: String) =
-        ItemSource(
-            id = name.toMediaSourceId(),
-            name = name,
-            type = ItemSourceType.REMOTE,
-            path = "http://server.invalid/$name",
-            size = 1L,
-            mediaStreams = emptyList(),
-        )
+    fun `what a later download is compared with is the choice, not what a follower took`() {
+        val took = source("720p", "/d/e1.mkv", downloadedAt = 1L).copy(height = 720)
+        assertEquals(EarlierVersion("720p", 720, null), took.asEarlierVersion())
+        // One that itself followed a choice hands that choice down.
+        val follower = took.copy(like = EarlierVersion("2160p"))
+        assertEquals(EarlierVersion("2160p"), follower.asEarlierVersion())
+    }
 }

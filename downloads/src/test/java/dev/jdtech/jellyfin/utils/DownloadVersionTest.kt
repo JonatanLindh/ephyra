@@ -5,9 +5,12 @@ import android.content.Context
 import android.os.Environment
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import androidx.work.WorkManager
+import androidx.work.testing.WorkManagerTestInitHelper
 import dev.jdtech.jellyfin.application.catalog.port.ItemCatalog
 import dev.jdtech.jellyfin.application.device.port.NetworkConnectivity
 import dev.jdtech.jellyfin.application.downloads.port.DownloadStart
+import dev.jdtech.jellyfin.application.downloads.service.asEarlierVersion
 import dev.jdtech.jellyfin.application.playback.port.PlaybackMedia
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.database.RoomDownloadStore
@@ -28,6 +31,7 @@ import dev.jdtech.jellyfin.domain.common.model.toServerId
 import dev.jdtech.jellyfin.domain.common.model.toUserId
 import dev.jdtech.jellyfin.domain.common.rule.Ticks
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFailure
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.domain.downloads.rule.estimateCappedDownloadSize
 import dev.jdtech.jellyfin.models.EpisodeEntity
 import dev.jdtech.jellyfin.models.ItemSourceEntity
@@ -54,6 +58,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.junit.jupiter.RobolectricExtension
 import org.robolectric.shadows.ShadowEnvironment
+import org.robolectric.shadows.ShadowStatFs
 
 /**
  * CE (#1294): a download with a quality cap takes a version that fits under it before the server
@@ -88,6 +93,7 @@ class DownloadVersionTest {
                     "getServerSegments" -> emptyList<Any>()
                     "getShow" -> show
                     "getSeason" -> season
+                    "getUserId" -> userId
                     else -> throw IllegalStateException(method.kotlinName)
                 }
             }
@@ -106,7 +112,7 @@ class DownloadVersionTest {
             Provider { repository.role() },
             TestDownloadSettings(),
             TestCurrentServerId(serverId),
-            Provider { error("No WorkManager in this test") },
+            Provider { WorkManager.getInstance(context) },
             MediaDownloadEngine(OkHttpClient(), Online),
         )
     }
@@ -157,6 +163,14 @@ class DownloadVersionTest {
             bitrate = bitrate,
             runtimeTicks = 120 * Ticks.PER_MINUTE,
         )
+
+    /** Free space and a WorkManager, so that a start gets past the storage check and stores. */
+    private fun roomOnTheDevice() {
+        WorkManagerTestInitHelper.initializeTestWorkManager(context)
+        for (external in context.getExternalFilesDirs(null)) {
+            ShadowStatFs.registerStats(external.path, 1024, 1024, 1024)
+        }
+    }
 
     private fun refusedSize(start: DownloadStart): Long {
         val failed = assertIs<DownloadStart.Failed>(start)
@@ -398,6 +412,88 @@ class DownloadVersionTest {
         val start = downloader.downloadItem(movie())
 
         assertEquals(LARGE, refusedSize(start))
+    }
+
+    @Test
+    fun `what the queue was told the download should be like decides, with nothing earlier`():
+        Unit = runBlocking {
+        serverSources =
+            listOf(
+                version("2160p", LARGE, 60_000_000, transcoded = false),
+                version("720p", SMALL, 4_000_000, transcoded = false),
+            )
+
+        val start =
+            downloader.downloadItem(episode(2), like = EarlierVersion("720p", 720, 4_000_000))
+
+        assertEquals(SMALL, refusedSize(start))
+    }
+
+    @Test
+    fun `what the queue was told goes before what the series' nearest download says`(): Unit =
+        runBlocking {
+            firstEpisodeTook720p(cap = null)
+            serverSources =
+                listOf(
+                    version("2160p", LARGE, 60_000_000, transcoded = false),
+                    version("720p", SMALL, 4_000_000, transcoded = false),
+                )
+
+            val start = downloader.downloadItem(episode(2), like = EarlierVersion("2160p"))
+
+            assertEquals(LARGE, refusedSize(start))
+        }
+
+    @Test
+    fun `a named version is taken whatever the download should be like`(): Unit = runBlocking {
+        serverSources =
+            listOf(
+                version("2160p", LARGE, 60_000_000, transcoded = false),
+                version("720p", SMALL, 4_000_000, transcoded = false),
+            )
+
+        val start =
+            downloader.downloadItem(
+                episode(2),
+                sourceId = "2160p".toMediaSourceId(),
+                like = EarlierVersion("720p", 720, 4_000_000),
+            )
+
+        assertEquals(LARGE, refusedSize(start))
+    }
+
+    // #1309: the episode lacks the version the series takes. It takes its closest and keeps the
+    // choice, so the episode after it is compared with the choice and not with what this one took.
+    @Test
+    fun `a started download keeps what it was meant to be like, also when it took another`(): Unit =
+        runBlocking {
+            val second = episode(2)
+            serverSources = listOf(version("2160p", 1_000L, 60_000_000, transcoded = false))
+            val choice = EarlierVersion("720p", 720, 4_000_000)
+
+            roomOnTheDevice()
+
+            assertIs<DownloadStart.Started>(downloader.downloadItem(second, like = choice))
+
+            val stored = RoomDownloadStore(database).sources(second.id).single()
+            assertEquals("2160p", stored.name)
+            assertEquals(choice, stored.like)
+            assertEquals(choice, stored.asEarlierVersion())
+        }
+
+    @Test
+    fun `a named download keeps nothing it was meant to be like`(): Unit = runBlocking {
+        val second = episode(2)
+        serverSources = listOf(version("2160p", 1_000L, 60_000_000, transcoded = false))
+
+        roomOnTheDevice()
+        assertIs<DownloadStart.Started>(
+            downloader.downloadItem(second, sourceId = "2160p".toMediaSourceId()),
+        )
+
+        val stored = RoomDownloadStore(database).sources(second.id).single()
+        assertEquals(null, stored.like)
+        assertEquals(EarlierVersion("2160p", null, 60_000_000), stored.asEarlierVersion())
     }
 
     @Test

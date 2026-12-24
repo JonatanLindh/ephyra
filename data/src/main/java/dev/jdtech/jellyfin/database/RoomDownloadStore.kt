@@ -433,6 +433,9 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
                 maxBitrate = pending.maxBitrate,
                 smartQueued = pending.smartQueued,
                 sourceId = pending.sourceId,
+                likeName = pending.like?.name,
+                likeHeight = pending.like?.height,
+                likeBitrate = pending.like?.bitrate,
             ),
         )
     }
@@ -451,6 +454,10 @@ class RoomDownloadStore(private val database: ServerDatabaseDao) :
                 maxBitrate = it.maxBitrate,
                 smartQueued = it.smartQueued,
                 sourceId = it.sourceId,
+                like =
+                    it.likeName?.let { name ->
+                        EarlierVersion(name, it.likeHeight, it.likeBitrate)
+                    },
             )
         }
 }
