@@ -959,6 +959,7 @@ class DownloaderImpl(
                             downloadId,
                             source.downloadMaxBitrate,
                             source.smartQueued,
+                            source.like,
                         ),
                     )
                 }

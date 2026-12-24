@@ -303,6 +303,7 @@ class DownloadQueue(
                         restored.maxBitrate,
                         restored.smartQueued,
                         addedAt = partialAddedAt,
+                        like = restored.like,
                     )
                 decide(item.id, stage, event, now)
                     .stage

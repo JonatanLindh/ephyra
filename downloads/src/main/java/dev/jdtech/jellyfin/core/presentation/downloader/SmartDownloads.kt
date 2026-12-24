@@ -190,8 +190,16 @@ constructor(
         // remove that one before they start, so what it says is read here, before anything is
         // removed, and goes with each episode into the queue. The downloader compares it with the
         // episode's own versions when the download starts, and keeps it with the download.
+        // #1326: with no download of the series left, the choice an entry of the series still
+        // holds counts: a failed start that this pass queues again would otherwise lose it.
         val earlier = sourcesByEpisode.values.flatten().nearestEarlier()
-        val like = earlier?.asEarlierVersion()
+        val episodeIds = episodes.map { it.id }.toSet()
+        val held =
+            downloadQueue.entries.value
+                .map { it.stage.facts }
+                .filter { it.itemId in episodeIds && it.like != null }
+                .maxByOrNull { it.addedAt }
+        val like = earlier?.asEarlierVersion() ?: held?.like
 
         for (episode in plan.toDelete) {
             // The player may have opened or queued it since the plan was made.
@@ -203,7 +211,7 @@ constructor(
             downloader.deleteItem(episode, itemSource)
         }
 
-        val maxBitrate = earlier?.downloadMaxBitrate
+        val maxBitrate = if (earlier != null) earlier.downloadMaxBitrate else held?.maxBitrate
         for (episode in plan.toQueue) {
             Timber.i("Smart Downloads: queueing ${episode.describe()}")
             downloadQueue.enqueue(episode, maxBitrate, smartQueued = true, like = like)
