@@ -42,6 +42,9 @@ Ephyra project runs it, not F-Droid.
   proprietary app and leaves it without Cast.
 - F-Droid picks the build for the device by itself: the TV build on Android TV, the phone build
   elsewhere, and the 64-bit build on a 64-bit ARM device.
+- The repository is for F-Droid and clients that work like it. In Obtainium, add Ephyra from
+  GitHub as described [below](#obtainium), not from this repository: Obtainium would install the
+  TV build on a phone.
 
 <Steps>
 
@@ -67,7 +70,10 @@ login: the APKs have the same signature. Older releases stay on the releases pag
 ## Obtainium
 
 [Obtainium](https://github.com/ImranR98/Obtainium) installs an app straight from its releases
-and tells you when there is a new one.
+and tells you when there is a new one. Use the GitHub address below. Ephyra's F-Droid repository
+has the phone build and the TV build under one app, and Obtainium's **F-Droid Third-Party Repo**
+source takes the TV build on every device: it does not look at what a build needs from the
+device, and the TV build has the higher version code.
 
 <Steps>
 
