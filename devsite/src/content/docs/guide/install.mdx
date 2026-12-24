@@ -75,6 +75,12 @@ has the phone build and the TV build under one app, and Obtainium's **F-Droid Th
 source takes the TV build on every device: it does not look at what a build needs from the
 device, and the TV build has the higher version code.
 
+If Obtainium already installed the TV build on a phone or tablet, the phone build of the same
+release does not install over it: its version code is one lower, and Android refuses that as a
+downgrade. Uninstall the app and install the phone build, or wait for the next release, whose
+phone build is higher again. Uninstalling removes the login, the settings and the downloads on
+the device; what you watched is kept by the server.
+
 <Steps>
 
 1. Add the app with the source URL `https://github.com/midasvo/ephyra`.
