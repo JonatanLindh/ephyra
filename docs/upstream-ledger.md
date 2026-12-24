@@ -33,6 +33,16 @@ Translation commits are not listed: they are always taken.
 Newest sync first. The ledger starts with the sync of 2026-11-22; what earlier syncs brought is
 in the [changelog](../CHANGELOG.md) under **From Findroid**.
 
+### Sync to `8bb218349` (2026-12-24)
+
+Two commits and no translations. Findroid wrote down its scope, which Ephyra does not share in
+every point, and moved to Media3 1.11.2.
+
+| Commit | Date | Kind | What it does | Verdict | Where |
+|---|---|---|---|---|---|
+| [`8bb218349`](https://github.com/jarnedemeulemeester/findroid/commit/8bb218349) | 2026-12-22 | CI/metadata | `docs/scope.md` (what Findroid is and will never be: movies and shows only, official Jellyfin servers only, kept simple), an `AGENTS.md` for coding agents, and a README section that links both | skipped | Findroid's own scope and instructions. Ephyra has its own `AGENTS.md` and docs, and goes further on purpose in places the scope rules out (home videos and music videos, more settings, Google Cast in the proprietary variant) |
+| [`c8aa91e51`](https://github.com/jarnedemeulemeester/findroid/commit/c8aa91e51) | 2026-12-22 | dependency | Media3 1.11.2 | re-implement | #1330: Ephyra is on 1.11.1 and its Renovate branch for this errored; a player change, so it goes through the player checklist on both backends (`gradle/libs.versions.toml`) |
+
 ### Sync to `e3ef26559` (2026-12-21)
 
 Dependency updates only, and Ephyra's own Renovate had brought every one of them already. The
