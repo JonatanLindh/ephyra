@@ -183,7 +183,7 @@ class DownloaderImpl(
             }
         // A start that names the partial's own id is a recovery, whatever cap it carries.
         val existingSource = partial?.takeIf {
-            it.downloadId == resumeDownloadId || it.isAskedAgain(sourceId, maxBitrate)
+            it.downloadId == resumeDownloadId || it.isAskedAgain(sourceId, maxBitrate, like)
         }
         if (existingSource == null) partial?.downloadId?.let { cancelDownload(item, it) }
 

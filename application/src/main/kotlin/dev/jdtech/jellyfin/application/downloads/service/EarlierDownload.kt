@@ -61,7 +61,16 @@ fun StoredSource.asEarlierVersion() = like ?: EarlierVersion(name, height, bitra
 /**
  * CE (#1304): true when a request for [sourceId] under [maxBitrate] asks for this partial download
  * again, so that it is resumed. A request that names another version, or has another cap, asks for
- * another file: the bytes on disk are not part of it.
+ * another file: the bytes on disk are not part of it. So does one that names no version and says
+ * what it should be like ([like], #1309), unless this partial is that: it was started for the same
+ * comparison, or it is the version of that name.
  */
-fun StoredSource.isAskedAgain(sourceId: MediaSourceId?, maxBitrate: Int?): Boolean =
-    (sourceId == null || sourceId == id) && maxBitrate == downloadMaxBitrate
+fun StoredSource.isAskedAgain(
+    sourceId: MediaSourceId?,
+    maxBitrate: Int?,
+    like: EarlierVersion? = null,
+): Boolean {
+    if (maxBitrate != downloadMaxBitrate) return false
+    if (sourceId != null) return sourceId == id
+    return like == null || like == this.like || like.name == name
+}

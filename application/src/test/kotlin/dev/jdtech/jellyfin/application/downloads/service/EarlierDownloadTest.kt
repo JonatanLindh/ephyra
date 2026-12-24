@@ -91,4 +91,26 @@ class EarlierDownloadTest {
         val follower = took.copy(like = EarlierVersion("2160p"))
         assertEquals(EarlierVersion("2160p"), follower.asEarlierVersion())
     }
+
+    @Test
+    fun `a partial is asked again by the same version, cap and comparison only`() {
+        val partial =
+            source("2160p", "/d/e2.mkv.download")
+                .copy(downloadMaxBitrate = 8_000_000, height = 2160)
+        val choice = EarlierVersion("720p", 720, 4_000_000)
+
+        // Nothing named and nothing to be like: the cap decides, as before #1309.
+        assertEquals(true, partial.isAskedAgain(null, 8_000_000))
+        assertEquals(false, partial.isAskedAgain(null, null))
+        assertEquals(true, partial.isAskedAgain(partial.id, 8_000_000))
+        assertEquals(false, partial.isAskedAgain("720p".toMediaSourceId(), 8_000_000))
+        // #1309: a request that should be like another version is not this partial,
+        assertEquals(false, partial.isAskedAgain(null, 8_000_000, choice))
+        // unless the partial was started for that comparison (the episode lacks the version),
+        assertEquals(true, partial.copy(like = choice).isAskedAgain(null, 8_000_000, choice))
+        // or is the version of that name.
+        assertEquals(true, partial.isAskedAgain(null, 8_000_000, EarlierVersion("2160p")))
+        // A named version says it all: the comparison is not looked at.
+        assertEquals(true, partial.isAskedAgain(partial.id, 8_000_000, choice))
+    }
 }
