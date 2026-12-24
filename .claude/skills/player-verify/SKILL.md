@@ -126,15 +126,16 @@ width (`adb -s $S shell "input tap <x> <y>; sleep 0.1; input tap <x> <y>"`, mid-
 at four fifths +15 s. Pass: each position lands exactly, the state goes back to `PAUSED` (or
 `PLAYING`), and `PV status` shows one `BUFFERING`/`READY` pair per seek, not two.
 
-A double tap sent this way sometimes does nothing, and the test itself is the likely cause
-(#1319). Each `input tap` starts a process, so on a busy emulator the second tap can arrive after
-Android's double-tap window (40 to 300 ms after the first), and the pair counts as two single
-taps. Measured on both backends, around the two commands: of 52 pairs, the 34 that seeked were 75
-to 379 ms apart, and 15 of the 18 that did nothing 316 to 999 ms (the other three 245, 175 and
-35 ms, the last under the window's minimum). That is not proof: the ranges overlap, and no finger
-on a real phone has been tried. So when a double tap does nothing, send it again and put both in
-the report with the step it was at. Call it the player's fault only when a finger on a real
-device does it, and never drop it from the report because a repeat passed.
+A double tap sent this way does nothing when the two taps fall outside Android's double-tap
+window, 40 to 300 ms from the first to the second (#1319). Each `input tap` starts a process, so
+the gap depends on the device. On a busy emulator the second tap can come too late: of 52 pairs,
+the 34 that seeked were 75 to 379 ms apart (measured around the two commands) and 15 of the 18
+that did nothing 316 to 999 ms. On a fast phone, without the `sleep 0.1`, it comes too early: on
+an OPPO the pairs 36 to 41 ms apart did nothing and those 47 to 62 ms apart seeked. With the
+`sleep 0.1` the pairs there were about 170 ms apart and every one seeked, on both backends. So
+keep the sleep, and when a double tap does nothing, measure the gap (print `date +%s%N` between
+the two taps) before calling it the player's fault. A forward double tap at the end of the item
+does nothing either: there is nowhere to go.
 
 **3. Media session.** Playing, `PV status $S`. Pass: `state=PLAYING(3)`, a position that moves
 between two calls, `description=` with the episode's title, a queue (`queueTitle=null, size=` 2 or
