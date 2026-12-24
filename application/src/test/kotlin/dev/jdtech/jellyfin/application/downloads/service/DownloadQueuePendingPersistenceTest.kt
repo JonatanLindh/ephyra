@@ -8,6 +8,7 @@ import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStage
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.testing.FakeDownloader
 import dev.jdtech.jellyfin.testing.TestDownloadSettings
 import java.util.UUID
@@ -82,6 +83,30 @@ class DownloadQueuePendingPersistenceTest {
         awaitEntry(restoredQueue) { it.stage is DownloadStage.Running }
         assertEquals(version, downloader.starts.last().sourceId)
         assertEquals(2_000_000, downloader.starts.last().maxBitrate)
+        awaitPendingRemoved()
+    }
+
+    @Test
+    fun `what a download should be like goes to the start, also after a restart`() = runTest {
+        // #1309: what a caller says of a download that names no version is kept in the pending
+        // row, and reaches the downloader at every start.
+        val choice = EarlierVersion("720p", 720, 4_000_000)
+        downloader.startResult = START_FAILED
+
+        val firstQueue = queue()
+        firstQueue.enqueue(item, smartQueued = true, like = choice)
+        awaitEntry(firstQueue) { it.stage is DownloadStage.Failed }
+        awaitPumpIdle(firstQueue)
+        assertEquals(choice, downloader.starts.last().like)
+        assertEquals(null, downloader.starts.last().sourceId)
+        assertEquals(choice, downloader.rows[item.id]?.like)
+
+        downloader.startResult = DownloadStart.Started(DOWNLOAD_ID)
+        val restoredQueue = queue()
+        restoredQueue.restoreAll()
+
+        awaitEntry(restoredQueue) { it.stage is DownloadStage.Running }
+        assertEquals(choice, downloader.starts.last().like)
         awaitPendingRemoved()
     }
 
