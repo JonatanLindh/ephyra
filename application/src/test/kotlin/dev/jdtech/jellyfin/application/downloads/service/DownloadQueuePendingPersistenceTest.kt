@@ -160,6 +160,32 @@ class DownloadQueuePendingPersistenceTest {
         assertEquals(emptyList(), restoredQueue.entries.value)
     }
 
+    // #1326: a partial whose version is gone by the time it is resumed has to pick again, and
+    // then still compares with the series' choice its source row kept.
+    @Test
+    fun `a restored partial takes what it was meant to be like to its start`() = runTest {
+        val choice = EarlierVersion("720p", 720, 4_000_000)
+        downloader.active =
+            listOf(
+                Downloader.ActiveDownload(
+                    item = item,
+                    downloadId = OLD_DOWNLOAD_ID,
+                    maxBitrate = null,
+                    smartQueued = true,
+                    like = choice,
+                ),
+            )
+        downloader.startResult = DownloadStart.Started(DOWNLOAD_ID)
+
+        val queue = queue()
+        queue.restoreAll()
+
+        awaitEntry(queue) { it.stage is DownloadStage.Running }
+        assertEquals(choice, queue.entries.value.single().stage.facts.like)
+        assertEquals(choice, downloader.starts.last().like)
+        assertEquals(OLD_DOWNLOAD_ID, downloader.starts.last().resumeDownloadId)
+    }
+
     @Test
     fun `restoreAll skips leftover pending row when active source exists and drops it on resume`() =
         runTest {

@@ -7,6 +7,7 @@ import dev.jdtech.jellyfin.application.downloads.port.DownloadList
 import dev.jdtech.jellyfin.application.downloads.port.DownloadPump
 import dev.jdtech.jellyfin.application.downloads.port.DownloadQueueTexts
 import dev.jdtech.jellyfin.application.downloads.port.DownloadSources
+import dev.jdtech.jellyfin.application.downloads.port.DownloadStart
 import dev.jdtech.jellyfin.application.downloads.port.DownloadText
 import dev.jdtech.jellyfin.application.downloads.port.DownloadUserData
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
@@ -23,6 +24,8 @@ import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.common.model.toMediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.toServerId
 import dev.jdtech.jellyfin.domain.common.model.toUserId
+import dev.jdtech.jellyfin.domain.downloads.model.DownloadFailure
+import dev.jdtech.jellyfin.domain.downloads.model.DownloadStage
 import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.testing.FakeDownloader
 import dev.jdtech.jellyfin.testing.FakeRoles
@@ -35,7 +38,9 @@ import java.time.ZoneId
 import java.util.UUID
 import javax.inject.Provider
 import kotlin.test.assertEquals
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.jupiter.api.Test
 
 /**
@@ -81,6 +86,8 @@ class SmartDownloadsTest {
         }
 
     // Offline for the queue, so that what Smart Downloads queued stays queued and can be read.
+    private val queueNetwork = Network(online = false)
+
     private val queue =
         DownloadQueue(
             downloader = downloader,
@@ -89,7 +96,7 @@ class SmartDownloadsTest {
             pump = DownloadPump {},
             failureNotice = DownloadFailureNotice {},
             texts = DownloadQueueTexts { DownloadText.Dynamic("") },
-            connectivity = Network(online = false),
+            connectivity = queueNetwork,
         )
 
     private val smart =
@@ -152,6 +159,33 @@ class SmartDownloadsTest {
         assertEquals(episodes[1].id, facts.itemId)
         assertEquals(null, facts.like)
     }
+
+    // #1326: the start of the queued episode failed, and the series' last download is gone since.
+    // The next pass queues the episode again; the choice its failed entry holds is all there is.
+    @Test
+    fun `an episode queued again after a failed start keeps the series' choice`(): Unit =
+        runBlocking {
+            val choice = EarlierVersion("360p", 360, 1_900_000)
+            episodes = listOf(episode(1, played = true), watched(2), episode(3))
+            stored = mapOf(episodes[1].id to listOf(download(episodes[1], "360p", like = choice)))
+            queueNetwork.online = true
+            downloader.startResult = DownloadStart.Failed(DownloadFailure.NoSources)
+
+            smart.check(seriesId, finishedRecently = true)
+            withTimeout(2_000) {
+                while (queue.entries.value.singleOrNull()?.stage !is DownloadStage.Failed) delay(5)
+            }
+            assertEquals(choice, queue.entries.value.single().stage.facts.like)
+
+            // The watched download was removed by that pass.
+            stored = emptyMap()
+            queueNetwork.online = false
+            smart.check(seriesId, finishedRecently = true)
+
+            val facts = queue.entries.value.single().stage.facts
+            assertEquals(episodes[2].id, facts.itemId)
+            assertEquals(choice, facts.like)
+        }
 
     /** Played after it was downloaded and after Smart Downloads was turned on. */
     private fun watched(number: Int) = episode(number, played = true, lastPlayedAt = 5_000L)
@@ -234,7 +268,7 @@ class SmartDownloadsTest {
             trickplayInfo = null,
         )
 
-    private class Network(private val online: Boolean) : NetworkConnectivity {
+    private class Network(@Volatile var online: Boolean) : NetworkConnectivity {
         override fun isOnline() = online
 
         override fun isMetered() = false

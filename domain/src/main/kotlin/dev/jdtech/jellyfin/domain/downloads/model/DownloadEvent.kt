@@ -105,6 +105,8 @@ sealed interface DownloadEvent {
         val maxBitrate: Int?,
         val smartQueued: Boolean,
         val addedAt: Long,
+        /** What the partial was meant to be like, from its source row (#1326). */
+        val like: EarlierVersion? = null,
     ) : DownloadEvent
 
     /** At process start, a pending row whose item resolves (row 30). */

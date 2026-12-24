@@ -84,6 +84,11 @@ interface Downloader : DownloadDeleter {
         val maxBitrate: Int?,
         /** True when Smart Downloads queued it, so it stays removable by Smart Downloads. */
         val smartQueued: Boolean,
+        /**
+         * What it was meant to be like, from its source row (#1326): a start that has to pick a
+         * version again, because the partial's own is gone, then still compares with the choice.
+         */
+        val like: EarlierVersion? = null,
     )
 
     /** A persisted queued-but-not-started download. */

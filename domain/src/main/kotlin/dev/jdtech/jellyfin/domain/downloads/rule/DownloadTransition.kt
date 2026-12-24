@@ -86,7 +86,13 @@ fun DownloadStage?.on(event: DownloadEvent, now: Long): Transition =
         is DownloadEvent.RestoredPartial ->
             // Row 29.
             restored(
-                DownloadFacts(event.itemId, event.maxBitrate, event.smartQueued, event.addedAt),
+                DownloadFacts(
+                    event.itemId,
+                    event.maxBitrate,
+                    event.smartQueued,
+                    event.addedAt,
+                    like = event.like,
+                ),
             )
         is DownloadEvent.RestoredPending ->
             // Row 30.

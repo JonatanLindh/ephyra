@@ -184,6 +184,14 @@ the comparison to the queue, and the downloader does the rest at the start.
 - The season and show dialog does the same when the episode it listed is no longer the first:
   the new first names no version and takes what the pick was like. `versionToRepeat` and
   `versionMostLike` are gone.
+- Once the series' last download is gone, the choice lives in queue entries only (#1326). Two
+  paths that rebuilt an entry without it now keep it: Smart Downloads reads the choice of the
+  newest entry of the series that holds one when no download is left, so an episode it queues
+  again after a failed start keeps it; and a partial restored at process start takes the
+  comparison of its source row (`ActiveDownload.like`, `DownloadEvent.RestoredPartial`), for a
+  start that has to pick again because the partial's version is gone. Still open: a start that
+  fails with no sources drops its pending row, so after a restart the choice is gone unless
+  another stored entry or download of the series holds it.
 - Seen before the change on the test server's Versions Show (five episodes; the second and the
   fourth have only 720p, the others 360p as well), with Smart Downloads keeping one episode ready
   and the first episode downloaded as 360p: the fourth took 720p and stored nothing it was meant
