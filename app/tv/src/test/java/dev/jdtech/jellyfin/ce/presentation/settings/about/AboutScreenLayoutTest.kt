@@ -212,6 +212,13 @@ class AboutScreenLayoutTest {
     }
 
     @Test
+    fun aTargetPastAShorterEndCountsAsTheEnd() {
+        // The sections got shorter while a scroll to 300 was on its way: the end is 200 now.
+        assertEquals(AboutScroll(200, false), aboutScroll(300, 200, 96, 24, down = true))
+        assertEquals(AboutScroll(104, true), aboutScroll(300, 200, 96, 24, down = false))
+    }
+
+    @Test
     fun upMirrorsDown() {
         assertEquals(AboutScroll(204, true), aboutScroll(300, 300, 96, 24, down = false))
         assertEquals(AboutScroll(0, true), aboutScroll(108, 300, 96, 24, down = false))

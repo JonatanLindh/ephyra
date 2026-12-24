@@ -285,14 +285,16 @@ internal data class AboutScroll(val target: Int, val isScroll: Boolean)
  * A press scrolls one [step] towards the end ([max], or 0 going up) and takes a rest shorter than
  * [short] with it, so the next press goes on to the buttons instead of moving the sections a few
  * pixels (#1312). With less than [short] left at the start, the press shows that rest and is not a
- * scroll: the focus moves on in the same press.
+ * scroll: the focus moves on in the same press. [from] may lie past [max], when the sections got
+ * shorter while a scroll to the old end was on its way: it counts as the end.
  */
 internal fun aboutScroll(from: Int, max: Int, step: Int, short: Int, down: Boolean): AboutScroll {
+    val start = from.coerceIn(0, max)
     val end = if (down) max else 0
-    val left = abs(end - from)
+    val left = abs(end - start)
     if (left < short) return AboutScroll(end, isScroll = false)
     val takesTheRest = left - step < short
-    val target = if (takesTheRest) end else if (down) from + step else from - step
+    val target = if (takesTheRest) end else if (down) start + step else start - step
     return AboutScroll(target, isScroll = true)
 }
 
