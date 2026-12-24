@@ -138,6 +138,72 @@ class RequestsAcrossASwitchTest {
         assertEquals(List(5) { "a cancelled" } + "b cancelled", ends.sorted())
     }
 
+    // #1293: two servers on one origin, one under the other's path. The address of a request to
+    // the one at /b is also under the address of the one at the root.
+    @Test
+    fun `a late answer of a server under the path of the one in use says nothing`() = runBlocking {
+        use("${serverA.baseUrl}/b", "b")
+        val requests = requests(2)
+        waitFor { serverA.requests.size == 2 }
+        use(serverA.baseUrl, "a")
+        letGo.countDown()
+        withTimeout(10_000) { requests.awaitAll() }
+
+        assertEquals(listOf("b cancelled", "b cancelled"), ends.sorted())
+    }
+
+    @Test
+    fun `a late failure of a server under the path of the one in use is not its return`() {
+        statusOfA = 503
+        val returns = returnsDuring {
+            use("${serverA.baseUrl}/b", "b")
+            val failing = requests(1)
+            waitFor { serverA.requests.size == 1 }
+            use(serverA.baseUrl, "a")
+            letGo.countDown()
+            withTimeout(10_000) { failing.awaitAll() }
+            // The server at the root answers: no failure of its own came before.
+            hold = false
+            statusOfA = 200
+            request()
+        }
+
+        assertEquals(0, returns)
+    }
+
+    // The other way round: the server in use is the one under the path. Its address already tells
+    // the two apart, and its own requests still count.
+    @Test
+    fun `a late answer of the server at the root says nothing for the one under its path`() =
+        runBlocking {
+            use(serverA.baseUrl, "a")
+            val requests = requests(1)
+            waitFor { serverA.requests.size == 1 }
+            use("${serverA.baseUrl}/b", "b")
+            letGo.countDown()
+            withTimeout(10_000) { requests.awaitAll() }
+            hold = false
+            request()
+
+            assertEquals(listOf("a cancelled", "b answered"), ends.toList())
+        }
+
+    // A new token on the same server (signed in again, or another user): what was sent with the
+    // old one is not counted, and what is sent with the new one is.
+    @Test
+    fun `a request sent with the token before a new sign-in says nothing`() = runBlocking {
+        use(serverA.baseUrl, "a")
+        val requests = requests(1)
+        waitFor { serverA.requests.size == 1 }
+        active.onSameServer { it.copy(accessToken = "token-a2") }
+        letGo.countDown()
+        withTimeout(10_000) { requests.awaitAll() }
+        hold = false
+        request()
+
+        assertEquals(listOf("a cancelled", "a answered"), ends.toList())
+    }
+
     @Test
     fun `requests to the server in use count, also under a path and with a slash at the end`() =
         runBlocking {
