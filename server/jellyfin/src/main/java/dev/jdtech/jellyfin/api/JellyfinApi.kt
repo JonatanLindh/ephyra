@@ -337,12 +337,14 @@ class JellyfinApi(
      * for no answer. The SDK puts the address in a request before OkHttp starts it, and a switch
      * can come before or after that start, so the address is compared with the one in use now
      * (#1291). A request to another address says nothing: not that the server in use answers, and
-     * not that it is away, also when the same server has moved from that address.
+     * not that it is away, also when the same server has moved from that address. Neither does a
+     * request sent with another token than the one in use (#1293): two servers on one origin, one
+     * under the other's path, have addresses that cannot tell them apart, and their tokens can.
      */
     private fun requestEnded(request: Request, watched: WatchedRequest?, code: Int?) {
         // The holder's own value: a caller's thread may be pinned to an earlier one.
         val inUse = activeServer.value
-        if (!request.url.isUnder(inUse.baseUrl)) {
+        if (!request.url.isUnder(inUse.baseUrl) || request.hasAnotherTokenThan(inUse.accessToken)) {
             watched?.onCancelled()
             return
         }
@@ -467,6 +469,24 @@ class JellyfinApi(
         }
     }
 }
+
+/** The access token this request was sent with: in its header, or in its address. */
+private fun Request.sentToken(): String? =
+    header("Authorization")?.let { AUTHORIZATION_TOKEN.find(it)?.groupValues?.get(1) }
+        ?: url.queryParameter("api_key")
+        ?: url.queryParameter("ApiKey")
+
+/**
+ * True when this request carries a token and it is not [inUse]. A request without a token, and any
+ * request while no token is in use, cannot be told apart this way and is left to its address.
+ */
+private fun Request.hasAnotherTokenThan(inUse: String?): Boolean {
+    if (inUse.isNullOrEmpty()) return false
+    val sent = sentToken()
+    return !sent.isNullOrEmpty() && sent != inUse
+}
+
+private val AUTHORIZATION_TOKEN = Regex("""Token="([^"]*)"""")
 
 /** Whether this URL is on the server at [baseUrl]: the same scheme, host and port, and its path. */
 private fun HttpUrl.isUnder(baseUrl: String?): Boolean {
