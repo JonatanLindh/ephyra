@@ -28,6 +28,7 @@ import dev.jdtech.jellyfin.models.ServerEntity
 import dev.jdtech.jellyfin.models.UserDataEntity
 import dev.jdtech.jellyfin.models.UserEntity
 import java.util.Collections
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -217,24 +218,40 @@ class UserDataPushListenerTest {
         assertEquals(60_000L, wait(1_000))
     }
 
+    // A switch to a server without the socket and back, with the app in the foreground all along.
     @Test
-    fun `a server without the session socket ends the round`() = runBlocking {
-        val none =
-            UserDataPushListener(
-                session,
-                { ServerCapabilities.ALL.copy(sessionSocket = false) },
-                session.active,
-                dataChanges,
-                playbackEvents,
-                RoomPendingUserDataStore(database),
-            )
-        try {
-            withTimeout(2_000) { none.collectPushes() }
-            assertEquals(0, session.userDataSubscriptions.get())
-        } finally {
-            none.close()
+    fun `a server without the session socket is not subscribed to, until it has one`() =
+        runBlocking {
+            val socket = AtomicBoolean(false)
+            val switching =
+                UserDataPushListener(
+                    session,
+                    { ServerCapabilities.ALL.copy(sessionSocket = socket.get()) },
+                    session.active,
+                    dataChanges,
+                    playbackEvents,
+                    RoomPendingUserDataStore(database),
+                )
+            val waits = AtomicInteger()
+            switching.retryDelayMillis = {
+                waits.incrementAndGet()
+                10L
+            }
+            val received = launchFirstPush()
+            val round = launch(Dispatchers.Default) { switching.collectPushes() }
+            try {
+                withTimeout(2_000) { while (waits.get() < 3) delay(5) }
+                assertEquals(0, session.userDataSubscriptions.get())
+
+                socket.set(true)
+                withTimeout(2_000) { session.userDataPushes.subscriptionCount.first { it > 0 } }
+                session.userDataPushes.emit(push(USER_ID, MOVIE_A))
+                assertEquals(setOf(MOVIE_A), withTimeout(2_000) { received.await() }.keys)
+            } finally {
+                round.cancel()
+                switching.close()
+            }
         }
-    }
 
     @Test
     fun `a push whose handling fails does not stop the next one`() = runBlocking {

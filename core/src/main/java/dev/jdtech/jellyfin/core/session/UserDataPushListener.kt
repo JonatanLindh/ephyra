@@ -90,20 +90,22 @@ constructor(
      * subscription that fails or ends is taken again after a wait (#1306), so the pages go on
      * hearing of changes without a trip to the background; the wait grows while nothing arrives
      * ([retryDelayMillis]). Leaving the foreground cancels the round, the wait included. Asks for
-     * the capability before every subscription, as the server may have changed; a server without
-     * the socket ends the round.
+     * the capability before every subscription, as the server may have changed: for a server
+     * without the socket it only waits, so a switch back to one that has it is heard again.
      */
     internal suspend fun collectPushes() {
         var emptyRounds = 0
-        while (capabilities.get().sessionSocket) {
+        while (true) {
             var delivered = false
-            serverSession
-                .userDataChanges()
-                .catch { e -> Timber.w(e, "Pushed user data failed") }
-                .collect { push ->
-                    delivered = true
-                    onPush(push)
-                }
+            if (capabilities.get().sessionSocket) {
+                serverSession
+                    .userDataChanges()
+                    .catch { e -> Timber.w(e, "Pushed user data failed") }
+                    .collect { push ->
+                        delivered = true
+                        onPush(push)
+                    }
+            }
             if (delivered) emptyRounds = 0
             delay(retryDelayMillis(emptyRounds))
             emptyRounds++
