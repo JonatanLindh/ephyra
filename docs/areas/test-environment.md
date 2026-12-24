@@ -93,6 +93,7 @@ python3 .claude/skills/start-work/scripts/check-guides-follow.py
 - [#928](https://github.com/midasvo/ephyra/issues/928), [#947](https://github.com/midasvo/ephyra/pull/947): `get-started.md` and `scripts/doctor.sh` added so new machines and agents can check prerequisites in one command.
 - [#941](https://github.com/midasvo/ephyra/issues/941), [#991](https://github.com/midasvo/ephyra/pull/991): `forward.py` gained `--hold`, `--release-file`, `--hold-max`, `--log`, clean half-closing (`SHUT_WR`) so mpv does not hit `Connection reset by peer`, and Windows `SO_EXCLUSIVEADDRUSE` so two forwarders cannot bind the same port.
 - [#960](https://github.com/midasvo/ephyra/issues/960), [#962](https://github.com/midasvo/ephyra/pull/962), [#993](https://github.com/midasvo/ephyra/issues/993), [#995](https://github.com/midasvo/ephyra/pull/995): `setup.sh https` (Cloudflare quick tunnel) for testing mpv over HTTPS and `caddy-tls.sh` for reverse-proxy TLS / mTLS client-certificate testing.
+- [#1309](https://github.com/midasvo/ephyra/issues/1309): Versions Show, a series with several versions per episode. Jellyfin merges episode files that differ only in a suffix after the episode number (`Versions Show - S01E01 - 360p.mkv` and `… - 720p.mkv`) into one episode with two versions, as it does for a movie; an episode with one such file has one version, named after the file.
 - [#1018](https://github.com/midasvo/ephyra/pull/1018): `user.py remove` deletes a user, its server data, and its `creds.env` entry while refusing to delete built-in setup users.
 
 ## Pitfalls

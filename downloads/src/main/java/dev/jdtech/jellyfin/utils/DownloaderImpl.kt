@@ -23,8 +23,8 @@ import dev.jdtech.jellyfin.application.downloads.port.QueuedDownloads
 import dev.jdtech.jellyfin.application.downloads.port.StoredMediaStream
 import dev.jdtech.jellyfin.application.downloads.port.StoredPendingDownload
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
-import dev.jdtech.jellyfin.application.downloads.service.earlierVersionFor
 import dev.jdtech.jellyfin.application.downloads.service.isAskedAgain
+import dev.jdtech.jellyfin.application.downloads.service.versionToCompare
 import dev.jdtech.jellyfin.application.playback.port.PlaybackMedia
 import dev.jdtech.jellyfin.application.server.port.CurrentAccount
 import dev.jdtech.jellyfin.application.server.port.CurrentServerId
@@ -47,6 +47,7 @@ import dev.jdtech.jellyfin.domain.downloads.rule.ActiveSourceSweep
 import dev.jdtech.jellyfin.domain.downloads.rule.AfterSourceRename
 import dev.jdtech.jellyfin.domain.downloads.rule.AfterSourceRowWrite
 import dev.jdtech.jellyfin.domain.downloads.rule.AfterTrackRename
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.domain.downloads.rule.FinalizeFacts
 import dev.jdtech.jellyfin.domain.downloads.rule.SourceFinalize
 import dev.jdtech.jellyfin.domain.downloads.rule.TrackFinalize
@@ -155,6 +156,7 @@ class DownloaderImpl(
         smartQueued: Boolean,
         resumeDownloadId: Long?,
         sourceId: MediaSourceId?,
+        like: EarlierVersion?,
     ): DownloadStart = coroutineScope {
         val transcodeDolbyVision = settings.downloadTranscodeDolbyVision
         val allowMetered = settings.downloadOverMobileData
@@ -170,8 +172,8 @@ class DownloaderImpl(
         // multi-source items (a caller that names none gets the rule's pick, which may
         // differ from the one originally downloaded) and would start a duplicate fresh
         // download. CE (#718): only this server's partial file; another server's copy of the item
-        // gives way in the fresh branch. #1304: a request that names another version, or has
-        // another cap, is another download: the partial goes and it starts fresh.
+        // gives way in the fresh branch. #1304, #1309: a request for another version, cap or
+        // comparison (`isAskedAgain`) is another download: the partial goes and it starts fresh.
         val partial =
             try {
                 partialSourceOfServer(item, serverId, resumeDownloadId)
@@ -181,7 +183,7 @@ class DownloaderImpl(
             }
         // A start that names the partial's own id is a recovery, whatever cap it carries.
         val existingSource = partial?.takeIf {
-            it.downloadId == resumeDownloadId || it.isAskedAgain(sourceId, maxBitrate)
+            it.downloadId == resumeDownloadId || it.isAskedAgain(sourceId, maxBitrate, like)
         }
         if (existingSource == null) partial?.downloadId?.let { cancelDownload(item, it) }
 
@@ -250,11 +252,9 @@ class DownloaderImpl(
             }
         // CE (#1294): the version asked for, or the rule's pick when none was named.
         // An episode that names none repeats the series' nearest earlier download (decision 4).
-        val like =
-            if (sourceId == null) downloadSources.earlierVersionFor(item, serverId, maxBitrate)
-            else null
+        val compared = downloadSources.versionToCompare(item, serverId, maxBitrate, sourceId, like)
         val source =
-            downloadSource(sources, capped = maxBitrate != null, named = sourceId, like = like)
+            downloadSource(sources, capped = maxBitrate != null, named = sourceId, like = compared)
                 ?: return@coroutineScope DownloadStart.Failed(
                     if (sourceId != null) DownloadFailure.VersionGone
                     else DownloadFailure.NoSources,
@@ -356,7 +356,7 @@ class DownloaderImpl(
                 smartQueued = smartQueued,
                 // Only a comparison that found this version is handed down: one that matched
                 // nothing would be handed down for ever, and the series would never settle.
-                like = like?.takeIf { versionLike(sources, it)?.id == source.id },
+                like = compared?.takeIf { versionLike(sources, it)?.id == source.id },
             )
             // Progress from an earlier download of this item that has not reached the server yet
             // is newer than what the server sent with the item: keep it.
@@ -865,6 +865,7 @@ class DownloaderImpl(
                     maxBitrate = pending.maxBitrate,
                     smartQueued = pending.smartQueued,
                     sourceId = pending.sourceId,
+                    like = pending.like,
                 ),
             )
         }
@@ -905,6 +906,7 @@ class DownloaderImpl(
                                 row.maxBitrate,
                                 row.smartQueued,
                                 row.sourceId,
+                                row.like,
                             ),
                         )
                     row.savedAt < cutoff -> {

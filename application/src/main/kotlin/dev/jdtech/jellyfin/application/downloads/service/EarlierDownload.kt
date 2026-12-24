@@ -4,13 +4,10 @@ import dev.jdtech.jellyfin.application.downloads.port.DownloadSources
 import dev.jdtech.jellyfin.application.downloads.port.StoredSource
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
 import dev.jdtech.jellyfin.domain.catalog.model.Item
-import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.ServerId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFiles
 import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
-import dev.jdtech.jellyfin.domain.downloads.rule.versionLike
-import kotlinx.coroutines.CancellationException
 
 /**
  * CE (#1294, ADR 0004 decision 4): of a series' stored downloads, the one whose choice the next
@@ -41,6 +38,20 @@ suspend fun DownloadSources.earlierVersionFor(
 }
 
 /**
+ * CE (#1294, #1309): what a download that is about to start is compared with. Nothing when it names
+ * its version ([sourceId]). Otherwise what the queue was told it should be like ([like]), and
+ * without that what the series' nearest earlier download says now ([earlierVersionFor]).
+ */
+suspend fun DownloadSources.versionToCompare(
+    item: Item,
+    serverId: ServerId?,
+    maxBitrate: Int?,
+    sourceId: MediaSourceId?,
+    like: EarlierVersion?,
+): EarlierVersion? =
+    if (sourceId != null) null else like ?: earlierVersionFor(item, serverId, maxBitrate)
+
+/**
  * What a later download is compared with: what this one was itself meant to be like, when it
  * followed an earlier one, and otherwise what it took. So the choice is handed down unchanged, also
  * past an episode that lacks the version and takes another, and after the chosen download is gone.
@@ -48,42 +59,18 @@ suspend fun DownloadSources.earlierVersionFor(
 fun StoredSource.asEarlierVersion() = like ?: EarlierVersion(name, height, bitrate)
 
 /**
- * CE (#1294): of the [versions] of an episode about to be queued, the id of the one most like
- * [earlier], a download of its series read before it was removed. For a caller that removes the
- * only download that says which version a series takes (Smart Downloads, replacing a watched
- * episode): the downloader, which looks when the download starts, would find nothing to repeat.
- * Null when there is nothing to compare or the versions cannot be read.
- */
-suspend fun versionToRepeat(
-    earlier: StoredSource?,
-    versions: suspend () -> List<ItemSource>,
-): MediaSourceId? {
-    return versionMostLike(earlier?.asEarlierVersion(), versions)
-}
-
-/**
- * Of the [versions] of an item, the id of the one most like [like]; null when it cannot be told.
- */
-suspend fun versionMostLike(
-    like: EarlierVersion?,
-    versions: suspend () -> List<ItemSource>,
-): MediaSourceId? {
-    if (like == null) return null
-    val offered =
-        try {
-            versions()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            return null
-        }
-    return versionLike(offered, like)?.id
-}
-
-/**
  * CE (#1304): true when a request for [sourceId] under [maxBitrate] asks for this partial download
  * again, so that it is resumed. A request that names another version, or has another cap, asks for
- * another file: the bytes on disk are not part of it.
+ * another file: the bytes on disk are not part of it. So does one that names no version and says
+ * what it should be like ([like], #1309), unless this partial is that: it was started for the same
+ * comparison, or it is the version of that name.
  */
-fun StoredSource.isAskedAgain(sourceId: MediaSourceId?, maxBitrate: Int?): Boolean =
-    (sourceId == null || sourceId == id) && maxBitrate == downloadMaxBitrate
+fun StoredSource.isAskedAgain(
+    sourceId: MediaSourceId?,
+    maxBitrate: Int?,
+    like: EarlierVersion? = null,
+): Boolean {
+    if (maxBitrate != downloadMaxBitrate) return false
+    if (sourceId != null) return sourceId == id
+    return like == null || like == this.like || like.name == name
+}

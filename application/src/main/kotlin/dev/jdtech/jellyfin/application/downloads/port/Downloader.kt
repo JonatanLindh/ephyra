@@ -6,6 +6,7 @@ import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadEvent
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadFacts
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 
 /**
  * Stores the rows of a download, starts the engine, finalizes and deletes. `DownloadQueue` is its
@@ -25,6 +26,9 @@ interface Downloader : DownloadDeleter {
      * on the current server is resumed. [sourceId] is the version to download (#1294); a start that
      * names one the server no longer has fails with `DownloadFailure.VersionGone`. Without it the
      * downloader picks: the default version, or under a cap one that fits (`downloadSource`).
+     * [like] is what a download that names no version should be like (#1309): it is compared with
+     * the item's versions here, at the start, and kept with the download. Without it an episode is
+     * compared with the series' nearest earlier download. It says nothing when [sourceId] is given.
      */
     suspend fun downloadItem(
         item: Item,
@@ -33,6 +37,7 @@ interface Downloader : DownloadDeleter {
         smartQueued: Boolean = false,
         resumeDownloadId: Long? = null,
         sourceId: MediaSourceId? = null,
+        like: EarlierVersion? = null,
     ): DownloadStart
 
     suspend fun cancelDownload(item: Item, downloadId: Long)
@@ -92,16 +97,32 @@ interface Downloader : DownloadDeleter {
         val smartQueued: Boolean,
         /** The version asked for when it was queued (#1294); null when none was named. */
         val sourceId: MediaSourceId? = null,
+        /** What the version should be like when none is named (#1309). */
+        val like: EarlierVersion? = null,
     ) {
         /** The row of a queued download with [facts]. */
         constructor(
             item: Item,
             facts: DownloadFacts,
-        ) : this(item, facts.addedAt, facts.maxBitrate, facts.smartQueued, facts.sourceId)
+        ) : this(
+            item,
+            facts.addedAt,
+            facts.maxBitrate,
+            facts.smartQueued,
+            facts.sourceId,
+            facts.like,
+        )
 
         /** What the queue is told when this row is found at process start (row 30). */
         fun restoredEvent() =
-            DownloadEvent.RestoredPending(item.id, maxBitrate, smartQueued, addedAt, sourceId)
+            DownloadEvent.RestoredPending(
+                item.id,
+                maxBitrate,
+                smartQueued,
+                addedAt,
+                sourceId,
+                like,
+            )
     }
 
     /**

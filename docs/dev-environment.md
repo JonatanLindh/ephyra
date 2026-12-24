@@ -152,6 +152,7 @@ All of it is a test pattern with a tone, so it is small and free to share.
 | Av1 Movie, Av1 Ten Movie | AV1 Main 8-bit; AV1 Main 10-bit (SDR). Both report profile `Main`: only the bit depth tells them apart |
 | Level Six Movie, Hevc Level Six Movie | H.264 at level 6.0 (`60`) and HEVC Main at level 6.0 (`180`), at 640x360: above the 5.2 most decoders advertise, so ExoPlayer's device profile sends them to a transcode (#1061). Any decoder can play the picture itself |
 | Versions Movie | Two versions of one movie (360p, 720p) |
+| Versions Show | Five episodes with two versions each (360p, 720p), but for the second and the fourth, which have only 720p |
 | Broken Movie | A file that is not a video: playback has to fail cleanly |
 | Test Show | Season 1 (5 episodes), Season 2 (2), an empty Season 3, Specials |
 | Empty Show, Empty Season Show, One Episode Show | A show without seasons, with one empty season, with one episode |

@@ -12,6 +12,7 @@ import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.common.model.toItemId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStage
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import dev.jdtech.jellyfin.testing.TestDownloadSettings
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -327,6 +328,7 @@ class DownloadQueueMachineReviewTest {
             smartQueued: Boolean,
             resumeDownloadId: Long?,
             sourceId: MediaSourceId?,
+            like: EarlierVersion?,
         ) = start(item)
 
         override suspend fun cancelDownload(item: Item, downloadId: Long) {

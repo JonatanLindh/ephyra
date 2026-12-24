@@ -68,4 +68,6 @@ data class StoredPendingDownload(
     val smartQueued: Boolean = false,
     /** The version asked for (#1294), null when none was named. */
     val sourceId: MediaSourceId? = null,
+    /** What the version should be like when none is named (#1309). */
+    val like: EarlierVersion? = null,
 )

@@ -7,6 +7,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -30,6 +31,7 @@ open class FakeDownloader : Downloader {
         val maxBitrate: Int?,
         val smartQueued: Boolean,
         val resumeDownloadId: Long? = null,
+        val like: EarlierVersion? = null,
     )
 
     /** One call of [savePendingDownload]. */
@@ -77,8 +79,19 @@ open class FakeDownloader : Downloader {
         smartQueued: Boolean,
         resumeDownloadId: Long?,
         sourceId: MediaSourceId?,
+        like: EarlierVersion?,
     ): DownloadStart =
-        start(StartCall(item, sourceId, storageIndex, maxBitrate, smartQueued, resumeDownloadId))
+        start(
+            StartCall(
+                item,
+                sourceId,
+                storageIndex,
+                maxBitrate,
+                smartQueued,
+                resumeDownloadId,
+                like,
+            ),
+        )
 
     /** Records [call] and answers it. */
     protected open suspend fun start(call: StartCall): DownloadStart {

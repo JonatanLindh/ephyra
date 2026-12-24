@@ -4,6 +4,7 @@ import dev.jdtech.jellyfin.domain.catalog.model.Item
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
 import dev.jdtech.jellyfin.domain.downloads.model.DownloadStageView
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -55,12 +56,17 @@ data class DownloadEntry(
 interface DownloadQueuePort {
     val queueEntries: StateFlow<List<DownloadEntry>>
 
-    /** [sourceId] is the version to download (#1294), or null to leave the choice to the rule. */
+    /**
+     * [sourceId] is the version to download (#1294), or null to leave the choice to the rule.
+     * [like] is what the version should be like when none is named (#1309): the queue keeps it with
+     * the download, and the downloader compares it with the item's versions when it starts.
+     */
     suspend fun enqueue(
         item: Item,
         maxBitrate: Int? = null,
         smartQueued: Boolean = false,
         sourceId: MediaSourceId? = null,
+        like: EarlierVersion? = null,
     )
 
     suspend fun enqueueAll(items: List<Item>, maxBitrate: Int? = null)
@@ -79,6 +85,7 @@ interface DownloadQueuePort {
             maxBitrate: Int?,
             smartQueued: Boolean,
             sourceId: MediaSourceId?,
+            like: EarlierVersion?,
         ) = Unit
 
         override suspend fun enqueueAll(items: List<Item>, maxBitrate: Int?) = Unit

@@ -2,9 +2,7 @@ package dev.jdtech.jellyfin.film.presentation
 
 import dev.jdtech.jellyfin.application.catalog.port.ItemCatalog
 import dev.jdtech.jellyfin.application.downloads.port.DownloadQueuePort
-import dev.jdtech.jellyfin.application.downloads.service.versionMostLike
 import dev.jdtech.jellyfin.domain.catalog.model.Episode
-import dev.jdtech.jellyfin.domain.catalog.model.ItemSource
 import dev.jdtech.jellyfin.domain.catalog.model.isDownloaded
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
@@ -219,25 +217,27 @@ internal suspend fun EpisodeDownloadPrompts.askQualityWith(catalog: ItemCatalog)
 /**
  * CE (#1294, ADR 0004 decision 4): queues [toQueue] as [answer] says. The first episode names the
  * version picked; the others name none, and the downloader has them follow it. When the episode the
- * question listed is no longer the first (another path queued it meanwhile), the first names its
- * own version most like the one picked, read through [versionsOf].
+ * question listed is no longer the first (another path queued it meanwhile), the first names none
+ * either and takes what the pick was like with it into the queue (#1309): the downloader compares
+ * that with the episode's own versions and keeps it, so the choice is handed down from there.
  */
 internal suspend fun DownloadQueuePort.enqueueAnswer(
     toQueue: List<Episode>,
     answer: EpisodeDownloadPrompts.Answer,
-    versionsOf: suspend (Episode) -> List<ItemSource>,
 ) {
     val first = toQueue.firstOrNull() ?: return
-    val named =
-        when {
-            answer.sourceId == null -> null
-            first.id == answer.firstId -> answer.sourceId
-            else -> versionMostLike(answer.like) { versionsOf(first) }
+    val listed = first.id == answer.firstId
+    when {
+        // A cap only, or nothing says what the pick was like: the rule decides for each.
+        answer.sourceId == null || (!listed && answer.like == null) ->
+            enqueueAll(toQueue, answer.maxBitrate)
+        listed -> {
+            enqueue(first, answer.maxBitrate, sourceId = answer.sourceId)
+            enqueueAll(toQueue.drop(1), answer.maxBitrate)
         }
-    if (named != null) {
-        enqueue(first, answer.maxBitrate, sourceId = named)
-        enqueueAll(toQueue.drop(1), answer.maxBitrate)
-    } else {
-        enqueueAll(toQueue, answer.maxBitrate)
+        else -> {
+            enqueue(first, answer.maxBitrate, like = answer.like)
+            enqueueAll(toQueue.drop(1), answer.maxBitrate)
+        }
     }
 }

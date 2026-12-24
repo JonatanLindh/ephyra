@@ -2,6 +2,7 @@ package dev.jdtech.jellyfin.domain.downloads.model
 
 import dev.jdtech.jellyfin.domain.common.model.ItemId
 import dev.jdtech.jellyfin.domain.common.model.MediaSourceId
+import dev.jdtech.jellyfin.domain.downloads.rule.EarlierVersion
 
 /**
  * Where one download stands in the queue (#970, ADR 0003). The stages and their transitions are the
@@ -82,6 +83,12 @@ data class DownloadFacts(
     val retryCount: Int = 0,
     /** The version asked for (#1294), or null when none was named and the downloader picks one. */
     val sourceId: MediaSourceId? = null,
+    /**
+     * What the version should be like when none is named (#1309): the choice of the series, handed
+     * to the queue by a caller that knows it. Null leaves it to the downloader, which looks up the
+     * series' nearest earlier download when this one starts.
+     */
+    val like: EarlierVersion? = null,
 )
 
 /** One run of the engine for a download. */
