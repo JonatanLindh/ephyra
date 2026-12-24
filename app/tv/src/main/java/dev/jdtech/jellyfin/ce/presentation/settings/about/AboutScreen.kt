@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -77,7 +78,7 @@ import dev.jdtech.jellyfin.viewmodels.AboutEvent
 import dev.jdtech.jellyfin.viewmodels.AboutState
 import dev.jdtech.jellyfin.viewmodels.AboutViewModel
 import dev.jdtech.jellyfin.viewmodels.LogTarget
-import kotlin.math.roundToInt
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -153,6 +154,8 @@ internal const val ABOUT_SAVE_LOG_TAG = "ce_about_save_log"
 internal const val ABOUT_INFO_TAG = "ce_about_info"
 
 private val INFO_SCROLL_STEP = 96.dp
+// A press scrolls at least this far, or it is no scroll: a shorter one looks like a dead press.
+private val INFO_SCROLL_SHORT = 24.dp
 private val INFO_BAR_GAP = 12.dp
 private val INFO_BAR_WIDTH = 4.dp
 
@@ -275,6 +278,31 @@ internal fun AboutScreenLayout(
     LaunchedEffect(Unit) { firstButton.requestFocus() }
 }
 
+/** Where a press of Up or Down takes the sections, and whether it counts as a scroll. */
+internal data class AboutScroll(val target: Int, val isScroll: Boolean)
+
+/**
+ * A press scrolls one [step] towards the end ([max], or 0 going up) and takes a rest shorter than
+ * [short] with it, so the next press goes on to the buttons instead of moving the sections a few
+ * pixels (#1312). With less than [short] left at the start, the press shows that rest and is not a
+ * scroll: the focus moves on in the same press.
+ */
+internal fun aboutScroll(from: Int, max: Int, step: Int, short: Int, down: Boolean): AboutScroll {
+    val end = if (down) max else 0
+    val left = abs(end - from)
+    if (left < short) return AboutScroll(end, isScroll = false)
+    val takesTheRest = left - step < short
+    val target = if (takesTheRest) end else if (down) from + step else from - step
+    return AboutScroll(target, isScroll = true)
+}
+
+/**
+ * The left edge of the position bar: in the margin on the outer side of the sections, which is
+ * their right in a left-to-right layout and their left in a right-to-left one (#1312).
+ */
+internal fun aboutBarLeft(width: Float, gap: Float, bar: Float, rtl: Boolean): Float =
+    if (rtl) -gap - bar else width + gap
+
 /**
  * The sections of the About screen (#1303). They fit on most TVs. Where they don't (a long server
  * address, a long decoder list, a language with longer words), the area scrolls: it then takes
@@ -288,7 +316,8 @@ private fun AboutInfoArea(
 ) {
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
-    val step = with(LocalDensity.current) { INFO_SCROLL_STEP.toPx() }
+    val step = with(LocalDensity.current) { INFO_SCROLL_STEP.roundToPx() }
+    val short = with(LocalDensity.current) { INFO_SCROLL_SHORT.roundToPx() }
     val overflows = scrollState.maxValue > 0
     var focused by remember { mutableStateOf(false) }
     var target by remember { mutableIntStateOf(0) }
@@ -303,21 +332,22 @@ private fun AboutInfoArea(
                 .testTag(ABOUT_INFO_TAG)
                 .onFocusChanged { focused = it.isFocused }
                 .onPreviewKeyEvent { event ->
-                    val delta =
-                        when {
-                            event.type != KeyEventType.KeyDown -> 0f
-                            event.key == Key.DirectionDown && scrollState.canScrollForward -> step
-                            event.key == Key.DirectionUp && scrollState.canScrollBackward -> -step
-                            else -> 0f
-                        }
-                    if (delta != 0f) {
-                        // A new scroll cancels the one in progress, so a repeated key adds its
-                        // step to where that one was going, not to where it had got to.
-                        val from = if (scrolling?.isActive == true) target else scrollState.value
-                        target = (from + delta.roundToInt()).coerceIn(0, scrollState.maxValue)
+                    val down = event.key == Key.DirectionDown
+                    if (
+                        event.type != KeyEventType.KeyDown ||
+                            !(down || event.key == Key.DirectionUp)
+                    ) {
+                        return@onPreviewKeyEvent false
+                    }
+                    // A new scroll cancels the one in progress, so a repeated key adds its
+                    // step to where that one was going, not to where it had got to.
+                    val from = if (scrolling?.isActive == true) target else scrollState.value
+                    val press = aboutScroll(from, scrollState.maxValue, step, short, down)
+                    if (press.target != from) {
+                        target = press.target
                         scrolling = scope.launch { scrollState.animateScrollTo(target) }
                     }
-                    delta != 0f
+                    press.isScroll
                 }
                 // Down at the end goes to the first button, whichever is nearest.
                 .focusProperties { down = below }
@@ -331,7 +361,16 @@ private fun AboutInfoArea(
                         val top = (size.height - thumb) * scrollState.value / hidden
                         drawRoundRect(
                             color = barColor,
-                            topLeft = Offset(size.width + INFO_BAR_GAP.toPx(), top),
+                            topLeft =
+                                Offset(
+                                    aboutBarLeft(
+                                        width = size.width,
+                                        gap = INFO_BAR_GAP.toPx(),
+                                        bar = INFO_BAR_WIDTH.toPx(),
+                                        rtl = layoutDirection == LayoutDirection.Rtl,
+                                    ),
+                                    top,
+                                ),
                             size = Size(INFO_BAR_WIDTH.toPx(), thumb),
                             cornerRadius = CornerRadius(INFO_BAR_WIDTH.toPx() / 2),
                         )

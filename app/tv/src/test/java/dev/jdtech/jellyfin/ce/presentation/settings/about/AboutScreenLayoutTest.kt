@@ -2,6 +2,8 @@ package dev.jdtech.jellyfin.ce.presentation.settings.about
 
 import android.app.Application
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsProperties.Focused
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
@@ -11,12 +13,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import dev.jdtech.jellyfin.about.AboutServer
 import dev.jdtech.jellyfin.ce.ui.TvSafeArea
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.viewmodels.AboutState
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
@@ -50,11 +54,13 @@ class AboutScreenLayoutTest {
             jellyfinVersion = "10.11.2",
         )
 
-    private fun ComposeUiTest.setUp() {
+    private fun ComposeUiTest.setUp(
+        state: AboutState = AboutState(info = longInfo, server = longServer),
+    ) {
         setContent {
             FindroidTheme {
                 AboutScreenLayout(
-                    state = AboutState(info = longInfo, server = longServer),
+                    state = state,
                     onLicensesClick = {},
                     onDeviceProfileClick = {},
                 )
@@ -132,5 +138,90 @@ class AboutScreenLayoutTest {
 
         val moved = before - row.getUnclippedBoundsInRoot().top
         assertTrue(moved >= 190.dp, "two steps of 96 dp moved the sections $moved")
+    }
+
+    // Heights that leave different remainders after whole steps of 96 dp (#1312).
+    private fun ComposeUiTest.everyPressThatKeepsTheFocusMovesTheSections() {
+        setUp()
+        onNodeWithTag(ABOUT_SAVE_LOG_TAG).requestFocus()
+        onNodeWithTag(ABOUT_SAVE_LOG_TAG).performKeyInput { pressKey(Key.DirectionUp) }
+        onNodeWithTag(ABOUT_INFO_TAG).assertIsFocused()
+        val row = onNodeWithText("10.11.2")
+        var presses = 0
+        while (
+            onNodeWithTag(ABOUT_INFO_TAG).fetchSemanticsNode().config.getOrNull(Focused) == true
+        ) {
+            val before = row.getUnclippedBoundsInRoot().top
+            onNodeWithTag(ABOUT_INFO_TAG).performKeyInput { pressKey(Key.DirectionDown) }
+            waitForIdle()
+            val moved = before - row.getUnclippedBoundsInRoot().top
+            if (
+                onNodeWithTag(ABOUT_INFO_TAG).fetchSemanticsNode().config.getOrNull(Focused) == true
+            ) {
+                assertTrue(moved >= 24.dp, "press ${presses + 1} moved the sections only $moved")
+            }
+            presses++
+            assertTrue(presses < 20, "Down never reached the buttons")
+        }
+        val areaBottom = onNodeWithTag(ABOUT_INFO_TAG).getUnclippedBoundsInRoot().bottom
+        assertTrue(row.getUnclippedBoundsInRoot().bottom <= areaBottom, "the last row is hidden")
+    }
+
+    @Test
+    @Config(sdk = [34], application = Application::class, qualifiers = "w960dp-h400dp")
+    fun noPressLooksDeadAt400() = runComposeUiTest { everyPressThatKeepsTheFocusMovesTheSections() }
+
+    @Test
+    @Config(sdk = [34], application = Application::class, qualifiers = "w960dp-h432dp")
+    fun noPressLooksDeadAt432() = runComposeUiTest { everyPressThatKeepsTheFocusMovesTheSections() }
+
+    @Test
+    @Config(sdk = [34], application = Application::class, qualifiers = "w960dp-h470dp")
+    fun noPressLooksDeadAt470() = runComposeUiTest { everyPressThatKeepsTheFocusMovesTheSections() }
+
+    @Test
+    fun noPressLooksDeadAt540() = runComposeUiTest { everyPressThatKeepsTheFocusMovesTheSections() }
+
+    @Test
+    fun sectionsThatFitTakeNoFocus() = runComposeUiTest {
+        setUp(AboutState(info = previewInfo, server = null))
+        onNodeWithTag(ABOUT_LICENSES_TAG).assertIsFocused()
+        onNodeWithTag(ABOUT_LICENSES_TAG).performKeyInput { pressKey(Key.DirectionUp) }
+        onNodeWithTag(ABOUT_LICENSES_TAG).assertIsFocused()
+    }
+
+    @Test
+    fun aPressScrollsAStepAndTakesAShortRestWithIt() {
+        // 100 hidden: one press shows all of it, the next is not a scroll.
+        assertEquals(AboutScroll(100, true), aboutScroll(0, 100, 96, 24, down = true))
+        assertEquals(AboutScroll(100, false), aboutScroll(100, 100, 96, 24, down = true))
+        // 300 hidden: 96, 192, and the third takes the 12 that would be left.
+        assertEquals(AboutScroll(96, true), aboutScroll(0, 300, 96, 24, down = true))
+        assertEquals(AboutScroll(192, true), aboutScroll(96, 300, 96, 24, down = true))
+        assertEquals(AboutScroll(300, true), aboutScroll(192, 300, 96, 24, down = true))
+        // A rest of a whole short distance is a press of its own.
+        assertEquals(AboutScroll(96, true), aboutScroll(0, 120, 96, 24, down = true))
+        assertEquals(AboutScroll(120, true), aboutScroll(96, 120, 96, 24, down = true))
+    }
+
+    @Test
+    fun aPressWithOnlyAFewPixelsLeftScrollsThemAndGoesOn() {
+        assertEquals(AboutScroll(10, false), aboutScroll(0, 10, 96, 24, down = true))
+        assertEquals(AboutScroll(0, false), aboutScroll(10, 300, 96, 24, down = false))
+        assertEquals(AboutScroll(0, false), aboutScroll(0, 0, 96, 24, down = true))
+    }
+
+    @Test
+    fun upMirrorsDown() {
+        assertEquals(AboutScroll(204, true), aboutScroll(300, 300, 96, 24, down = false))
+        assertEquals(AboutScroll(0, true), aboutScroll(108, 300, 96, 24, down = false))
+        assertEquals(AboutScroll(0, false), aboutScroll(0, 300, 96, 24, down = false))
+    }
+
+    @Test
+    fun thePositionBarIsOnTheOuterSideInBothDirections() {
+        // Left to right the sections' outer side is the right one, right to left the left one.
+        assertEquals(412f, aboutBarLeft(width = 400f, gap = 12f, bar = 4f, rtl = false))
+        assertEquals(-16f, aboutBarLeft(width = 400f, gap = 12f, bar = 4f, rtl = true))
     }
 }
