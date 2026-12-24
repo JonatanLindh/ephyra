@@ -193,11 +193,12 @@ constructor(
         // #1326: with no download of the series left, the choice an entry of the series still
         // holds counts: a failed start that this pass queues again would otherwise lose it.
         val earlier = sourcesByEpisode.values.flatten().nearestEarlier()
-        val episodeIds = episodes.map { it.id }.toSet()
+        // By the series of the queued episode itself: the server's list may have lost it since.
         val held =
             downloadQueue.entries.value
+                .filter { (it.item as? Episode)?.seriesId == seriesId }
                 .map { it.stage.facts }
-                .filter { it.itemId in episodeIds && it.like != null }
+                .filter { it.like != null }
                 .maxByOrNull { it.addedAt }
         val like = earlier?.asEarlierVersion() ?: held?.like
 
