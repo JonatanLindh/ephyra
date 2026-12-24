@@ -126,6 +126,13 @@ width (`adb -s $S shell "input tap <x> <y>; sleep 0.1; input tap <x> <y>"`, mid-
 at four fifths +15 s. Pass: each position lands exactly, the state goes back to `PAUSED` (or
 `PLAYING`), and `PV status` shows one `BUFFERING`/`READY` pair per seek, not two.
 
+A double tap sent this way that does nothing is not a finding by itself. Each `input tap` starts
+a process, so on a busy emulator the second tap can arrive after Android's double-tap window
+(40 to 300 ms after the first) and the pair counts as two single taps. In 40 pairs on both
+backends, the ones that seeked were 75 to 363 ms apart and nearly all that did nothing 316 to
+999 ms (#1319). When a double tap does nothing, send it again; it is a finding when three in a
+row fail, or when a finger on a real device does it.
+
 **3. Media session.** Playing, `PV status $S`. Pass: `state=PLAYING(3)`, a position that moves
 between two calls, `description=` with the episode's title, a queue (`queueTitle=null, size=` 2 or
 more for an episode).
