@@ -187,7 +187,31 @@ class UserDataPushListenerTest {
     }
 
     @Test
-    fun `the wait grows while nothing arrives and starts over after a push`() {
+    fun `every subscription is followed by a wait, counted from the last push`() = runBlocking {
+        // Two that fail, one that delivers a push and ends, one that fails again.
+        val waits = Collections.synchronizedList(mutableListOf<Int>())
+        listener.retryDelayMillis = { emptyRounds ->
+            waits += emptyRounds
+            10L
+        }
+        val calls = AtomicInteger()
+        session.userDataFlow = {
+            if (calls.getAndIncrement() == 2) flow { emit(push(USER_ID, MOVIE_A)) }
+            else flow { throw IllegalStateException("socket gone") }
+        }
+        val round = launch(Dispatchers.Default) { listener.collectPushes() }
+        try {
+            withTimeout(2_000) { while (waits.size < 4) delay(5) }
+            assertEquals(listOf(0, 1, 0, 1), waits.take(4))
+            // One wait per subscription: none is taken without the wait before it.
+            assertTrue(calls.get() <= waits.size + 1, "${calls.get()} subscriptions, $waits")
+        } finally {
+            round.cancel()
+        }
+    }
+
+    @Test
+    fun `the wait is 5 s and doubles to a minute`() {
         val wait = listener.retryDelayMillis
         assertEquals(listOf(5_000L, 10_000L, 20_000L, 40_000L, 60_000L, 60_000L), (0..5).map(wait))
         assertEquals(60_000L, wait(1_000))
