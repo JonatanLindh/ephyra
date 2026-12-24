@@ -108,6 +108,9 @@ class EarlierDownloadTest {
         assertEquals(false, partial.isAskedAgain(null, 8_000_000, choice))
         // unless the partial was started for that comparison (the episode lacks the version),
         assertEquals(true, partial.copy(like = choice).isAskedAgain(null, 8_000_000, choice))
+        // and not when it was started for another one,
+        val other = EarlierVersion("1080p", 1080, 8_000_000)
+        assertEquals(false, partial.copy(like = other).isAskedAgain(null, 8_000_000, choice))
         // or is the version of that name.
         assertEquals(true, partial.isAskedAgain(null, 8_000_000, EarlierVersion("2160p")))
         // A named version says it all: the comparison is not looked at.

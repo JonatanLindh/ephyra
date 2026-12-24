@@ -172,8 +172,8 @@ class DownloaderImpl(
         // multi-source items (a caller that names none gets the rule's pick, which may
         // differ from the one originally downloaded) and would start a duplicate fresh
         // download. CE (#718): only this server's partial file; another server's copy of the item
-        // gives way in the fresh branch. #1304: a request that names another version, or has
-        // another cap, is another download: the partial goes and it starts fresh.
+        // gives way in the fresh branch. #1304, #1309: a request for another version, cap or
+        // comparison (`isAskedAgain`) is another download: the partial goes and it starts fresh.
         val partial =
             try {
                 partialSourceOfServer(item, serverId, resumeDownloadId)
